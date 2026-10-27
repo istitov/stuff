@@ -19,7 +19,7 @@ SRC_URI="https://raw.githubusercontent.com/istitov/extra-stuff/${P}-r0-0/dev-pyt
 LICENSE="Gaussian-Splatting MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-# The non-commercial license forbids binary redistribution.
+# Redistribution is conditional on the research-use license terms (sections 3-4).
 RESTRICT="bindist mirror"
 
 RDEPEND="sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]"
