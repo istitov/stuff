@@ -24,4 +24,9 @@ RDEPEND="
 		dev-python/scipy[${PYTHON_USEDEP}]
 	')
 "
-BDEPEND="${RDEPEND}"
+BDEPEND="${RDEPEND}
+	$(python_gen_cond_dep '
+		>=dev-python/flit-core-3.4[${PYTHON_USEDEP}]
+		<dev-python/flit-core-4[${PYTHON_USEDEP}]
+	')
+"
