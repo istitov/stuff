@@ -32,6 +32,9 @@ BDEPEND+="
 	>=dev-python/numpy-1.11[${PYTHON_USEDEP}]
 "
 
+# Preserve explicit CUDA locations before falling back to Gentoo's toolkit.
+PATCHES=( "${FILESDIR}/${PN}-0.68.0-gentoo-cuda-path.patch" )
+
 distutils_enable_tests unittest
 
 pkg_setup() {
