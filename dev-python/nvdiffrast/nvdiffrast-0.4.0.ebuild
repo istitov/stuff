@@ -21,7 +21,7 @@ KEYWORDS="~amd64"
 RESTRICT="bindist mirror"
 
 # 0.4.0 builds _nvdiffrast_c through torch cpp_extension; pin CC/CXX to the
-# CUDA-compatible GCC. ninja remains needed for the JIT-built GL plugin.
+# CUDA-compatible GCC. The legacy GL context delegates to the CUDA backend.
 RDEPEND="
 	sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]
 	app-alternatives/ninja
