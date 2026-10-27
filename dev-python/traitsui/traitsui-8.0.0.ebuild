@@ -16,6 +16,10 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="wx +pyqt6 pyside +demo"
 
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 RDEPEND="
 	>=dev-python/traits-6.2[${PYTHON_USEDEP}]
 	>=dev-python/pyface-8.0[${PYTHON_USEDEP},wx=,pyqt6=,pyside=]
