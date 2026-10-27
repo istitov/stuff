@@ -24,22 +24,30 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	python? (
 		${PYTHON_DEPS}
-		dev-python/numpy[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.20[${PYTHON_USEDEP}]
+		<dev-python/numpy-3[${PYTHON_USEDEP}]
 		dev-python/ruamel-yaml[${PYTHON_USEDEP}]
 		$(python_gen_cond_dep '
-			dev-python/typing-extensions[${PYTHON_USEDEP}]
+			>=dev-python/typing-extensions-4.9.0[${PYTHON_USEDEP}]
 		' 3.11 3.12)
 	)
 "
 DEPEND="
 	${RDEPEND}
-	python? ( dev-python/pybind11[${PYTHON_USEDEP}] )
+	python? (
+		>=dev-python/numpy-2[${PYTHON_USEDEP}]
+		dev-python/pybind11[${PYTHON_USEDEP}]
+	)
 	test? ( dev-cpp/gtest )
 "
 BDEPEND="
 	python? (
 		${DISTUTILS_DEPS}
 		${PYTHON_DEPS}
+		>=dev-python/numpy-2[${PYTHON_USEDEP}]
+		<dev-python/numpy-3[${PYTHON_USEDEP}]
+		dev-python/pybind11[${PYTHON_USEDEP}]
+		>=dev-python/scikit-build-core-0.11[${PYTHON_USEDEP}]
 		dev-python/setuptools-scm[${PYTHON_USEDEP}]
 		test? ( dev-python/pyyaml[${PYTHON_USEDEP}] )
 	)
