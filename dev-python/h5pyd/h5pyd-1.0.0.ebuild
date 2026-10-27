@@ -21,6 +21,8 @@ KEYWORDS="~amd64 ~arm ~arm64"
 # Tests require a live HSDS server.
 RESTRICT="test"
 
+BDEPEND=">=dev-python/setuptools-61[${PYTHON_USEDEP}]"
+
 RDEPEND="
 	>=dev-python/h5json-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/numpy-2.0.0[${PYTHON_USEDEP}]
