@@ -31,6 +31,7 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND="
+	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2[${PYTHON_USEDEP}]
