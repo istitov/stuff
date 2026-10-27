@@ -20,7 +20,10 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND=">=dev-python/toolz-0.8.0[${PYTHON_USEDEP}]"
-BDEPEND=">=dev-python/cython-0.29[${PYTHON_USEDEP}]"
+BDEPEND="
+	>=dev-python/cython-0.29[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
