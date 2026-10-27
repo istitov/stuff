@@ -21,6 +21,11 @@ KEYWORDS="~amd64 ~arm64"
 # Keep ninja and requests for JIT compilation; make the module-level
 # ninja_syntax import optional so prebuilt modules import without Python ninja.
 # verified 2026-06-17
+BDEPEND="
+	>=dev-python/setuptools-41.0[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	dev-build/ninja
 	dev-python/pybind11[${PYTHON_USEDEP}]
