@@ -24,7 +24,6 @@ RDEPEND="
 	numpy? ( >=dev-python/numpy-2.0.0[${PYTHON_USEDEP}] )
 "
 DEPEND="${RDEPEND}"
-
 BDEPEND="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 "
@@ -33,3 +32,9 @@ EPYTEST_PLUGINS=()
 EPYTEST_IGNORE=( pint/testsuite/benchmarks )
 EPYTEST_DESELECT=( pint/testsuite/test_dask.py::test_async )
 distutils_enable_tests pytest
+
+python_test() {
+	# Dask's optional GPU monitoring is unrelated to unit conversion tests.
+	local -x DASK_DISTRIBUTED__DIAGNOSTICS__NVML=False
+	epytest
+}
