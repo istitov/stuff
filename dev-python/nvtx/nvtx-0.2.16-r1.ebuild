@@ -13,7 +13,10 @@ SRC_URI+=" test? ( https://github.com/NVIDIA/NVTX/archive/refs/tags/v3.6.0.tar.g
 LICENSE="Apache-2.0-with-LLVM-exceptions"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-BDEPEND=">=dev-python/cython-3.1[${PYTHON_USEDEP}]"
+BDEPEND="
+	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
