@@ -29,7 +29,11 @@ RDEPEND="
 	>=dev-python/scikit-learn-1.0[${PYTHON_USEDEP}]
 	>=dev-python/sparse-0.15[${PYTHON_USEDEP}]
 "
-BDEPEND="dev-python/setuptools-scm[${PYTHON_USEDEP}]"
+# SPDX project.license expressions require setuptools 77 or newer.
+BDEPEND="
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+"
 
 # Pin the version in the VCS-less sdist.
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
