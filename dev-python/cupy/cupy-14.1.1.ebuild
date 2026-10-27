@@ -23,7 +23,7 @@ DEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	<dev-python/numpy-2.6[${PYTHON_USEDEP}]
 	cuda? (
-		dev-util/nvidia-cuda-toolkit[profiler]
+		>=dev-util/nvidia-cuda-toolkit-12.0[profiler]
 		>=dev-python/cuda-pathfinder-1.3.4[${PYTHON_USEDEP}]
 		<dev-python/cuda-pathfinder-2[${PYTHON_USEDEP}]
 	)
