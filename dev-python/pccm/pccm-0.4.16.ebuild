@@ -18,14 +18,19 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="
+	>=dev-python/setuptools-41.0[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 # fire is used only by installed pccm/main.py, not the cumm/spconv import path;
 # declare it so every installed module remains importable. verified 2026-07-27
 RDEPEND="
-	dev-python/ccimport[${PYTHON_USEDEP}]
+	>=dev-python/ccimport-0.3.1[${PYTHON_USEDEP}]
 	dev-python/fire[${PYTHON_USEDEP}]
-	dev-python/lark[${PYTHON_USEDEP}]
-	dev-python/portalocker[${PYTHON_USEDEP}]
-	dev-python/pybind11[${PYTHON_USEDEP}]
+	>=dev-python/lark-1.0.0[${PYTHON_USEDEP}]
+	>=dev-python/portalocker-2.3.2[${PYTHON_USEDEP}]
+	>=dev-python/pybind11-2.6.0[${PYTHON_USEDEP}]
 "
 
 src_prepare() {
