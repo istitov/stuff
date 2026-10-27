@@ -37,8 +37,15 @@ CDEPEND="blas? ( sci-libs/openblas )
 		hip? ( sci-ml/ggml[rocm] )
 	)"
 DEPEND="${CDEPEND}
-	opencl? ( dev-util/opencl-headers )
-	vulkan? ( dev-util/vulkan-headers )
+	opencl? (
+		dev-libs/opencl-icd-loader
+		dev-util/opencl-headers
+	)
+	vulkan? (
+		dev-util/spirv-headers
+		dev-util/vulkan-headers
+		media-libs/vulkan-loader
+	)
 "
 RDEPEND="${CDEPEND}
 	!system-ggml? ( !sci-ml/ggml )
