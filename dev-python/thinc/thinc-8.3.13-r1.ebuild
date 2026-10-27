@@ -39,12 +39,22 @@ RDEPEND="
 	<dev-python/catalogue-2.1[${PYTHON_USEDEP}]
 	>=dev-python/confection-1.1.0[${PYTHON_USEDEP}]
 	<dev-python/confection-2[${PYTHON_USEDEP}]
+	dev-python/setuptools[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
-	dev-python/pydantic[${PYTHON_USEDEP}]
-	dev-python/packaging[${PYTHON_USEDEP}]
+	<dev-python/numpy-3[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-2.0.0[${PYTHON_USEDEP}]
+	<dev-python/pydantic-3[${PYTHON_USEDEP}]
+	>=dev-python/packaging-20.0[${PYTHON_USEDEP}]
 "
-DEPEND="${RDEPEND}"
+# Build against NumPy 2 headers while retaining upstream's NumPy 1 runtime floor.
+# The build requirements agree in pyproject.toml and setup.cfg.
+# verified 2026-10-27
+DEPEND="
+	${RDEPEND}
+	>=dev-python/numpy-2[${PYTHON_USEDEP}]
+"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/cython-3[${PYTHON_USEDEP}]
+	<dev-python/cython-4[${PYTHON_USEDEP}]
 "
