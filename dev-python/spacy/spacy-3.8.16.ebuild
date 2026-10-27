@@ -51,7 +51,9 @@ RDEPEND="
 	>=dev-python/typer-0.3.0[${PYTHON_USEDEP}]
 	<dev-python/typer-1[${PYTHON_USEDEP}]
 	>=dev-python/click-8.2.1[${PYTHON_USEDEP}]
+	<dev-python/click-9[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.38.0[${PYTHON_USEDEP}]
+	<dev-python/tqdm-5[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.19.0[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.13.0[${PYTHON_USEDEP}]
 	<dev-python/requests-3[${PYTHON_USEDEP}]
@@ -61,8 +63,15 @@ RDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	>=dev-python/packaging-20.0[${PYTHON_USEDEP}]
 "
-DEPEND="${RDEPEND}"
+# Build requirements use NumPy 2 headers; the runtime floor remains lower.
+# Both pyproject.toml and setup.cfg declare this range. verified 2026-10-27
+DEPEND="
+	${RDEPEND}
+	>=dev-python/numpy-2[${PYTHON_USEDEP}]
+	<dev-python/numpy-3[${PYTHON_USEDEP}]
+"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/cython-3[${PYTHON_USEDEP}]
+	<dev-python/cython-4[${PYTHON_USEDEP}]
 "
