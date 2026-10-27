@@ -17,7 +17,7 @@ SRC_URI="https://github.com/NVlabs/nvdiffrast/archive/refs/tags/v${PV}.tar.gz ->
 LICENSE="NVIDIA-nvdiffrast"
 SLOT="0"
 KEYWORDS="~amd64"
-# The non-commercial NVIDIA license forbids mirroring and binary redistribution.
+# Redistribution is conditional, and non-commercial use limits apply (LICENSE 3.1-3.3).
 RESTRICT="bindist mirror"
 
 # 0.4.0 builds _nvdiffrast_c through torch cpp_extension; pin CC/CXX to the
