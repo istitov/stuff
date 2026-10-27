@@ -34,6 +34,7 @@ DEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 "
 BDEPEND="
+	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/apache-tvm-ffi-0.1.1[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-61[${PYTHON_USEDEP}]
