@@ -21,3 +21,4 @@ RDEPEND="
 	>=dev-python/sqlalchemy-2.0.1[${PYTHON_USEDEP}]
 	dev-python/platformdirs[${PYTHON_USEDEP}]
 "
+BDEPEND=">=dev-python/setuptools-77[${PYTHON_USEDEP}]"
