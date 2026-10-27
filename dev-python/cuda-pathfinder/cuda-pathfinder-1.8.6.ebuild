@@ -34,6 +34,7 @@ RESTRICT="test"
 
 BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
 src_prepare() {
