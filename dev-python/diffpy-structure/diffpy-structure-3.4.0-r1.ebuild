@@ -13,19 +13,20 @@ HOMEPAGE="https://github.com/diffpy/diffpy.structure"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64"
+KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/numpy-1.5.1[${PYTHON_USEDEP}]
 	dev-python/diffpy-utils[${PYTHON_USEDEP}]
 	sci-libs/pycifrw[${PYTHON_USEDEP}]
 "
+BDEPEND=">=dev-python/setuptools-62.0[${PYTHON_USEDEP}]"
 
 src_prepare() {
-	# Pin the version in the VCS-less sdist.
+	# Pin the version in the VCS-less sdist without dropping dependency metadata.
 	grep -qE '^dynamic[[:space:]]*=' pyproject.toml || die "dynamic anchor moved"
 	grep -qF '[project]' pyproject.toml || die "project anchor moved"
-	sed -i -e "/^dynamic\s*=/d" \
+	sed -i -e '/^dynamic[[:space:]]*=/c\dynamic = ["dependencies"]' \
 		-e "/^\[project\]$/a version = \"${PV}\"" \
 		pyproject.toml || die
 	distutils-r1_src_prepare
