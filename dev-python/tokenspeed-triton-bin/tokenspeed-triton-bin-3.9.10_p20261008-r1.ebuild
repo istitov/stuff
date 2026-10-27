@@ -12,13 +12,15 @@ MY_PV=${PV/_p/.post}
 MY_WHEEL="tokenspeed_triton-${MY_PV}-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
 DESCRIPTION="TokenSpeed Triton compiler and language runtime"
 HOMEPAGE="https://pypi.org/project/tokenspeed-triton/"
-SRC_URI="https://files.pythonhosted.org/packages/98/87/a42554a9f36a321eee01b98cb6195a1424b1dd3c01b9fca13a61590988c6/${MY_WHEEL}"
+SRC_URI="https://files.pythonhosted.org/packages/1c/79/ffd666bee268dc27ee34ed471e43f0357f9154c93d5180381861f8673c21/${MY_WHEEL}"
 S=${WORKDIR}
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="strip"
 QA_PREBUILT="usr/lib*/python*/site-packages/tokenspeed_triton/*/*.so*"
+
+RDEPEND+=" virtual/zlib:0/1"
 
 BDEPEND+="
 	$(python_gen_cond_dep '
