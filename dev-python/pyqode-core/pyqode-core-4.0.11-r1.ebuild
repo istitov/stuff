@@ -28,6 +28,7 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 # Upstream retains future for Python 2 compatibility, but no runtime imports
 # remain.
 RDEPEND="
+	dev-python/qtpy[${PYTHON_USEDEP},gui,widgets]
 	dev-python/qtawesome[${PYTHON_USEDEP}]
 	dev-python/pathspec[${PYTHON_USEDEP}]
 "
