@@ -51,6 +51,10 @@ BDEPEND="
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
 	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	|| (
+		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-scm-10.1.1[${PYTHON_USEDEP}]
+	)
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
 
