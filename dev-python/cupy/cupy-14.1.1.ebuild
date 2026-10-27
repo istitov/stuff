@@ -18,8 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 IUSE="+cuda"
-# CuPy 14 moved cuDNN, cuSPARSELt, and cuTENSOR integrations to separate
-# distributions; this core package follows its NumPy and CUDA-pathfinder bounds.
+# Match the upstream NumPy and CUDA-pathfinder runtime bounds.
 DEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	<dev-python/numpy-2.6[${PYTHON_USEDEP}]
