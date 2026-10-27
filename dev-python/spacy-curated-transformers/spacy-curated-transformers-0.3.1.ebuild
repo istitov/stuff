@@ -29,6 +29,8 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/curated-tokenizers-0.0.9[${PYTHON_USEDEP}]
 		<dev-python/curated-tokenizers-0.1[${PYTHON_USEDEP}]
+		dev-python/spacy[${PYTHON_USEDEP}]
+		dev-python/thinc[${PYTHON_USEDEP}]
 	')
 "
 DEPEND="${RDEPEND}"
