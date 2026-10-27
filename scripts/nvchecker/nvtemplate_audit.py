@@ -7,7 +7,7 @@ seen) that a normal drift run cannot reveal, because a broken template just look
 "up to date". Complements the drift scan; does not replace it.
 
 Read-only. Network via `git ls-remote --tags` (tokenless — not subject to the
-GitHub REST API's 60 req/hr limit; see reference_nvchecker_tokenless_ls_remote),
+GitHub REST API's 60 req/hr limit),
 the repo `tags.atom` feed (recent tags, to spot a scheme change), and the PyPI
 JSON API. Reads the RENDERED per-package filter straight from the generated
 nvchecker.toml (include_regex/exclude_regex/prefix/from_pattern/to_pattern), so it
@@ -289,7 +289,7 @@ def main() -> int:
     report = "\n".join(lines) + "\n"
     Path(args.out).write_text(report)
     print(report)
-    print(f"(full report incl. OK written to {args.out})")
+    print(f"(summary report written to {args.out}; OK entries are counted above)")
     return 0
 
 
