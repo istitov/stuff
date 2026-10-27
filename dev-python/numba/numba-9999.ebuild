@@ -25,7 +25,7 @@ DEPEND+="
 "
 RDEPEND+="
 	~dev-python/llvmlite-9999[${PYTHON_USEDEP}]
-	>=dev-python/numpy-1.22[${PYTHON_USEDEP}]
+	>=dev-python/numpy-1.22.3[${PYTHON_USEDEP}]
 	threads? ( >=dev-cpp/tbb-2021.6:= )
 "
 BDEPEND+="
