@@ -40,6 +40,10 @@ RDEPEND="
 	nsid? ( dev-python/pynsid[${PYTHON_USEDEP}] )
 	tiff? ( dev-python/tifffile[${PYTHON_USEDEP}] )
 "
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 # pillow is effectively mandatory: every SciFiReaders import reaches an
 # unconditional PIL import. Omit unavailable igor2 because its reader guards
