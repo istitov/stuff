@@ -1,0 +1,23 @@
+Use the supported process CPU clock in the CUDA scheduling loop.
+This preserves the Unix time.clock semantics without the removed API.
+
+--- a/sasmodels/kernelcuda.py
++++ b/sasmodels/kernelcuda.py
+@@ -496,7 +496,7 @@
+         # Call kernel and retrieve results.
+         #print("Calling CUDA")
+         #call_details.show(values)
+-        last_nap = time.clock()
++        last_nap = time.process_time()
+         step = 100000000//self.q_input.nq + 1
+         #step = 1000000000
+         for start in range(0, call_details.num_eval, step):
+@@ -507,7 +507,7 @@
+             if stop < call_details.num_eval:
+                 sync()
+                 # Allow other processes to run.
+-                current_time = time.clock()
++                current_time = time.process_time()
+                 if current_time - last_nap > 0.5:
+                     time.sleep(0.001)
+                     last_nap = current_time

@@ -42,6 +42,11 @@ BDEPEND="
 	dev-python/sphinx[${PYTHON_USEDEP}]
 "
 
+PATCHES=(
+	"${FILESDIR}/${PN}-cuda-process-clock.patch"
+	"${FILESDIR}/${P}-cuda-kernel-lookup.patch"
+)
+
 src_prepare() {
 	# Remove Sphinx hook tables and force-includes for documentation not built here.
 	grep -qF '[[tool.hatch.build.targets.wheel.hooks.sphinx.tools]]' pyproject.toml ||

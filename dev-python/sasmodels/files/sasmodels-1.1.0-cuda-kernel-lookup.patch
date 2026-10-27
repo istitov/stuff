@@ -1,0 +1,14 @@
+Look up CUDA kernels through the PyCUDA SourceModule API.
+Attribute lookup is an OpenCL interface, not a PyCUDA interface.
+
+--- a/sasmodels/kernelcuda.py
++++ b/sasmodels/kernelcuda.py
+@@ -290,7 +290,7 @@
+         if key not in self.compiled:
+             logging.info("building %s for CUDA", key)
+             program = compile_model(str(source), dtype, fast)
+-            kernels = [getattr(program, k) for k in kernel_names]
++            kernels = [program.get_function(k) for k in kernel_names]
+             self.compiled[key] = (program, timestamp, kernels)
+         return kernels
+ 
