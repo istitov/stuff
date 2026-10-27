@@ -10,10 +10,10 @@ inherit distutils-r1 pypi
 
 DESCRIPTION="Format a simple list into aligned columns"
 HOMEPAGE="
-	https://github.com/rocky/columnize
+	https://github.com/rocky/pycolumnize
 	https://pypi.org/project/columnize/
 "
 
-LICENSE="PSF-2"
+LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
