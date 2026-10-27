@@ -46,6 +46,7 @@ RDEPEND="
 	>=dev-python/zict-3.0.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-62.6[${PYTHON_USEDEP}]
 	~dev-python/versioneer-0.29[toml(+),${PYTHON_USEDEP}]
 "
 

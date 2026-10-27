@@ -48,5 +48,6 @@ RDEPEND="
 	>=dev-python/zict-3.0.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9.0[${PYTHON_USEDEP}]
 "
