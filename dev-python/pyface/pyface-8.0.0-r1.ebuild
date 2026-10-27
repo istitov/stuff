@@ -18,6 +18,10 @@ IUSE="wx +pyqt6 pyside"
 
 # Python 3.12+ needs neither importlib backport. NumPy is optional upstream but
 # imported unconditionally, so retain it.
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	>=dev-python/traits-6.2[${PYTHON_USEDEP}]
