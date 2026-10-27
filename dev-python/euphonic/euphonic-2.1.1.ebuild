@@ -41,7 +41,10 @@ DEPEND="${RDEPEND}"
 
 # Meson executes the build interpreter to locate NumPy headers.
 # pyproject.toml also requires packaging at build time. verified 2026-10-27
-BDEPEND="$(python_gen_cond_dep '
-	>=dev-python/numpy-1.24.0[${PYTHON_USEDEP}]
-	dev-python/packaging[${PYTHON_USEDEP}]
-')"
+BDEPEND="
+	>=dev-build/meson-1.6.0
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.24.0[${PYTHON_USEDEP}]
+		dev-python/packaging[${PYTHON_USEDEP}]
+	')
+"
