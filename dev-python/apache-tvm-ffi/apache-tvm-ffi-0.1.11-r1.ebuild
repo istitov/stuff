@@ -25,6 +25,7 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="
 	>=dev-python/cython-3.0[${PYTHON_USEDEP}]
+	>=dev-python/scikit-build-core-0.10[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 	test? (
 		app-alternatives/ninja
@@ -33,6 +34,8 @@ BDEPEND="
 		dev-python/packaging[${PYTHON_USEDEP}]
 	)
 "
+
+PATCHES=( "${FILESDIR}/${P}-torch-cxx-standard.patch" )
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
