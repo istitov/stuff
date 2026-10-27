@@ -28,6 +28,7 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 # Metadata still names pep8, but source imports its successor pycodestyle.
 RDEPEND="
 	dev-python/pyqode-core[${PYTHON_USEDEP}]
+	dev-python/qtpy[${PYTHON_USEDEP},gui,widgets]
 	dev-python/qtawesome[${PYTHON_USEDEP}]
 	dev-python/pyflakes[${PYTHON_USEDEP}]
 	dev-python/autopep8[${PYTHON_USEDEP}]
