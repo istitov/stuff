@@ -18,6 +18,11 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	dev-python/termcolor[${PYTHON_USEDEP}]
 "
