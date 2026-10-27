@@ -26,6 +26,8 @@ RDEPEND="
 	dev-python/ply[${PYTHON_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/${PN}-real-complex-values.patch" )
+
 EPYTEST_PLUGINS=()
 EPYTEST_DESELECT=(
 	# Upstream records this expected indentation failure.

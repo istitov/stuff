@@ -1,0 +1,18 @@
+Accept exactly-real complex values returned by NumPy 2.5 eigensolvers.
+Do not discard a nonzero imaginary part when converting CIF real values.
+
+--- a/src/CifFile_module.py
++++ b/src/CifFile_module.py
+@@ -5,2 +5,3 @@
+ from __future__ import absolute_import
++import numbers
+ 
+@@ -2902,2 +2903,8 @@
+ def float_with_esd(inval):
++    # NumPy 2.5 eigensolvers return complex arrays even for real eigenvalues.
++    # Accept only exactly-real values, never truncate an imaginary part.
++    if isinstance(inval, numbers.Complex) and not isinstance(inval, numbers.Real):
++        if inval.imag != 0:
++            raise TypeError("Cannot convert a complex value with nonzero imaginary part to float")
++        inval = inval.real
+     if isinstance(inval,unicode):

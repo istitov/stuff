@@ -23,6 +23,8 @@ RDEPEND="
 	dev-python/prettytable[${PYTHON_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/${PN}-real-complex-values.patch" )
+
 EPYTEST_PLUGINS=()
 EPYTEST_DESELECT=(
 	# Requires the separate dictionaries fixture set.
