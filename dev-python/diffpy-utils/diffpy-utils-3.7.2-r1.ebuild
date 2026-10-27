@@ -25,12 +25,13 @@ RDEPEND="
 	dev-python/scipy[${PYTHON_USEDEP}]
 	dev-python/xraydb[${PYTHON_USEDEP}]
 "
+BDEPEND=">=dev-python/setuptools-62.0[${PYTHON_USEDEP}]"
 
 src_prepare() {
-	# Pin the version in the VCS-less sdist.
+	# Pin the version in the VCS-less sdist without dropping dependency metadata.
 	grep -qE '^dynamic[[:space:]]*=' pyproject.toml || die "dynamic anchor moved"
 	grep -qF '[project]' pyproject.toml || die "project anchor moved"
-	sed -i -e "/^dynamic\s*=/d" \
+	sed -i -e '/^dynamic[[:space:]]*=/c\dynamic = ["dependencies"]' \
 		-e "/^\[project\]$/a version = \"${PV}\"" \
 		pyproject.toml || die
 	distutils-r1_src_prepare
