@@ -34,6 +34,7 @@ RDEPEND="
 	>=dev-python/toolz-0.12.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/numpy[${PYTHON_USEDEP}]
