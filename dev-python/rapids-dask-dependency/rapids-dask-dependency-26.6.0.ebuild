@@ -32,6 +32,10 @@ RDEPEND="
 	>=dev-python/dask-2026.1.1[${PYTHON_USEDEP}]
 	>=dev-python/distributed-2026.1.1[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	>=dev-python/setuptools-77.0.0[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 python_prepare_all() {
 	# Mirror release CI's removal of the tag's dev-alpha suffix.
