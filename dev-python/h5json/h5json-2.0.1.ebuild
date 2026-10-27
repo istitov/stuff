@@ -29,5 +29,7 @@ RDEPEND="
 	dev-python/pytz[${PYTHON_USEDEP}]
 "
 
+BDEPEND=">=dev-python/setuptools-61[${PYTHON_USEDEP}]"
+
 # The PyPI sdist omits tests.
 distutils_enable_tests import-check
