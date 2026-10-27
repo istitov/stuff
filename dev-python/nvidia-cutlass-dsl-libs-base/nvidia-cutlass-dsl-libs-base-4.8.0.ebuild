@@ -30,9 +30,7 @@ KEYWORDS="-* ~amd64"
 # The CUTLASS EULA prohibits redistributing the binary payload.
 RESTRICT="bindist mirror strip"
 
-# Binary-only split wheel. libs-core supplies CUDA nvdisasm; iket is its sole
-# protobuf consumer and works with 7.35.1, so omit upstream's <7 cap.
-# verified 2026-08-26
+# Binary-only split wheel; libs-core supplies the system CUDA toolkit dependency.
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-core-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]
