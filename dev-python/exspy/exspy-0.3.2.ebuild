@@ -32,6 +32,9 @@ RDEPEND="
 "
 
 BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 	test? (
 		${RDEPEND}
 		>=dev-python/pytest-3.6[${PYTHON_USEDEP}]
@@ -40,7 +43,6 @@ BDEPEND="
 		dev-python/pytest-rerunfailures[${PYTHON_USEDEP}]
 		dev-python/pytest-timeout[${PYTHON_USEDEP},-test]
 	)
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "
 
 python_test() {
