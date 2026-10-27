@@ -43,6 +43,8 @@ EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_prepare() {
+	eapply "${FILESDIR}/${P}-boost-thread-return.patch"
+
 	cuda_sanitize
 
 	local nvcc_flag
