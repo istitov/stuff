@@ -24,6 +24,11 @@ distutils_enable_tests pytest
 
 src_prepare() {
 	# Remove non-package directories misdetected by setuptools.
-	rm -r scripts test docs || die
+	mv test "${WORKDIR}/tests" || die
+	rm -r scripts docs || die
 	distutils-r1_src_prepare
+}
+
+python_test() {
+	epytest "${WORKDIR}/tests"
 }
