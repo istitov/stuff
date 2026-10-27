@@ -23,6 +23,7 @@ RESTRICT="test"
 # Dynamic version and readme metadata require hatch-vcs and
 # hatch-fancy-pypi-readme under no-build-isolation. verified 2026-09-29
 BDEPEND="
+	>=dev-python/hatchling-1.20.0[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/hatch-fancy-pypi-readme[${PYTHON_USEDEP}]
 		dev-python/hatch-vcs[${PYTHON_USEDEP}]
