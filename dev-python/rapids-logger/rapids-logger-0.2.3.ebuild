@@ -41,6 +41,7 @@ RESTRICT="test"
 BDEPEND="
 	>=dev-build/cmake-3.30.4
 	dev-build/ninja
+	>=dev-python/scikit-build-core-0.10.0[${PYTHON_USEDEP}]
 "
 
 python_compile() {
