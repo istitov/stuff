@@ -1,0 +1,29 @@
+Match the convolution self-test's saturation magnetization to the kernel API.
+
+copypadmul2 indexes Msat per mesh cell and multiplies it by MU0. A fixed
+256-element buffer can be read out of bounds on larger meshes, and a value
+of one does not match the unit scaling used by the CPU reference. Allocate
+the full mesh and cancel MU0 without weakening the comparison tolerance.
+
+--- a/cuda/conv_selftest.go
++++ b/cuda/conv_selftest.go
+@@ -6,6 +6,7 @@
+ 	"math/rand"
+ 
+ 	"github.com/mumax/3/data"
++	"github.com/mumax/3/mag"
+ 	"github.com/mumax/3/util"
+ )
+ 
+@@ -25,9 +26,9 @@
+ 	defer gpu.Free()
+ 	data.Copy(gpu, inhost)
+ 
+-	Msat := NewSlice(1, [3]int{1, 1, 256})
++	Msat := NewSlice(1, c.inputSize)
+ 	defer Msat.Free()
+-	Memset(Msat, 1)
++	Memset(Msat, 1/mag.Mu0)
+ 
+ 	vol := data.NilSlice(1, c.inputSize)
+ 	c.Exec(gpu, gpu, vol, ToMSlice(Msat))
