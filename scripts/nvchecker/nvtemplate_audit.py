@@ -54,7 +54,11 @@ except ImportError:
 
 _P2P = [(re.compile(r'-r\d+$'), ''), (re.compile(r'_p(\d+)$'), r'.post\1'),
         (re.compile(r'_rc(\d+)$'), r'rc\1'), (re.compile(r'_alpha(\d+)$'), r'a\1'),
-        (re.compile(r'_beta(\d+)$'), r'b\1'), (re.compile(r'_pre\d*$'), r'.dev0')]
+        (re.compile(r'_beta(\d+)$'), r'b\1'),
+        (re.compile(r'_pre(\d+)$'), r'.dev\1'),
+        (re.compile(r'_pre$'), r'.dev0'),
+        # Gentoo letter suffixes follow the bare release, unlike PEP 440 alphas.
+        (re.compile(r'(\d)([a-z])$'), r'\1+\2')]
 
 
 def vkey(pv: str):
