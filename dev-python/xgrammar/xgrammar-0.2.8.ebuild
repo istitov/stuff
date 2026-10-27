@@ -61,6 +61,8 @@ PATCHES=(
 )
 
 EPYTEST_PLUGINS=()
+PATCHES+=( "${FILESDIR}/${P}-cuda-cxx-standard.patch" )
+
 distutils_enable_tests pytest
 
 src_configure() {

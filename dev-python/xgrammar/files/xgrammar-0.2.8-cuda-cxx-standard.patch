@@ -1,0 +1,15 @@
+Let PyTorch select the C++ standard required by its installed headers.
+An explicit C++17 flag overrides cpp_extension's default and breaks CUDA
+JIT compilation with PyTorch releases requiring C++20.
+
+--- a/python/xgrammar/kernels/apply_token_bitmask_inplace_cuda.py
++++ b/python/xgrammar/kernels/apply_token_bitmask_inplace_cuda.py
+@@ -78,7 +78,7 @@ def _load_torch_ops() -> None:
+     cflags = ["-O3"]
+     if platform.system() != "Windows":
+         cflags.append("-Wno-switch-bool")
+-    cuda_cflags = ["-O3", "-std=c++17", "--threads", "4", "-use_fast_math"]
++    cuda_cflags = ["-O3", "--threads", "4", "-use_fast_math"]
+     # Use the safer cpp_extension.load_inline instead of cpp_extension.load
+     torch.utils.cpp_extension.load_inline(
+         name="xgrammar",

@@ -58,6 +58,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-respect-toolchain-flags.patch"
 	"${FILESDIR}/${PN}-0.2.2-cuda-host-compiler.patch"
+	"${FILESDIR}/${PN}-0.2.8-cuda-cxx-standard.patch"
 )
 
 EPYTEST_PLUGINS=()
