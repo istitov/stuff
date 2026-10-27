@@ -50,6 +50,7 @@ CDEPEND="
 DEPEND="${CDEPEND}"
 BDEPEND="
 	>=dev-lang/go-1.26.10
+	dev-vcs/git
 	vulkan? (
 		dev-util/vulkan-headers
 		media-libs/shaderc
