@@ -18,7 +18,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# Tests fail collection under current pytest; the package imports cleanly.
+# The PyPI sdist omits tests/test.gwy required by the upstream tests.
 RESTRICT="test"
 
 RDEPEND="
