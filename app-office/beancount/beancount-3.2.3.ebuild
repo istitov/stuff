@@ -20,12 +20,13 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="
-	dev-python/click[${PYTHON_USEDEP}]
-	dev-python/python-dateutil[${PYTHON_USEDEP}]
-	dev-python/regex[${PYTHON_USEDEP}]
+	>=dev-python/click-7.0[${PYTHON_USEDEP}]
+	>=dev-python/python-dateutil-2.6.0[${PYTHON_USEDEP}]
+	>=dev-python/regex-2022.9.13[${PYTHON_USEDEP}]
 "
 # Meson generates the parser at build time, so bison and flex are build-only.
 BDEPEND="
+	>=dev-python/meson-python-0.14.0[${PYTHON_USEDEP}]
 	>=sys-devel/bison-3.8.0
 	>=sys-devel/flex-2.6.4
 "
