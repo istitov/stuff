@@ -19,6 +19,8 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+PATCHES=( "${FILESDIR}/huggingface_hub-0.36-cache-filename-validation.patch" )
+
 RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/filelock[${PYTHON_USEDEP}]

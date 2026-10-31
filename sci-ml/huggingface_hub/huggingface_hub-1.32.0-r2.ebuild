@@ -18,6 +18,8 @@ SRC_URI="https://github.com/huggingface/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+
+PATCHES=( "${FILESDIR}/huggingface_hub-cache-filename-validation.patch" )
 IUSE="torch"
 
 # Mirror upstream's click, hf-xet, and httpx major caps. The click floor skips

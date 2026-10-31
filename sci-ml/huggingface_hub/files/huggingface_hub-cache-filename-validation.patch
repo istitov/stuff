@@ -1,0 +1,13 @@
+Reject unsafe filenames before resolving cache paths.
+Upstream: https://github.com/huggingface/huggingface_hub/pull/5249
+
+--- a/src/huggingface_hub/file_download.py
++++ b/src/huggingface_hub/file_download.py
+@@ -1577,6 +1577,7 @@
+         raise ValueError(
+             f"Invalid repo type: {repo_type}. Accepted repo types are: {str(constants.REPO_TYPES_WITH_KERNEL)}"
+         )
++    _validate_relative_filename(filename)
+     if cache_dir is None:
+         cache_dir = constants.HF_HUB_CACHE
+ 

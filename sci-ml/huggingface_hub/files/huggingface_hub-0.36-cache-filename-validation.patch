@@ -1,0 +1,31 @@
+Backport the cache filename checks to the retained pre-validator release.
+Use the same POSIX and Windows checks as the upstream filename validator.
+Upstream: https://github.com/huggingface/huggingface_hub/pull/5249
+
+--- a/src/huggingface_hub/file_download.py
++++ b/src/huggingface_hub/file_download.py
+@@ -1380,5 +1380,24 @@
++    # Cache lookups must not escape their snapshot directory.
++    from pathlib import PurePosixPath, PureWindowsPath
++
++    if ".." in filename.replace("\\", "/").split("/"):
++        raise ValueError(
++            f"Invalid filename '{filename}': cannot contain a '..' path segment. "
++            "Please ask the repository owner to rename this file."
++        )
++    pure_paths = [
++        PurePosixPath(filename),
++        *(PureWindowsPath(part) for part in filename.split("/")),
++    ]
++    for pure_path in pure_paths:
++        if pure_path.drive or pure_path.root:
++            raise ValueError(
++                f"Invalid filename '{filename}': cannot be an absolute, drive-relative or UNC path. "
++                "Please ask the repository owner to rename this file."
++            )
++
+     if cache_dir is None:
+         cache_dir = constants.HF_HUB_CACHE
+ 
+     object_id = repo_id.replace("/", "--")
+     repo_cache = os.path.join(cache_dir, f"{repo_type}s--{object_id}")
