@@ -26,10 +26,9 @@ on:
       - '.github/workflows/nvchecker.yml'
 
 # Scope serialization by event_name + ref so a Monday-morning PR
-# doesn't queue behind the weekly upstream fetch. Within the same
-# event class, runs serialize (manual workflow_dispatch fired during
-# the scheduled cron would race the upstream fetches and produce a
-# half-fresh baseline; let one finish before the other starts).
+# doesn't queue behind the weekly upstream fetch. Runs serialize within
+# the same event class and ref. Scheduled and manual dispatch runs use
+# different groups, so they are not serialized with each other.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: false
