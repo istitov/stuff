@@ -22,7 +22,7 @@ KEYWORDS="~amd64 ~arm64"
 
 # scipy is absent from setup.py but imported at module load. Verified 2026-05-16.
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-1.6.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/scikit-learn[${PYTHON_USEDEP}]
@@ -31,5 +31,5 @@ RDEPEND="
 	')
 "
 
-# Tests require faiss and tensorboard fixtures.
+# The PyPI sdist does not include the upstream tests.
 RESTRICT="test"
