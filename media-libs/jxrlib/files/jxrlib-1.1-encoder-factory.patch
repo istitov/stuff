@@ -1,0 +1,8 @@
+Match the codec factory's void ** output parameter, as in the corresponding
+decoder fix. GCC 14 and later reject the incompatible pointer argument.
+
+--- a/jxrencoderdecoder/JxrEncApp.c
++++ b/jxrencoderdecoder/JxrEncApp.c
+@@ -618 +618 @@
+-    Call(pCodecFactory->CreateCodec(&IID_PKImageWmpEncode, &pEncoder));
++    Call(pCodecFactory->CreateCodec(&IID_PKImageWmpEncode, (void **)&pEncoder));

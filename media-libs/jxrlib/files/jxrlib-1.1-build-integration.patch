@@ -1,0 +1,26 @@
+Honor the configured library directory in pkg-config and retain compiler
+diagnostics. Use the legacy C dialect required by this reference implementation.
+The encoder factory conversion matches its void ** API and the corresponding
+decoder correction in Debian's compiler compatibility patches.
+
+--- a/libjxr.pc.in
++++ b/libjxr.pc.in
+@@ -1,6 +1,6 @@
+ prefix=@DIR_INSTALL@
+ exec_prefix=${prefix}
+-libdir=${exec_prefix}/lib
++libdir=${exec_prefix}/@JXRLIB_INSTALL_LIB_DIR@
+ includedir=${prefix}/include
+ 
+ Name: libjxr
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -144,3 +144,8 @@
+ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/libjxr.pc
+   DESTINATION ${JXRLIB_INSTALL_LIB_DIR}/pkgconfig COMPONENT Header
+ )
++
++foreach(target jpegxr jxrglue JxrEncApp JxrDecApp)
++  set_property(TARGET ${target} PROPERTY COMPILE_FLAGS "")
++  set_property(TARGET ${target} PROPERTY C_STANDARD 99)
++endforeach()
