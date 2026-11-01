@@ -20,7 +20,7 @@ SRC_URI="
 "
 S=${WORKDIR}/${MY_P}
 
-LICENSE="BSD"
+LICENSE="BSD-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 # The test suite imports spur at module level, and spur 0.3.23, its last
