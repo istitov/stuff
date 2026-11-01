@@ -56,10 +56,12 @@ _PORTAGE_TO_PEP440 = [
     (re.compile(r'_beta(\d+)$'),  r'b\1'),
     # Keep the _pre number: mapping every _preN to a bare .dev0 collapses all
     # prereleases of a package to one Version, so the sort falls through to the
-    # raw-PV tiebreaker and ranks lexically (7_pre9 > 7_pre10). Bare _pre (no
-    # digits) is legal in Portage and still maps to .dev0.
-    (re.compile(r'_pre(\d+)$'),   r'.dev\1'),
-    (re.compile(r'_pre$'),        r'.dev0'),
+    # raw-PV tiebreaker and ranks lexically (7_pre9 > 7_pre10). Portage places
+    # _pre after _beta but before _rc, so use a development release of rc0,
+    # not of the final release (which PEP 440 places before alpha).
+    # Bare _pre is equivalent to _pre0. verified 2026-11-01
+    (re.compile(r'_pre(\d+)$'),   r'rc0.dev\1'),
+    (re.compile(r'_pre$'),        r'rc0.dev0'),
     # A trailing letter right after a digit is Portage's letter suffix, which
     # ranks above the bare version: 0.3.25 < 0.3.25a < 0.3.26. PEP 440 reads
     # "0.3.25a" as the pre-release 0.3.25a0 and ranks it below 0.3.25, so with
