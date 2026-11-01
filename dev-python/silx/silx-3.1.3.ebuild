@@ -12,7 +12,7 @@ inherit distutils-r1 pypi
 MY_PV="${PV/_rc/rc}"
 
 DESCRIPTION="Python packages collection for synchrotron data manipulation"
-HOMEPAGE="http://www.silx.org/"
+HOMEPAGE="https://www.silx.org/"
 SRC_URI="$(pypi_sdist_url "${PN}" "${MY_PV}")"
 S="${WORKDIR}/${PN}-${MY_PV}"
 
