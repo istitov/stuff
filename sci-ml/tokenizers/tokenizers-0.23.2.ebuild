@@ -2,8 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 # Generated with pycargoebuild 0.15.0 from both crate graphs. The core graph
-# needs a generated lockfile; union both CRATES sets when bumping. ::gentoo's
-# prebundled archives are unavailable for 0.23.2. verified 2026-09-09
+# needs a generated lockfile; union both CRATES sets when bumping.
 
 EAPI=8
 
