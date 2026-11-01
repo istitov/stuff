@@ -31,3 +31,7 @@ DEPEND="${RDEPEND}"
 
 # Use the system crc32c library.
 export CRC32C_INSTALL_PREFIX="${EPREFIX}/usr"
+
+EPYTEST_PLUGINS=()
+
+distutils_enable_tests pytest
