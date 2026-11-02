@@ -24,9 +24,13 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 BDEPEND="
+	>=dev-python/uv-build-0.11[${PYTHON_USEDEP}]
+	<dev-python/uv-build-1[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/fakeredis-2.31.0[${PYTHON_USEDEP}]
-		dev-python/redis[${PYTHON_USEDEP}]
+		>=dev-python/redis-5.0[${PYTHON_USEDEP}]
+		>=dev-python/pytest-rerunfailures-15.1[${PYTHON_USEDEP}]
+		>=dev-python/pytest-timeout-2.1.0[${PYTHON_USEDEP}]
 		>=dev-python/sphinx-6.0.0[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.4[${PYTHON_USEDEP}]
 	)

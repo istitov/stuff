@@ -24,13 +24,14 @@ SLOT="0"
 KEYWORDS="amd64 ~arm64"
 
 BDEPEND="
+	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	test? (
+		>=dev-python/pytest-8.3[${PYTHON_USEDEP}]
 		dev-python/redis[${PYTHON_USEDEP}]
 		>=dev-python/pytest-rerunfailures-15.0[${PYTHON_USEDEP}]
 		>=dev-python/pytest-timeout-2.1.0[${PYTHON_USEDEP}]
 		>=dev-python/sphinx-6.0.0[${PYTHON_USEDEP}]
 	)
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=( pytest-{rerunfailures,timeout} )
