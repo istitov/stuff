@@ -48,7 +48,10 @@ RESTRICT="bindist mirror strip"
 # vllm's JIT kernels hard-require Triton, but this pairing lacks an end-to-end
 # CUDA run; only 3.6.0 with torch 2.11 is verified.
 
-RDEPEND="!!dev-python/triton"
+RDEPEND="
+	!!dev-python/triton
+	virtual/zlib:0/1
+"
 QA_PREBUILT="usr/lib/python3.*/site-packages/triton/*"
 
 BDEPEND+="
