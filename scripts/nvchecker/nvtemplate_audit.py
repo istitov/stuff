@@ -248,7 +248,13 @@ def main() -> int:
     conf = tomllib.loads(CONF.read_text())
     # PV baseline
     tb = subprocess.run([sys.executable, str(TREE_BASELINE)], capture_output=True, text=True)
-    base = json.loads(tb.stdout)["data"] if tb.returncode == 0 else {}
+    if tb.returncode != 0:
+        print(f"error: tree baseline generation failed (exit {tb.returncode})",
+              file=sys.stderr)
+        if tb.stderr:
+            print(tb.stderr.rstrip(), file=sys.stderr)
+        return 2
+    base = json.loads(tb.stdout)["data"]
 
     only = set(args.only.split(",")) if args.only else None
     entries = []
