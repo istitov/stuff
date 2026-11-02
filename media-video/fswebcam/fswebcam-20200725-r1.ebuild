@@ -6,9 +6,12 @@ EAPI=9
 DESCRIPTION="Neat and simple webcam grabbing app"
 HOMEPAGE="https://www.sanslogic.co.uk/fswebcam/
 	https://codeberg.org/fsphil/fswebcam"
-# The repository moved to Codeberg; GitHub keeps serving this tag's archive,
-# which the Manifest pins.
-SRC_URI="https://github.com/fsphil/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
+# GitHub no longer serves the release tag. Pin its canonical Codeberg commit.
+SRC_URI="
+	https://codeberg.org/fsphil/${PN}/archive/db35d4bbd336885a44f017ff142bc9523dbdce3c.tar.gz
+		-> ${P}.codeberg.tar.gz
+"
+S="${WORKDIR}/${PN}"
 
 LICENSE="GPL-2"
 SLOT="0"
