@@ -1092,10 +1092,10 @@ python_install() {
 pkg_postinst() {
 	if use cuda; then
 		elog "vllm's CUDA path pulls dev-python/flashinfer-python, which"
-		elog "JIT-compiles GPU kernels with nvcc on first inference. CUDA"
-		elog "13.x nvcc rejects host compilers newer than gcc 15, so if the"
-		elog "active gcc is newer, vllm aborts at first run with a"
-		elog "'Ninja build failed ... unsupported GNU version' error."
+		elog "JIT-compiles GPU kernels with nvcc on first inference."
+		elog "The supported gcc range depends on the installed CUDA toolkit."
+		elog "An unsupported host compiler can make kernel JIT compilation fail"
+		elog "with an 'unsupported GNU version' error."
 		elog ""
 		elog "Pin nvcc's host compiler to a CUDA-supported gcc when launching vllm:"
 		elog ""
