@@ -49,6 +49,8 @@ BDEPEND="
 export TRITON_OFFLINE_BUILD=1
 export TRITON_BUILD_PROTON=OFF
 
+PATCHES=( "${FILESDIR}/${P}-python315-annassign.patch" )
+
 src_prepare() {
 	# The combined AMD/NVIDIA library violates GCC's ODR checks under LTO.
 	filter-lto

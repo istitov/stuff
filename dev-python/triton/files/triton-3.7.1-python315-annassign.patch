@@ -1,0 +1,15 @@
+Supply the required AST field for annotated default argument initialization.
+Python 3.15 rejects AnnAssign construction without simple; the target here
+is an unparenthesized Name, so simple must be 1.
+
+--- a/python/triton/compiler/code_generator.py
++++ b/python/triton/compiler/code_generator.py
+@@ -626,7 +626,7 @@
+             if annotation is None:
+                 init_node = ast.Assign(targets=[st_target], value=default_value)
+             else:
+-                init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
++                init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation, simple=1)
+             try:
+                 assert not self.visiting_arg_default_value
+                 self.visiting_arg_default_value = True
