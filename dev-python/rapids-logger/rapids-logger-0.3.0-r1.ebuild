@@ -8,8 +8,8 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
-RAPIDS_CMAKE_PV="25.10.00"
-CPM_PV="0.40.2"
+RAPIDS_CMAKE_PV="26.04.00"
+CPM_PV="0.42.0"
 SPDLOG_PV="1.14.1"
 
 DESCRIPTION="Logging framework for RAPIDS built around fmt"
@@ -39,13 +39,15 @@ KEYWORDS="~amd64 ~arm64"
 RESTRICT="test"
 
 BDEPEND="
-	>=dev-build/cmake-3.30.4
+	>=dev-build/cmake-4.0
 	dev-build/ninja
-	>=dev-python/scikit-build-core-0.10.0[${PYTHON_USEDEP}]
+	>=dev-python/scikit-build-core-0.11.0[${PYTHON_USEDEP}]
 "
 
 python_compile() {
+	# Build the packaged library even when another copy is already installed.
 	local -x CMAKE_ARGS="
+		-DCMAKE_DISABLE_FIND_PACKAGE_rapids_logger=ON
 		-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=${WORKDIR}/rapids-cmake-${RAPIDS_CMAKE_PV}
 		-DFETCHCONTENT_SOURCE_DIR_SPDLOG=${WORKDIR}/spdlog-${SPDLOG_PV}
 		-DCPM_DOWNLOAD_LOCATION=${DISTDIR}/CPM.cmake-${CPM_PV}
