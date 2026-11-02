@@ -36,7 +36,11 @@ RDEPEND="
 "
 BDEPEND="
 	>=dev-python/cython-3[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 	test? (
+		dev-python/packaging[${PYTHON_USEDEP}]
 		>=dev-python/dask-1.0[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.8.0[${PYTHON_USEDEP}]
 	)
@@ -51,6 +55,7 @@ src_configure() {
 }
 
 python_test() {
+	mkdir -p "${BUILD_DIR}/lib" || die
 	cp -r -l -n tests/ "${BUILD_DIR}/lib" || die
 	cd "${BUILD_DIR}/lib" || die
 	eunittest
