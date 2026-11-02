@@ -5,6 +5,7 @@
     <email>lebedev.vasya@gmail.com</email>
   </maintainer>
   <upstream>
+    <remote-id type="github">seescience/wxmplot</remote-id>
     <remote-id type="pypi">wxmplot</remote-id>
   </upstream>
 </pkgmetadata>

@@ -9,7 +9,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 inherit distutils-r1 pypi
 
 DESCRIPTION="Provides advanced wxPython widgets for plotting based on matplotlib"
-HOMEPAGE="https://newville.github.io/wxmplot/"
+HOMEPAGE="https://github.com/seescience/wxmplot"
 
 LICENSE="MIT"
 SLOT="0"
