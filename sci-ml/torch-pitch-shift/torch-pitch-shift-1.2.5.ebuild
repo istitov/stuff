@@ -20,11 +20,11 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/torchaudio[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-1.7.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchaudio-0.7.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		dev-python/primepy[${PYTHON_USEDEP}]
-		dev-python/packaging[${PYTHON_USEDEP}]
+		>=dev-python/primepy-1.3[${PYTHON_USEDEP}]
+		>=dev-python/packaging-21.3[${PYTHON_USEDEP}]
 	')
 "
 
