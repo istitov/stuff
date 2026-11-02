@@ -27,7 +27,7 @@ LICENSE="BSD"
 SLOT="0"
 RESTRICT="mirror"
 
-RDEPEND="dev-python/attrs[${PYTHON_USEDEP}]"
+RDEPEND=">=dev-python/attrs-19.2.0[${PYTHON_USEDEP}]"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
