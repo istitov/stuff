@@ -1,4 +1,4 @@
-# Copyright 2023-2026 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -25,8 +25,9 @@ RDEPEND="
 "
 BDEPEND="
 	app-arch/unzip
-	dev-python/setuptools[${PYTHON_USEDEP}]
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-42[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-3.4[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=()
