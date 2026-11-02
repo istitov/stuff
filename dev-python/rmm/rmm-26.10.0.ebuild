@@ -29,11 +29,10 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Configure fetches CCCL through CPM, at the commit and SHA256 the pinned
-# rapids-cmake lists. Installed librmm supplies rmm-config.cmake through its
-# cmake.prefix entry point.
 RESTRICT="network-sandbox test"
 
+# Installed librmm supplies rmm-config.cmake through its cmake.prefix entry
+# point and provides the bundled CCCL configuration used by this build.
 RDEPEND="
 	>=dev-python/cuda-bindings-13.0.1[${PYTHON_USEDEP}]
 	<dev-python/cuda-bindings-14[${PYTHON_USEDEP}]
