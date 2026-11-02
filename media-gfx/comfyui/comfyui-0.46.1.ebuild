@@ -144,7 +144,8 @@ pkg_postinst() {
 		elog "backend. comfy_aimdo's VRAM offload is a no-op on ROCm."
 	else
 		elog "USE=-cuda -rocm: comfy_aimdo/comfy_kitchen install their pure-python"
-		elog "fallbacks (no GPU offload, eager kernels) and ComfyUI runs on CPU -- slow."
+		elog "fallbacks (no GPU offload, eager kernels). These USE flags do not"
+		elog "select ComfyUI's runtime device. For CPU execution, run: comfyui --cpu"
 	fi
 	if use compile; then
 		elog ""
