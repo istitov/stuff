@@ -23,8 +23,9 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="cuda"
 
 # transformers-5.16.1 includes the fixes that made the former <5 cap necessary.
-# CUDA JIT needs GCC 15 at runtime; synchronize its slot with the patch fallback.
-# cuda_gccdir cannot run at JIT time, and CUDA 13 rejects newer hosts.
+# CUDA JIT defaults to GCC 15 via the host-compiler patch. Keep the dependency
+# slot synchronized with that fallback; supported host compiler versions
+# depend on the installed CUDA toolkit.
 # Gate Triton by amd64, not USE=cuda: ROCm also reports device.type="cuda".
 # The virtual covers both backends and is unavailable on arm64. verified 2026-09-09
 RDEPEND="
