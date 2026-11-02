@@ -17,3 +17,7 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+BDEPEND="
+	>=dev-python/hatchling-1.10.0[${PYTHON_USEDEP}]
+"
