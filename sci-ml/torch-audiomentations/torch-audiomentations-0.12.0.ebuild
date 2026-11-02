@@ -21,8 +21,8 @@ KEYWORDS="~amd64 ~arm64"
 
 # PyYAML supports the optional config loader and is absent from core imports.
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/torchaudio[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-1.7.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchaudio-0.9.0[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/julius-0.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/julius-0.2.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torch-pitch-shift-1.2.2[${PYTHON_SINGLE_USEDEP}]
