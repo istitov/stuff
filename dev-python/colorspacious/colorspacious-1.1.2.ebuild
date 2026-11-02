@@ -22,6 +22,7 @@ RDEPEND="dev-python/numpy[${PYTHON_USEDEP}]"
 BDEPEND="${RDEPEND}
 	doc? (
 		$(python_gen_any_dep '
+			dev-python/sphinx[${PYTHON_USEDEP}]
 			dev-python/ipython[${PYTHON_USEDEP}]
 			dev-python/matplotlib[${PYTHON_USEDEP}]
 			dev-python/numpy[${PYTHON_USEDEP}]
@@ -37,6 +38,7 @@ PATCHES=( "${FILESDIR}"/${P}-fix-deprecated-confpy.patch )
 python_check_deps() {
 	use doc || return 0
 	python_has_version \
+		"dev-python/sphinx[${PYTHON_USEDEP}]" \
 		"dev-python/ipython[${PYTHON_USEDEP}]" \
 		"dev-python/matplotlib[${PYTHON_USEDEP}]" \
 		"dev-python/numpy[${PYTHON_USEDEP}]" \
