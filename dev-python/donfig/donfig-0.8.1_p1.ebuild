@@ -27,5 +27,6 @@ RDEPEND="
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-62.6[${PYTHON_USEDEP}]
 	dev-python/versioneer[${PYTHON_USEDEP}]
 "
