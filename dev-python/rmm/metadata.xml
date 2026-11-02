@@ -7,6 +7,6 @@
   </maintainer>
   <upstream>
     <remote-id type="github">rapidsai/rmm</remote-id>
-    <remote-id type="pypi">rmm</remote-id>
+    <remote-id type="pypi">rmm-cu13</remote-id>
   </upstream>
 </pkgmetadata>
