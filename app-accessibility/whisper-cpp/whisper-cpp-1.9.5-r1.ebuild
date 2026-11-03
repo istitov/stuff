@@ -54,6 +54,7 @@ RDEPEND="${CDEPEND}
 "
 # The OpenCL backend embeds its kernels with a stdlib-only Python script.
 BDEPEND="
+	blas? ( virtual/pkgconfig )
 	opencl? ( ${PYTHON_DEPS} )
 	vulkan? ( media-libs/shaderc )
 "
