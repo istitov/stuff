@@ -31,14 +31,14 @@ RDEPEND="
 	>=sci-ml/huggingface_hub-1.3.0[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/huggingface_hub-3
 	$(python_gen_cond_dep '
-		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/tqdm[${PYTHON_USEDEP}]
-		dev-python/typing-extensions[${PYTHON_USEDEP}]
-		dev-python/scipy[${PYTHON_USEDEP}]
-		dev-python/scikit-learn[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.24.0[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.0.0[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
+		>=dev-python/scipy-1.0.0[${PYTHON_USEDEP}]
+		>=dev-python/scikit-learn-1.1.0[${PYTHON_USEDEP}]
 	')
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/tokenizers-0.19[${PYTHON_SINGLE_USEDEP}]
 "
 DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
+BDEPEND="$(python_gen_cond_dep '>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]')"
