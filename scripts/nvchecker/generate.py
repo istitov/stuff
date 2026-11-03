@@ -186,6 +186,10 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "dev-python/astral": {
         "prefix": "",
     },
+    # Both PyPI artifacts for 2.1.0 are yanked; keep later tags eligible.
+    "dev-python/catalogue": {
+        "include_regex": r"^(?!v2\.1\.0$).+$",
+    },
     # TinyCC tags releases as release_X_Y_Z while the ebuild uses X.Y.Z.
     "dev-lang/tcc": {
         "include_regex": r"^release_[0-9]+_[0-9]+_[0-9]+$",
