@@ -70,8 +70,11 @@ pkg_postinst() {
 	elog "its .deb only, and it expects a dedicated 'rdc' user this package does"
 	elog "not create. To try it out without a service:"
 	elog
-	elog "    rdcd -u          # unauthenticated, listens on localhost:50051"
+	elog "    rdcd -a 127.0.0.1 -u  # unauthenticated, loopback only"
 	elog "    rdci discovery -l"
+	elog
+	elog "Without -a 127.0.0.1, rdcd listens on all IPv4 interfaces."
+	elog "Do not expose an unauthenticated listener to untrusted clients."
 	elog
 	elog "Run rdcd as root, or as a user with CAP_DAC_OVERRIDE, for full"
 	elog "telemetry access. Upstream's sample options file is installed under"
