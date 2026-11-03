@@ -151,6 +151,7 @@ RDEPEND="
 	!dev-python/openai-harmony
 	>=dev-python/pydantic-2.11.7[${PYTHON_USEDEP}]
 "
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
