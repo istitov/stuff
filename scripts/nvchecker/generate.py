@@ -382,7 +382,8 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
         "include_regex": r"^v2\.[0-9]+\.[0-9]+$",
     },
     "dev-ml/fuse3": {
-        "include_regex": r"^v3\.[0-9]+\.[0-9]+$",
+        # Stable patch releases can carry a fourth component, e.g. 3.10.0.1.
+        "include_regex": r"^v3\.[0-9]+\.[0-9]+(?:\.[0-9]+)?$",
     },
     # BelledonneCommunications repos tag alpha/rc releases; restrict to
     # the plain three-part numeric form for stable-only signals.
