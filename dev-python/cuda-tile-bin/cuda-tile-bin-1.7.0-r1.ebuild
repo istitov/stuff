@@ -7,6 +7,7 @@ DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=standalone
 # Upstream provides wheels through cp314 and requires Python <3.15.
 PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_REQ_USE="sqlite"
 
 inherit distutils-r1
 
