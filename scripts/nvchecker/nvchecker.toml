@@ -66,6 +66,10 @@ pypi = "beanquery"
 source = "pypi"
 pypi = "bidict"
 
+["dev-python/bitshuffle"]
+source = "pypi"
+pypi = "bitshuffle"
+
 ["dev-python/blis"]
 source = "pypi"
 pypi = "blis"
