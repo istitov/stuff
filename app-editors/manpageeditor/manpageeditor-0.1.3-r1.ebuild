@@ -28,6 +28,10 @@ RDEPEND="
 	spell? ( app-text/aspell )
 "
 DEPEND="${RDEPEND}"
+BDEPEND="
+	sys-apps/groff
+	virtual/pkgconfig
+"
 
 src_prepare() {
 	default
