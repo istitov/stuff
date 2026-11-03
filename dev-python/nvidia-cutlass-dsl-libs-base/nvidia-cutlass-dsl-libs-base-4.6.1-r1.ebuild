@@ -63,6 +63,10 @@ python_install() {
 	local cptag=cp${pyver//./}
 	local whl="${MY_PN}-${PV}-${cptag}-${cptag}-manylinux_2_28_x86_64.whl"
 	[[ -f ${S}/wheel/${whl} ]] || die "expected wheel ${whl} not found"
-	${EPYTHON} -m installer --destdir="${D}" "${S}/wheel/${whl}" || die
+	local install_root="${T}/install-${EPYTHON}"
+	${EPYTHON} -m installer --destdir="${install_root}" "${S}/wheel/${whl}" || die
+	python_doscript "${install_root}${EPREFIX}/usr/bin/run-iket"
+	rm "${install_root}${EPREFIX}/usr/bin/run-iket" || die
+	cp -a "${install_root}/." "${D}/" || die
 	python_optimize
 }

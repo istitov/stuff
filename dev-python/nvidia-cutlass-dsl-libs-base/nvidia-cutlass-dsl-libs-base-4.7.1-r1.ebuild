@@ -18,9 +18,9 @@ HOMEPAGE="
 	https://pypi.org/project/nvidia-cutlass-dsl-libs-base/
 "
 SRC_URI="
-	python_targets_python3_12? ( ${MY_BASE}/28/97/d8212f685544dc7208d78186128dc8a454158b1817a76b34d25392b9f910/${MY_PN}-${PV}-cp312-cp312-manylinux_2_28_x86_64.whl )
-	python_targets_python3_13? ( ${MY_BASE}/ba/ce/11f39803f91cd9c44011abdeea0807b305e9394669ce5a70a9d9a94a9f90/${MY_PN}-${PV}-cp313-cp313-manylinux_2_28_x86_64.whl )
-	python_targets_python3_14? ( ${MY_BASE}/41/ec/f0d11a7ca73cd973acc44f957db2cc8a63b09d2485ac851d74ed2b6b490d/${MY_PN}-${PV}-cp314-cp314-manylinux_2_28_x86_64.whl )
+	python_targets_python3_12? ( ${MY_BASE}/55/b5/af332a4dbb0dba45828994d9789d1969dfecca006a6221cd8b92e4825d3f/${MY_PN}-${PV}-cp312-cp312-manylinux_2_28_x86_64.whl )
+	python_targets_python3_13? ( ${MY_BASE}/da/cd/14545cf33b22a0ddeaa7486d49fdfe278d1fd95e0c9ab3e3e5c8202044ab/${MY_PN}-${PV}-cp313-cp313-manylinux_2_28_x86_64.whl )
+	python_targets_python3_14? ( ${MY_BASE}/6e/95/e1a150a9c212ed59e3b4726171cbda746b4f6bfc1a7a9e0b2ec7c1d4749f/${MY_PN}-${PV}-cp314-cp314-manylinux_2_28_x86_64.whl )
 "
 S="${WORKDIR}"
 
@@ -62,6 +62,10 @@ python_install() {
 	local cptag=cp${pyver//./}
 	local whl="${MY_PN}-${PV}-${cptag}-${cptag}-manylinux_2_28_x86_64.whl"
 	[[ -f ${S}/wheel/${whl} ]] || die "expected wheel ${whl} not found"
-	${EPYTHON} -m installer --destdir="${D}" "${S}/wheel/${whl}" || die
+	local install_root="${T}/install-${EPYTHON}"
+	${EPYTHON} -m installer --destdir="${install_root}" "${S}/wheel/${whl}" || die
+	python_doscript "${install_root}${EPREFIX}/usr/bin/run-iket"
+	rm "${install_root}${EPREFIX}/usr/bin/run-iket" || die
+	cp -a "${install_root}/." "${D}/" || die
 	python_optimize
 }
