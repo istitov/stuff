@@ -912,7 +912,7 @@ pypi = "scifireaders"
 
 ["dev-python/scikit-optimize"]
 source = "pypi"
-pypi = "scikit-optimize"
+pypi = "scikit_optimize"
 
 ["dev-python/scooby"]
 source = "pypi"
@@ -2060,6 +2060,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["dev-util/hipcc"]
 source = "github"
@@ -2470,6 +2471,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["sci-libs/hipCUB"]
 source = "github"
@@ -2510,6 +2512,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["sci-libs/hipTensor"]
 source = "github"
@@ -2526,6 +2529,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["sci-libs/miopen"]
 source = "github"
@@ -2584,6 +2588,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["sci-libs/rocPRIM"]
 source = "github"
@@ -2624,6 +2629,7 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+# note: from HOMEPAGE
 
 ["sci-libs/rocWMMA"]
 source = "github"

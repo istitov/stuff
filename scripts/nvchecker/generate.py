@@ -28,8 +28,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-# Matches the newest ebuild version string per Gentoo PMS rules (simplified).
-# We rely on sort order over the full basename minus the ".ebuild" suffix.
+from tree_baseline import _pv_sort_key, _released_ebuilds
 
 PYPI_INHERIT_RE = re.compile(r"^\s*inherit\b.*\bpypi\b", re.MULTILINE)
 PERL_INHERIT_RE = re.compile(r"^\s*inherit\b.*\bperl-module\b", re.MULTILINE)
@@ -1153,20 +1152,16 @@ def github_tag_filter(spec: str, entry_name: str | None = None) -> dict | None:
 
 def find_newest_ebuild(pkgdir: Path) -> Path | None:
     """Return the newest non-live ebuild, or the live one if that's all there is."""
-    released = []
-    live = []
-    for eb in pkgdir.glob("*.ebuild"):
-        if eb.stem.endswith("-9999"):
-            live.append(eb)
-        else:
-            released.append(eb)
+    released = _released_ebuilds(pkgdir, pkgdir.name)
     if released:
-        # Lexical sort is close enough for our purposes; we're not producing
-        # a version string, just picking an ebuild to parse.
-        return sorted(released)[-1]
-    if live:
-        return live[0]
-    return None
+        def sort_key(item: tuple[str, Path]) -> tuple:
+            pv, _ = item
+            match = re.fullmatch(r"(.+?)(?:-r([0-9]+))?", pv)
+            # Compare upstream versions before numeric packaging revisions.
+            return (_pv_sort_key(match[1]), int(match[2] or 0))
+
+        return max(released, key=sort_key)[1]
+    return min(pkgdir.glob("*.ebuild"), default=None)
 
 
 def strip_comments(text: str) -> str:
@@ -1546,10 +1541,8 @@ def main() -> int:
                 counter["no-ebuild"] += 1
                 continue
 
-            # If the only ebuild is live (-9999), mark as live
-            if ebuild.stem.endswith("-9999") and not any(
-                not e.stem.endswith("-9999") for e in pkg_dir.glob("*.ebuild")
-            ):
+            # Use the same live-version detection as the tree baseline.
+            if not _released_ebuilds(pkg_dir, pkg_dir.name):
                 entries_by_kind["live"].append((entry_name, str(ebuild), {"kind": "live"}))
                 counter["live"] += 1
                 continue
