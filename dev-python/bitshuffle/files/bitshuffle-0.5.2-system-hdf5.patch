@@ -1,0 +1,58 @@
+Link against system HDF5 instead of the incomplete dynamic symbol shim.
+The shim omits globals required by current HDF5 headers, preventing import.
+Keep the normal filter registration against the same HDF5 used by h5py.
+
+--- a/setup.py
++++ b/setup.py
+@@ -166,9 +166,6 @@
+     **pkgconfig("hdf5", config=dict(include_dirs=["src/", "lz4/"]))
+ )
+ 
+-if not sys.platform.startswith("win"):
+-    h5filter.sources.append("src/hdf5_dl.c")
+-    h5filter.libraries.remove("hdf5")
+ 
+ filter_plugin = Extension(
+     "bitshuffle.plugin.libh5bshuf",
+--- a/bitshuffle/h5.pyx
++++ b/bitshuffle/h5.pyx
+@@ -57,7 +57,6 @@
+     int BSHUF_H5_COMPRESS_LZ4
+     int BSHUF_H5_COMPRESS_ZSTD
+ 
+-cdef extern int init_filter(const char* libname)
+ 
+ cdef int LZF_FILTER = 32000
+ 
+@@ -65,30 +64,7 @@
+ H5_COMPRESS_LZ4 = BSHUF_H5_COMPRESS_LZ4
+ H5_COMPRESS_ZSTD = BSHUF_H5_COMPRESS_ZSTD
+ 
+-# Init HDF5 dynamic loading with HDF5 library used by h5py
+-if not sys.platform.startswith('win'):
+-    if sys.version_info[0] >= 3:
+-        libs = [bytes(h5d.__file__, encoding='utf-8'),
+-                bytes(h5fd.__file__, encoding='utf-8'),
+-                bytes(h5s.__file__, encoding='utf-8'),
+-                bytes(h5t.__file__, encoding='utf-8'),
+-                bytes(h5p.__file__, encoding='utf-8'),
+-                bytes(h5z.__file__, encoding='utf-8'),
+-                bytes(defs.__file__, encoding='utf-8')]
+-    else:
+-        libs = [h5d.__file__, h5fd.__file__, h5s.__file__, h5t.__file__,
+-                h5p.__file__, h5z.__file__, defs.__file__]
+-
+-    # Ensure all symbols are loaded
+-    success = -1
+-    for lib in libs:
+-        success = init_filter(lib)
+-        if success == 0:
+-            break
+-
+-    if success == -1:
+-        raise RuntimeError("Failed to load all HDF5 symbols using these libs: {}".format(libs))
+-
++# The extension links against the same system HDF5 as h5py.
+ 
+ def register_h5_filter():
+     ret = bshuf_register_h5filter()
