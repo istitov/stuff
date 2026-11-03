@@ -22,7 +22,8 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# Tests require network-fetched Hugging Face models; no unit-only subset exists.
+# Full integration tests require network-fetched Hugging Face models.
+# Offline utility tests are not yet integrated into the ebuild.
 RESTRICT="test"
 
 RDEPEND="
