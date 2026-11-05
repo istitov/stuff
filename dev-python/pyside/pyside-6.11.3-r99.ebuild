@@ -255,7 +255,7 @@ python_prepare_all() {
 
 	# Pin builtin headers to LLVM_SLOT: choosing the highest leftover Clang dir
 	# breaks downgrades, while toolchain-funcs depends on the user's compiler.
-	# raiagent#85; Gentoo bug #619490
+	# Gentoo bug #619490.
 	sed -e \
 		's~(findClangBuiltInIncludesDir())~(QStringLiteral("'"${EPREFIX}"'/usr/lib/clang/'"${LLVM_SLOT}"'/include"))~' \
 		-i sources/shiboken6_generator/ApiExtractor/clangparser/compilersupport.cpp || die
