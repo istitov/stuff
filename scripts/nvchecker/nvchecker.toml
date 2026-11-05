@@ -1222,7 +1222,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (254) ---
+# --- github (255) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1857,6 +1857,12 @@ prefix = "v"
 ["dev-python/portalocker"]
 source = "github"
 github = "WoLpH/portalocker"
+use_max_tag = true
+prefix = "v"
+
+["dev-python/profiletools"]
+source = "github"
+github = "pbrod/profiletools"
 use_max_tag = true
 prefix = "v"
 
