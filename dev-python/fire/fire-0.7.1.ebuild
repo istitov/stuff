@@ -26,3 +26,6 @@ BDEPEND="
 RDEPEND="
 	dev-python/termcolor[${PYTHON_USEDEP}]
 "
+
+# Python 3.14 no longer implicitly creates the event loop for async commands.
+PATCHES=( "${FILESDIR}/${P}-python314-async.patch" )

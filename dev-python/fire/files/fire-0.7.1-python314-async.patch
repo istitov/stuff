@@ -1,0 +1,20 @@
+Use a managed loop when asyncio no longer supplies an implicit current loop.
+Keep using an explicitly configured loop without taking ownership of it.
+
+--- a/fire/core.py
++++ b/fire/core.py
+@@ -678,8 +678,12 @@
+ 
+   # Call the function.
+   if inspectutils.IsCoroutineFunction(fn):
+-    loop = asyncio.get_event_loop()
+-    component = loop.run_until_complete(fn(*varargs, **kwargs))
++    try:
++      loop = asyncio.get_event_loop()
++    except RuntimeError:
++      component = asyncio.run(fn(*varargs, **kwargs))
++    else:
++      component = loop.run_until_complete(fn(*varargs, **kwargs))
+   else:
+     component = fn(*varargs, **kwargs)
+ 
