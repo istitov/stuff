@@ -46,6 +46,7 @@ RDEPEND="
 BDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	>=dev-python/nanobind-3.0[${PYTHON_USEDEP}]
+	>=dev-python/scikit-build-core-0.9.3[${PYTHON_USEDEP}]
 	test? ( dev-libs/pocl )
 "
 
