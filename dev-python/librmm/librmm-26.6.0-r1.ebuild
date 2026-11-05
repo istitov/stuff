@@ -8,8 +8,8 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
-# GitHub and librmm/VERSION use zero-padded 26.10.00; PyPI normalizes to ${PV}.
-MY_PV="26.10.00"
+# GitHub and librmm/VERSION use zero-padded 26.06.00; PyPI normalizes to ${PV}.
+MY_PV="26.06.00"
 
 DESCRIPTION="RAPIDS Memory Manager — C++ library (librmm)"
 HOMEPAGE="https://github.com/rapidsai/rmm"
@@ -32,16 +32,16 @@ KEYWORDS="~amd64"
 RESTRICT="network-sandbox test"
 
 RDEPEND="
-	~dev-python/rapids-logger-0.3.0[${PYTHON_USEDEP}]
+	~dev-python/rapids-logger-0.2.3[${PYTHON_USEDEP}]
 "
 DEPEND="
 	${RDEPEND}
 	dev-util/nvidia-cuda-toolkit:=
 "
 BDEPEND="
-	>=dev-build/cmake-4
+	>=dev-build/cmake-3.30.4
 	dev-build/ninja
-	~dev-python/rapids-logger-0.3.0[${PYTHON_USEDEP}]
+	~dev-python/rapids-logger-0.2.3[${PYTHON_USEDEP}]
 	>=dev-python/scikit-build-core-0.11.0[${PYTHON_USEDEP}]
 "
 
@@ -63,9 +63,11 @@ python_prepare_all() {
 }
 
 python_compile() {
+	# Never let an installed copy short-circuit building the packaged library.
 	# rmm checks rapids-cmake out from its moving release/X.Y branch; pin the
 	# matching release tag instead. # verified 2026-10-08
 	local -x CMAKE_ARGS="${CMAKE_ARGS}
+		-DCMAKE_DISABLE_FIND_PACKAGE_rmm=ON
 		-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=${WORKDIR}/rapids-cmake-${MY_PV}
 	"
 	distutils-r1_python_compile
