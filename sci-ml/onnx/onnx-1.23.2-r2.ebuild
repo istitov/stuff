@@ -36,7 +36,10 @@ BDEPEND="
 	dev-python/nanobind[${PYTHON_USEDEP}]
 "
 
-PATCHES=( "${FILESDIR}/${PN}-1.22.0-export-shared-symbols.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-1.22.0-export-shared-symbols.patch"
+	"${FILESDIR}/${PN}-1.23.2-layernorm-axis-bounds.patch"
+)
 
 src_prepare() {
 	cmake_src_prepare

@@ -1,0 +1,26 @@
+Reject axes outside the input rank before narrowing to int for dimension
+access. Large positive axes can otherwise become negative indices and
+abort or crash shape inference; axes equal to the rank are also invalid.
+
+--- a/onnx/defs/nn/defs.cc
++++ b/onnx/defs/nn/defs.cc
+@@ -2568,18 +2568,18 @@
+           if (axis < 0) {
+             // Convert negative axis value to equivalent
+             // positive value.
+             axis += input_ndim;
+           }
+-          if (axis < 0) {
++          if (axis < 0 || axis >= input_ndim) {
+             fail_shape_inference(
+                 "Unexpected axis value (",
+                 axis,
+                 ") rank of first input is ",
+                 input_ndim,
+                 " in ",
+                 ctx.getDisplayName(),
+                 ".");
+           }
+           if (ctx.getNumOutputs() > 1) {
+             auto mean_shape = ctx.getOutputType(1)->mutable_tensor_type()->mutable_shape();
+             mean_shape->CopyFrom(input_shape);
