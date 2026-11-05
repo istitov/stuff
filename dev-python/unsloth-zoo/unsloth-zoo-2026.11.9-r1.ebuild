@@ -44,6 +44,7 @@ RDEPEND="
 		~sci-ml/trl-1.18.2[${PYTHON_SINGLE_USEDEP}]
 	)
 	$(python_gen_cond_dep '
+		>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
 		dev-python/einops[${PYTHON_USEDEP}]
 		dev-python/filelock[${PYTHON_USEDEP}]
 		dev-python/hf-transfer[${PYTHON_USEDEP}]
