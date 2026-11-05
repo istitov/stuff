@@ -23,5 +23,9 @@ RDEPEND="
 	>=dev-python/scipy-1.7.3[${PYTHON_USEDEP}]
 "
 
-EPYTEST_PLUGINS=()
+BDEPEND="
+	test? ( dev-python/profiletools[${PYTHON_USEDEP}] )
+"
+
+EPYTEST_PLUGINS=( hypothesis )
 distutils_enable_tests pytest
