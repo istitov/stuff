@@ -20,5 +20,5 @@ RDEPEND="
 	<dev-python/caio-0.13[${PYTHON_USEDEP}]
 "
 
-# Tests require unpackaged plugins.
+# Tests remain restricted pending validation with aiomisc-pytest.
 RESTRICT="test"
