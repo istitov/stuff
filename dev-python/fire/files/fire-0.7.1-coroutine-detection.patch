@@ -1,0 +1,16 @@
+Use inspect's supported coroutine predicate without dropping asyncio's
+legacy marker semantics. The asyncio wrapper emits a deprecation warning
+on Python 3.14, interfering with captured CLI output.
+
+--- a/fire/inspectutils.py
++++ b/fire/inspectutils.py
+@@ -346,5 +346,8 @@
+ def IsCoroutineFunction(fn):
+   try:
+-    return asyncio.iscoroutinefunction(fn)
++    if inspect.iscoroutinefunction(fn):
++      return True
++    marker = getattr(asyncio.coroutines, '_is_coroutine', None)
++    return marker is not None and getattr(fn, '_is_coroutine', None) is marker
+   except:  # pylint: disable=bare-except
+     return False
