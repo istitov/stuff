@@ -1,0 +1,34 @@
+Select both Clang frontends for the Clang test directory. Selecting only
+clang++ leaves its C sources using the parent project's C compiler despite
+Clang-specific options. Keep C++-specific warning options on C++ sources.
+
+--- a/Test/ClangTest/CMakeLists.txt
++++ b/Test/ClangTest/CMakeLists.txt
+@@ -23,6 +23,12 @@
+ else()
+     message(STATUS "clang++ available, configuring clang tests")
+ 
++    find_program(CLANG_C "clang")
++    if(NOT CLANG_C)
++        message(FATAL_ERROR "Clang C compiler required for clang tests")
++    endif()
++    set(CMAKE_C_COMPILER ${CLANG_C})
++
+     set(CMAKE_CXX_COMPILER ${CLANG_PLUS_PLUS})
+ 
+     # the standard level is already at C++11, which is what we need for runtime tests
+@@ -180,7 +186,7 @@
+         -Wextra 
+         -Werror 
+-        -Wno-old-style-cast
++        "$<$<COMPILE_LANGUAGE:CXX>:-Wno-old-style-cast>"
+         # Ignore warning about using long long
+-        -Wno-c++98-compat-pedantic 
++        "$<$<COMPILE_LANGUAGE:CXX>:-Wno-c++98-compat-pedantic>"
+         # Do not care if the test harness isn't padded precisely
+         -Wno-padded
+@@ -189,3 +195,3 @@
+         # Not worried about -Wglobal-constructors in test code
+-        -Wno-global-constructors
++        "$<$<COMPILE_LANGUAGE:CXX>:-Wno-global-constructors>"
+         # Enable this when upgrading to new compiler version, or if just want to check

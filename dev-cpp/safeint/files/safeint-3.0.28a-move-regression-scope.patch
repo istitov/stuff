@@ -1,0 +1,27 @@
+The C++17 regression includes standard headers and declares a class template
+inside a function. Both declarations require namespace scope. Keep the
+regression and its language guard, moving only the declaration boundary.
+
+--- a/Test/CompileTest.cpp
++++ b/Test/CompileTest.cpp
+@@ -260,8 +260,6 @@
+-void MoveRegression()
+-{
+ 	#if CPLUSPLUS_STD == CPLUSPLUS_17
+ 	#include <variant>
+ 	#include <string>
+ 
+ 	template<typename... T>
+ 	class Union {
+@@ -278,6 +276,11 @@
+ 		std::variant<T...> value;
+ 	};
++	#endif
++
++void MoveRegression()
++{
++	#if CPLUSPLUS_STD == CPLUSPLUS_17
+ 
+ 	Union<std::string, SafeInt<int64_t>> x;
+ 	Union<std::string, SafeInt<int64_t>> y;
+ 	x = std::move(y);

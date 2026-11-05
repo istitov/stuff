@@ -22,6 +22,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-3.0.28a-make-tests-optional.patch"
 	"${FILESDIR}/${PN}-3.0.28a-remove-broken-tests.patch"
 	"${FILESDIR}/${PN}-3.0.28a-strip-O3.patch"
+	"${FILESDIR}/${PN}-3.0.28a-move-regression-scope.patch"
+	"${FILESDIR}/${PN}-3.0.28a-exclude-clang98.patch"
+	"${FILESDIR}/${PN}-3.0.28a-clang-test-languages.patch"
 )
 
 src_configure() {
