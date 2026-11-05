@@ -32,9 +32,9 @@ SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
-# The self-contained wheel has no Requires-Dist and bundles LLVM/CUDA tools;
-# runtime JIT uses the system NVIDIA driver. Building its LLVM/MLIR tree in the
-# overlay is impractical, so use upstream's supported wheel.
+# The wheel bundles LLVM and NVIDIA tools. Its base Python dependency markers
+# are inactive for supported interpreters; JIT uses the system driver.
+# This binary provider avoids compiling Triton's native components locally.
 # Track PyTorch's .ci/docker/triton_version.txt, not latest Triton:
 #
 #   torch 2.11.0 -> triton 3.6.0
