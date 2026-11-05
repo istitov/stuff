@@ -82,6 +82,8 @@ CDEPEND="
 		hipblaslt? ( >=sci-libs/hipBLASLt-${ROCM_VERSION}:= )
 	)
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	opencl? ( dev-libs/opencl-icd-loader )
+	vulkan? ( media-libs/vulkan-loader )
 	webp? ( media-libs/libwebp:= )
 	webm? ( media-libs/libwebm:= )
 "
@@ -93,13 +95,14 @@ DEPEND="${CDEPEND}
 		dev-util/vulkan-headers
 	)
 "
-RDEPEND="${CDEPEND}
-	opencl? ( dev-libs/opencl-icd-loader )
-	vulkan? ( media-libs/vulkan-loader )
-"
+RDEPEND="${CDEPEND}"
 # Uninstalled conversion scripts do not add runtime dependencies.
 # The OpenCL backend embeds its kernels with a stdlib-only Python script.
 BDEPEND="
+	openblas? ( virtual/pkgconfig )
+	blis? ( virtual/pkgconfig )
+	flexiblas? ( virtual/pkgconfig )
+	webp? ( virtual/pkgconfig )
 	opencl? ( ${PYTHON_DEPS} )
 	vulkan? ( media-libs/shaderc )
 "

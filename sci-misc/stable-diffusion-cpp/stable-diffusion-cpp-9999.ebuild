@@ -139,6 +139,22 @@ src_prepare() {
 	cmake_src_prepare
 }
 
+# The CUDA extensions require headers from the CUTLASS submodule.
+EGIT_SUBMODULES+=( "thirdparty/cutlass" )
+
+# Backend discovery links the loaders, rather than only loading them at runtime.
+DEPEND+="
+	opencl? ( dev-libs/opencl-icd-loader )
+	vulkan? ( media-libs/vulkan-loader )
+"
+# System BLAS and the system WebP fallback are discovered through pkg-config.
+BDEPEND+="
+	blis? ( virtual/pkgconfig )
+	flexiblas? ( virtual/pkgconfig )
+	openblas? ( virtual/pkgconfig )
+	webp? ( virtual/pkgconfig )
+"
+
 src_configure() {
 	# Upstream releases build Release, which supplies -DNDEBUG; cmake.eclass
 	# blanks CMAKE_*_FLAGS_RELWITHDEBINFO, so it never lands and the plain
@@ -225,8 +241,8 @@ src_configure() {
 	if use cuda; then
 		local -x CUDAHOSTCXX="$(cuda_gccdir)/g++"
 		# ggml autodetects and links NCCL, which is unpackaged. verified 2026-10-22
-		# Only the ggml submodule is fetched, so thirdparty/cutlass stays empty,
-		# which is a configure error. The path cannot be /usr: it would put
+		# Use the declared system CUTLASS headers through an isolated include
+		# root. The path cannot be /usr: it would put
 		# /usr/include on nvcc's system include list, ahead of what libstdc++
 		# needs for its #include_next of math.h. verified 2026-11-01
 		local cutlass="${T}/cutlass"
