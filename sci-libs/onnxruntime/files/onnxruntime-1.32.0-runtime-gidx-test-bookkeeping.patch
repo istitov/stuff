@@ -1,0 +1,63 @@
+Mark the manual CUDA session test as executed after its status assertions.
+
+--- a/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
+@@ -791,25 +791,30 @@
+   test.RunWithConfig();
+ }
+ 
+ TEST(MatMulNBits, RuntimeGIdxIsSupportedOutsideCapture_Cuda) {
+   if (!HasCudaEnvironment(0)) {
+     GTEST_SKIP() << "CUDA not available";
+   }
+ 
+   constexpr int64_t M = 2, N = 4, K = 64, block_size = 32;
+   constexpr int64_t k_blocks = K / block_size;
+   constexpr int64_t blob_size = block_size * QBits / 8;
+ 
+-  OpTester test("MatMulNBits", 1, kMSDomain);
++  class ManualSessionOpTester : public OpTester {
++   public:
++    using OpTester::OpTester;
++    using OpTester::SetTestFunctionCalled;
++  };
++  ManualSessionOpTester test("MatMulNBits", 1, kMSDomain);
+   test.AddAttribute<int64_t>("K", K);
+   test.AddAttribute<int64_t>("N", N);
+   test.AddAttribute<int64_t>("block_size", block_size);
+   test.AddAttribute<int64_t>("bits", QBits);
+   test.AddInput<float>("A", {M, K}, std::vector<float>(M * K, 1.0f));
+   test.AddInput<uint8_t>("B", {N, k_blocks, blob_size}, std::vector<uint8_t>(N * k_blocks * blob_size, 128), true);
+   test.AddInput<float>("scales", {N, k_blocks}, std::vector<float>(N * k_blocks, 1.0f), true);
+   test.AddOptionalInputEdge<uint8_t>();
+   test.AddInput<int32_t>("g_idx", {K}, std::vector<int32_t>(K, 0), false);
+   test.AddOptionalInputEdge<float>();
+   test.AddOutput<float>("Y", {M, N}, std::vector<float>(M * N, 0.0f));
+ 
+@@ -839,24 +844,26 @@
+   std::vector<OrtValue> fetches;
+   ASSERT_STATUS_OK(session.Run(RunOptions{}, feeds, std::vector<std::string>{"Y"}, &fetches));
+ 
+   std::vector<int32_t> invalid_g_idx(K, static_cast<int32_t>(k_blocks));
+   OrtValue invalid_g_idx_value;
+   CreateMLValue<int32_t>(cpu_allocator, AsSpan({K}), invalid_g_idx, &invalid_g_idx_value);
+   feeds["g_idx"] = invalid_g_idx_value;
+   fetches.clear();
+ 
+   const Status status = session.Run(RunOptions{}, feeds, std::vector<std::string>{"Y"}, &fetches);
+   EXPECT_FALSE(status.IsOK());
+   EXPECT_THAT(status.ErrorMessage(), testing::HasSubstr("group_index value"));
++  // Both runs use the session directly rather than OpTester::Run.
++  test.SetTestFunctionCalled();
+ }
+ 
+ // Chunked dequant+GEMM path tests for INT8.
+ // Force the chunked path with a small chunk size to exercise per-chunk pointer
+ // arithmetic (blob, scales, zero_points offsets) and strided cuBLAS output
+ // with manageable tensor sizes.
+ 
+ TEST(MatMulNBits, Fp16_Int8_Chunked_Uint8ZeroPoint) {
+   constexpr float abs_error = 0.1f;
+   constexpr float rel_error = 0.02f;
+ 
+   ScopedEnvironmentVariables scoped_env_vars{EnvVarMap{

@@ -107,6 +107,7 @@ PATCHES=(
 	# element-type tables that ONNX sizes from its own enum.
 	"${FILESDIR}/${PN}-1.31.0-onnx-1.23-float6.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
+	"${FILESDIR}/${PN}-1.31.0-runtime-gidx-test-bookkeeping.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"

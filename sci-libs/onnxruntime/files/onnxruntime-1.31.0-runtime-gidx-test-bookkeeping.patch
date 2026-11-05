@@ -1,0 +1,28 @@
+Mark the manually executed CUDA session test as run so BaseTester's destructor
+does not trap after the valid-input and invalid-input assertions complete.
+
+--- a/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
+@@ -735,6 +735,11 @@
+   constexpr int64_t blob_size = block_size * QBits / 8;
+ 
+-  OpTester test("MatMulNBits", 1, kMSDomain);
++  class ManualSessionOpTester : public OpTester {
++   public:
++    using OpTester::OpTester;
++    using OpTester::SetTestFunctionCalled;
++  };
++  ManualSessionOpTester test("MatMulNBits", 1, kMSDomain);
+   test.AddAttribute<int64_t>("K", K);
+   test.AddAttribute<int64_t>("N", N);
+   test.AddAttribute<int64_t>("block_size", block_size);
+@@ -782,6 +787,9 @@
+   const Status status = session.Run(RunOptions{}, feeds, std::vector<std::string>{"Y"}, &fetches);
+   EXPECT_FALSE(status.IsOK());
+   EXPECT_THAT(status.ErrorMessage(), testing::HasSubstr("group_index value"));
++
++  // This test runs the session directly rather than through OpTester::Run.
++  test.SetTestFunctionCalled();
+ }
+ 
+ // Chunked dequant+GEMM path tests for INT8.
