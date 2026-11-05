@@ -45,4 +45,8 @@ python_install() {
 		*) die "unsupported Python implementation: ${EPYTHON}" ;;
 	esac
 	${EPYTHON} -m installer --destdir="${D}" "${DISTDIR}/${wheel}" || die
+
+	# Python 3.14 removed this unused AST alias. verified 2026-10-28
+	sed -i '/^from ast import Str$/d' \
+		"${D}$(python_get_sitedir)/PyNvVideoCodec/__init__.py" || die
 }
