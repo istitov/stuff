@@ -26,5 +26,5 @@ BDEPEND="
 	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
-# Tests require unpackaged sse-starlette and network fixtures.
+# Tests remain restricted pending validation of the asynchronous fixtures.
 RESTRICT="test"
