@@ -4,8 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=no
-# Python 3.15 remains unkeyworded in ::gentoo; defer pkgcheck's suggestion.
-# rechecked 2026-09-10
+# Python 3.15 compatibility has not been validated for this binary payload.
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
