@@ -43,7 +43,7 @@ RDEPEND="
 		dev-python/pint[${PYTHON_USEDEP}]
 		dev-python/pooch[${PYTHON_USEDEP}]
 		dev-python/pyopengl[${PYTHON_USEDEP}]
-		>=dev-python/pyside-6.5:6[${PYTHON_USEDEP}]
+		>=dev-python/pyside-6.5:6[uitools,${PYTHON_USEDEP}]
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
 		dev-python/qtawesome[${PYTHON_USEDEP}]
 		dev-python/qtconsole[${PYTHON_USEDEP}]
