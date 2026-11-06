@@ -47,15 +47,14 @@ RESTRICT="!test? ( test )"
 # translation units shadowed them with a patched copy of one exact release and
 # the dependency was pinned to it; the toolkit floor is what keeps both gone.
 # verified 2026-09-26
-# The system-libraries patch makes ONNX a required find_package, so its floor
-# lives here, and the float6 patch widens tables ONNX sizes from its own
-# data-type enum, which puts that floor at 1.23.0. verified 2026-09-26
+# Match upstream's cmake/deps.txt pin: ONNX 1.23 introduces schemas and
+# element types that this release does not support.
 RDEPEND="
 	dev-cpp/abseil-cpp:=
 	dev-libs/cpuinfo
 	dev-libs/protobuf:=
 	dev-libs/re2:=
-	>=sci-ml/onnx-1.23.0[disableStaticReg]
+	~sci-ml/onnx-1.22.0[disableStaticReg]
 	cuda? (
 		dev-libs/cudnn:=
 		>=dev-util/nvidia-cuda-toolkit-13.4:=
@@ -103,9 +102,6 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.24.4-no-werror.patch"
 	"${FILESDIR}/${PN}-1.31.0-use-system-libraries.patch"
 	"${FILESDIR}/${PN}-1.31.0-fix-cuda-test-linking.patch"
-	# Carry the two 6-bit float formats ONNX 1.23 added into the tensor
-	# element-type tables that ONNX sizes from its own enum.
-	"${FILESDIR}/${PN}-1.31.0-onnx-1.23-float6.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
 	"${FILESDIR}/${PN}-1.31.0-runtime-gidx-test-bookkeeping.patch"
 )
