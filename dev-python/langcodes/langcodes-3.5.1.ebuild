@@ -11,7 +11,10 @@ inherit distutils-r1
 # Supply the version because GitHub archives lack SCM metadata.
 export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LANGCODES="${PV}"
 
-BDEPEND="dev-python/setuptools-scm[${PYTHON_USEDEP}]"
+BDEPEND="
+	>=dev-python/setuptools-60[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8.0[${PYTHON_USEDEP}]
+"
 
 DESCRIPTION="Tools for language codes (BCP 47, IETF / RFC 5646)"
 HOMEPAGE="
