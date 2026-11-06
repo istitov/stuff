@@ -24,6 +24,7 @@ RESTRICT="bindist test"
 
 RDEPEND="
 	>=dev-util/nvidia-cuda-toolkit-13.0
+	virtual/zlib:0/1
 "
 
 QA_PREBUILT="/opt/cuda*/targets/*-linux/lib/*"
