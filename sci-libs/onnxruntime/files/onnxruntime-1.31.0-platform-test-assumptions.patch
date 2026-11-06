@@ -1,0 +1,37 @@
+Account for hybrid-CPU scheduling granularity and libstdc++ 16's P0952
+random-number generation changes without changing runtime RNG behavior.
+
+--- a/onnxruntime/test/contrib_ops/group_query_attention_op_test.cc
++++ b/onnxruntime/test/contrib_ops/group_query_attention_op_test.cc
+@@ -1839,7 +1839,9 @@
+   constexpr int thread_count = 12;
+   concurrency::ThreadPool thread_pool(&Env::Default(), ThreadOptions{}, nullptr, thread_count,
+                                       concurrency::kSpinDurationDefault, false);
+-  ASSERT_EQ(concurrency::ThreadPool::DegreeOfParallelism(&thread_pool), thread_count);
++  // Scheduling granularity can exceed the number of threads on hybrid CPUs.
++  // Require the intended parallelism without assuming a one-to-one mapping.
++  ASSERT_GE(concurrency::ThreadPool::DegreeOfParallelism(&thread_pool), thread_count);
+   for (int head_size : {8, 24, 256}) {
+     for (int window_size : {-1, 1, 24, 40}) {
+       SCOPED_TRACE(testing::Message() << "head_size=" << head_size << " window=" << window_size);
+--- a/onnxruntime/test/providers/cpu/generator/random_test.cc
++++ b/onnxruntime/test/providers/cpu/generator/random_test.cc
+@@ -258,6 +258,8 @@
+   const std::vector<int64_t> expected_output{2, 0, 0, 2, 2, 2, 0, 2, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 0};
+ #elif defined(__MACH__) || defined(__ANDROID__) || defined(__FreeBSD__) || defined(__wasm__) || (defined(_AIX) && defined(__clang__))
+   const std::vector<int64_t> expected_output{1, 1, 2, 2, 0, 2, 2, 2, 0, 2, 1, 1, 2, 0, 2, 2, 0, 2, 1, 1};
++#elif defined(__GLIBCXX__) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  const std::vector<int64_t> expected_output{2, 0, 0, 1, 1, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
+ #else
+   const std::vector<int64_t> expected_output{2, 0, 0, 1, 0, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
+ #endif
+@@ -297,6 +299,9 @@
+ #elif defined(__MACH__) || defined(__ANDROID__) || defined(__FreeBSD__) || defined(__wasm__) || (defined(_AIX) && defined(__clang__))
+   const std::vector<int32_t> expected_output_1{1, 1, 2, 2, 0, 2, 2, 2, 0, 2, 1, 1, 2, 0, 2, 2, 0, 2, 1, 1};
+   const std::vector<int32_t> expected_output_2{1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 2, 0, 1, 1, 0, 2, 2, 2, 1};
++#elif defined(__GLIBCXX__) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  const std::vector<int32_t> expected_output_1{2, 0, 0, 1, 1, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
++  const std::vector<int32_t> expected_output_2{2, 2, 1, 1, 0, 2, 2, 1, 1, 2, 0, 0, 0, 2, 0, 1, 1, 1, 0, 0};
+ #else
+   const std::vector<int32_t> expected_output_1{2, 0, 0, 1, 0, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
+   const std::vector<int32_t> expected_output_2{2, 2, 1, 1, 0, 2, 2, 1, 1, 2, 0, 0, 0, 2, 0, 1, 1, 1, 0, 0};

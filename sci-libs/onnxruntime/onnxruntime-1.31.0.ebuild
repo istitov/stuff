@@ -104,6 +104,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.0-fix-cuda-test-linking.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
 	"${FILESDIR}/${PN}-1.31.0-runtime-gidx-test-bookkeeping.patch"
+	"${FILESDIR}/${PN}-1.31.0-softsign-direct-division.patch"
+	"${FILESDIR}/${PN}-1.31.0-platform-test-assumptions.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"

@@ -1,0 +1,14 @@
+Avoid a subnormal reciprocal intermediate for large finite Softsign inputs.
+The direct expression implements x / (1 + abs(x)) without losing FLT_MAX.
+
+--- a/onnxruntime/core/providers/cpu/activation/activations.h
++++ b/onnxruntime/core/providers/cpu/activation/activations.h
+@@ -170,7 +170,7 @@
+     T* output_ptr = this->output + first;
+     ConstEigenVectorArrayMap<T> xm(this->input + first, len);
+     EigenVectorArrayMap<T> ym(output_ptr, len);
+-    ym = (1 + xm.abs()).inverse() * xm;
++    ym = xm / (1 + xm.abs());
+   }
+ };
+ 
