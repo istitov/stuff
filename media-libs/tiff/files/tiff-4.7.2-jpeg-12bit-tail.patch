@@ -1,0 +1,35 @@
+Preserve the final 12-bit JPEG sample in rows with an odd sample count.
+
+--- a/libtiff/tif_jpeg.c
++++ b/libtiff/tif_jpeg.c
+@@ -1612,6 +1612,14 @@
+                                             ((in_ptr[1] & 0xf00) >> 8));
+                         out_ptr[2] = (unsigned char)(((in_ptr[1] & 0xff) >> 0));
+                     }
++                    if ((sp->cinfo.d.output_width *
++                         (JDIMENSION)sp->cinfo.d.num_components) & 1)
++                    {
++                        const TIFF_JSAMPLE last = line_work_buf[value_pairs * 2];
++                        buf[value_pairs * 3] = (unsigned char)(last >> 4);
++                        buf[value_pairs * 3 + 1] =
++                            (unsigned char)((last & 0xf) << 4);
++                    }
+                 }
+                 else if (sp->cinfo.d.data_precision == 8)
+                 {
+@@ -1826,6 +1834,15 @@
+                                             ((in_ptr[1] & 0xf00) >> 8));
+                         out_ptr[2] = (unsigned char)(((in_ptr[1] & 0xff) >> 0));
+                     }
++                    if ((sp->cinfo.d.output_width *
++                         (JDIMENSION)sp->cinfo.d.num_components) & 1)
++                    {
++                        const TIFF_JSAMPLE last =
++                            ((TIFF_JSAMPLE *)tmpbuf)[value_pairs * 2];
++                        buf[value_pairs * 3] = (unsigned char)(last >> 4);
++                        buf[value_pairs * 3 + 1] =
++                            (unsigned char)((last & 0xf) << 4);
++                    }
+                 }
+             }
+ #endif

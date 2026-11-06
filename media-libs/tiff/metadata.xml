@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription>
+		TIFF image library and tools. This version provides codec fixes
+		required by scientific image-processing consumers.
+	</longdescription>
+	<upstream>
+		<remote-id type="gitlab">libtiff/libtiff</remote-id>
+		<remote-id type="cpe">cpe:/a:libtiff:libtiff</remote-id>
+		<remote-id type="cpe">cpe:/a:libtiff_project:libtiff</remote-id>
+	</upstream>
+	<use>
+		<flag name="libdeflate">Faster Deflate support with <pkg>app-arch/libdeflate</pkg></flag>
+	</use>
+</pkgmetadata>
