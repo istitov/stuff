@@ -61,6 +61,7 @@ src_prepare() {
 	done
 
 	default
+	eapply "${FILESDIR}/cupy-14-numpy25-cross-reference.patch"
 	eprefixify cupy/cuda/compiler.py
 	use cuda && cuda_src_prepare
 }

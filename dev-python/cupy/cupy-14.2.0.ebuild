@@ -17,6 +17,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
+PATCHES=( "${FILESDIR}/cupy-14-numpy25-cross-reference.patch" )
+
 IUSE="+cuda"
 # Match the upstream NumPy and CUDA-pathfinder runtime bounds.
 DEPEND="

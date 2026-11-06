@@ -1,0 +1,26 @@
+Preserve coverage of documented 2-D cross products with a zero-padded 3-D NumPy reference. NumPy 2.5 no longer accepts the old reference inputs.
+
+--- a/tests/cupy_tests/linalg_tests/test_product.py
++++ b/tests/cupy_tests/linalg_tests/test_product.py
+@@ -126,6 +126,21 @@
+ 
+         with warnings.catch_warnings():
+             warnings.simplefilter('ignore', DeprecationWarning)
++            if xp is numpy:
++                # NumPy 2.5 removed 2-D inputs; CuPy still documents them.
++                # Use the equivalent zero-padded 3-D reference, not a skip.
++                a = numpy.moveaxis(a, axisa, -1)
++                b = numpy.moveaxis(b, axisb, -1)
++                a_2d = a.shape[-1] == 2
++                b_2d = b.shape[-1] == 2
++                if a_2d:
++                    a = numpy.pad(a, [(0, 0)] * (a.ndim - 1) + [(0, 1)])
++                if b_2d:
++                    b = numpy.pad(b, [(0, 0)] * (b.ndim - 1) + [(0, 1)])
++                res = numpy.cross(a, b)
++                if a_2d and b_2d:
++                    return res[..., 2]
++                return numpy.moveaxis(res, -1, axisc)
+             res = xp.cross(a, b, axisa, axisb, axisc)
+         return res
+ 
