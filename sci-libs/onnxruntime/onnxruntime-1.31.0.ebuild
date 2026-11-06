@@ -71,15 +71,16 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
-	dev-cpp/ms-gsl
-	dev-cpp/nlohmann_json
+	>=dev-cpp/ms-gsl-4.0
+	>=dev-cpp/nlohmann_json-3.10
 	dev-cpp/safeint
 	dev-libs/boost
-	dev-libs/date
-	dev-libs/flatbuffers
+	>=dev-libs/date-3
+	<dev-libs/date-4
+	>=dev-libs/flatbuffers-23.5.9
 
 	python? (
-		dev-python/pybind11[${PYTHON_USEDEP}]
+		>=dev-python/pybind11-3.0[${PYTHON_USEDEP}]
 		sci-libs/dlpack
 	)
 "
