@@ -19,7 +19,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# GitHub tags lag PyPI; spaCy/Thinc require Cymem <2.1.
+# spaCy and Thinc require Cymem <2.1.
 RDEPEND="${PYTHON_DEPS}"
 DEPEND="${RDEPEND}"
 BDEPEND="
