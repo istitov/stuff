@@ -1,0 +1,17 @@
+Run one call in the subprocess worker before taking the memory baseline, so
+the imports the first serialized call pulls in are not counted as growth.
+Without it, both test_interactive_remote_function_calls_no_memory_leak
+variants fail on Python 3.14 (about 241 MB growth against a 50 MB limit).
+
+--- a/srsly/tests/cloudpickle/cloudpickle_test.py
++++ b/srsly/tests/cloudpickle/cloudpickle_test.py
+@@ -2189,6 +2189,9 @@
+
+         with subprocess_worker(protocol={protocol}) as w:
+
++            # Initialize serialized-call imports before measuring retained data.
++            w.run(lambda: None)
++
+             reference_size = w.memsize()
+             assert reference_size > 0
+

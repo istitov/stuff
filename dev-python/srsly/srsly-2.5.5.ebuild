@@ -31,3 +31,5 @@ BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${PN}-2.5.4-worker-memory-baseline.patch" )
