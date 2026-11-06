@@ -1,0 +1,27 @@
+Backport the NumPy 2.5 test warning policy from abTEM 1.0.11.
+Keep frozen-phonon pool warnings fatal without treating an unrelated
+NumPy shape-assignment deprecation as a failed numerical assertion.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -133,7 +133,8 @@
+     "ignore:Passing storage-related arguments:FutureWarning",
+     "ignore:FNV hashing is not implemented in Numba:UserWarning",
+     "ignore:ensemble_mean=False returns the full frozen-phonon ensemble:UserWarning",
+-    "ignore:.*Grid size.*will likely result in GPU under-utilization:numba.core.errors.NumbaPerformanceWarning"
++    "ignore:.*Grid size.*will likely result in GPU under-utilization:numba.core.errors.NumbaPerformanceWarning",
++    "ignore:Setting the shape on a NumPy array has been deprecated:DeprecationWarning"
+ ]
+ 
+ [tool.numpydoc_validation]
+--- a/test/test_potentials.py
++++ b/test/test_potentials.py
+@@ -325,7 +325,7 @@
+     fp_big = abtem.FrozenPhonons(si, num_configs=n_tiles, sigmas=0.1, seed=0)
+     unit_big = Potential(fp_big, gpts=(ug, ug), slice_thickness=5.43 / 4, device=device)
+     with warnings.catch_warnings():
+-        warnings.simplefilter("error")  # any pool warning would fail here
++        warnings.filterwarnings("error", category=UserWarning)  # any pool warning would fail here
+         big = next(
+             CrystalPotential(unit_big, repetitions=reps).generate_slices()
+         )

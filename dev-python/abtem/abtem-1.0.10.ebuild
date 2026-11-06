@@ -14,6 +14,15 @@ HOMEPAGE="
 	https://pypi.org/project/abTEM/
 "
 
+ABTEM_COMMIT="164e644ff411167db23ec4ef26aeb4fe8f384b26"
+SRC_URI="
+	$(pypi_sdist_url)
+	test? (
+		https://github.com/abTEM/abTEM/archive/${ABTEM_COMMIT}.tar.gz
+			-> ${P}-tests-${ABTEM_COMMIT}.gh.tar.gz
+	)
+"
+
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -40,17 +49,28 @@ RDEPEND="
 "
 BDEPEND="
 	test? (
-		dev-python/deepdiff[${PYTHON_USEDEP}]
-		dev-python/hypothesis[${PYTHON_USEDEP}]
-		dev-python/imageio[${PYTHON_USEDEP}]
-		dev-python/jupyter-client[${PYTHON_USEDEP}]
-		dev-python/pytest-cov[${PYTHON_USEDEP}]
+		>=dev-python/deepdiff-8.6.1[${PYTHON_USEDEP}]
+		>=dev-python/hypothesis-6.151.5[${PYTHON_USEDEP}]
+		>=dev-python/imageio-2.37.2[${PYTHON_USEDEP}]
+		>=dev-python/jupyter-client-8.8.0[${PYTHON_USEDEP}]
+		>=dev-python/pytest-cov-7.0.0[${PYTHON_USEDEP}]
 	)
 "
 
 EPYTEST_PLUGINS=( pytest-cov )
 distutils_enable_tests pytest
 
+python_prepare_all() {
+	# The sdist omits test fixtures and helper modules present in the release.
+	if use test; then
+		cp -a "${WORKDIR}/abTEM-${ABTEM_COMMIT}/test/." test/ || die
+		eapply "${FILESDIR}/${P}-numpy25-tests.patch"
+	fi
+	distutils-r1_python_prepare_all
+}
+
 python_test() {
+	# Helpers and serialized test functions must be importable by workers.
+	local -x PYTHONPATH="${S}:${S}/test${PYTHONPATH:+:${PYTHONPATH}}"
 	virtx epytest
 }
