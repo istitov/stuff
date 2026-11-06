@@ -19,13 +19,13 @@ KEYWORDS=""
 
 RDEPEND="
 	dev-python/ase[${PYTHON_USEDEP}]
-	>=dev-python/dask-2022.12.1[${PYTHON_USEDEP}]
+	>=dev-python/dask-2025.1.0[${PYTHON_USEDEP}]
 	dev-python/distributed[${PYTHON_USEDEP}]
 	dev-python/ipympl[${PYTHON_USEDEP}]
 	dev-python/ipywidgets[${PYTHON_USEDEP}]
-	>=dev-python/matplotlib-3.6[${PYTHON_USEDEP}]
+	>=dev-python/matplotlib-3.8.4[${PYTHON_USEDEP}]
 	dev-python/numba[${PYTHON_USEDEP}]
-	>=dev-python/numpy-2.0.0[${PYTHON_USEDEP}]
+	>=dev-python/numpy-2.1.2[${PYTHON_USEDEP}]
 	dev-python/pandas[${PYTHON_USEDEP}]
 	dev-python/pyfftw[${PYTHON_USEDEP}]
 	dev-python/rich[${PYTHON_USEDEP}]
@@ -33,7 +33,7 @@ RDEPEND="
 	dev-python/tabulate[${PYTHON_USEDEP}]
 	dev-python/threadpoolctl[${PYTHON_USEDEP}]
 	dev-python/tqdm[${PYTHON_USEDEP}]
-	dev-python/zarr[${PYTHON_USEDEP}]
+	>=dev-python/zarr-3.1[${PYTHON_USEDEP}]
 "
 
 DEPEND="${RDEPEND}
