@@ -31,6 +31,9 @@ RDEPEND="
 	')
 "
 
+# Extension compilation imports Torch and consumes its C++ headers.
+DEPEND="${RDEPEND}"
+
 # Tests require soundfile and a network corpus.
 RESTRICT="test"
 

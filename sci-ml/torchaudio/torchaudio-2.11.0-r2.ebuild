@@ -33,6 +33,8 @@ RDEPEND="
 "
 
 # Tests require soundfile and a network corpus.
+DEPEND="${RDEPEND}"
+
 RESTRICT="test"
 
 python_compile() {
