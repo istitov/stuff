@@ -23,10 +23,10 @@ KEYWORDS="~amd64 ~arm64"
 # retrieval imports typing_extensions at module load despite missing upstream
 # metadata; do not rely on torch's transitive dependency.
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.0.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		>=dev-python/numpy-1.20[${PYTHON_USEDEP}]
-		>=dev-python/packaging-17.1[${PYTHON_USEDEP}]
+		>dev-python/numpy-1.20.0-r9999[${PYTHON_USEDEP}]
+		>dev-python/packaging-17.1-r9999[${PYTHON_USEDEP}]
 		>=sci-ml/lightning-utilities-0.15.3[${PYTHON_USEDEP}]
 		dev-python/typing-extensions[${PYTHON_USEDEP}]
 	')
