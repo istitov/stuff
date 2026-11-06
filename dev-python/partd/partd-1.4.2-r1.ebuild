@@ -23,7 +23,8 @@ RDEPEND="
 	dev-python/toolz[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	>=dev-python/versioneer-0.20[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]
+	~dev-python/versioneer-0.29[toml(+),${PYTHON_USEDEP}]
 	test? (
 		dev-python/blosc[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.20.0[${PYTHON_USEDEP}]
@@ -31,6 +32,8 @@ BDEPEND="
 		dev-python/pyzmq[${PYTHON_USEDEP}]
 	)
 "
+
+PATCHES=( "${FILESDIR}/${P}-pandas-string-columns.patch" )
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest

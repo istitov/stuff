@@ -1,0 +1,112 @@
+--- a/partd/pandas.py
++++ b/partd/pandas.py
+@@ -44,13 +44,28 @@
+         for k, df in data.items():
+             self.iset(extend(k, '.columns'), dumps(list(df.columns)))
+             self.iset(extend(k, '.index-name'), dumps(df.index.name))
++            string_dtypes = {
++                col: df[col].dtype for col in df.columns
++                if isinstance(df[col].dtype, pd.StringDtype)
++            }
++            index_dtype = (df.index.dtype
++                           if isinstance(df.index.dtype, pd.StringDtype)
++                           else None)
++            self.iset(extend(k, '.string-dtypes'),
++                      dumps((string_dtypes, index_dtype)))
+ 
+         # TODO: don't use values, it does some work.  Look at _blocks instead
+         #       pframe/cframe do this well
+-        arrays = {extend(k, col): df[col].values
++        arrays = {extend(k, col): (
++                       df[col].to_numpy(dtype=object, na_value=None)
++                       if isinstance(df[col].dtype, pd.StringDtype)
++                       else df[col].values)
+                        for k, df in data.items()
+                        for col in df.columns}
+-        arrays.update({extend(k, '.index'): df.index.values
++        arrays.update({extend(k, '.index'): (
++                            df.index.to_numpy(dtype=object, na_value=None)
++                            if isinstance(df.index.dtype, pd.StringDtype)
++                            else df.index.values)
+                             for k, df in data.items()})
+         # TODO: handle categoricals
+         self.partd.append(arrays, **kwargs)
+@@ -65,15 +80,23 @@
+         index_names = self.partd.partd.get([extend(k, '.index-name')
+                                             for k in keys], **kwargs)
+         index_names = map(pickle.loads, index_names)
++        string_dtypes = self.partd.partd.get(
++            [extend(k, '.string-dtypes') for k in keys], **kwargs)
++        string_dtypes = [pickle.loads(value) if value else ({}, None)
++                         for value in string_dtypes]
+ 
+         keys = [[extend(k, '.index'), [extend(k, col) for col in cols]]
+                  for k, cols in zip(keys, columns)]
+ 
+         arrays = self.partd.get(keys, **kwargs)
+ 
+-        return [pd.DataFrame(dict(zip(cols, arrs)), columns=cols,
+-                             index=pd.Index(index, name=iname))
+-            for iname, (index, arrs), cols in zip(index_names, arrays, columns)]
++        return [pd.DataFrame({
++                    col: pd.array(arr, dtype=dtypes[col]) if col in dtypes else arr
++                    for col, arr in zip(cols, arrs)
++                }, columns=cols,
++                index=pd.Index(index, name=iname, dtype=index_dtype))
++            for iname, (index, arrs), cols, (dtypes, index_dtype)
++            in zip(index_names, arrays, columns, string_dtypes)]
+ 
+     def __getstate__(self):
+         return {'partd': self.partd}
+--- /dev/null
++++ b/partd/tests/test_string_columns.py
+@@ -0,0 +1,49 @@
++import numpy as np
++import pandas as pd
++import pandas.testing as tm
++import pytest
++
++from partd.pandas import PandasColumns, dumps
++from partd.utils import extend
++
++
++@pytest.mark.parametrize("storage", ["python", "pyarrow"])
++@pytest.mark.parametrize("missing", ["NA", "nan"])
++@pytest.mark.parametrize("empty_first", [False, True])
++def test_string_columns_roundtrip(storage, missing, empty_first):
++    if storage == "pyarrow":
++        pytest.importorskip("pyarrow")
++    if missing == "nan":
++        if int(pd.__version__.split(".")[0]) < 3:
++            pytest.skip("NaN StringDtype requires pandas 3")
++        dtype = pd.StringDtype(storage=storage, na_value=np.nan)
++    else:
++        dtype = pd.StringDtype(storage=storage)
++    first = pd.DataFrame({"text": pd.array(["first", "second"], dtype=dtype),
++                          "number": [1, 2]},
++                         index=pd.Index(["one", "two"], dtype=dtype, name="row"))
++    second = pd.DataFrame({"text": pd.array([None, "last"], dtype=dtype),
++                           "number": [3, 4]},
++                          index=pd.Index([None, "four"], dtype=dtype, name="row"))
++    expected = pd.concat([first, second])
++    with PandasColumns() as store:
++        if empty_first:
++            store.append({"frame": first.iloc[:0]})
++        store.append({"frame": first})
++        store.append({"frame": second})
++        tm.assert_frame_equal(store.get("frame"), expected)
++        tm.assert_frame_equal(store.get("frame", columns=["text"]),
++                              expected[["text"]])
++        with store.lock:
++            tm.assert_frame_equal(store.get("frame", lock=False), expected)
++
++
++def test_columns_without_string_metadata():
++    expected = pd.DataFrame({"number": [1, 2]},
++                            index=pd.Index([3, 4], name="row"))
++    with PandasColumns() as store:
++        store.iset(extend("frame", ".columns"), dumps(["number"]))
++        store.iset(extend("frame", ".index-name"), dumps("row"))
++        store.partd.append({extend("frame", "number"): expected.number.values,
++                           extend("frame", ".index"): expected.index.values})
++        tm.assert_frame_equal(store.get("frame"), expected)
