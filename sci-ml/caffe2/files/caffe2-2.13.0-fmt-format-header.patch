@@ -1,0 +1,22 @@
+Include the header that declares fmt::format instead of relying on
+fmt/core.h to expose the formatting API transitively.
+
+--- a/c10/util/signal_handler.cpp
++++ b/c10/util/signal_handler.cpp
+@@ -6,7 +6,7 @@
+ 
+ // Normal signal handler implementation.
+ #include <dirent.h>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include <sys/syscall.h>
+ #include <unistd.h>
+ 
+--- a/torch/csrc/utils.cpp
++++ b/torch/csrc/utils.cpp
+@@ -1,4 +1,4 @@
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include <torch/csrc/DynamicTypes.h>
+ #include <torch/csrc/THP.h>
+ #include <torch/csrc/autograd/variable.h>
