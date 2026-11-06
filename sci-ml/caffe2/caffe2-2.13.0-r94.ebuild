@@ -446,6 +446,9 @@ src_configure() {
 		)
 	fi
 
+	# CMake generates version metadata before the compile phase runs.
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_configure
 }
 
@@ -469,6 +472,8 @@ python_install() {
 }
 
 src_install() {
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_install
 
 	# Drop the bundled /usr/lib aotriton copy; use the system libdir copy.
