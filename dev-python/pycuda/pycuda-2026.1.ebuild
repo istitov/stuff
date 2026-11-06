@@ -20,7 +20,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 IUSE="examples test"
 
-# 2026.1 replaces appdirs with platformdirs and drops decorator.
+# Upstream declares platformdirs and no decorator dependency.
 RDEPEND="
 	dev-libs/boost:=[python,${PYTHON_USEDEP}]
 	dev-python/mako[${PYTHON_USEDEP}]
