@@ -107,6 +107,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.0-runtime-gidx-test-bookkeeping.patch"
 	"${FILESDIR}/${PN}-1.31.0-softsign-direct-division.patch"
 	"${FILESDIR}/${PN}-1.31.0-platform-test-assumptions.patch"
+	"${FILESDIR}/${PN}-1.31.0-sampling-libstdcxx16.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"

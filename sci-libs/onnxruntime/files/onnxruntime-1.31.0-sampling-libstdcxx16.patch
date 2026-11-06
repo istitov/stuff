@@ -1,0 +1,35 @@
+Keep seeded sampling expectations aligned with libstdc++ 16's P0952
+canonical random generation. Preserve the historical sequences for older
+libraries and for the explicitly selected legacy implementation.
+Runtime RNG behavior and numerical tolerances are unchanged.
+
+--- a/onnxruntime/test/contrib_ops/sampling_test.cc
++++ b/onnxruntime/test/contrib_ops/sampling_test.cc
+@@ -33,6 +33,13 @@
++#if defined(__GLIBCXX__) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  std::vector<int32_t> expected_output{
++      0, 0, 0, 0, 0, 52, 195, 731, 321, 301, 734, 620, 125, 551, 710,
++      41, 554, 74, 622, 206, 222, 75, 223, 221, 198, 224, 572, 780, 232, 682,
++      0, 0, 0, 52, 328, 219, 328, 206, 288, 227, 896, 328, 455};
++#else
+   std::vector<int32_t> expected_output{
+       0, 0, 0, 0, 0, 52, 195, 731, 321, 301, 734, 620, 125, 543, 668,
+       41, 554, 74, 622, 206, 222, 75, 223, 221, 198, 224, 572, 776, 213, 697,
+       0, 0, 0, 52, 328, 219, 328, 206, 288, 227, 896, 328, 450};
++#endif
+ 
+   const int64_t batch_size = 3;
+@@ -110,6 +117,13 @@
++#if defined(__GLIBCXX__) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  std::vector<int32_t> expected_output{
++      0, 0, 0, 0, 0, 52, 195, 731, 321, 301, 734, 620, 125, 671, 37,
++      41, 554, 74, 622, 206, 222, 75, 223, 221, 198, 224, 572, 475, 944, 529,
++      0, 0, 0, 52, 328, 219, 328, 206, 288, 227, 896, 328, 210};
++#else
+   std::vector<int32_t> expected_output{
+       0, 0, 0, 0, 0, 52, 195, 731, 321, 301, 734, 620, 125, 669, 28,
+       41, 554, 74, 622, 206, 222, 75, 223, 221, 198, 224, 572, 475, 944, 527,
+       0, 0, 0, 52, 328, 219, 328, 206, 288, 227, 896, 328, 210};
++#endif
+ 
+   const int64_t batch_size = 3;
