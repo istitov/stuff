@@ -30,10 +30,11 @@ IUSE="rocm"
 # requires hipBLAS, hipRAND, and hipBLASLt; rocBLAS links transitively on Linux
 # but remains a direct header/ABI dependency, so retain :=. # verified 2026-08-30
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.4[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/pytorch-3[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/packaging[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.17[${PYTHON_USEDEP}]
+		>=dev-python/packaging-20.9[${PYTHON_USEDEP}]
 	')
 	rocm? (
 		dev-util/hip:=
@@ -45,10 +46,12 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	>=dev-build/cmake-3.22.1
+	dev-build/ninja
 	$(python_gen_cond_dep '
 		dev-python/scikit-build-core[${PYTHON_USEDEP}]
-		dev-python/setuptools[${PYTHON_USEDEP}]
-		dev-python/trove-classifiers[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
+		>=dev-python/trove-classifiers-2025.8.6.13[${PYTHON_USEDEP}]
 	')
 "
 
@@ -66,3 +69,5 @@ src_compile() {
 
 	distutils-r1_src_compile
 }
+
+PATCHES+=( "${FILESDIR}/${P}-respect-avx512-target.patch" )

@@ -37,7 +37,10 @@ RDEPEND="
 		>=dev-python/numpy-1.17[${PYTHON_USEDEP}]
 		>=dev-python/packaging-20.9[${PYTHON_USEDEP}]
 	')
-	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	cuda? (
+		>=dev-util/nvidia-cuda-toolkit-11.8:=
+		<dev-util/nvidia-cuda-toolkit-14
+	)
 	rocm? (
 		dev-util/hip:=
 		sci-libs/hipBLAS:=
@@ -48,6 +51,8 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	>=dev-build/cmake-3.22.1
+	dev-build/ninja
 	$(python_gen_cond_dep '
 		dev-python/scikit-build-core[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
@@ -104,3 +109,5 @@ src_compile() {
 
 	distutils-r1_src_compile
 }
+
+PATCHES+=( "${FILESDIR}/${PN}-0.50.1-respect-avx512-target.patch" )
