@@ -16,22 +16,27 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="+hdf5 +image +speed +tiff +zspy"
 
+# Preserve upstream's python-box and tifffile exclusions even when those
+# releases are absent from repository history.
 RDEPEND="
-	>=dev-python/dask-2022.9.2[${PYTHON_USEDEP}]
+	>=dev-python/dask-2024.12.0[${PYTHON_USEDEP}]
 	dev-python/python-dateutil[${PYTHON_USEDEP}]
-	>=dev-python/numpy-1.22[${PYTHON_USEDEP}]
+	>=dev-python/numpy-1.25.0[${PYTHON_USEDEP}]
 	>=dev-python/pint-0.8[${PYTHON_USEDEP}]
 	>=dev-python/python-box-6[${PYTHON_USEDEP}]
 	<dev-python/python-box-8[${PYTHON_USEDEP}]
+	!~dev-python/python-box-7.3.1
 	dev-python/pyyaml[${PYTHON_USEDEP}]
-	hdf5? ( >=dev-python/h5py-3.7[${PYTHON_USEDEP}] )
+	hdf5? ( >=dev-python/h5py-3.8.0[${PYTHON_USEDEP}] )
 	image? (
-		>=dev-python/imageio-2.16[${PYTHON_USEDEP}]
-		>=dev-python/pillow-9.0.1[${PYTHON_USEDEP}]
+		>=dev-python/imageio-2.27[${PYTHON_USEDEP}]
+		>=dev-python/pillow-9.2.0[${PYTHON_USEDEP}]
 	)
-	speed? ( >=dev-python/numba-0.56[${PYTHON_USEDEP}] )
+	speed? ( >=dev-python/numba-0.58.0[${PYTHON_USEDEP}] )
 	tiff? (
-		>=dev-python/tifffile-2022.7.28[${PYTHON_USEDEP}]
+		>=dev-python/tifffile-2022.8.12[${PYTHON_USEDEP}]
+		!~dev-python/tifffile-2026.2.24
+		dev-python/imagecodecs[${PYTHON_USEDEP}]
 	)
 	zspy? (
 		>=dev-python/zarr-2[${PYTHON_USEDEP}]
@@ -40,7 +45,9 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}"
-
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
