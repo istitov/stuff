@@ -223,7 +223,6 @@ python_test() {
 }
 
 src_test() {
-	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign:LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions:SamplingTest.Gpt2Sampling_CPU:Random.MultinomialGoodCase:Random.MultinomialDefaultDType"
 	cmake_src_test
 
 	if use python ; then
