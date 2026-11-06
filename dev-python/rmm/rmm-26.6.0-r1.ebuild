@@ -36,8 +36,10 @@ RESTRICT="network-sandbox test"
 
 RDEPEND="
 	>=dev-python/cuda-python-13.0.1[${PYTHON_USEDEP}]
+	<dev-python/cuda-python-14[${PYTHON_USEDEP}]
 	~dev-python/librmm-26.6.0[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.23[${PYTHON_USEDEP}]
+	<dev-python/numpy-3[${PYTHON_USEDEP}]
 "
 DEPEND="
 	${RDEPEND}
@@ -46,8 +48,11 @@ DEPEND="
 BDEPEND="
 	>=dev-build/cmake-3.30.4
 	dev-build/ninja
-	>=dev-python/cython-3.0[${PYTHON_USEDEP}]
+	>=dev-python/cuda-python-13.0.1[${PYTHON_USEDEP}]
+	<dev-python/cuda-python-14[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.2.2[${PYTHON_USEDEP}]
 	~dev-python/librmm-26.6.0[${PYTHON_USEDEP}]
+	>=dev-python/scikit-build-core-0.11.0[${PYTHON_USEDEP}]
 "
 
 python_prepare_all() {
