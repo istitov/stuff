@@ -19,11 +19,11 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# spaCy and Thinc cap Srsly below 3. PyPI is canonical after GitHub 2.4.8,
-# whose Python 2 Cython code fails with Cython 3. verified 2026-05-09
+# spaCy requires Srsly below 3; retain this release for that consumer.
 RDEPEND="
 	${PYTHON_DEPS}
-	dev-python/catalogue[${PYTHON_USEDEP}]
+	>=dev-python/catalogue-2.0.3[${PYTHON_USEDEP}]
+	<dev-python/catalogue-2.1[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
