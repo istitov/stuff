@@ -3127,6 +3127,11 @@ use_latest_release = true
 from_pattern = '^\d{6}\.(\d+\.\d+\.\d+)(?:_.*)?$'
 to_pattern = '\1'
 
+["media-libs/tiff"]
+source = "regex"
+url = "https://download.osgeo.org/libtiff/"
+regex = 'href="tiff-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.xz"'
+
 ["media-video/fswebcam"]
 source = "gitea"
 gitea = "fsphil/fswebcam"

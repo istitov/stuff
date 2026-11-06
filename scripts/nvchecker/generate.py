@@ -619,6 +619,12 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # The documentation homepage does not identify a release-feed endpoint.
+    "media-libs/tiff": {
+        "source": "regex",
+        "url": "https://download.osgeo.org/libtiff/",
+        "regex": r'href="tiff-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.xz"',
+    },
     "dev-python/pynvvideocodec-bin": {
         "source": "pypi",
         "pypi": "pynvvideocodec",
