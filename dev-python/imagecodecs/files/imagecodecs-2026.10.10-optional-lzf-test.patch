@@ -1,0 +1,12 @@
+Guard the optional LZF exception test consistently with other codec tests.
+
+--- a/tests/test_imagecodecs.py
++++ b/tests/test_imagecodecs.py
+@@ -2971,6 +2971,7 @@
+     assert imagecodecs.chunked_check(b'') is False
+ 
+ 
++@pytest.mark.skipif(not imagecodecs.LZF.available, reason='lzf missing')
+ def test_lzf_exceptions():
+     """Test LZF codec exceptions codec."""
+     # https://github.com/cgohlke/imagecodecs/issues/103
