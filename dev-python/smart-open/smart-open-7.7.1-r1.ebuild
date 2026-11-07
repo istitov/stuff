@@ -29,9 +29,9 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
-# Archives lack VCS metadata; supply the setuptools_scm version.
-# verified 2026-11-05
+# Archives lack VCS metadata; supply the release version.
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
