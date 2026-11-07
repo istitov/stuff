@@ -19,10 +19,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# GitHub tags lag PyPI; Thinc requires MurmurHash <1.1.
+# Thinc requires MurmurHash <1.1.
 RDEPEND="${PYTHON_DEPS}"
 DEPEND="${RDEPEND}"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 "
