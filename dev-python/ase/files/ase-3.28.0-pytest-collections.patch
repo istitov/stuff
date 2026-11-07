@@ -1,0 +1,66 @@
+Materialize parametrization iterators without changing test cases.
+Pytest 9.1 deprecates non-Collection argvalues; ASE 3.29 uses this list-based pattern.
+https://pytest.org/en/stable/deprecations.html
+
+--- a/ase/test/calculator/elk/test_elk.py
++++ b/ase/test/calculator/elk/test_elk.py
+@@ -20,1 +20,1 @@
+-    'atoms', systems(), ids=lambda atoms: str(atoms.symbols)
++    'atoms', list(systems()), ids=lambda atoms: str(atoms.symbols)
+--- a/ase/test/calculator/gamess_us/test_gamess_us.py
++++ b/ase/test/calculator/gamess_us/test_gamess_us.py
+@@ -31,1 +31,1 @@
+-@pytest.mark.parametrize('kwargs, eref, grad', zip(kwargs, erefs, grad))
++@pytest.mark.parametrize('kwargs, eref, grad', list(zip(kwargs, erefs, grad)))
+--- a/ase/test/cell/test_niggli_ndim.py
++++ b/ase/test/cell/test_niggli_ndim.py
+@@ -37,1 +37,1 @@
+-@pytest.mark.parametrize('perm', itertools.permutations(range(3)))
++@pytest.mark.parametrize('perm', list(itertools.permutations(range(3))))
+--- a/ase/test/fio/test_lammpsdump.py
++++ b/ase/test/fio/test_lammpsdump.py
+@@ -146,1 +146,1 @@
+-@pytest.mark.parametrize('header', lammpsdump_headers())
++@pytest.mark.parametrize('header', list(lammpsdump_headers()))
+--- a/ase/test/gui/test_run.py
++++ b/ase/test/gui/test_run.py
+@@ -446,1 +446,1 @@
+-@pytest.mark.parametrize('atoms', different_dimensionalities())
++@pytest.mark.parametrize('atoms', list(different_dimensionalities()))
+--- a/ase/test/spacegroup/test_minerals.py
++++ b/ase/test/spacegroup/test_minerals.py
+@@ -58,2 +58,2 @@
+-@pytest.mark.parametrize('mineral,rngseed', product(
+-    list(named_minerals), [13, 42, 93]))
++@pytest.mark.parametrize('mineral,rngseed', list(product(
++    list(named_minerals), [13, 42, 93])))
+--- a/ase/test/spectrum/test_doscollection.py
++++ b/ase/test/spectrum/test_doscollection.py
+@@ -223,2 +223,2 @@
+-                             zip(collection_data, collection_info,
+-                                 expected_sum))
++                             list(zip(collection_data, collection_info,
++                                      expected_sum)))
+@@ -240,1 +240,1 @@
+-                             zip(collection_data, collection_info))
++                             list(zip(collection_data, collection_info)))
+@@ -282,2 +282,2 @@
+-        zip(select_info, select_query,
+-            select_result, select_not_result, sum_by_result))
++        list(zip(select_info, select_query,
++                 select_result, select_not_result, sum_by_result)))
+--- a/ase/test/test_cluster.py
++++ b/ase/test/test_cluster.py
+@@ -93,1 +93,1 @@
+-@pytest.mark.parametrize('cluster', clusters())
++@pytest.mark.parametrize('cluster', list(clusters()))
+--- a/ase/test/test_kpts2kpts.py
++++ b/ase/test/test_kpts2kpts.py
+@@ -16,1 +16,1 @@
+-@pytest.mark.parametrize('lat', all_variants())
++@pytest.mark.parametrize('lat', list(all_variants()))
+--- a/ase/test/test_linesearch_maxstep.py
++++ b/ase/test/test_linesearch_maxstep.py
+@@ -50,1 +50,1 @@
+-    zip(optimizers, labels),
++    list(zip(optimizers, labels)),

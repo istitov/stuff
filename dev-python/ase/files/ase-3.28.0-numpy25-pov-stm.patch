@@ -1,0 +1,36 @@
+Use explicit reshaping for POV-Ray cell vertices and STM scan grids.
+Preserve the grid dimensions used for tiling and coordinate conversion.
+
+--- a/ase/io/pov.py
++++ b/ase/io/pov.py
+@@ -263,7 +263,7 @@
+ 
+         if cell_vertices is not None:
+             self.cell_vertices = cell_vertices - self.offset
+-            self.cell_vertices.shape = (2, 2, 2, 3)
++            self.cell_vertices = self.cell_vertices.reshape((2, 2, 2, 3))
+         else:
+             self.cell_vertices = None
+ 
+--- a/ase/dft/stm.py
++++ b/ase/dft/stm.py
+@@ -141,7 +141,8 @@
+         for i, a in enumerate(ldos):
+             heights[i] = find_height(a, current, h, z0)
+ 
+-        s0 = heights.shape = self.ldos.shape[:2]
++        s0 = self.ldos.shape[:2]
++        heights = heights.reshape(s0)
+         heights = np.tile(heights, repeat)
+         s = heights.shape
+ 
+@@ -176,7 +177,8 @@
+         for i, a in enumerate(ldos):
+             current[i] = self.find_current(a, zp)
+ 
+-        s0 = current.shape = self.ldos.shape[:2]
++        s0 = self.ldos.shape[:2]
++        current = current.reshape(s0)
+         current = np.tile(current, repeat)
+         s = current.shape
+ 

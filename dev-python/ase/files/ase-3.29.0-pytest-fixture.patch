@@ -1,0 +1,12 @@
+Declare the class-local pytest fixture as an instance method.
+Pytest no longer accepts a staticmethod wrapper outside the fixture decorator.
+
+--- a/ase/test/vibrations/test_vib.py
++++ b/ase/test/vibrations/test_vib.py
+@@ -675,5 +675,4 @@
+ class TestDictMethods:
+-    @staticmethod
+     @pytest.fixture(name='indices', params=[[], None, [0], [0, 1]])
+-    def fixture_indices(request):
++    def fixture_indices(self, request):
+         return request.param

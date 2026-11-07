@@ -1,0 +1,23 @@
+Backport sparse matrix construction and the documented image-test xfail
+from ASE 3.29.0. The image comparison and its tolerance are unchanged.
+https://gitlab.com/ase/ase/-/blob/3.29.0/ase/optimize/precon/precon.py
+https://gitlab.com/ase/ase/-/blob/3.29.0/ase/test/dft/test_bz.py
+
+--- a/ase/optimize/precon/precon.py
++++ b/ase/optimize/precon/precon.py
+@@ -702,1 +702,1 @@
+-        block = np.eye(3) / (mass * omega**2)
++        block = sparse.eye(3, format='coo') / (mass * omega**2)
+@@ -710,1 +710,1 @@
+-            blocks.append(np.diag([coeff] * 9))
++            blocks.append(sparse.eye(9, format='coo') * coeff)
+--- a/ase/test/dft/test_bz.py
++++ b/ase/test/dft/test_bz.py
+@@ -2,1 +2,2 @@
+-import numpy as np
++import numpy as np
++import pytest
+@@ -9,1 +9,2 @@
+-def test_repeat_transpose_bz(testdir, datadir) -> None:
++@pytest.mark.xfail(reason='Fails due to labels moving slightly.  See #1942')
++def test_repeat_transpose_bz(testdir, datadir) -> None:

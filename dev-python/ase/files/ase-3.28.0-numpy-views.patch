@@ -1,0 +1,30 @@
+Use explicit NumPy views for serialization and distance-array dimensions.
+Keep complex JSON interleaving and decoded buffer writes unchanged.
+https://numpy.org/doc/stable/reference/generated/numpy.ndarray.view.html
+https://numpy.org/doc/stable/reference/generated/numpy.ndarray.shape.html
+
+--- a/ase/io/ulm.py
++++ b/ase/io/ulm.py
+@@ -658,1 +658,1 @@
+-        a.shape = (stop - start,) + self.shape[1:]
++        a = a.reshape((stop - start,) + self.shape[1:])
+--- a/ase/io/jsonio.py
++++ b/ase/io/jsonio.py
+@@ -35,1 +35,1 @@
+-            flatobj.dtype = obj.real.dtype
++            flatobj = flatobj.view(obj.real.dtype)
+@@ -97,1 +97,1 @@
+-        flatbuf.dtype = array.real.dtype
++        flatbuf = flatbuf.view(array.real.dtype)
+--- a/ase/db/sqlite.py
++++ b/ase/db/sqlite.py
+@@ -179,1 +179,1 @@
+-            array.shape = shape
++            array = array.reshape(shape)
+--- a/ase/geometry/geometry.py
++++ b/ase/geometry/geometry.py
+@@ -400,2 +400,2 @@
+-    D.shape = (-1, len(p2), 3)
+-    D_len.shape = (-1, len(p2))
++    D = D.reshape((-1, len(p2), 3))
++    D_len = D_len.reshape((-1, len(p2)))

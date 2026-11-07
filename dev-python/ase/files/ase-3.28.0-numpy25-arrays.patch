@@ -1,0 +1,54 @@
+Use explicit reshaping and ordinary string arrays with NumPy 2.5.
+Keep the calculations and test assertions unchanged.
+
+--- a/ase/atoms.py
++++ b/ase/atoms.py
+@@ -1542,1 +1542,1 @@
+-            D.shape = (-1, 3)
++            D = D.reshape((-1, 3))
+@@ -1545,1 +1545,1 @@
+-            D_len.shape = (-1,)
++            D_len = D_len.reshape((-1,))
+--- a/ase/md/md.py
++++ b/ase/md/md.py
+@@ -128,1 +128,1 @@
+-        self.masses.shape = (-1, 1)
++        self.masses = self.masses.reshape((-1, 1))
+--- a/ase/io/utils.py
++++ b/ase/io/utils.py
+@@ -65,1 +65,1 @@
+-    cell_vertices.shape = (8, 3)
++    cell_vertices = cell_vertices.reshape((8, 3))
+--- a/ase/db/core.py
++++ b/ase/db/core.py
+@@ -793,1 +793,1 @@
+-        a.shape = shape
++        a = a.reshape(shape)
+--- a/ase/io/onetep.py
++++ b/ase/io/onetep.py
+@@ -847,1 +847,1 @@
+-                els = np.char.array(tmp[:, 0])
++                els = np.array(tmp[:, 0])
+@@ -893,1 +893,1 @@
+-                els = np.char.array(tmp[:, 0])
++                els = np.array(tmp[:, 0])
+--- a/ase/calculators/test.py
++++ b/ase/calculators/test.py
+@@ -56,1 +56,1 @@
+-        self.eps.shape = (nibzk, nbands)
++        self.eps = self.eps.reshape((nibzk, nbands))
+--- a/ase/test/bandstructure/test_bandstructure.py
++++ b/ase/test/bandstructure/test_bandstructure.py
+@@ -40,1 +40,1 @@
+-    cols.shape = bs_cu.energies.shape
++    cols = cols.reshape(bs_cu.energies.shape)
+--- a/ase/test/neighbor/test_neighbor.py
++++ b/ase/test/neighbor/test_neighbor.py
+@@ -98,1 +98,1 @@
+-                c2.shape = (-1, 10)  # row: images, column: atoms
++                c2 = c2.reshape((-1, 10))  # row: images, column: atoms
+--- a/ase/test/neighbor/test_neighbor_kernel.py
++++ b/ase/test/neighbor/test_neighbor_kernel.py
+@@ -185,1 +185,1 @@
+-                c2.shape = (-1, nat)
++                c2 = c2.reshape((-1, nat))
