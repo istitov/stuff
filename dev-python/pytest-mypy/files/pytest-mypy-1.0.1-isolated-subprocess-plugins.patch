@@ -1,0 +1,19 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -1,7 +1,16 @@
+ import mypy.version
++import pytest
+ 
+ pytest_plugins = "pytester"
+ 
+ 
++@pytest.fixture(autouse=True)
++def required_subprocess_plugins(testdir, monkeypatch):
++    # Pytester clears PYTEST_ADDOPTS while constructing testdir.
++    monkeypatch.setenv(
++        "PYTEST_ADDOPTS", "-p mypy -p xdist -p xdist.looponfail"
++    )
++
++
+ def pytest_report_header():
+     return f"mypy: {mypy.version.__version__}"

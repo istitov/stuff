@@ -1,0 +1,28 @@
+--- a/tests/test_pytest_mypy.py
++++ b/tests/test_pytest_mypy.py
+@@ -74,15 +74,22 @@
+     reason="https://github.com/python/mypy/pull/15558",
+ )
+ def test_mypy_encoding_warnings(testdir, monkeypatch):
+-    """Ensure no warnings are detected by PYTHONWARNDEFAULTENCODING."""
++    """Reject plugin encoding warnings while allowing upstream mypy warnings."""
+     testdir.makepyfile("")
+     monkeypatch.setenv("PYTHONWARNDEFAULTENCODING", "1")
+     result = testdir.runpytest_subprocess("--mypy")
+     mypy_file_checks = 1
+     mypy_status_check = 1
+     mypy_checks = mypy_file_checks + mypy_status_check
+-    expected_warnings = 2  # https://github.com/python/mypy/issues/14603
+-    result.assert_outcomes(passed=mypy_checks, warnings=expected_warnings)
++    # Mypy's known encoding warnings vary with its version and cache state.
++    # Keep them visible, but reject warnings from this plugin or other code.
++    encoding_warnings = [
++        line for line in result.stdout.lines if ": EncodingWarning:" in line
++    ]
++    for line in encoding_warnings:
++        source = line.split(": EncodingWarning:", 1)[0].replace("\\", "/")
++        assert "/mypy/" in source, line
++    result.assert_outcomes(passed=mypy_checks, warnings=len(encoding_warnings))
+ 
+ 
+ def test_mypy_pyi(testdir, xdist_args):

@@ -1,0 +1,7 @@
+Match the mypy summary literally: parentheses are output, not regex groups.
+
+--- a/tests/test_pytest_mypy.py
++++ b/tests/test_pytest_mypy.py
+@@ -546,1 +546,1 @@
+-        child.expect("Found 1 error in 1 file (checked 1 source file)")
++        child.expect_exact("Found 1 error in 1 file (checked 1 source file)")
