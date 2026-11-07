@@ -26,24 +26,28 @@ RDEPEND="
 	>=dev-python/numpy-1.22[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 	>=dev-python/pint-0.10[${PYTHON_USEDEP}]
-	>=dev-python/rosettasciio-0.12.0[${PYTHON_USEDEP}]
-	dev-python/prettytable[${PYTHON_USEDEP}]
+	>=dev-python/rosettasciio-0.12.0[hdf5,image,${PYTHON_USEDEP}]
+	>=dev-python/prettytable-2.3[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 	>=dev-python/scipy-1.8[${PYTHON_USEDEP}]
-	dev-python/sympy[${PYTHON_USEDEP}]
-	dev-python/tqdm[${PYTHON_USEDEP}]
+	>=dev-python/sympy-1.10[${PYTHON_USEDEP}]
+	>=dev-python/tqdm-4.59.0[${PYTHON_USEDEP}]
 	>=dev-python/traits-6.4.0[${PYTHON_USEDEP}]
 
-	>=dev-python/scikit-image-0.15[${PYTHON_USEDEP}]
+	>=dev-python/scikit-image-0.19.0[${PYTHON_USEDEP}]
 
-	learning? ( dev-python/scikit-learn[${PYTHON_USEDEP}] )
+	gui-jupyter? ( dev-python/ipympl[${PYTHON_USEDEP}] )
+	learning? ( >=dev-python/scikit-learn-1.6.0[${PYTHON_USEDEP}] )
 	speed? ( >=dev-python/numba-0.56.0[${PYTHON_USEDEP}]
 		dev-python/cython[${PYTHON_USEDEP}]
-		dev-python/numexpr[${PYTHON_USEDEP}] )
+		>=dev-python/numexpr-2.8.0[${PYTHON_USEDEP}] )
 	cuda? ( dev-python/cupy[${PYTHON_USEDEP}] )
 "
 
 BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 	test? (
 		${RDEPEND}
 		dev-python/pooch[${PYTHON_USEDEP}]

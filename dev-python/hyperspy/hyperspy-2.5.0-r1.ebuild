@@ -34,9 +34,10 @@ RDEPEND="
 	>=dev-python/tqdm-4.59.0[${PYTHON_USEDEP}]
 	>=dev-python/traits-7.0.0[${PYTHON_USEDEP}]
 
-	>=dev-python/scikit-image-0.15[${PYTHON_USEDEP}]
+	>=dev-python/scikit-image-0.19.0[${PYTHON_USEDEP}]
 
-	learning? ( dev-python/scikit-learn[${PYTHON_USEDEP}] )
+	gui-jupyter? ( dev-python/ipympl[${PYTHON_USEDEP}] )
+	learning? ( >=dev-python/scikit-learn-1.6.0[${PYTHON_USEDEP}] )
 	speed? ( >=dev-python/numba-0.58.0[${PYTHON_USEDEP}]
 		dev-python/cython[${PYTHON_USEDEP}]
 		>=dev-python/numexpr-2.8.0[${PYTHON_USEDEP}] )
@@ -44,7 +45,9 @@ RDEPEND="
 "
 
 BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 	test? (
 		${RDEPEND}
 		dev-python/pooch[${PYTHON_USEDEP}]
