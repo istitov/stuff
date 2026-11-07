@@ -34,7 +34,7 @@ RESTRICT="test"
 # verified 2026-10-08
 RDEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-mathematics/z3:=[python,${PYTHON_SINGLE_USEDEP}]
+	>=sci-mathematics/z3-4.13.0:=[python,${PYTHON_SINGLE_USEDEP}]
 	cuda? (
 		dev-util/nvidia-cuda-toolkit:=
 		|| (
@@ -66,6 +66,7 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	>=dev-build/cmake-3.26.1
 	>=dev-util/patchelf-0.17.2
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	$(python_gen_cond_dep '

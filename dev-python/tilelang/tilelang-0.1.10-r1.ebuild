@@ -67,6 +67,7 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	>=dev-build/cmake-3.26.1
 	>=dev-util/patchelf-0.17.2
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	$(python_gen_cond_dep '
