@@ -1,0 +1,73 @@
+Use scoped Qt enums for painting and interacting with the dual-handle slider.
+
+--- a/hyperspy_gui_traitsui/_external/range_slider.py
++++ b/hyperspy_gui_traitsui/_external/range_slider.py
+@@ -64,13 +64,13 @@
+             # on top of the existing ones every time
+             if i == 0:
+                 opt.subControls = (
+-                    QtGui.QStyle.SC_SliderGroove | QtGui.QStyle.SC_SliderHandle
++                    QtGui.QStyle.SubControl.SC_SliderGroove | QtGui.QStyle.SubControl.SC_SliderHandle
+                 )
+             else:
+-                opt.subControls = QtGui.QStyle.SC_SliderHandle
++                opt.subControls = QtGui.QStyle.SubControl.SC_SliderHandle
+ 
+-            if self.tickPosition() != self.NoTicks:
+-                opt.subControls |= QtGui.QStyle.SC_SliderTickmarks
++            if self.tickPosition() != QtGui.QSlider.TickPosition.NoTicks:
++                opt.subControls |= QtGui.QStyle.SubControl.SC_SliderTickmarks
+ 
+             if self.pressed_control:
+                 opt.activeSubControls = self.pressed_control
+@@ -105,29 +105,29 @@
+             for i, value in enumerate([self._low, self._high]):
+                 opt.sliderPosition = int(value)
+                 hit = style.hitTestComplexControl(
+-                    style.CC_Slider, opt, event.pos(), self
++                    QtGui.QStyle.ComplexControl.CC_Slider, opt, event.pos(), self
+                 )
+-                if hit == style.SC_SliderHandle:
++                if hit == QtGui.QStyle.SubControl.SC_SliderHandle:
+                     self.active_slider = i
+                     self.pressed_control = hit
+ 
+-                    self.triggerAction(self.SliderMove)
+-                    self.setRepeatAction(self.SliderNoAction)
++                    self.triggerAction(QtGui.QAbstractSlider.SliderAction.SliderMove)
++                    self.setRepeatAction(QtGui.QAbstractSlider.SliderAction.SliderNoAction)
+                     self.setSliderDown(True)
+                     break
+ 
+             if self.active_slider < 0:
+-                self.pressed_control = QtGui.QStyle.SC_SliderHandle
++                self.pressed_control = QtGui.QStyle.SubControl.SC_SliderHandle
+                 self.click_offset = self.__pixelPosToRangeValue(
+                     self.__pick(event.pos())
+                 )
+-                self.triggerAction(self.SliderMove)
+-                self.setRepeatAction(self.SliderNoAction)
++                self.triggerAction(QtGui.QAbstractSlider.SliderAction.SliderMove)
++                self.setRepeatAction(QtGui.QAbstractSlider.SliderAction.SliderNoAction)
+         else:
+             event.ignore()
+ 
+     def mouseMoveEvent(self, event):
+-        if self.pressed_control != QtGui.QStyle.SC_SliderHandle:
++        if self.pressed_control != QtGui.QStyle.SubControl.SC_SliderHandle:
+             event.ignore()
+             return
+ 
+@@ -175,10 +175,10 @@
+         style = QtGui.QApplication.style()
+ 
+         gr = style.subControlRect(
+-            style.CC_Slider, opt, style.SC_SliderGroove, self
++            QtGui.QStyle.ComplexControl.CC_Slider, opt, QtGui.QStyle.SubControl.SC_SliderGroove, self
+         )
+         sr = style.subControlRect(
+-            style.CC_Slider, opt, style.SC_SliderHandle, self
++            QtGui.QStyle.ComplexControl.CC_Slider, opt, QtGui.QStyle.SubControl.SC_SliderHandle, self
+         )
+ 
+         if self.orientation() == QtCore.Qt.Orientation.Horizontal:

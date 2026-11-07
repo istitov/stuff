@@ -1,0 +1,15 @@
+Align metadata with the backported editors and current extension discovery.
+The extension entry-point key must be the importable module name.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -35,4 +35,4 @@
+-  "hyperspy>=2.0rc0",
++  "hyperspy>=2.1",
+   "link_traits",
+   "traits>=5.0",
+-  "traitsui>=6.1,!=8.0.0",
++  "traitsui>=7.3",
+@@ -43,1 +43,1 @@
+-hyperspy-gui-traitsui = "hyperspy_gui_traitsui"
++hyperspy_gui_traitsui = "hyperspy_gui_traitsui"

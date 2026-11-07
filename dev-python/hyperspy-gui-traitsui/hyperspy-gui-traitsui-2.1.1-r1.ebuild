@@ -22,6 +22,9 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="+pyqt6 pyside wx"
 REQUIRED_USE="^^ ( pyqt6 pyside wx )"
 
+# 2.1.1 still paints the range slider with unscoped enums.
+PATCHES=( "${FILESDIR}/${PN}-2.0-qt6-enums.patch" )
+
 BDEPEND="
 	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
@@ -29,12 +32,7 @@ BDEPEND="
 "
 
 RDEPEND="
-	>=dev-python/hyperspy-2.0[${PYTHON_USEDEP}]
-	dev-python/link-traits[${PYTHON_USEDEP}]
-	>=dev-python/traits-5.0[${PYTHON_USEDEP}]
-	>=dev-python/traitsui-6.1[${PYTHON_USEDEP},pyqt6=,pyside=,wx=]
-"
-
-BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/hyperspy-2.3.0[${PYTHON_USEDEP}]
+	>=dev-python/traits-6.3[${PYTHON_USEDEP}]
+	>=dev-python/traitsui-7.3[${PYTHON_USEDEP},pyqt6=,pyside=,wx=]
 "
