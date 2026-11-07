@@ -58,7 +58,10 @@ BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
 
-PATCHES=( "${FILESDIR}/${P}-no-forced-strip.patch" )
+PATCHES=(
+	"${FILESDIR}/${P}-no-forced-strip.patch"
+	"${FILESDIR}/${P}-test-contracts.patch"
+)
 
 # build_hooks.py requires CUDA_HOME to locate cuda.h.
 export CUDA_HOME=/opt/cuda

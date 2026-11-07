@@ -1,0 +1,27 @@
+Scope the simulated fstat error to the cache descriptor, leaving unrelated
+pytest descriptors usable. Test the documented rejection of CAI versions
+below v3 rather than expecting Torch's v2 exporter to be accepted.
+
+--- a/tests/test_program_cache.py
++++ b/tests/test_program_cache.py
+@@ -2167,4 +2167,7 @@
+         fstat_calls = []
++        real_fstat = _os.fstat
+ 
+         def _failing_fstat(fd):
++            if fd not in opened_fds:
++                return real_fstat(fd)
+             fstat_calls.append(fd)
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -341,2 +341,10 @@
+     def test_cuda_array_interface_gpu(self, in_arr, use_stream):
++        if in_arr.__cuda_array_interface__.get("version", 0) < 3:
++            with pytest.raises(
++                BufferError,
++                match="only CUDA Array Interface v3 or above is supported",
++            ):
++                StridedMemoryView.from_cuda_array_interface(in_arr, stream_ptr=-1)
++            return
++
+         # TODO: use the device fixture?
