@@ -18,6 +18,7 @@ IUSE="test"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
+	dev-python/odrpack[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.13[${PYTHON_USEDEP}]
 	>=dev-python/scipy-1.4[${PYTHON_USEDEP}]
 	dev-python/h5py[${PYTHON_USEDEP}]
