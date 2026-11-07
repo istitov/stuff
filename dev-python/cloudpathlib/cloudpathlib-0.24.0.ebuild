@@ -23,4 +23,8 @@ KEYWORDS="~amd64 ~arm64"
 # Cloud-backend extras (S3, GS, Azure) are optional and omitted.
 RDEPEND="${PYTHON_DEPS}"
 DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
+BDEPEND="
+	${PYTHON_DEPS}
+	>=dev-python/flit-core-3.2[${PYTHON_USEDEP}]
+	<dev-python/flit-core-4[${PYTHON_USEDEP}]
+"
