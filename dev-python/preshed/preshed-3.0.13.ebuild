@@ -19,7 +19,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# GitHub tags lag PyPI; spaCy/Thinc require Preshed <3.1.
+# spaCy and Thinc require Preshed <3.1.
 RDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/cymem-2.0.2[${PYTHON_USEDEP}]
@@ -30,5 +30,5 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 "
