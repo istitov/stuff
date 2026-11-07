@@ -23,5 +23,19 @@ RDEPEND="
 	>=dev-python/python-engineio-4.15.1[${PYTHON_USEDEP}]
 "
 
-EPYTEST_PLUGINS=()
+BDEPEND="
+	>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]
+	test? (
+		dev-python/aiohttp[${PYTHON_USEDEP}]
+		dev-python/msgpack[${PYTHON_USEDEP}]
+		dev-python/redis[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
+		dev-python/simple-websocket[${PYTHON_USEDEP}]
+		dev-python/uvicorn[${PYTHON_USEDEP}]
+		dev-python/valkey[${PYTHON_USEDEP}]
+		dev-python/websocket-client[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
