@@ -28,6 +28,10 @@ RDEPEND="
 	>=dev-python/pygments-2.0.0[${PYTHON_USEDEP}]
 "
 
+BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+"
+
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest
