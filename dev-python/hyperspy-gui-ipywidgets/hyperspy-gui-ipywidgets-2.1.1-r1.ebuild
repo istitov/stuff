@@ -19,13 +19,17 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+PATCHES=( "${FILESDIR}/hyperspy-gui-ipywidgets-2.1.1-hyperspy25.patch" )
+
+BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	>=dev-python/hyperspy-2.3.0[${PYTHON_USEDEP}]
 	>=dev-python/ipywidgets-8.0[${PYTHON_USEDEP}]
 	dev-python/ipympl[${PYTHON_USEDEP}]
 	dev-python/link-traits[${PYTHON_USEDEP}]
-"
-
-BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "

@@ -1,0 +1,24 @@
+Backport smoothing color-trait compatibility with HyperSpy 2.5.
+Retain the old trait for supported earlier HyperSpy releases.
+https://github.com/hyperspy/hyperspy_gui_ipywidgets/blob/990f03e92aa5926073350b0b63b9f2285c346728/hyperspy_gui_ipywidgets/tools.py
+
+--- a/hyperspy_gui_ipywidgets/tools.py
++++ b/hyperspy_gui_ipywidgets/tools.py
+@@ -411,1 +411,4 @@
+-    link((obj, "line_color_ipy"), (color, "value"))
++    if hasattr(obj, "line_color_ipy"):
++        link((obj, "line_color_ipy"), (color, "value"))
++    else:
++        link((obj, "line_color"), (color, "value"))
+@@ -457,1 +460,4 @@
+-    link((obj, "line_color_ipy"), (color, "value"))
++    if hasattr(obj, "line_color_ipy"):
++        link((obj, "line_color_ipy"), (color, "value"))
++    else:
++        link((obj, "line_color"), (color, "value"))
+@@ -501,1 +507,4 @@
+-    link((obj, "line_color_ipy"), (color, "value"))
++    if hasattr(obj, "line_color_ipy"):
++        link((obj, "line_color_ipy"), (color, "value"))
++    else:
++        link((obj, "line_color"), (color, "value"))
