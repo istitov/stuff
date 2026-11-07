@@ -25,5 +25,12 @@ RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 "
 
-EPYTEST_PLUGINS=()
+BDEPEND="
+	test? (
+		dev-python/matplotlib[${PYTHON_USEDEP}]
+		dev-python/uncertainties[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( pytest-cov pytest-mypy )
 distutils_enable_tests pytest
