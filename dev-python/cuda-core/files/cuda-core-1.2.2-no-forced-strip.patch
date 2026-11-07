@@ -1,0 +1,13 @@
+Leave symbol stripping to the package manager instead of removing symbols
+while linking Python extensions.
+
+--- a/build_hooks.py
++++ b/build_hooks.py
+@@ -277,7 +277,6 @@
+             extra_compile_args += ["-D _GLIBCXX_ASSERTIONS"]
+         else:
+             extra_compile_args += ["-O2"]
+-            extra_link_args += ["-Wl,--strip-all"]
+     if COMPILE_FOR_COVERAGE:
+         # CYTHON_TRACE_NOGIL indicates to trace nogil functions.  It is not
+         # related to free-threading builds.

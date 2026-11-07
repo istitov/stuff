@@ -36,8 +36,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # build_hooks.py reads cuda.h through cuda.pathfinder and generates Cython.
-# cuda-bindings is also a build dependency because .pyx files cimport its .pxd
-# headers, despite upstream declaring it only in runtime extras.
+# cuda-bindings provides the .pxd headers consumed by Cython. The backend
+# dynamically requires bindings matching the selected CUDA build major.
 RDEPEND="
 	>=dev-python/cuda-pathfinder-1.4.2[${PYTHON_USEDEP}]
 	dev-python/cuda-bindings[${PYTHON_USEDEP}]
@@ -51,8 +51,14 @@ BDEPEND="
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
 	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	|| (
+		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-scm-10.1.1[${PYTHON_USEDEP}]
+	)
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${PN}-1.2.2-no-forced-strip.patch" )
 
 # build_hooks.py requires CUDA_HOME to locate cuda.h.
 export CUDA_HOME=/opt/cuda
