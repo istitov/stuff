@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=meson-python
+DISTUTILS_EXT=1
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
@@ -23,13 +24,20 @@ RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.10[${PYTHON_USEDEP}]
 	dev-python/numexpr[${PYTHON_USEDEP}]
+	!~dev-python/numexpr-2.8.6
 	dev-python/scipy[${PYTHON_USEDEP}]
 	>=dev-python/silx-2[${PYTHON_USEDEP}]
 	sci-libs/fftw:3.0
-	gui? ( dev-python/pyside:6[${PYTHON_USEDEP}] )
+	gui? (
+		dev-python/pyside:6[${PYTHON_USEDEP}]
+		dev-python/qtawesome[${PYTHON_USEDEP}]
+	)
 	opencl? ( dev-python/pyopencl[${PYTHON_USEDEP}] )
 "
 
 BDEPEND="
 	>=dev-python/cython-0.29.31[${PYTHON_USEDEP}]
+	>=dev-python/meson-python-0.11[${PYTHON_USEDEP}]
+	>=dev-python/pyproject-metadata-0.5.0[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "

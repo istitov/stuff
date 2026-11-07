@@ -1,0 +1,22 @@
+Enumerate CSR kernels from Silx 3's kernel dictionary while retaining Silx 2 support.
+Adapted from the implementation shipped in upstream pyFAI v2026.09:
+https://github.com/silx-kit/pyFAI/blob/c482bdce480ce743322a81e6f9b01fd07826a2d3/src/pyFAI/opencl/azim_csr.py
+
+--- a/src/pyFAI/opencl/azim_csr.py
++++ b/src/pyFAI/opencl/azim_csr.py
+@@ -294,8 +294,12 @@
+         compile_options += f" -D NBINS={self.bins} -D NIMAGE={self.size}"
+         OpenclProcessing.compile_kernels(self, kernels, compile_options.strip())
+-        for kernel_name in self.kernels.__dict__:
+-            if kernel_name.startswith("_"):
+-                continue
++        if hasattr(self.kernels, "_kernels"):
++            kernel_list = list(self.kernels._kernels.keys())
++        else:
++            kernel_list = [i for i in self.kernels.__dict__
++                           if not i.startswith("_")]
++
++        for kernel_name in kernel_list:
+             if self.force_workgroup_size:
+                 self.workgroup_size[kernel_name] = (self.BLOCK_SIZE, self.BLOCK_SIZE)
+             else:
