@@ -1,0 +1,23 @@
+Reshape the decoded lookup-table view without assigning ndarray.shape.
+The byte buffer, dtype, and lookup-table values remain unchanged.
+
+--- a/src/skimage/measure/_marching_cubes_lewiner.py
++++ b/src/skimage/measure/_marching_cubes_lewiner.py
+@@ -210,7 +210,7 @@
+     normals = np.fliplr(normals)
+ 
+     # Finishing touches to output
+-    faces.shape = -1, 3
++    faces = faces.reshape((-1, 3))
+     if gradient_direction == 'descent':
+         # MC implementation is right-handed, but gradient_direction is
+         # left-handed
+@@ -234,7 +234,7 @@
+     shape, text = args
+     byts = base64.decodebytes(text.encode('utf-8'))
+     ar = np.frombuffer(byts, dtype='int8')
+-    ar.shape = shape
++    ar = ar.reshape(shape)
+     return ar
+ 
+ 

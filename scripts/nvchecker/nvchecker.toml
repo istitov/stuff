@@ -910,6 +910,10 @@ pypi = "sasmodels"
 source = "pypi"
 pypi = "scifireaders"
 
+["dev-python/scikit-image"]
+source = "pypi"
+pypi = "scikit-image"
+
 ["dev-python/scikit-optimize"]
 source = "pypi"
 pypi = "scikit_optimize"
