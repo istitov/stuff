@@ -22,6 +22,12 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="+pyqt6 pyside wx"
 REQUIRED_USE="^^ ( pyqt6 pyside wx )"
 
+BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	>=dev-python/hyperspy-2.0[${PYTHON_USEDEP}]
 	dev-python/link-traits[${PYTHON_USEDEP}]
