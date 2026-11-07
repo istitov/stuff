@@ -19,9 +19,25 @@ SRC_URI="$(pypi_sdist_url "${PN^}" "${PV}")"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
-IUSE="doc"
+IUSE="doc test"
+RESTRICT="!test? ( test )"
 
 BDEPEND="
 	dev-python/wheel[${PYTHON_USEDEP}]
 	doc? ( dev-python/sphinx[${PYTHON_USEDEP}] )
+	test? (
+		dev-python/defusedxml[${PYTHON_USEDEP}]
+		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/setuptools[${PYTHON_USEDEP}]
+		>=dev-python/sphinx-2.1.0[${PYTHON_USEDEP}]
+	)
 "
+
+python_test() {
+	# Toolkit-selection tests must start without a forced toolkit.
+	local -x ETS_TOOLKIT=""
+	local -x MPLBACKEND=Agg
+	local site="${BUILD_DIR}/install$(python_get_sitedir)"
+	cd "${site}" || die
+	eunittest -s "${site}/traits" -t "${site}"
+}
