@@ -22,4 +22,5 @@ RDEPEND="
 	>=dev-python/starlette-0.49.1[${PYTHON_USEDEP}]
 	>=dev-python/anyio-4.7.0[${PYTHON_USEDEP}]
 "
+# The sdist omits tests/anyio_compat.py, which the test suite imports.
 RESTRICT="test"
