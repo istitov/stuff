@@ -22,5 +22,6 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="doc"
 
 BDEPEND="
+	dev-python/wheel[${PYTHON_USEDEP}]
 	doc? ( dev-python/sphinx[${PYTHON_USEDEP}] )
 "
