@@ -18,14 +18,14 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# The 1.0 line exists only on PyPI and satisfies spaCy's >=1,<2 constraint.
+# The 1.0 line satisfies spaCy's >=1,<2 constraint.
 # httpx is deprecated in ::gentoo but remains mandatory upstream.
 RDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/cloudpathlib-0.7.0[${PYTHON_USEDEP}]
 	>=dev-python/confection-1.0.0[${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.24.0[${PYTHON_USEDEP}]
-	dev-python/packaging[${PYTHON_USEDEP}]
+	>=dev-python/packaging-20.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/smart-open-5.2.1[${PYTHON_USEDEP}]
 	>=dev-python/srsly-2.4.3[${PYTHON_USEDEP}]
