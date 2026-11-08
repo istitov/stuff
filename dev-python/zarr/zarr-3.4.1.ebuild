@@ -31,5 +31,6 @@ DEPEND="${RDEPEND}"
 # The version comes from hatch's "vcs" source, a hatch-vcs plugin.
 BDEPEND="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
+	>=dev-python/hatchling-1.29.0[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9[${PYTHON_USEDEP}]
 "

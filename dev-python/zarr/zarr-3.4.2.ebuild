@@ -34,4 +34,5 @@ DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9[${PYTHON_USEDEP}]
+	>=dev-python/hatchling-1.29.0[${PYTHON_USEDEP}]
 "
