@@ -23,7 +23,8 @@ RDEPEND="
 	<dev-python/pyparsing-4[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
-
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-3.4.3[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
