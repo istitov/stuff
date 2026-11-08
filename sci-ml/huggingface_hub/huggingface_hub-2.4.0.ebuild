@@ -18,6 +18,8 @@ SRC_URI="https://github.com/huggingface/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+PATCHES=( "${FILESDIR}/${P}-offline-scheduler-validation-test.patch" )
 IUSE="torch"
 
 # Mirror upstream's click, hf-xet, and httpx2 major caps. The click floor skips
@@ -53,6 +55,7 @@ BDEPEND="
 			dev-python/jedi[${PYTHON_USEDEP}]
 			dev-python/numpy[${PYTHON_USEDEP}]
 			dev-python/pillow[${PYTHON_USEDEP}]
+			>=dev-python/pytest-8.4.2[${PYTHON_USEDEP}]
 		')
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		dev-vcs/git-lfs

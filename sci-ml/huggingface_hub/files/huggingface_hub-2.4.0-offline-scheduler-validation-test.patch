@@ -1,0 +1,39 @@
+Keep local path validation independent of the remote repository fixture.
+The constructor rejects files before creating a repository, so its unit
+test must not delete a remote repository during fixture teardown.
+
+--- a/tests/test_commit_scheduler.py
++++ b/tests/test_commit_scheduler.py
+@@ -12,6 +12,17 @@
+ from .testing_utils import repo_name
+ 
+ 
++def test_invalid_folder_path_is_a_file(tmp_path: Path) -> None:
++    """Reject a file before any remote repository is needed."""
++    file_path = tmp_path / "file.txt"
++    file_path.write_text("something")
++    api = MagicMock(spec=HfApi)
++
++    with pytest.raises(ValueError, match="'folder_path' must be a directory"):
++        CommitScheduler(folder_path=file_path, repo_id="unused", hf_api=api)
++    api.create_repo.assert_not_called()
++
++
+ class TestCommitScheduler:
+     @pytest.fixture(autouse=True)
+     def _setup(self, api: HfApi):
+@@ -41,14 +52,6 @@
+         # Can get the last upload result
+         assert self.scheduler.last_future.result() == push_to_hub_mock.return_value
+ 
+-    def test_invalid_folder_path_is_a_file(self, tmp_path: Path) -> None:
+-        """Test cannot scheduler upload of a single file."""
+-        file_path = tmp_path / "file.txt"
+-        file_path.write_text("something")
+-
+-        with pytest.raises(ValueError):
+-            CommitScheduler(folder_path=file_path, repo_id=self.repo_name, hf_api=self.api)
+-
+     def test_missing_folder_is_created(self, tmp_path: Path) -> None:
+         folder_path = tmp_path / "folder" / "subfolder"
+         self.scheduler = CommitScheduler(folder_path=folder_path, repo_id=self.repo_name, hf_api=self.api)
