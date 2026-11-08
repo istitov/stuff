@@ -1,0 +1,15 @@
+Materialize parametrization cases, preserving every codec/array combination.
+Upstream approach: https://github.com/zarr-developers/numcodecs/blob/v0.17.1/tests/test_checksum32.py
+
+--- a/numcodecs/tests/test_checksum32.py
++++ b/numcodecs/tests/test_checksum32.py
+@@ -66,3 +66,3 @@
+-@pytest.mark.parametrize(("codec", "arr"), itertools.product(get_all_codecs(), arrays))
++@pytest.mark.parametrize(("codec", "arr"), tuple(itertools.product(get_all_codecs(), arrays)))
+ def test_encode_decode(codec, arr):
+     check_encode_decode(arr, codec)
+@@ -71,3 +71,3 @@
+-@pytest.mark.parametrize(("codec", "arr"), itertools.product(get_all_codecs(), arrays))
++@pytest.mark.parametrize(("codec", "arr"), tuple(itertools.product(get_all_codecs(), arrays)))
+ def test_errors(codec, arr):
+     enc = codec.encode(arr)
