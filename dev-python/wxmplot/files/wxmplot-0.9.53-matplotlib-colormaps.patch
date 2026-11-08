@@ -1,0 +1,19 @@
+Use the colormap registry API on current Matplotlib, keeping support for
+older releases where the registry is not exported at the top level.
+
+--- a/wxmplot/colors.py
++++ b/wxmplot/colors.py
+@@ -5,7 +5,12 @@
+ """
+ import numpy as np
+ from matplotlib.colors import LinearSegmentedColormap, colorConverter
+-from matplotlib.cm import register_cmap
++try:
++    from matplotlib import colormaps
++except ImportError:
++    from matplotlib.cm import register_cmap
++else:
++    register_cmap = colormaps.register
+ 
+ 
+ x11_colors = {'aliceblue': (240,248,255), 'antiquewhite': (250,235,215),

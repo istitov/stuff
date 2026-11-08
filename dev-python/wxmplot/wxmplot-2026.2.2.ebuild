@@ -17,6 +17,12 @@ SLOT="0"
 # keyworded there; x86 users keep 2026.1.0. verified 2026-10-04
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	>=dev-python/wxpython-4.2.3:*[${PYTHON_USEDEP}]
 	>=dev-python/wxutils-2026.3.0[${PYTHON_USEDEP}]
@@ -30,8 +36,4 @@ RDEPEND="
 	>=dev-python/vispy-0.16.2[${PYTHON_USEDEP}]
 	>=dev-python/pyopengl-3.1.10[${PYTHON_USEDEP}]
 	>=dev-python/pyopengl-accelerate-3.1.10[${PYTHON_USEDEP}]
-"
-
-BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "

@@ -15,6 +15,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+BDEPEND="
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 RDEPEND="
 	>=dev-python/numpy-1.12[${PYTHON_USEDEP}]
 	>=dev-python/six-1.10[${PYTHON_USEDEP}]
@@ -25,6 +31,7 @@ RDEPEND="
 	>=dev-python/wxutils-0.2.7[${PYTHON_USEDEP}]
 "
 
-BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
-"
+PATCHES=(
+	"${FILESDIR}/${PN}-0.9.53-matplotlib-colormaps.patch"
+	"${FILESDIR}/${PN}-0.9.53-matplotlib-styles.patch"
+)

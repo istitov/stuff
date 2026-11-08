@@ -1,0 +1,19 @@
+Matplotlib renamed its bundled seaborn styles to seaborn-v0_8. Keep the
+existing wxmplot theme names while resolving either library spelling.
+
+--- a/wxmplot/config.py
++++ b/wxmplot/config.py
+@@ -159,7 +159,11 @@
+     elif tname.startswith('seaborn'):
+-        theme.update(matplotlib.style.library['seaborn'])
++        base = 'seaborn' if 'seaborn' in matplotlib.style.library else 'seaborn-v0_8'
++        theme.update(matplotlib.style.library[base])
+         if '-' in tname:
+-            theme.update(matplotlib.style.library[tname])
++            style_name = tname
++            if style_name not in matplotlib.style.library:
++                style_name = tname.replace('seaborn', 'seaborn-v0_8', 1)
++            theme.update(matplotlib.style.library[style_name])
+     elif tname in matplotlib.style.library:
+         theme.update(matplotlib.style.library[tname])
+     Themes[tname.lower()] = theme
