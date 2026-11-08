@@ -32,6 +32,8 @@ BDEPEND="
 
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 
+PATCHES=( "${FILESDIR}/${P}-report-clock.patch" )
+
 EPYTEST_PLUGINS=( pytest-console-scripts )
 distutils_enable_tests pytest
 
