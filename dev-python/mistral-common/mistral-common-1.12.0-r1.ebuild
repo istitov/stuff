@@ -34,6 +34,7 @@ RDEPEND="
 		>=dev-python/pydantic-2.12[${PYTHON_USEDEP}]
 		>=dev-python/tiktoken-0.12.0[${PYTHON_USEDEP}]
 	' python3_14)
+	<dev-python/pydantic-3[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.25[${PYTHON_USEDEP}]
 	>=dev-python/jsonschema-4.21.1[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.11.0[${PYTHON_USEDEP}]
