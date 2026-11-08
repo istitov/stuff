@@ -40,8 +40,8 @@ RESTRICT="strip"
 # Use upstream wheels until the vendored native stack can be unbundled.
 # The extension links no torch/CUDA/NCCL libraries and late-binds accelerator
 # APIs already loaded by torch, so it is not torch-minor-locked and needs no
-# toolkit dependencies. Distributed calls require a supplied process group;
-# callers such as vllm provide caffe2[distributed]. Verified 2026-09-14.
+# toolkit dependencies. NCCL-backed distributed calls also require an
+# NCCL-enabled torch build and a supplied process group.
 RDEPEND="
 	>=sci-ml/pytorch-2.8.0[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/caffe2
