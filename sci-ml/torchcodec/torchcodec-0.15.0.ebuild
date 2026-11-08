@@ -39,6 +39,7 @@ BDEPEND="
 		dev-python/pybind11[${PYTHON_USEDEP}]
 	')
 	dev-build/cmake
+	virtual/pkgconfig
 "
 
 # Tests pull a video corpus from S3.

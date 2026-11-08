@@ -26,7 +26,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="cuda"
 
-# Upstream dlopens FFmpeg 4..8; ::gentoo supplies the live 7.x/8.x slot.
+# Upstream supports FFmpeg 4..9; this build links system FFmpeg.
 RDEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	media-video/ffmpeg:=
@@ -40,10 +40,13 @@ BDEPEND="
 		dev-python/pybind11[${PYTHON_USEDEP}]
 	')
 	dev-build/cmake
+	virtual/pkgconfig
 "
 
 # Tests pull a video corpus from S3.
 RESTRICT="test"
+
+PATCHES=( "${FILESDIR}/${P}-avif-stub-signature.patch" )
 
 python_compile() {
 	# scikit-build-core maps these variables to CMake; its version provider

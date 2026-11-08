@@ -1,0 +1,15 @@
+Match the disabled AVIF stub to its declaration so the image library can load.
+Upstream: https://github.com/meta-pytorch/torchcodec/pull/1671
+
+--- a/src/torchcodec/_core/DecodeAvif.cpp
++++ b/src/torchcodec/_core/DecodeAvif.cpp
+@@ -19,7 +19,8 @@
+ torch::stable::Tensor decode_avif(
+     [[maybe_unused]] const torch::stable::Tensor& input,
+     [[maybe_unused]] int64_t mode,
+-    [[maybe_unused]] int64_t output_dtype) {
++    [[maybe_unused]] int64_t output_dtype,
++    [[maybe_unused]] int64_t num_threads) {
+   STD_TORCH_CHECK(
+       false,
+       "decode_avif: torchcodec was not compiled with libavif support. Rebuild "
