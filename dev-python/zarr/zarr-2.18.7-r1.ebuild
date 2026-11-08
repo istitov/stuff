@@ -11,7 +11,7 @@ DESCRIPTION="An implementation of chunked, compressed, N-dimensional arrays for 
 HOMEPAGE="https://github.com/zarr-developers/zarr-python"
 SRC_URI="$(pypi_sdist_url "${PN^}" "${PV}")"
 
-LICENSE="GPL-3"
+LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
@@ -21,6 +21,11 @@ RDEPEND="
 	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
 	>=dev-python/numcodecs-0.10.0[${PYTHON_USEDEP}]
 	<dev-python/numcodecs-0.16[${PYTHON_USEDEP}]
+	!~dev-python/numcodecs-0.14.0
+	!~dev-python/numcodecs-0.14.1
 "
 # The version comes from setuptools-scm.
-BDEPEND=">dev-python/setuptools-scm-8-r0[${PYTHON_USEDEP}]"
+BDEPEND="
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>dev-python/setuptools-scm-8-r0[${PYTHON_USEDEP}]
+"
