@@ -20,12 +20,15 @@ RDEPEND="
 	dev-cpp/libxmlpp:2.6
 	dev-libs/libsigc++:2
 	net-libs/libinfinity:0.7[gtk3,avahi?]
+	>=net-libs/gnutls-3.0.20
+	>=net-misc/gsasl-0.2.21
 	x11-libs/gtk+:3
 	x11-libs/gtksourceview:3.0
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
 	app-text/yelp-tools
+	>=dev-util/intltool-0.35.0
 	virtual/pkgconfig
 	nls? ( >=sys-devel/gettext-0.12.1 )
 "
