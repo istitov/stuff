@@ -23,11 +23,13 @@ IUSE="+evaluator +template +torch"
 
 RDEPEND="
 	$(python_gen_cond_dep '
+		dev-python/aiohttp[${PYTHON_USEDEP}]
 		dev-python/dill[${PYTHON_USEDEP}]
 		dev-python/fsspec[${PYTHON_USEDEP}]
 		dev-python/matplotlib[${PYTHON_USEDEP}]
 		dev-python/multiprocess[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/packaging[${PYTHON_USEDEP}]
 		>=dev-python/pandas-3[${PYTHON_USEDEP}]
 		dev-python/pyarrow[${PYTHON_USEDEP},parquet]
 		dev-python/requests[${PYTHON_USEDEP}]
