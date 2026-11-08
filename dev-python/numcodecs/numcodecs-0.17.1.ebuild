@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=meson-python
 PYTHON_COMPAT=( python3_{12..14} )
 
@@ -23,6 +24,7 @@ RDEPEND="
 # meson-python since 0.17.0; the eclass supplies it and meson. py-cpuinfo
 # is gone: meson probes SIMD itself. # verified 2026-09-18
 BDEPEND="
+	>=dev-build/meson-1.6.0
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 	>=dev-python/meson-python-0.17[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
