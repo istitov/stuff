@@ -12,7 +12,7 @@ inherit distutils-r1 pypi
 DESCRIPTION="Compression and transformation codecs for data storage and communication"
 HOMEPAGE="https://github.com/zarr-developers/numcodecs"
 
-LICENSE="GPL-3"
+LICENSE="MIT BSD BSD-2 ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
