@@ -25,7 +25,12 @@ KEYWORDS="~amd64 ~arm64"
 # pair with its 2.x line and incompatible Thinc 9.
 RDEPEND="
 	${PYTHON_DEPS}
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-1.12.0[${PYTHON_SINGLE_USEDEP}]
 "
 DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
+BDEPEND="
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+		dev-python/wheel[${PYTHON_USEDEP}]
+	')
+"
