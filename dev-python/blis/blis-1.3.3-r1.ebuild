@@ -22,18 +22,24 @@ KEYWORDS="~amd64 ~arm ~arm64"
 # This Python wrapper vendors BLIS for thinc; system sci-libs/blis is not a
 # drop-in replacement for that pinned layer.
 
-# Bundled BLIS 0.7.0 references KNL flags removed by GCC 16; deleting only its
+# Bundled BLIS 0.7.0 references KNL flags removed by GCC 15; deleting only its
 # kernels leaves dispatch symbols unresolved. Use generic until upstream's
 # vendored BLIS drops KNL, accepting reduced SIMD performance.
 # verified 2026-05-09
 RDEPEND="
 	${PYTHON_DEPS}
-	dev-python/numpy[${PYTHON_USEDEP}]
+	>=dev-python/numpy-1.19.0[${PYTHON_USEDEP}]
+	<dev-python/numpy-3[${PYTHON_USEDEP}]
 "
-DEPEND="${RDEPEND}"
+DEPEND="
+	>=dev-python/numpy-2.0.0[${PYTHON_USEDEP}]
+	<dev-python/numpy-3[${PYTHON_USEDEP}]
+"
 BDEPEND="
 	${PYTHON_DEPS}
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.0[${PYTHON_USEDEP}]
+	<dev-python/cython-4[${PYTHON_USEDEP}]
+	${DEPEND}
 "
 
 src_compile() {
