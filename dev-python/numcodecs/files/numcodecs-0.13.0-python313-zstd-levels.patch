@@ -1,0 +1,34 @@
+Preserve integer level attributes after Python removed classmethod/property stacking.
+The underlying Zstd functions return compile-time constants for the loaded library.
+Python: https://docs.python.org/3.14/library/functions.html#classmethod
+Zstd: https://github.com/facebook/zstd/blob/v1.5.5/lib/compress/zstd_compress.c
+
+--- a/numcodecs/zstd.pyx
++++ b/numcodecs/zstd.pyx
+@@ -258,20 +258,11 @@
+              self.level)
+         return r
+ 
+-    @classmethod
+-    @property
+-    def default_level(cls):
+-        """Returns the default compression level of the underlying zstd library."""
+-        return ZSTD_defaultCLevel()
++    #: The default compression level of the loaded zstd library.
++    default_level = ZSTD_defaultCLevel()
+ 
+-    @classmethod
+-    @property
+-    def min_level(cls):
+-        """Returns the minimum compression level of the underlying zstd library."""
+-        return ZSTD_minCLevel()
++    #: The minimum compression level of the loaded zstd library.
++    min_level = ZSTD_minCLevel()
+ 
+-    @classmethod
+-    @property
+-    def max_level(cls):
+-        """Returns the maximum compression level of the underlying zstd library."""
+-        return ZSTD_maxCLevel()
++    #: The maximum compression level of the loaded zstd library.
++    max_level = ZSTD_maxCLevel()
