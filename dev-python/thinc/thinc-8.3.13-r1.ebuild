@@ -58,3 +58,7 @@ BDEPEND="
 	>=dev-python/cython-3[${PYTHON_USEDEP}]
 	<dev-python/cython-4[${PYTHON_USEDEP}]
 "
+
+PATCHES=(
+	"${FILESDIR}/${PN}-8.3.13-numpy-scalar-tests.patch"
+)
