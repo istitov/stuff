@@ -38,6 +38,12 @@ RDEPEND="
 	')
 "
 
+BDEPEND="
+	$(python_gen_cond_dep '
+		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
+	')
+"
+
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest
