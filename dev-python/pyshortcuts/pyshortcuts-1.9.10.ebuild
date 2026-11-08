@@ -10,7 +10,7 @@ inherit distutils-r1 pypi
 DESCRIPTION="Pyshortcuts helps to create desktop shortcuts that will run python scripts"
 HOMEPAGE="https://github.com/newville/pyshortcuts"
 
-LICENSE="BSD"
+LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
@@ -24,5 +24,6 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 "
