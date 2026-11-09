@@ -20,5 +20,17 @@ RDEPEND="
 	<dev-python/caio-0.13[${PYTHON_USEDEP}]
 "
 
-# Tests remain restricted pending validation with aiomisc-pytest.
-RESTRICT="test"
+BDEPEND="
+	test? (
+		>=dev-python/aiomisc-pytest-2.0.0[${PYTHON_USEDEP}]
+		<dev-python/aiomisc-pytest-3[${PYTHON_USEDEP}]
+		>=dev-python/pytest-8.4[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( aiomisc-pytest )
+distutils_enable_tests pytest
+
+python_test() {
+	epytest tests
+}
