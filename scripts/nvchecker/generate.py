@@ -619,6 +619,8 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # Legacy unprefixed Git tags sort above the current release series.
+    "dev-python/abtem": {"source": "pypi", "pypi": "abtem"},
     # The documentation homepage does not identify a release-feed endpoint.
     "media-libs/tiff": {
         "source": "regex",

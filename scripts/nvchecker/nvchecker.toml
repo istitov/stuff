@@ -18,10 +18,6 @@ pypi = "beancount"
 source = "pypi"
 pypi = "fava"
 
-["dev-python/abtem"]
-source = "pypi"
-pypi = "abtem"
-
 ["dev-python/aiofile"]
 source = "pypi"
 pypi = "aiofile"
@@ -3030,7 +3026,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (29) ---
+# --- special (30) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3052,6 +3048,10 @@ regex = 'redistrib_(\d+\.\d+\.\d+)\.json'
 source = "regex"
 url = "https://lua.sqlite.org/home/taglist"
 regex = '\bv([0-9]+\.[0-9]+\.[0-9]+)\b'
+
+["dev-python/abtem"]
+source = "pypi"
+pypi = "abtem"
 
 ["dev-python/amd-quark-bin"]
 source = "pypi"
