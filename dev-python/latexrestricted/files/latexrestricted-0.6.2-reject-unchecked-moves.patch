@@ -1,0 +1,20 @@
+Reject pathlib move operations that do not enforce restricted-path checks.
+These methods follow the existing policy for unsupported copy operations.
+
+--- a/latexrestricted/_restricted_pathlib.py
++++ b/latexrestricted/_restricted_pathlib.py
+@@ -160,6 +160,14 @@
+         # Python 3.14
+         raise NotImplementedError
+ 
++    def move(self, *args, **kwargs):
++        # pathlib's implementation bypasses restricted rename checks.
++        raise NotImplementedError
++
++    def move_into(self, *args, **kwargs):
++        # Keep all unchecked move operations unavailable.
++        raise NotImplementedError
++
+     def lchmod(self, *args, **kwargs):
+         raise NotImplementedError
+ 
