@@ -21,6 +21,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 BDEPEND="
+	>=dev-python/hatchling-1.32.0[${PYTHON_USEDEP}]
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/matplotlib-3.10.0[${PYTHON_USEDEP}]
@@ -40,6 +41,8 @@ RDEPEND="
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+PATCHES=( "${FILESDIR}/${P}-hatchling-floor.patch" )
 
 python_test() {
 	local -x MPLBACKEND=Agg

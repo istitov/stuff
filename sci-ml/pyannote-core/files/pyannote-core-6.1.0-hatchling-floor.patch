@@ -1,0 +1,13 @@
+Allow compatible Hatchling updates without forcing a backend downgrade.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -40,7 +40,7 @@
+ ]
+ 
+ [build-system]
+-requires = ["hatchling==1.32.0", "hatch-vcs"]
++requires = ["hatchling>=1.32.0", "hatch-vcs"]
+ build-backend = "hatchling.build"
+ 
+ [tool.hatch.version]
