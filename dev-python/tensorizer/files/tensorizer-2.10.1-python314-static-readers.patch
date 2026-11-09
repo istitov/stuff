@@ -1,0 +1,39 @@
+Keep partial header readers static on Python 3.14, following upstream v2.12.1.
+
+Source: https://github.com/coreweave/tensorizer/blob/v2.12.1/tensorizer/serialization.py
+
+--- a/tensorizer/serialization.py
++++ b/tensorizer/serialization.py
+@@ -587,12 +587,12 @@
+         "<HB"  # Module index, tensor type
+     )
+ 
+-    read_name = partial(_variable_read, length_fmt="H", data_fmt="s")
+-    read_dtype = partial(_variable_read, length_fmt="B", data_fmt="s")
+-    read_shape = partial(_variable_read, length_fmt="B", data_fmt="I")
+-    read_hash_block = partial(_variable_read, length_fmt="H", data_fmt="s")
+-    read_crypt_info_block = partial(
+-        _variable_read, length_fmt="Q", data_fmt="s"
++    read_name = staticmethod(partial(_variable_read, length_fmt="H", data_fmt="s"))
++    read_dtype = staticmethod(partial(_variable_read, length_fmt="B", data_fmt="s"))
++    read_shape = staticmethod(partial(_variable_read, length_fmt="B", data_fmt="I"))
++    read_hash_block = staticmethod(partial(_variable_read, length_fmt="H", data_fmt="s"))
++    read_crypt_info_block = staticmethod(
++        partial(_variable_read, length_fmt="Q", data_fmt="s")
+     )
+ 
+     data_length_segment: ClassVar[struct.Struct] = struct.Struct("<q")
+@@ -765,10 +765,10 @@
+ 
+ class _MetadataDeserializer(dict):
+     _total_len_segment: ClassVar[struct.Struct] = struct.Struct("<Q")
+-    _read_name = partial(_variable_read, length_fmt="H", data_fmt="s")
++    _read_name = staticmethod(partial(_variable_read, length_fmt="H", data_fmt="s"))
+     _tensor_type_segment: ClassVar[struct.Struct] = struct.Struct("<B")
+-    _read_dtype = partial(_variable_read, length_fmt="B", data_fmt="s")
+-    _read_shape = partial(_variable_read, length_fmt="B", data_fmt="I")
++    _read_dtype = staticmethod(partial(_variable_read, length_fmt="B", data_fmt="s"))
++    _read_shape = staticmethod(partial(_variable_read, length_fmt="B", data_fmt="I"))
+     _location_segment: ClassVar[struct.Struct] = struct.Struct(
+         "<"
+         "Q"  # Tensor header offset

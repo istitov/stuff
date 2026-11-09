@@ -19,6 +19,11 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+PATCHES=(
+	"${FILESDIR}/${P}-py314-annotations.patch"
+	"${FILESDIR}/${PN}-2.10.1-python314-static-readers.patch"
+)
+
 RDEPEND="
 	>=sci-ml/pytorch-1.9.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -31,10 +36,6 @@ RDEPEND="
 		>=dev-python/libnacl-2.1.0[${PYTHON_USEDEP}]
 	')
 "
-
-PATCHES=(
-	"${FILESDIR}/${P}-py314-annotations.patch"
-)
 
 distutils_enable_tests unittest
 
