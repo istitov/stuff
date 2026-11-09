@@ -1,0 +1,49 @@
+--- a/rdc_libs/rdc/src/RdcCacheManagerImpl.cc
++++ b/rdc_libs/rdc/src/RdcCacheManagerImpl.cc
+@@ -446,28 +446,30 @@
+         set_summary(ite->second, gpu_info.pcie_total, summary_info.pcie_total, 1);
+       }
+     }
+-    // Set the average of the summary
+-    set_average_summary(summary_info.power_usage, p_job_info->num_gpus);
+-    set_average_summary(summary_info.gpu_clock, p_job_info->num_gpus);
+-    set_average_summary(summary_info.gpu_utilization, p_job_info->num_gpus);
+-    set_average_summary(summary_info.memory_utilization, p_job_info->num_gpus);
+-    set_average_summary(summary_info.pcie_tx, p_job_info->num_gpus);
+-    set_average_summary(summary_info.pcie_rx, p_job_info->num_gpus);
+-    set_average_summary(summary_info.gpu_temperature, p_job_info->num_gpus);
+-    set_average_summary(summary_info.memory_clock, p_job_info->num_gpus);
++  }
+ 
+-    // Set process start/stop info
+-    auto& je = cache_jobs_[jobId];
+-    p_job_info->num_processes = je.num_processes;
+-    for (uint32_t i = 0; i < je.num_processes; ++i) {
+-      p_job_info->processes[i] = je.processes[i];
+-    }
++  // Set the average only after collecting every GPU's summary.
++  set_average_summary(summary_info.power_usage, p_job_info->num_gpus);
++  set_average_summary(summary_info.gpu_clock, p_job_info->num_gpus);
++  set_average_summary(summary_info.gpu_utilization, p_job_info->num_gpus);
++  set_average_summary(summary_info.memory_utilization, p_job_info->num_gpus);
++  set_average_summary(summary_info.pcie_tx, p_job_info->num_gpus);
++  set_average_summary(summary_info.pcie_rx, p_job_info->num_gpus);
++  set_average_summary(summary_info.gpu_temperature, p_job_info->num_gpus);
++  set_average_summary(summary_info.memory_clock, p_job_info->num_gpus);
+ 
+-    return RDC_ST_OK;
++  // Set process start/stop info
++  auto& je = cache_jobs_[jobId];
++  p_job_info->num_processes = je.num_processes;
++  for (uint32_t i = 0; i < je.num_processes; ++i) {
++    p_job_info->processes[i] = je.processes[i];
+   }
++
++  return RDC_ST_OK;
+ }
+ 
+ void RdcCacheManagerImpl::set_average_summary(rdc_stats_summary_t& summary, uint32_t num_gpus) {
++  if (num_gpus == 0) return;
+   summary.average = summary.average / num_gpus;
+   summary.standard_deviation = summary.standard_deviation / num_gpus;
+ }

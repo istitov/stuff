@@ -27,6 +27,7 @@ QA_PREBUILT="usr/lib*/rdc/hsaco/*/*.hsaco"
 # gRPC 1.78.1, libcap, and amd_smi 27.0.0 are required with no bundled fallback;
 # default-on ESMI also supplies CPU metrics. verified 2026-08-31
 RDEPEND="
+	dev-libs/protobuf:=[protobuf(+)]
 	>=net-libs/grpc-1.78.1:=
 	dev-util/amdsmi:${SLOT}
 	sys-libs/libcap
@@ -34,8 +35,12 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	dev-libs/protobuf[protoc(+)]
 	>=net-libs/grpc-1.78.1
 "
+
+# The cache-manager sources are identical in the 10.0 and 10.1 releases.
+PATCHES=( "${FILESDIR}/${PN}-10.1.0-job-statistics-finalization.patch" )
 
 src_configure() {
 	local mycmakeargs=(
@@ -66,9 +71,9 @@ src_install() {
 
 pkg_postinst() {
 	elog "rdcd is the telemetry daemon and rdci the client that talks to it."
-	elog "No service file is installed: upstream's systemd unit is generated for"
-	elog "its .deb only, and it expects a dedicated 'rdc' user this package does"
-	elog "not create. To try it out without a service:"
+	elog "Upstream's service template is shipped in RDC's libexec directory,"
+	elog "not installed as a system service. It expects a dedicated 'rdc' user"
+	elog "which this package does not create. To try it without a service:"
 	elog
 	elog "    rdcd -a 127.0.0.1 -u  # unauthenticated, loopback only"
 	elog "    rdci discovery -l"
