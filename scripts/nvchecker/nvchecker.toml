@@ -1254,7 +1254,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (257) ---
+# --- github (258) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1710,6 +1710,12 @@ prefix = "v"
 ["dev-python/language-tags"]
 source = "github"
 github = "OnroerendErfgoed/language-tags"
+use_max_tag = true
+prefix = "v"
+
+["dev-python/latexrestricted"]
+source = "github"
+github = "gpoore/latexrestricted"
 use_max_tag = true
 prefix = "v"
 
