@@ -14,9 +14,32 @@ HOMEPAGE="
 	https://pypi.org/project/bidict/
 "
 
+TEST_COMMIT="3b6a3a714d86fc1d8d97efe52e7082bb26f352f8"
+SRC_URI+=" test? (
+	https://github.com/jab/${PN}/archive/${TEST_COMMIT}.tar.gz -> ${P}-tests.gh.tar.gz
+)"
+
 LICENSE="MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
-EPYTEST_PLUGINS=()
+BDEPEND="
+	test? (
+		>=dev-python/pytest-9[${PYTHON_USEDEP}]
+		dev-python/sortedcollections[${PYTHON_USEDEP}]
+		dev-python/sortedcontainers[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.10[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( hypothesis pytest-sphinx )
+EPYTEST_XDIST=1
 distutils_enable_tests pytest
+
+python_prepare_all() {
+	if use test; then
+		# Retain the sdist's build metadata and restore release test inputs.
+		cp -a "${WORKDIR}/${PN}-${TEST_COMMIT}"/{tests,docs} . || die
+	fi
+	distutils-r1_python_prepare_all
+}
