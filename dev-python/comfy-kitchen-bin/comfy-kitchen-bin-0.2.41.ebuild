@@ -4,12 +4,12 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=no
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..14} )
-
 inherit distutils-r1
 
-DESCRIPTION="Fast diffusion-inference kernel library (RoPE + FP8/FP4 quant, binary wheel)"
-HOMEPAGE="https://pypi.org/project/comfy-kitchen/"
+DESCRIPTION="Optimized compute kernels for ComfyUI"
+HOMEPAGE="https://github.com/Comfy-Org/comfy-kitchen"
 # No sdist. cuda selects the host architecture's abi3 CUDA/Triton wheel;
 # otherwise install the portable eager/Triton wheel. Per-arch URLs protect
 # arm64 imports. verified 2026-09-30
@@ -29,11 +29,13 @@ KEYWORDS="-* ~amd64 ~arm64"
 IUSE="cuda"
 RESTRICT="bindist mirror strip"
 
-QA_PREBUILT="usr/lib/python3.*/site-packages/comfy_kitchen/*"
+RDEPEND="sci-ml/caffe2[${PYTHON_SINGLE_USEDEP},cuda?]"
 
 BDEPEND="$(python_gen_cond_dep '
 	dev-python/installer[${PYTHON_USEDEP}]
 ')"
+
+QA_PREBUILT="usr/lib/python3.*/site-packages/comfy_kitchen/*"
 
 # ComfyUI unconditionally uses apply_rope; the package also supplies FP8/FP4.
 
@@ -44,6 +46,6 @@ src_unpack() {
 src_compile() { :; }
 
 python_install() {
-	${EPYTHON} -m installer --destdir="${D}" "${WORKDIR}/${A}" || die
+	"${EPYTHON}" -m installer --destdir="${D}" "${WORKDIR}/${A}" || die
 	python_optimize
 }
