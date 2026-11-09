@@ -1,0 +1,14 @@
+Keep the inherited hard limit while reserving descriptors for all 1024
+port-allocation checks. Unprivileged tests cannot raise the hard limit.
+
+--- a/tests/test_unused_port.py
++++ b/tests/test_unused_port.py
+@@ -12,7 +12,7 @@
+     NFILE_SHIFT = 256
+     resource.setrlimit(
+         resource.RLIMIT_NOFILE,
+-        (MAX_FILES + NFILE_SHIFT, 65535),
++        (MAX_FILES + NFILE_SHIFT, resource.getrlimit(resource.RLIMIT_NOFILE)[1]),
+     )
+ 
+ 
