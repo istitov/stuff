@@ -25,8 +25,6 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
-PATCHES=( "${FILESDIR}"/${PN}-5.15.19-openssl-4.patch )
-
 QT5_TARGET_SUBDIRS=(
 	src/network
 	src/plugins/bearer/generic
@@ -42,6 +40,16 @@ QT5_GENTOO_CONFIG=(
 QT5_GENTOO_PRIVATE_CONFIG=(
 	:network
 )
+
+src_prepare() {
+	if use ssl; then
+		PATCHES+=(
+			"${FILESDIR}/${PN}-5.15.19-asn1-time.patch"
+			"${FILESDIR}/${PN}-5.15.19-openssl4.patch"
+		)
+	fi
+	qt5-build_src_prepare
+}
 
 src_configure() {
 	local myconf=(
