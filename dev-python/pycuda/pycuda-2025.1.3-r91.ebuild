@@ -31,6 +31,10 @@ RDEPEND="
 	x11-drivers/nvidia-drivers
 "
 DEPEND="${RDEPEND}"
+BDEPEND="
+	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 # GPU tests need device access unavailable under userpriv.
 RESTRICT="test? ( userpriv ) !test? ( test )"
@@ -39,6 +43,8 @@ EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_prepare() {
+	eapply "${FILESDIR}/${P}-boost-thread-return.patch"
+
 	cuda_sanitize
 
 	sed "s|\"--preprocess\"|&,\"--compiler-bindir=$(cuda_gccdir)\"|" \
@@ -74,12 +80,6 @@ python_test() {
 	addwrite /dev/nvidiactl
 	addwrite /dev/nvidia-uvm
 	addwrite /dev/nvidia-uvm-tools
-
-	EPYTEST_DESELECT=(
-		# Possibly hardware-specific; needs investigation.
-		test/test_driver.py::test_pass_cai_array
-		test/test_driver.py::test_pointer_holder_base
-	)
 
 	cd "${T}" || die
 	epytest "${S}"/test

@@ -1,0 +1,19 @@
+Return false when timed joining a non-joinable thread without precondition
+exceptions, as specified by Boost.Thread. Falling through a bool-returning
+function instead invokes undefined behavior.
+
+https://www.boost.org/doc/libs/1_50_0/doc/html/thread/thread_management.html
+
+--- a/bpl-subset/bpl_subset/libs/thread/src/pthread/thread.cpp
++++ b/bpl-subset/bpl_subset/libs/thread/src/pthread/thread.cpp
+@@ -374,9 +374,10 @@
+           boost::throw_exception(thread_resource_error(system::errc::invalid_argument, "boost thread: thread not joinable"));
+ #endif
++          return false;
+         }
+     }
+ 
+     bool thread::joinable() const BOOST_NOEXCEPT
+     {
+         return (get_thread_info)();
+     }

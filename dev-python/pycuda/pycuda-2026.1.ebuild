@@ -87,12 +87,6 @@ python_test() {
 	addwrite /dev/nvidia-uvm
 	addwrite /dev/nvidia-uvm-tools
 
-	EPYTEST_DESELECT=(
-		# Possibly hardware-specific; needs investigation.
-		test/test_driver.py::test_pass_cai_array
-		test/test_driver.py::test_pointer_holder_base
-	)
-
 	cd "${T}" || die
 	epytest "${S}"/test
 }
