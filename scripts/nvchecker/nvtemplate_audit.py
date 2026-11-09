@@ -117,9 +117,9 @@ def matches(tag: str, conf: dict) -> bool:
     """Replicate nvchecker apply_list_options filtering (include/exclude via fullmatch)."""
     inc = conf.get("include_regex")
     exc = conf.get("exclude_regex")
-    if inc is not None and not re.fullmatch(inc, tag):
+    if inc and not re.fullmatch(inc, tag):
         return False
-    if exc is not None and re.fullmatch(exc, tag):
+    if exc and re.fullmatch(exc, tag):
         return False
     return True
 
@@ -160,15 +160,36 @@ def latest_release_tag(repo: str) -> str | None:
     return loc.rsplit("/tag/", 1)[1] if "/tag/" in loc else None
 
 
-def pypi_latest(name: str) -> str | None:
+def pypi_latest(name: str, conf: dict) -> str | None:
+    # info.version ignores per-entry filters and prerelease policy. Select
+    # from releases, as nvchecker_source.pypi and apply_list_options do.
+    if not _HAVE_PKG:
+        raise RuntimeError("PyPI template auditing requires packaging")
+    if conf.get("sort_version_key", "parse_version") != "parse_version":
+        raise ValueError("PyPI template audit only supports parse_version sorting")
     out = subprocess.run(["curl", "-fsSL", "--max-time", "30", f"https://pypi.org/pypi/{name}/json"],
                          capture_output=True, text=True, timeout=40)
     if out.returncode != 0:
         return None
     try:
-        return json.loads(out.stdout)["info"]["version"]
-    except Exception:
+        releases = json.loads(out.stdout)["releases"]
+    except (ValueError, KeyError, TypeError):
         return None
+    ignored = set(conf.get("ignored", "").split())
+    candidates = []
+    for version, files in releases.items():
+        if files and files[0].get("yanked", False):
+            continue
+        try:
+            parsed = Version(version)
+        except InvalidVersion:
+            continue
+        if parsed.is_prerelease and not conf.get("use_pre_release", False):
+            continue
+        if version in ignored or not matches(version, conf):
+            continue
+        candidates.append(version)
+    return max(candidates, key=Version) if candidates else None
 
 
 def audit_github(name: str, conf: dict, pv: str | None) -> dict:
@@ -211,10 +232,10 @@ def audit_github(name: str, conf: dict, pv: str | None) -> dict:
 
 
 def audit_pypi(name: str, conf: dict, pv: str | None) -> dict:
-    up = pypi_latest(conf["pypi"])
+    up = pypi_latest(conf["pypi"], conf)
     if up is None:
         return _v(name, "UNRESOLVED", pv, None, "pypi json returned nothing")
-    return _drift(name, pv, up, note="pypi", shape_check=True)
+    return _drift(name, pv, transform(up, conf), note="pypi", shape_check=True)
 
 
 def _drift(name, pv, val, note="", shape_check=False) -> dict:
