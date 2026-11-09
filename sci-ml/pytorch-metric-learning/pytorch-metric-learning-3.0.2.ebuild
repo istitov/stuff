@@ -9,13 +9,13 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 optfeature pypi
 
-DESCRIPTION="Loss functions, samplers, and trainers for metric learning in PyTorch"
+DESCRIPTION="Metric learning losses, miners, distances, samplers and retrieval metrics"
 HOMEPAGE="
 	https://github.com/KevinMusgrave/pytorch-metric-learning
 	https://pypi.org/project/pytorch-metric-learning/
 "
 
-LICENSE="MIT"
+LICENSE="MIT Apache-2.0 BSD-2 BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
@@ -23,6 +23,11 @@ RDEPEND="
 	>=sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-2.5.3[${PYTHON_USEDEP}]
+	')
+"
+BDEPEND="
+	$(python_gen_cond_dep '
+		~dev-python/setuptools-84.0.0[${PYTHON_USEDEP}]
 	')
 "
 
