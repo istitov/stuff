@@ -1,0 +1,53 @@
+Tensor-wise quantization accepts scalar parameters, but expand(rows, -1)
+cannot infer the trailing size of a zero-dimensional tensor. Add that axis
+before expansion without changing other parameter shapes or backend choice.
+
+--- a/src/compressed_tensors/quantization/lifecycle/forward_helpers.py
++++ b/src/compressed_tensors/quantization/lifecycle/forward_helpers.py
+@@ -365,7 +365,11 @@
+         case QuantizationStrategy.TENSOR:
++            if scale.ndim == 0:
++                scale = scale.unsqueeze(0)
+             scale = scale.expand(num_rows, -1)
+             if zero_point is not None:
++                if zero_point.ndim == 0:
++                    zero_point = zero_point.unsqueeze(0)
+                 zero_point = zero_point.expand(num_rows, -1)
+ 
+     scale = scale.contiguous()
+     if zero_point is not None:
+--- /dev/null
++++ b/tests/test_quantization/test_utils/test_triton_scalar_params.py
+@@ -0,0 +1,32 @@
++import pytest
++import torch
++
++from compressed_tensors.quantization import QuantizationStrategy
++from compressed_tensors.quantization.lifecycle.forward_helpers import (
++    adapt_scale_and_zp_for_triton,
++)
++
++
++@pytest.mark.parametrize("scale_shape", [(), (1,), (1, 1)])
++@pytest.mark.parametrize("zero_shape", [None, (), (1,), (1, 1)])
++def test_tensor_parameter_shapes(scale_shape, zero_shape):
++    scale = torch.full(scale_shape, 0.03125, dtype=torch.float32)
++    zero_point = (
++        None
++        if zero_shape is None
++        else torch.full(zero_shape, 7, dtype=torch.int32)
++    )
++    scale_result, zero_result = adapt_scale_and_zp_for_triton(
++        scale, zero_point, 7, QuantizationStrategy.TENSOR
++    )
++    torch.testing.assert_close(
++        scale_result, torch.full((7, 1), 0.03125, dtype=torch.float32)
++    )
++    assert scale_result.is_contiguous()
++    if zero_shape is None:
++        assert zero_result is None
++    else:
++        torch.testing.assert_close(
++            zero_result, torch.full((7, 1), 7, dtype=torch.int32)
++        )
++        assert zero_result.is_contiguous()

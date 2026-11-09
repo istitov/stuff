@@ -41,6 +41,8 @@ BDEPEND="
 	')
 "
 
+PATCHES=( "${FILESDIR}/${P}-triton-scalar-params.patch" )
+
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
