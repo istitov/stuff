@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package by hand, uncomment the block and fill in the source.
 
-# --- pypi (306) ---
+# --- pypi (312) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -21,6 +21,14 @@ pypi = "fava"
 ["dev-python/aiofile"]
 source = "pypi"
 pypi = "aiofile"
+
+["dev-python/aiomisc"]
+source = "pypi"
+pypi = "aiomisc"
+
+["dev-python/aiothreads"]
+source = "pypi"
+pypi = "aiothreads"
 
 ["dev-python/anthropic"]
 source = "pypi"
@@ -498,6 +506,10 @@ pypi = "lm-format-enforcer"
 source = "pypi"
 pypi = "lmfit"
 
+["dev-python/logging-journald"]
+source = "pypi"
+pypi = "logging-journald"
+
 ["dev-python/math-verify"]
 source = "pypi"
 pypi = "math_verify"
@@ -710,6 +722,10 @@ pypi = "prometheus-fastapi-instrumentator"
 source = "pypi"
 pypi = "pubchempy"
 
+["dev-python/py-cpuinfo2"]
+source = "pypi"
+pypi = "py-cpuinfo2"
+
 ["dev-python/py-key-value-aio"]
 source = "pypi"
 pypi = "py-key-value-aio"
@@ -834,9 +850,17 @@ pypi = "pytablewriter"
 source = "pypi"
 pypi = "pytemlib"
 
+["dev-python/pytest-benchmark"]
+source = "pypi"
+pypi = "pytest-benchmark"
+
 ["dev-python/pytest-mypy"]
 source = "pypi"
 pypi = "pytest-mypy"
+
+["dev-python/pytest-sphinx"]
+source = "pypi"
+pypi = "pytest-sphinx"
 
 ["dev-python/python-docx"]
 source = "pypi"
@@ -1230,7 +1254,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (256) ---
+# --- github (257) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1942,6 +1966,12 @@ prefix = "v"
 ["dev-python/smart-open"]
 source = "github"
 github = "piskvorky/smart_open"
+use_max_tag = true
+prefix = "v"
+
+["dev-python/sortedcollections"]
+source = "github"
+github = "grantjenks/python-sortedcollections"
 use_max_tag = true
 prefix = "v"
 
@@ -3040,7 +3070,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (30) ---
+# --- special (31) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3066,6 +3096,10 @@ regex = '\bv([0-9]+\.[0-9]+\.[0-9]+)\b'
 ["dev-python/abtem"]
 source = "pypi"
 pypi = "abtem"
+
+["dev-python/aiomisc-pytest"]
+source = "pypi"
+pypi = "aiomisc-pytest"
 
 ["dev-python/amd-quark-bin"]
 source = "pypi"
