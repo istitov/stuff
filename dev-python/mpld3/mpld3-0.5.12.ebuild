@@ -25,4 +25,6 @@ RDEPEND="
 "
 
 EPYTEST_PLUGINS=()
+# Browser snapshots need diffimg, Puppeteer and a runner absent from the sdist.
+EPYTEST_IGNORE=( mpld3/tests/test_d3_snapshots.py )
 distutils_enable_tests pytest
