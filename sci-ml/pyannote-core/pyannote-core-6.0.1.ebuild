@@ -20,6 +20,14 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="
+	dev-python/hatch-vcs[${PYTHON_USEDEP}]
+	test? (
+		>=dev-python/matplotlib-3.10.0[${PYTHON_USEDEP}]
+		>=dev-python/pytest-8.3.4[${PYTHON_USEDEP}]
+	)
+"
+
 # scipy is absent from pyproject but imported at module load by utils.
 # Verified 2026-05-16.
 RDEPEND="
@@ -29,9 +37,10 @@ RDEPEND="
 	>=dev-python/sortedcontainers-2.4.0[${PYTHON_USEDEP}]
 "
 
-BDEPEND="
-	dev-python/hatch-vcs[${PYTHON_USEDEP}]
-"
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
 
-# Tests require matplotlib and additional scaffolding.
-RESTRICT="test"
+python_test() {
+	local -x MPLBACKEND=Agg
+	epytest
+}
