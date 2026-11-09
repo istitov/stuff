@@ -19,3 +19,5 @@ SRC_URI="https://github.com/mewwts/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+distutils_enable_tests unittest
