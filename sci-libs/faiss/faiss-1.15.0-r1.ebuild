@@ -27,6 +27,7 @@ RESTRICT="!test? ( test )"
 # OpenMP comes from gcc; no separate dep.
 RDEPEND="
 	virtual/blas
+	virtual/lapack
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep '
@@ -35,16 +36,30 @@ RDEPEND="
 		')
 	)
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? (
+		dev-cpp/benchmark
+		dev-cpp/gflags
+		dev-cpp/gtest
+	)
+"
 BDEPEND="
 	python? (
 		dev-lang/swig
+		dev-util/patchelf
 		$(python_gen_cond_dep '
 			dev-python/pip[${PYTHON_USEDEP}]
 			dev-python/setuptools[${PYTHON_USEDEP}]
 		')
 	)
 "
+
+# AVX512 types require COMPILE_SIMD_AVX512, but upstream gates them only on
+# __AVX512F__; AVX512 -march otherwise breaks generic/avx2. # verified 2026-06-13
+PATCHES=(
+	"${FILESDIR}"/faiss-1.14.2-avx512-fast-scan-compile-guard.patch
+	"${FILESDIR}"/faiss-1.14.3-system-test-libraries.patch
+)
 
 pkg_setup() {
 	use python && python-single-r1_pkg_setup
@@ -73,18 +88,6 @@ src_configure() {
 	cmake_src_configure
 }
 
-src_compile() {
-	cmake_src_compile faiss
-	use cpu_flags_x86_avx2 && cmake_src_compile faiss_avx2
-	use cpu_flags_x86_avx512f && cmake_src_compile faiss_avx512
-
-	if use python; then
-		cmake_src_compile swigfaiss
-		use cpu_flags_x86_avx2 && cmake_src_compile swigfaiss_avx2
-		use cpu_flags_x86_avx512f && cmake_src_compile swigfaiss_avx512
-	fi
-}
-
 src_install() {
 	cmake_src_install
 
@@ -101,6 +104,13 @@ src_install() {
 			--disable-pip-version-check \
 			--no-warn-script-location \
 			. || die "pip install failed"
+
+		# pip packages build-tree modules, not CMake's RPATH-adjusted copies.
+		# Keep sibling extension lookup without retaining temporary build paths.
+		local module
+		for module in "${D}$(python_get_sitedir)"/faiss/*.so; do
+			patchelf --set-rpath '$ORIGIN' "${module}" || die
+		done
 
 		# Drop CMake's redundant /usr/faiss copy; site-packages is authoritative.
 		# verified 2026-06-13

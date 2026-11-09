@@ -27,6 +27,7 @@ RESTRICT="!test? ( test )"
 # OpenMP comes from gcc; no separate dep.
 RDEPEND="
 	virtual/blas
+	virtual/lapack
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep '
@@ -35,7 +36,13 @@ RDEPEND="
 		')
 	)
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? (
+		dev-cpp/benchmark
+		dev-cpp/gflags
+		dev-cpp/gtest
+	)
+"
 BDEPEND="
 	python? (
 		dev-lang/swig
@@ -46,9 +53,7 @@ BDEPEND="
 	)
 "
 
-# AVX512 types require COMPILE_SIMD_AVX512, but upstream gates them only on
-# __AVX512F__; AVX512 -march otherwise breaks generic/avx2. # verified 2026-06-13
-PATCHES=( "${FILESDIR}"/faiss-1.14.2-avx512-fast-scan-compile-guard.patch )
+PATCHES=( "${FILESDIR}/faiss-1.14.3-system-test-libraries.patch" )
 
 pkg_setup() {
 	use python && python-single-r1_pkg_setup
@@ -86,6 +91,10 @@ src_compile() {
 		cmake_src_compile swigfaiss
 		use cpu_flags_x86_avx2 && cmake_src_compile swigfaiss_avx2
 		use cpu_flags_x86_avx512f && cmake_src_compile swigfaiss_avx512
+	fi
+
+	if use test; then
+		cmake_src_compile faiss_test
 	fi
 }
 
