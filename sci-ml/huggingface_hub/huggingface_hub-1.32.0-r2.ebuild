@@ -19,7 +19,10 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-PATCHES=( "${FILESDIR}/huggingface_hub-cache-filename-validation.patch" )
+PATCHES=(
+	"${FILESDIR}/huggingface_hub-cache-filename-validation.patch"
+	"${FILESDIR}/huggingface_hub-2.4.0-offline-scheduler-validation-test.patch"
+)
 IUSE="torch"
 
 # Mirror upstream's click, hf-xet, and httpx major caps. The click floor skips
@@ -55,6 +58,7 @@ BDEPEND="
 			dev-python/jedi[${PYTHON_USEDEP}]
 			dev-python/numpy[${PYTHON_USEDEP}]
 			dev-python/pillow[${PYTHON_USEDEP}]
+			>=dev-python/pytest-8.4.2[${PYTHON_USEDEP}]
 		')
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		dev-vcs/git-lfs
