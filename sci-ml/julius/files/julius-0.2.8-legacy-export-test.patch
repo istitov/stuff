@@ -1,0 +1,22 @@
+Select the legacy exporter required by the opset-11 dynamic_axes test,
+while retaining compatibility with Torch versions predating dynamo.
+
+--- a/tests/test_resample.py
++++ b/tests/test_resample.py
+@@ -1,6 +1,7 @@
+ # File under the MIT license, see https://github.com/adefossez/julius/LICENSE for details.
+ # Author: adefossez, 2020
+ import importlib.util
++import inspect
+ import os
+ import tempfile
+ import uuid
+@@ -208,6 +209,8 @@
+                 export_params=True,
+                 opset_version=11,
+                 do_constant_folding=True,
++                **({"dynamo": False}
++                   if "dynamo" in inspect.signature(th.onnx.export).parameters else {}),
+                 input_names=["input"],
+                 output_names=["output"],
+                 dynamic_axes={

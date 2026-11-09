@@ -23,5 +23,7 @@ RDEPEND="
 	>=sci-ml/pytorch-1.13.0[${PYTHON_SINGLE_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/${P}-legacy-export-test.patch" )
+
 # Tests require resampy, onnxruntime, and audio fixtures.
 RESTRICT="test"
