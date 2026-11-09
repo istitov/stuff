@@ -1,0 +1,10 @@
+NumPy 2.5 removes the deprecated row_stack alias. Keep its overload on
+older NumPy versions without preventing registration of the other kernels.
+
+--- a/numba_cuda/numba/cuda/np/arrayobj.py
++++ b/numba_cuda/numba/cuda/np/arrayobj.py
+@@ -6859,3 +6859,3 @@
+-if numpy_version >= (2, 0):
++if numpy_version >= (2, 0) and hasattr(np, "row_stack"):
+     overload(np.row_stack)(impl_np_vstack)
+ 

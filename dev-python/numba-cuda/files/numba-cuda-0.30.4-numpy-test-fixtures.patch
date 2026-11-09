@@ -1,0 +1,25 @@
+Avoid deprecated NumPy test-fixture operations while preserving shapes,
+dtypes, integer data and all GPU numerical assertions.
+
+--- a/numba_cuda/numba/cuda/tests/cudapy/test_atomics.py
++++ b/numba_cuda/numba/cuda/tests/cudapy/test_atomics.py
+@@ -1411,7 +1411,7 @@
+         np.random.shuffle(res)
+         res = np.asarray(res, dtype=dtype)
+         if ndim == 2:
+-            res.shape = (10, -1)
++            res = res.reshape(10, -1)
+         out = np.zeros_like(res)
+         ary = np.random.randint(1, 10, size=res.shape).astype(res.dtype)
+ 
+--- a/numba_cuda/numba/cuda/tests/cudapy/test_datetime.py
++++ b/numba_cuda/numba/cuda/tests/cudapy/test_datetime.py
+@@ -115,7 +115,7 @@
+     @skip_on_cudasim("no .copy_to_host() in the simulator")
+     def test_timedelta_view_as_int64(self):
+         arr = np.arange("2005-02", "2006-02", dtype="datetime64[D]")
+-        arr = arr - (arr - 1)
++        arr = arr - (arr - np.timedelta64(1, "D"))
+         self.assertEqual(arr.dtype, np.dtype("timedelta64[D]"))
+         darr = cuda.to_device(arr)
+         viewed = darr.view(np.int64)
