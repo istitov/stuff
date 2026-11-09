@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-# CRATES copied from xet-core v1.7.1 hf_xet/Cargo.lock.
+# CRATES copied from xet-core v1.8.0 hf_xet/Cargo.lock.
 
 EAPI=8
 
@@ -444,6 +444,8 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
 
 src_configure() {
 	cargo_src_configure
