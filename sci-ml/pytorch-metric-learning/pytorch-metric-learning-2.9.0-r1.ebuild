@@ -31,5 +31,7 @@ RDEPEND="
 	')
 "
 
+PATCHES=( "${FILESDIR}/${P}-beta-device.patch" )
+
 # The PyPI sdist does not include the upstream tests.
 RESTRICT="test"

@@ -1,0 +1,17 @@
+Move class-specific beta to the embedding device before CUDA indexing.
+Use a differentiable working copy so learnable beta remains the original
+parameter and optimizers retain their references.
+
+--- a/src/pytorch_metric_learning/losses/margin_loss.py
++++ b/src/pytorch_metric_learning/losses/margin_loss.py
+@@ -37,7 +37,8 @@
+             return self.zero_losses()
+ 
+-        beta = self.beta if len(self.beta) == 1 else self.beta[labels[anchor_idx]]
+-        beta = c_f.to_device(beta, device=embeddings.device, dtype=embeddings.dtype)
++        beta = c_f.to_device(self.beta, device=embeddings.device, dtype=embeddings.dtype)
++        if len(beta) != 1:
++            beta = beta[labels[anchor_idx]]
+ 
+         mat = self.distance(embeddings, ref_emb)
+ 
