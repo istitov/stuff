@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 PYPI_PN="primePy"
 PYPI_NO_NORMALIZE=1
 
-inherit distutils-r1 pypi
+inherit distutils-r1 edos2unix pypi
 
 DESCRIPTION="Functions for working with prime numbers (factorization, totient, etc.)"
 HOMEPAGE="
@@ -22,3 +22,13 @@ S="${WORKDIR}/${PYPI_PN}-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+PATCHES=( "${FILESDIR}/${P}-boundaries.patch" )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_prepare_all() {
+	edos2unix primePy/primes.py
+	distutils-r1_python_prepare_all
+}

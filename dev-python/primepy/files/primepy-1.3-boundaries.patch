@@ -1,0 +1,113 @@
+Correct unit and empty-range boundaries without changing the released
+interval endpoint convention. Reject nonpositive factorizations rather
+than allowing zero to loop indefinitely.
+
+--- a/primePy/primes.py
++++ b/primePy/primes.py
+@@ -27,12 +27,18 @@
+             return num
+ 
+ def check(num):
++    if num < 2:
++        return False
+     if factor(num)==num:
+         return True
+     else:
+         return False
+ 
+ def factors(num):
++    if num < 1:
++        raise ValueError("num must be positive")
++    if num == 1:
++        return []
+     fact=factor(num)
+     new_num=num//fact
+     factors=[fact]
+@@ -68,6 +74,8 @@
+ 
+ 
+ def first(n):
++    if n == 0:
++        return []
+     list=[2]
+     while len(list)<n:
+         new_entry=__next_prime(list)
+@@ -84,15 +92,12 @@
+     return list
+ 
+ def between(m,n):
+-    d=0
+-    x=[]
+-    if m%2==0:
+-        d=1
+-    else:
+-        d=0
+-    for i in range(m+d,n,2):
+-        if check(i):
+-            x+=[i]
+-        else:
+-            x=x
+-    return x
+\ No newline at end of file
++    # Preserve the released API's inclusive lower and exclusive upper bound.
++    result = [2] if m <= 2 < n else []
++    start = max(m, 3)
++    if start % 2 == 0:
++        start += 1
++    for candidate in range(start, n, 2):
++        if check(candidate):
++            result.append(candidate)
++    return result
+--- /dev/null
++++ b/tests/test_boundaries.py
+@@ -0,0 +1,50 @@
++import math
++
++import pytest
++from primePy import primes
++
++
++def reference_prime(n):
++    return n >= 2 and all(n % d for d in range(2, math.isqrt(n) + 1))
++
++
++def test_positive_integer_arithmetic():
++    for n in range(2, 501):
++        assert primes.check(n) == reference_prime(n)
++        factors = primes.factors(n)
++        assert math.prod(factors) == n
++        assert all(reference_prime(p) for p in factors)
++        assert primes.phi(n) == sum(math.gcd(n, k) == 1 for k in range(1, n + 1))
++
++
++def test_unit_factorization_and_totient():
++    assert primes.factors(1) == []
++    assert primes.phi(1) == 1
++
++
++def test_nonprime_boundaries():
++    for n in (-5, -1, 0, 1):
++        assert primes.check(n) is False
++
++
++def test_nonpositive_factorization_is_rejected():
++    for n in (-2, -1, 0):
++        with pytest.raises(ValueError):
++            primes.factors(n)
++        with pytest.raises(ValueError):
++            primes.phi(n)
++
++
++def test_prime_lists():
++    expected = [n for n in range(2, 201) if reference_prime(n)]
++    for count in range(31):
++        assert primes.first(count) == expected[:count]
++    for end in range(101):
++        assert primes.upto(end) == [n for n in range(2, end + 1) if reference_prime(n)]
++
++
++def test_interval_endpoints():
++    for lower in range(-3, 12):
++        for upper in range(-3, 16):
++            expected = [n for n in range(lower, upper) if reference_prime(n)]
++            assert primes.between(lower, upper) == expected
