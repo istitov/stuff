@@ -1,4 +1,4 @@
-# Copyright 2022-2026 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -84,7 +84,8 @@ BDEPEND="
 	${DEPEND}
 	rust? (
 		${RUST_DEPEND}
-		dev-util/maturin[${PYTHON_USEDEP}]
+		>=dev-util/maturin-1.0[${PYTHON_USEDEP}]
+		<dev-util/maturin-2[${PYTHON_USEDEP}]
 	)
 	!rust? (
 		dev-python/setuptools[${PYTHON_USEDEP}]
