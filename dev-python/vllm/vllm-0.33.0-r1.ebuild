@@ -755,7 +755,7 @@ RDEPEND="
 	~sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/caffe2[distributed,gloo]
 	>=sci-ml/transformers-5.16.1[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/transformers-5.21.0[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/transformers-5.21[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-1.31.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/tokenizers-0.23.2[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/xgrammar-0.2.8[${PYTHON_SINGLE_USEDEP}]
