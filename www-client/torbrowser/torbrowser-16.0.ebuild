@@ -45,11 +45,11 @@ MY_NOS="noscript-${MY_NOS}.xpi"
 DESCRIPTION="The Tor Browser"
 HOMEPAGE="https://www.torproject.org"
 SRC_URI="
-	https://dist.torproject.org/${PN}/${MY_PV}${MY_PV2}/src-${MY_P}.tar.xz
+	https://archive.torproject.org/tor-package-archive/${PN}/${MY_PV}${MY_PV2}/src-${MY_P}.tar.xz
 	https://dist.torproject.org/${PN}/${MY_NOS%-*}/${MY_NOS}
 	${PATCH_URIS[@]}
 	vanilla? (
-		https://dist.torproject.org/${PN}/${MY_PV}${MY_PV2}/tor-browser-linux-x86_64-${MY_PV}${MY_PV2}.tar.xz
+		https://archive.torproject.org/tor-package-archive/${PN}/${MY_PV}${MY_PV2}/tor-browser-linux-x86_64-${MY_PV}${MY_PV2}.tar.xz
 	)
 	wasm-sandbox? (
 		amd64? ( https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_VER/.*/}/wasi-sdk-${WASI_SDK_VER}-x86_64-linux.tar.gz )
