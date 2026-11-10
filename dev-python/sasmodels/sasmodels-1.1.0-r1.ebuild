@@ -36,10 +36,7 @@ RDEPEND="
 "
 BDEPEND="
 	dev-python/hatch-requirements-txt[${PYTHON_USEDEP}]
-	dev-python/hatch-sphinx[${PYTHON_USEDEP}]
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
-	dev-python/docutils[${PYTHON_USEDEP}]
-	dev-python/sphinx[${PYTHON_USEDEP}]
 "
 
 PATCHES=(
@@ -49,12 +46,13 @@ PATCHES=(
 )
 
 src_prepare() {
-	# Remove Sphinx hook tables and force-includes for documentation not built here.
+	# Remove the hooks and build requirements for documentation not built here.
 	grep -qF '[[tool.hatch.build.targets.wheel.hooks.sphinx.tools]]' pyproject.toml ||
 		die "Sphinx hook anchor moved"
 	grep -qF '[tool.hatch.build.targets.wheel.force-include]' pyproject.toml ||
 		die "force-include anchor moved"
 	sed -i \
+		-e '/^[[:space:]]*"\(hatch-sphinx\|docutils\|sphinx\|bumps\|matplotlib\|columnize\|numpy\|scipy\|siphash24\|tccbox\)",[[:space:]]*$/d' \
 		-e '/^\[\[tool\.hatch\.build\.targets\.wheel\.hooks\.sphinx/,/^\[[^[]/{/^\[[^[]/!d}' \
 		-e '/^\[tool\.hatch\.build\.targets\.wheel\.force-include\]/,/^\[/{/build\/doc/d}' \
 		pyproject.toml || die
