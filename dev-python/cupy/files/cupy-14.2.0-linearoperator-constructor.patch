@@ -1,0 +1,36 @@
+Initialize the LinearOperator reference fixture and use SciPy column-matrix APIs.
+
+SciPy 1.18 requires base-class initialization and deprecates column-vector matvec calls. Keep the CuPy column-vector coverage and compare it with the equivalent CPU matrix operation without relaxing warning checks.
+
+--- a/tests/cupyx_tests/scipy_tests/sparse_tests/test_linalg.py
++++ b/tests/cupyx_tests/scipy_tests/sparse_tests/test_linalg.py
+@@ -821,8 +821,7 @@
+         class BaseMatlike(sp.linalg.LinearOperator):
+ 
+             def __init__(self):
+-                self.dtype = A.dtype
+-                self.shape = A.shape
++                super().__init__(dtype=A.dtype, shape=A.shape)
+ 
+             def _adjoint(self):
+                 shape = self.shape[1], self.shape[0]
+@@ -871,7 +870,8 @@
+         linop = self._generate_linear_operator(xp, sp)
+         x_1dim = testing.shaped_random((self.N,), xp, self.dtype)
+         x_2dim = testing.shaped_random((self.N, 1), xp, self.dtype)
+-        return linop.matvec(x_1dim), linop.matvec(x_2dim)
++        column_op = linop.matmat if xp.__name__ == "numpy" else linop.matvec
++        return linop.matvec(x_1dim), column_op(x_2dim)
+ 
+     @skip_HIP_spMM_error(outer=('transpose', 'hermitian'))
+     @testing.numpy_cupy_allclose(
+@@ -887,7 +887,8 @@
+         linop = self._generate_linear_operator(xp, sp)
+         x_1dim = testing.shaped_random((self.M,), xp, self.dtype)
+         x_2dim = testing.shaped_random((self.M, 1), xp, self.dtype)
+-        return linop.rmatvec(x_1dim), linop.rmatvec(x_2dim)
++        column_op = linop.rmatmat if xp.__name__ == "numpy" else linop.rmatvec
++        return linop.rmatvec(x_1dim), column_op(x_2dim)
+ 
+     @skip_HIP_spMM_error(outer=('normal',))
+     @testing.numpy_cupy_allclose(
