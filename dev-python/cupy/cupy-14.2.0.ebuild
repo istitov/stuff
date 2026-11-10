@@ -18,6 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 PATCHES=(
+	"${FILESDIR}/${P}-scipy118-sparse-reference.patch"
 	"${FILESDIR}/cupy-14-numpy25-cross-reference.patch"
 	"${FILESDIR}/${P}-linearoperator-constructor.patch"
 )
