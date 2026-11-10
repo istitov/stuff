@@ -45,6 +45,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-cuda-process-clock.patch"
 	"${FILESDIR}/${P}-cuda-kernel-lookup.patch"
+	"${FILESDIR}/${P}-cuda-adaptive-storage.patch"
 )
 
 src_prepare() {

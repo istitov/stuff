@@ -1,0 +1,437 @@
+Use pointer qualifiers for integration-table pointers and CUDA global storage for adaptive tables.
+
+The full adaptive tables exceed CUDA constant-memory capacity. Preserve every quadrature value while allowing CUDA kernels to address the tables from device storage; CPU and OpenCL table storage remain unchanged.
+
+--- a/sasmodels/models/core_shell_ellipsoid.c
++++ b/sasmodels/models/core_shell_ellipsoid.c
+@@ -105,7 +105,7 @@
+     const double polar_shell = radius_equat_core*x_core + thick_shell*x_polar_shell;
+ 
+     const double qr_max = q*fmax(equat_shell, polar_shell);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     // translate from [-1, 1] => [0, 1]
+--- a/sasmodels/models/stacked_disks.c
++++ b/sasmodels/models/stacked_disks.c
+@@ -79,7 +79,7 @@
+     double halfheight = 0.5*thick_core;
+ 
+     const double qr_max = fmax(halfheight+thick_layer, radius);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(q*qr_max, 1, &w, &z);
+ 
+     double summ = 0.0;    //initialize integral
+--- a/sasmodels/models/core_shell_cylinder.c
++++ b/sasmodels/models/core_shell_cylinder.c
+@@ -77,7 +77,7 @@
+     const double shell_vd = form_volume(radius,thickness,length) * (shell_sld-solvent_sld);
+ 
+     const double qr_max = q*fmax(shell_r, shell_h);
+-    constant double *z, *w;
++    pconstant double *z, *w;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     double total_F1 = 0.0;
+--- a/sasmodels/models/parallelepiped.c
++++ b/sasmodels/models/parallelepiped.c
+@@ -76,7 +76,7 @@
+     const double c_scaled = length_c / length_b;
+ 
+     const double qr_max_outer = q*fmax(sqrt(length_a*length_a + length_b*length_b), length_c)/2;
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     // outer integral (with gauss points), integration limits = 0, 1
+@@ -87,7 +87,7 @@
+         const double mu_proj = mu * sqrt(1.0-sigma*sigma);
+ 
+         const double qr_max_inner = mu_proj*fmax(a_scaled, 1.0);  // = qab*max(len)/2
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         // inner integral (with gauss points), integration limits = 0, 1
+--- a/sasmodels/models/pringle.c
++++ b/sasmodels/models/pringle.c
+@@ -26,7 +26,7 @@
+     const double zb = 0.5*radius;
+ 
+     const double qr_max = fmax(q_cos_psi*radius*radius*fmax(alpha, beta), q_sin_psi*radius);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n_inner = gauss_weights(qr_max, n_outer, &w, &z);
+ 
+     // evaluate at Gauss points
+@@ -88,7 +88,7 @@
+ {
+     const double qhalf_thickness = q*0.5*thickness;
+     const double qr_max = fmax(qhalf_thickness, q*radius);
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     // Keep outer loop to 76 or less
+     int n_outer = gauss_weights(qr_max, ADAPTIVE_MAX_76, &w_outer, &z_outer);
+     // printf("qr_max=%.1f n=%d\n", qr_max, n_outer);
+--- a/sasmodels/models/triaxial_ellipsoid.c
++++ b/sasmodels/models/triaxial_ellipsoid.c
+@@ -112,10 +112,10 @@
+ 
+     const double qr_max_inner = fmax(q*radius_equat_minor, q*radius_equat_major);
+     const double qr_max = fmax(qr_max_inner, q*radius_polar);
+-    constant double *z_outer, *w_outer;
++    pconstant double *z_outer, *w_outer;
+     int n_outer = gauss_weights(qr_max, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+-    constant double *z_inner, *w_inner;
++    pconstant double *z_inner, *w_inner;
+     int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+     // printf("outer: qr=%g n=%d  inner: qr=%g n=%d\n", qr_max, n_outer, qr_max_inner, n_inner);
+ 
+--- a/sasmodels/models/rectangular_prism.c
++++ b/sasmodels/models/rectangular_prism.c
+@@ -119,7 +119,7 @@
+     const double c_half = 0.5 * length_c;
+ 
+     const double qr_max_outer = q*fmax(sqrt(length_a*length_a + length_b*length_b), length_c)/2;
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+    //Integration limits to use in Gaussian quadrature
+@@ -138,7 +138,7 @@
+         const double termC = sas_sinx_x(q * c_half * cos_theta);
+ 
+         const double qr_max_inner = q*sin_theta*fmax(a_half, b_half);
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         double inner_sum_F1 = 0.0;
+--- a/sasmodels/models/cylinder.c
++++ b/sasmodels/models/cylinder.c
+@@ -62,7 +62,7 @@
+     double length)
+ {
+     const double qr_max = q*fmax(radius, 0.5*length);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     // translate a point in [-1,1] to a point in [0, pi/2]
+--- a/sasmodels/models/hollow_rectangular_prism_thin_walls.c
++++ b/sasmodels/models/hollow_rectangular_prism_thin_walls.c
+@@ -65,7 +65,7 @@
+     const double c_half = 0.5 * length_c;
+ 
+     const double qr_max_outer = q*fmax(sqrt(length_a*length_a + length_b*length_b), length_c)/2;
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+    //Integration limits to use in Gaussian quadrature
+@@ -89,7 +89,7 @@
+         const double termAT_theta = 8.0 * sin_c / (q*q*sin_theta*cos_theta);
+ 
+         const double qr_max_inner = q*sin_theta*fmax(a_half, b_half);  // = qab*max(len)/2
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         double inner_sum_F1 = 0.0;
+--- a/sasmodels/models/core_shell_bicelle_elliptical_belt_rough.c
++++ b/sasmodels/models/core_shell_bicelle_elliptical_belt_rough.c
+@@ -94,7 +94,7 @@
+     const double dr3 = vol3*(rhoh-rhosolv);
+ 
+     const double qr_max_outer = q*fmax(halfheight+thick_face, fmax(r_minor, r_major)+thick_rim);
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     //initialize integral
+@@ -112,7 +112,7 @@
+         const double si2 = sas_sinx_x((halfheight+thick_face)*qc);
+ 
+         const double qr_max_inner = qab*(fmax(r_minor, r_major)+thick_rim);
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         double inner_total_F1 = 0;
+--- a/sasmodels/models/core_shell_bicelle_elliptical.c
++++ b/sasmodels/models/core_shell_bicelle_elliptical.c
+@@ -83,7 +83,7 @@
+     const double dr3 = vol3*(sld_face-sld_rim);
+ 
+     const double qr_max_outer = q*fmax(halfheight+thick_face, fmax(r_minor, r_major)+thick_rim);
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     //initialize integral
+@@ -100,7 +100,7 @@
+         const double si2 = sas_sinx_x((halfheight+thick_face)*qc);
+ 
+         const double qr_max_inner = qab*(fmax(r_minor, r_major)+thick_rim);
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         double inner_total_F1 = 0;
+--- a/sasmodels/models/hollow_rectangular_prism.c
++++ b/sasmodels/models/hollow_rectangular_prism.c
+@@ -73,7 +73,7 @@
+     const double vol_core = 8.0 * (a_half-thickness) * (b_half-thickness) * (c_half-thickness);
+ 
+     const double qr_max_outer = q*fmax(sqrt(length_a*length_a + length_b*length_b), length_c)/2;
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     //Integration limits to use in Gaussian quadrature
+@@ -94,7 +94,7 @@
+         const double termC2 = sas_sinx_x(q * (c_half-thickness)*cos(theta));
+ 
+         const double qr_max_inner = q*sin_theta*fmax(a_half, b_half);  // = qab*max(len)/2
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         double inner_sum_F1 = 0.0;
+--- a/sasmodels/models/core_shell_bicelle.c
++++ b/sasmodels/models/core_shell_bicelle.c
+@@ -94,7 +94,7 @@
+     const double halflength = 0.5*length;
+ 
+     const double qr_max = q*fmax(radius+thick_radius, 2*halflength+thick_face);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     double total_F1 = 0.0;
+--- a/sasmodels/models/elliptical_cylinder.c
++++ b/sasmodels/models/elliptical_cylinder.c
+@@ -82,11 +82,11 @@
+     const double rA = 0.5*(square(radius_major) + square(radius_minor));
+     const double rB = 0.5*(square(radius_major) - square(radius_minor));
+ 
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     const double qr_max_outer = q*fmax(0.5*length, fmax(radius_minor, radius_minor*r_ratio));
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+-    constant double *w_inner, *z_inner;
++    pconstant double *w_inner, *z_inner;
+     const double qr_max_inner = q*fmax(radius_minor, radius_major);
+     int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+--- a/sasmodels/models/hollow_cylinder.c
++++ b/sasmodels/models/hollow_cylinder.c
+@@ -71,7 +71,7 @@
+     double sld, double solvent_sld)
+ {
+     const double qr_max= q * fmax(radius + thickness, 0.5*length);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     const double lower = 0.0;
+--- a/sasmodels/models/flexible_cylinder_elliptical.c
++++ b/sasmodels/models/flexible_cylinder_elliptical.c
+@@ -15,7 +15,7 @@
+ elliptical_crosssection(double q, double a, double b)
+ {
+     const double qr_max = q*fmax(a, b);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     double sum=0.0;
+--- a/sasmodels/models/core_shell_parallelepiped.c
++++ b/sasmodels/models/core_shell_parallelepiped.c
+@@ -132,7 +132,7 @@
+     const double drC = (crim_sld-solvent_sld);
+ 
+     const double qr_max_outer = q*fmax(sqrt(tA*tA + tB*tB), tC)/2;
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     // outer integral (with gauss points), integration limits = 0, 1
+@@ -146,7 +146,7 @@
+         const double siCt = tC * sas_sinx_x(tC * cos_alpha * half_q);
+ 
+         const double qr_max_inner = mu*fmax(tA, tB);  // = qab*max(len)/2
+-        constant double *w_inner, *z_inner;
++        pconstant double *w_inner, *z_inner;
+         int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+         // inner integral (with gauss points), integration limits = 0, 1
+--- a/sasmodels/models/capped_cylinder.c
++++ b/sasmodels/models/capped_cylinder.c
+@@ -35,7 +35,7 @@
+     // we seem to get good results, so use that to set the number of integration points.
+     //const double qr_max = fmax(qab_r, m+b);
+     const double qr_max = fmax(qab*radius, m+b);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, outer_n, &w, &z);
+ 
+     double total = 0.0;
+@@ -136,7 +136,7 @@
+     // since the bell length is always greater than the bar radius.
+     const double qr_max = q*fmax(half_length + radius_cap + h, radius);
+     //const double qr_max = q*(half_length + radius_cap + h);
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     // Keep outer loop to 76 or less
+     int n_outer = gauss_weights(qr_max, ADAPTIVE_MAX_76, &w_outer, &z_outer);
+ 
+--- a/sasmodels/models/truncated_octahedron.c
++++ b/sasmodels/models/truncated_octahedron.c
+@@ -47,11 +47,11 @@
+     // the similar triangle with sides (truncation)Rc, (truncation)Rb, leaving coordinate ((1-truncation)Rc, truncationRb).
+     // The distance to the origin then follows.
+     const double qr_max_outer = q*sqrt(square(tinv*Rc) + square(truncation*Rb));
+-    constant double *z_outer, *w_outer;
++    pconstant double *z_outer, *w_outer;
+     int n_outer = gauss_weights(qr_max_outer, ADAPTIVE_MAX_OUTER, &w_outer, &z_outer);
+ 
+     const double qr_max_inner = q*sqrt(square(tinv*Rb) + square(truncation*Ra));
+-    constant double *z_inner, *w_inner;
++    pconstant double *z_inner, *w_inner;
+     int n_inner = gauss_weights(qr_max_inner, n_outer, &w_inner, &z_inner);
+ 
+     //printf("Ra=%g Rb=%g Rc=%g npoints = %d x %d = %d\n", Ra, Rb, Rc, n_outer, n_inner, n_outer*n_inner);
+--- a/sasmodels/models/ellipsoid.c
++++ b/sasmodels/models/ellipsoid.c
+@@ -66,7 +66,7 @@
+     const double v_square_minus_one = square(radius_polar/radius_equatorial) - 1.0;
+ 
+     const double qr_max = q*fmax(radius_polar,radius_equatorial);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, 1, &w, &z);
+ 
+     // translate a point in [-1,1] to a point in [0, 1]
+--- a/sasmodels/models/barbell.c
++++ b/sasmodels/models/barbell.c
+@@ -21,7 +21,7 @@
+     const double qab_r = radius_bell*qab; // Q*R*sin(theta)
+ 
+     const double qr_max = fmax(qab_r, m+b);
+-    constant double *w, *z;
++    pconstant double *w, *z;
+     int n = gauss_weights(qr_max, outer_n, &w, &z);
+ 
+     double total = 0.0;
+@@ -121,7 +121,7 @@
+     // To get the total length of bar+bell use bar length + 2*(bell radius + h).
+     // We want the radius, so divide that by two.
+     const double qr_max = q*(half_length + radius_bell + h);
+-    constant double *w_outer, *z_outer;
++    pconstant double *w_outer, *z_outer;
+     // Keep outer loop to 76 or less
+     int n_outer = gauss_weights(qr_max, ADAPTIVE_MAX_76, &w_outer, &z_outer);
+ 
+--- a/sasmodels/models/lib/adaptive.c
++++ b/sasmodels/models/lib/adaptive.c
+@@ -1,5 +1,10 @@
++#if defined(USE_CUDA)
++#define GAUSS_STORAGE __device__ const
++#else
++#define GAUSS_STORAGE constant
++#endif
+ // From gauss20.c created by Andrew Jackson on 4/23/07
+-constant double Gauss20Wt[20]={
++GAUSS_STORAGE double Gauss20Wt[20]={
+ 	.0176140071391521,
+ 	.0406014298003869,
+ 	.0626720483341091,
+@@ -22,7 +27,7 @@
+ 	.0176140071391521
+ };
+ 
+-constant double Gauss20Z[20]={
++GAUSS_STORAGE double Gauss20Z[20]={
+ 	-.993128599185095,
+ 	-.963971927277914,
+ 	-.912234428251326,
+@@ -46,7 +51,7 @@
+ };
+ 
+ // From gauss76.c created by Andrew Jackson on 4/23/07
+-constant double Gauss76Wt[76] = {
++GAUSS_STORAGE double Gauss76Wt[76] = {
+    .00126779163408536,		//0
+    .00294910295364247,
+    .00462793522803742,
+@@ -125,7 +130,7 @@
+    .00126779163408536		//75 (indexed from 0)
+ };
+ 
+-constant double Gauss76Z[76] = {
++GAUSS_STORAGE double Gauss76Z[76] = {
+    -.999505948362153,		//0
+    -.997397786355355,
+    -.993608772723527,
+@@ -205,7 +210,7 @@
+ };
+ 
+ // Generated by sasmodels.gengauss.gengauss(500)
+-constant double Gauss500Wt[500]={
++GAUSS_STORAGE double Gauss500Wt[500]={
+ 	 2.962364450557860e-05,
+ 	 6.895707281791116e-05,
+ 	 1.083460286937404e-04,
+@@ -707,7 +712,7 @@
+ 	 6.895707281791116e-05,
+ 	 2.962364450557860e-05
+ };
+-constant double Gauss500Z[500]={
++GAUSS_STORAGE double Gauss500Z[500]={
+ 	-9.999884567522129e-01,
+ 	-9.999391798145371e-01,
+ 	-9.998505288592006e-01,
+@@ -1211,7 +1216,7 @@
+ };
+ 
+ // Generated by sasmodels.gengauss.gengauss(5000)
+-constant double Gauss5000Wt[5000]={
++GAUSS_STORAGE double Gauss5000Wt[5000]={
+ 	 2.967708115050575e-07,
+ 	 6.908266104348143e-07,
+ 	 1.085465123675602e-06,
+@@ -6213,7 +6218,7 @@
+ 	 6.908266104348143e-07,
+ 	 2.967708115050575e-07
+ };
+-constant double Gauss5000Z[5000]={
++GAUSS_STORAGE double Gauss5000Z[5000]={
+ 	-9.999998843594127e-01,
+ 	-9.999993906966838e-01,
+ 	-9.999985025597460e-01,
+@@ -11274,7 +11279,7 @@
+ #define ADAPTIVE_MAX_76 (_ADAPTIVE_MAX_N / 76)
+ #define ADAPTIVE_MAX_OUTER (_ADAPTIVE_MAX_N / 500)
+ static int
+-gauss_weights(double qr, int outer_n, constant double **w, constant double **z)
++gauss_weights(double qr, int outer_n, pconstant double **w, pconstant double **z)
+ {
+ 	// TODO: add more stages (150, 1500) so the n^2 model slowdown is a little less brutal
+ 	// TODO: adjust cutoff for n=500
+--- a/sasmodels/models/lib/nonadaptive.c
++++ b/sasmodels/models/lib/nonadaptive.c
+@@ -7,7 +7,7 @@
+ #define ADAPTIVE_MAX_OUTER 1 // Doesn't matter since n_outer is ignored
+ 
+ static int
+-gauss_weights(double qr, int n_outer, constant double **w, constant double **z)
++gauss_weights(double qr, int n_outer, pconstant double **w, pconstant double **z)
+ {
+     *w = GAUSS_W; *z = GAUSS_Z; return GAUSS_N;
+ }
+\ No newline at end of file
