@@ -1586,7 +1586,7 @@ def main() -> int:
         "# Entries are grouped by source type (pypi, github, sourceforge)",
         "# followed by commented-out skip entries (live-only ebuilds,",
         "# packages with no detectable upstream). To track a skipped",
-        "# package by hand, uncomment the block and fill in the source.",
+        "# package, update generate.py's source rules and regenerate this file.",
         "",
     ]
 
