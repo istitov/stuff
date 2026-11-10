@@ -1,0 +1,28 @@
+Access the size policy through its enum type rather than a QSizePolicy instance.
+The instance attribute is unavailable in PySide6; the nested enum is also
+supported by PyQt5 and PyQt6.
+Use textActivated for the string signal on Qt 6 while retaining older Qt support.
+
+--- a/src/fabio/app/viewer.py
++++ b/src/fabio/app/viewer.py
+@@ -73,7 +73,7 @@
+         # Main window
+         qt.QMainWindow.__init__(self, parent)
+         self.setWindowTitle("FabIO Viewer")
+-        self.setSizePolicy(qt.QSizePolicy().Expanding, qt.QSizePolicy().Expanding)
++        self.setSizePolicy(qt.QSizePolicy.Policy.Expanding, qt.QSizePolicy.Policy.Expanding)
+         # Menu and widget
+         self.create_menu()
+         self.create_main_frame()
+@@ -1125,7 +1125,10 @@
+         # Other GUI controls
+         selector_label = qt.QLabel("Active Image:")
+         self.images_list = qt.QComboBox(self)
+-        self.images_list.activated[str].connect(self.select_new_image)
++        if hasattr(self.images_list, "textActivated"):
++            self.images_list.textActivated.connect(self.select_new_image)
++        else:
++            self.images_list.activated[str].connect(self.select_new_image)
+ 
+         viewer_label = qt.QLabel("Images Viewer: ", self)
+         self.pix_coords_label = qt.QLabel(

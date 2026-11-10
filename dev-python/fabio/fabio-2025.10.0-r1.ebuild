@@ -17,6 +17,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="gui"
 
+PATCHES=( "${FILESDIR}/${P}-viewer-size-policy.patch" )
+
 RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/h5py[${PYTHON_USEDEP}]
@@ -26,7 +28,7 @@ RDEPEND="
 	gui? (
 		dev-python/matplotlib[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
-		dev-python/pyside:6[${PYTHON_USEDEP}]
+		dev-python/pyside:6[printsupport,uitools,${PYTHON_USEDEP}]
 	)
 "
 DEPEND="${RDEPEND}"
