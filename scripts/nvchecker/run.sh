@@ -8,9 +8,9 @@
 #
 # State (old_ver.json, new_ver.json) lives under
 # $XDG_STATE_HOME/stuff-nvchecker/ (default: ~/.local/state/stuff-nvchecker/)
-# and is not tracked by the repo. The first run establishes a baseline and
-# prints nothing; subsequent runs print drift to stdout so cron delivers
-# it via local mail.
+# and is not tracked by the repo. The first run prints a baseline-established
+# notice; subsequent runs print drift to stdout so cron delivers it via local
+# mail, and stay silent when there is nothing to report.
 #
 # Requires: dev-util/nvchecker (installed as nvchecker + nvcmp in $PATH).
 
