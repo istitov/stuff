@@ -37,8 +37,8 @@ FLM_USER=""
 # Per-user registry with converted fine-tunes, written by flm-custom-sync
 # (see flm-custom-sync --help). Set both, as absolute paths in FLM_USER's
 # home; unset, the service uses the packaged model list and kernels.
-#FLM_CONFIG_PATH="/home/<user>/.config/flm/model_list.json"
-#FLM_XCLBIN_PATH="/home/<user>/.config/flm"
+#FLM_CONFIG_PATH="/path/to/user-home/.config/flm/model_list.json"
+#FLM_XCLBIN_PATH="/path/to/user-home/.config/flm"
 
 # Extra CLI args appended before the model tag. Examples:
 #   -c 8192                  # context length
