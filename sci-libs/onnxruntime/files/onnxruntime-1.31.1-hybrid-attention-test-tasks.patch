@@ -1,0 +1,19 @@
+Hybrid processors use more scheduling tasks than pool workers. Validate
+the scheduling count against the requested pool size and size scratch
+space using the same degree-of-parallelism value as the scheduler.
+
+--- a/onnxruntime/test/contrib_ops/group_query_attention_op_test.cc
++++ b/onnxruntime/test/contrib_ops/group_query_attention_op_test.cc
+@@ -1839,7 +1839,9 @@ TEST(GroupQueryAttentionTest, FlashDecoding_LocalWindow_Reference_CPU) {
+-  constexpr int thread_count = 12;
+-  concurrency::ThreadPool thread_pool(&Env::Default(), ThreadOptions{}, nullptr, thread_count,
++  constexpr int pool_size = 12;
++  concurrency::ThreadPool thread_pool(&Env::Default(), ThreadOptions{}, nullptr, pool_size,
+                                       concurrency::kSpinDurationDefault, false);
+-  ASSERT_EQ(concurrency::ThreadPool::DegreeOfParallelism(&thread_pool), thread_count);
++  const int thread_count = concurrency::ThreadPool::DegreeOfParallelism(&thread_pool);
++  ASSERT_GE(thread_count, pool_size);
++  ASSERT_EQ(thread_count % pool_size, 0);
+   for (int head_size : {8, 24, 256}) {
+     for (int window_size : {-1, 1, 24, 40}) {
+       SCOPED_TRACE(testing::Message() << "head_size=" << head_size << " window=" << window_size);

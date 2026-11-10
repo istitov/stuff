@@ -51,15 +51,14 @@ RESTRICT="!test? ( test )"
 # translation units shadowed them with a patched copy of one exact release and
 # the dependency was pinned to it; the toolkit floor is what keeps both gone.
 # verified 2026-09-26
-# The system-libraries patch makes ONNX a required find_package, so its floor
-# lives here, and the float6 patch widens tables ONNX sizes from its own
-# data-type enum, which puts that floor at 1.23.0. verified 2026-09-26
+# Upstream pins ONNX 1.22.0. The newer schemas and type enums in ONNX 1.23
+# are not compatible with this release. verified 2026-11-10
 RDEPEND="
 	dev-cpp/abseil-cpp:=
 	dev-libs/cpuinfo
 	dev-libs/protobuf:=
 	dev-libs/re2:=
-	>=sci-ml/onnx-1.23.0[disableStaticReg]
+	~sci-ml/onnx-1.22.0[disableStaticReg]
 	cuda? (
 		dev-libs/cudnn:=
 		>=dev-util/nvidia-cuda-toolkit-13.4:=
@@ -108,25 +107,12 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.24.4-no-werror.patch"
 	"${FILESDIR}/${PN}-1.31.0-use-system-libraries.patch"
 	"${FILESDIR}/${PN}-1.31.0-fix-cuda-test-linking.patch"
-	# Carry the two 6-bit float formats ONNX 1.23 added into the tensor
-	# element-type tables that ONNX sizes from its own enum.
-	"${FILESDIR}/${PN}-1.31.0-onnx-1.23-float6.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
+	"${FILESDIR}/${PN}-1.31.1-manual-session-test-bookkeeping.patch"
+	"${FILESDIR}/${PN}-1.31.1-hybrid-attention-test-tasks.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"
-
-# Microsoft removed microsoft/onnxruntime from GitHub without a redirect,
-# so the source archive fails to fetch; PyPI ships only wheels and the
-# Gentoo mirrors lack it. Tell users how to supply it. verified 2026-11-24
-pkg_nofetch() {
-	eerror "${P}.tar.gz may fail to fetch: Microsoft removed the"
-	eerror "microsoft/onnxruntime repository from GitHub (around 2026-11-18)."
-	eerror "If you have a copy of the GitHub archive of tag v${PV}, e.g. from"
-	eerror "another machine's distfiles, place it as ${P}.tar.gz in your"
-	eerror "distfiles directory, which 'portageq distdir' prints. It must match"
-	eerror "the Manifest checksums; an archive rebuilt from a git checkout will not."
-}
 
 # CUDA compilation uses >3 GiB per nvcc job; cap it at four without raising a
 # lower user limit. Installation does not need throttling.

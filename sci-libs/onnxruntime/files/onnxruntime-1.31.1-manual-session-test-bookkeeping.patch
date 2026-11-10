@@ -1,0 +1,28 @@
+The runtime-input test executes its own inference session rather than
+OpTester::Run. Record those calls after checking both the valid and invalid
+inputs so debug builds do not trap in BaseTester destruction.
+
+--- a/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
++++ b/onnxruntime/test/contrib_ops/matmul_8bits_test.cc
+@@ -734,7 +734,12 @@ TEST(MatMulNBits, RuntimeGIdxIsSupportedOutsideCapture_Cuda) {
+   constexpr int64_t k_blocks = K / block_size;
+   constexpr int64_t blob_size = block_size * QBits / 8;
+ 
+-  OpTester test("MatMulNBits", 1, kMSDomain);
++  class RuntimeInputOpTester : public OpTester {
++   public:
++    using OpTester::OpTester;
++    using OpTester::SetTestFunctionCalled;
++  };
++  RuntimeInputOpTester test("MatMulNBits", 1, kMSDomain);
+   test.AddAttribute<int64_t>("K", K);
+   test.AddAttribute<int64_t>("N", N);
+   test.AddAttribute<int64_t>("block_size", block_size);
+@@ -782,6 +787,7 @@ TEST(MatMulNBits, RuntimeGIdxIsSupportedOutsideCapture_Cuda) {
+   const Status status = session.Run(RunOptions{}, feeds, std::vector<std::string>{"Y"}, &fetches);
+   EXPECT_FALSE(status.IsOK());
+   EXPECT_THAT(status.ErrorMessage(), testing::HasSubstr("group_index value"));
++  test.SetTestFunctionCalled();
+ }
+ 
+ // Chunked dequant+GEMM path tests for INT8.
