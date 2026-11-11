@@ -19,9 +19,9 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
 
-# Fork adds USE=pyqt5 for Qt5-only consumers such as Mantid. ::gentoo disables
-# that path by policy, causing fallback to PyQt6 where QDesktopWidget is gone;
-# enabling the flag preserves QT_API=pyqt5.
+# Preserve the optional PyQt5 backend for legacy Qt5 applications.
+# Enabling USE=pyqt5 keeps QT_API=pyqt5 available rather than forcing
+# those applications onto a Qt6 backend.
 _IUSE_QT_MODULES="
 	bluetooth +dbus designer +gui help multimedia +network nfc opengl pdfium
 	positioning +printsupport qml quick quick3d remoteobjects scxml sensors
@@ -196,6 +196,6 @@ pkg_postinst() {
 	elog "When multiple Qt4Python targets are enabled QtPy will default"
 	elog "to the first available target in this order:"
 	elog "    PyQt5 (if USE=pyqt5) -> PyQt6 -> PySide6."
-	elog "Override with the QT_API environment variable. For Mantid"
-	elog "(sci-physics/mantid) which is Qt5-only, set QT_API=pyqt5."
+	elog "Override with the QT_API environment variable. Select QT_API=pyqt5"
+	elog "only for applications that require Qt5."
 }
