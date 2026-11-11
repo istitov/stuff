@@ -1,0 +1,17 @@
+The bundled mempool code already uses NPY_ARRAY_FARRAY/NPY_ARRAY_CARRAY,
+so the removed aliases reported in issue #499 do not affect this release.
+Keep the NumPy floor while removing the obsolete build-only ceiling.
+https://github.com/inducer/pycuda/issues/499
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,8 +4,7 @@
+ requires = [
+     "setuptools",
+     "wheel",
+-    # https://github.com/inducer/pycuda/issues/499
+-    "numpy>=1.24,<2.3",
++    "numpy>=1.24",
+ ]
+ 
+ [tool.ruff]

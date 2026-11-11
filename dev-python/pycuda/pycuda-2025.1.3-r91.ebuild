@@ -15,14 +15,12 @@ HOMEPAGE="
 	https://github.com/inducer/pycuda
 "
 
-LICENSE="Apache-2.0 MIT"
+LICENSE="Apache-2.0 Boost-1.0 MIT PSF-2"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="examples test"
 
 RDEPEND="
-	dev-libs/boost:=[python,${PYTHON_USEDEP}]
-	dev-python/decorator[${PYTHON_USEDEP}]
 	dev-python/mako[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
 	>=dev-python/platformdirs-2.2.0[${PYTHON_USEDEP}]
@@ -43,6 +41,7 @@ EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_prepare() {
+	eapply "${FILESDIR}/${P}-numpy-build-bound.patch"
 	eapply "${FILESDIR}/${P}-boost-thread-return.patch"
 
 	cuda_sanitize
@@ -61,10 +60,6 @@ python_configure() {
 
 	local conf=(
 		"${EPYTHON}" "${S}"/configure.py
-		--boost-inc-dir="${ESYSROOT}"/usr/include
-		--boost-lib-dir="${ESYSROOT}"/usr/$(get_libdir)
-		--boost-python-libname=boost_${EPYTHON/./}.so
-		--boost-thread-libname=boost_thread
 		--cuda-inc-dir="${ESYSROOT}"/opt/cuda/include
 		--cuda-root="${ESYSROOT}"/opt/cuda
 		--cudadrv-lib-dir="${ESYSROOT}"/usr/$(get_libdir)
