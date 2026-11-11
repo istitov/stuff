@@ -40,6 +40,10 @@ RDEPEND="
 "
 BDEPEND=">=dev-python/setuptools-77.0.0[${PYTHON_USEDEP}]"
 
+PATCHES=(
+	"${FILESDIR}/${P}-distributed-cli.patch"
+)
+
 python_prepare_all() {
 	# Static unsuffixed deps and VERSION work without RAPIDS's CUDA-suffix wrapper.
 	# verified 2026-06-10
