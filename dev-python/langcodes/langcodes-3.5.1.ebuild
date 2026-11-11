@@ -14,6 +14,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_LANGCODES="${PV}"
 BDEPEND="
 	>=dev-python/setuptools-60[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8.0[${PYTHON_USEDEP}]
+	test? ( >=dev-python/language-data-1.2[${PYTHON_USEDEP}] )
 "
 
 DESCRIPTION="Tools for language codes (BCP 47, IETF / RFC 5646)"
@@ -27,3 +28,13 @@ SRC_URI="https://github.com/georgkrause/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_prepare_all() {
+	# Population doctests describe a fixed dataset, not changing CLDR estimates.
+	[[ ! -e conftest.py ]] || die "Unexpected upstream conftest.py"
+	cp "${FILESDIR}/${P}-population-conftest.py" conftest.py || die
+	distutils-r1_python_prepare_all
+}
