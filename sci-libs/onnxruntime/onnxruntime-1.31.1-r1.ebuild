@@ -108,6 +108,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.0-use-system-libraries.patch"
 	"${FILESDIR}/${PN}-1.31.0-fix-cuda-test-linking.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
+	"${FILESDIR}/${PN}-1.31.0-softsign-direct-division.patch"
 	"${FILESDIR}/${PN}-1.31.1-manual-session-test-bookkeeping.patch"
 	"${FILESDIR}/${PN}-1.31.1-hybrid-attention-test-tasks.patch"
 )
@@ -213,7 +214,7 @@ python_test() {
 }
 
 src_test() {
-	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign:LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions:SamplingTest.Gpt2Sampling_CPU:Random.MultinomialGoodCase:Random.MultinomialDefaultDType"
+	local -x GTEST_FILTER="*:-LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions"
 	cmake_src_test
 
 	if use python ; then
@@ -249,3 +250,8 @@ src_install() {
 
 	dodoc "${S}/"{README.md,LICENSE}
 }
+
+PATCHES+=(
+	"${FILESDIR}/${P}-libstdcxx16-sampling-test.patch"
+	"${FILESDIR}/${P}-libstdcxx16-multinomial-test.patch"
+)

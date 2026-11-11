@@ -1,0 +1,31 @@
+Account for the libstdc++ 16 generate_canonical mapping in seeded tests.
+
+Keep older standard-library results and consecutive-call checks unchanged.
+
+--- a/onnxruntime/test/providers/cpu/generator/random_test.cc
++++ b/onnxruntime/test/providers/cpu/generator/random_test.cc
+@@ -259,8 +259,12 @@
+ #elif defined(__MACH__) || defined(__ANDROID__) || defined(__FreeBSD__) || defined(__wasm__) || (defined(_AIX) && defined(__clang__))
+   const std::vector<int64_t> expected_output{1, 1, 2, 2, 0, 2, 2, 2, 0, 2, 1, 1, 2, 0, 2, 2, 0, 2, 1, 1};
+ #else
++#if defined(_GLIBCXX_RELEASE) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  const std::vector<int64_t> expected_output{2, 0, 0, 1, 1, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
++#else
+   const std::vector<int64_t> expected_output{2, 0, 0, 1, 0, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
+ #endif
++#endif
+   test.AddOutput<int64_t>("Y", output_dims, expected_output);
+ 
+   test.Run();
+@@ -298,7 +302,11 @@
+   const std::vector<int32_t> expected_output_1{1, 1, 2, 2, 0, 2, 2, 2, 0, 2, 1, 1, 2, 0, 2, 2, 0, 2, 1, 1};
+   const std::vector<int32_t> expected_output_2{1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 2, 0, 1, 1, 0, 2, 2, 2, 1};
+ #else
++#if defined(_GLIBCXX_RELEASE) && _GLIBCXX_RELEASE >= 16 && !defined(_GLIBCXX_USE_OLD_GENERATE_CANONICAL)
++  const std::vector<int32_t> expected_output_1{2, 0, 0, 1, 1, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
++#else
+   const std::vector<int32_t> expected_output_1{2, 0, 0, 1, 0, 1, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0, 2, 0, 2, 0};
++#endif
+   const std::vector<int32_t> expected_output_2{2, 2, 1, 1, 0, 2, 2, 1, 1, 2, 0, 0, 0, 2, 0, 1, 1, 1, 0, 0};
+ #endif
+ 
