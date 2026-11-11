@@ -111,6 +111,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.0-softsign-direct-division.patch"
 	"${FILESDIR}/${PN}-1.31.1-manual-session-test-bookkeeping.patch"
 	"${FILESDIR}/${PN}-1.31.1-hybrid-attention-test-tasks.patch"
+	"${FILESDIR}/${PN}-1.31.1-nhwc-binary-fixture.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"

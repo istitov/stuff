@@ -1,0 +1,26 @@
+Use exactly representable products and sums in the layout-selection test.
+The Conv and NCHWc paths can otherwise differ solely through accumulation
+order even when both satisfy the existing tolerance against a reference.
+
+--- a/onnxruntime/test/optimizer/nhwc_transformer_test.cc
++++ b/onnxruntime/test/optimizer/nhwc_transformer_test.cc
+@@ -547,7 +547,17 @@
+ TEST(NhwcTransformerTests, ConvFloat_UsesNhwcOnlyWithKleidi) {
+   auto build_test_case = [&](ModelTestBuilder& builder) {
+-    auto* input_arg = builder.MakeInput<float>({1, 8, 7, 7}, -1.0f, 1.0f);
+-    auto* weight_arg = builder.MakeInitializer<float>({16, 8, 3, 3}, -1.0f, 1.0f);
++    // Products and 72-term sums are exact on this grid, isolating layout
++    // selection from differences in floating-point accumulation order.
++    std::mt19937 generator(0);
++    const auto binary_data = [&](size_t count) {
++      std::vector<float> data(count);
++      for (auto& value : data) {
++        value = (static_cast<int>(generator() % 129) - 64) / 64.0f;
++      }
++      return data;
++    };
++    auto* input_arg = builder.MakeInput<float>({1, 8, 7, 7}, binary_data(8 * 7 * 7));
++    auto* weight_arg = builder.MakeInitializer<float>({16, 8, 3, 3}, binary_data(16 * 8 * 3 * 3));
+     auto* output_arg = builder.MakeOutput();
+ 
+     Node& conv_node = builder.AddConvNode(input_arg, weight_arg, output_arg);
