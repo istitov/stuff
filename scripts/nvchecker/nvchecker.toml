@@ -482,6 +482,10 @@ pypi = "kornia-rs"
 source = "pypi"
 pypi = "langdetect"
 
+["dev-python/language-data"]
+source = "pypi"
+pypi = "language-data"
+
 ["dev-python/larixite"]
 source = "pypi"
 pypi = "larixite"
@@ -509,6 +513,10 @@ pypi = "lmfit"
 ["dev-python/logging-journald"]
 source = "pypi"
 pypi = "logging-journald"
+
+["dev-python/marisa-trie"]
+source = "pypi"
+pypi = "marisa-trie"
 
 ["dev-python/math-verify"]
 source = "pypi"
