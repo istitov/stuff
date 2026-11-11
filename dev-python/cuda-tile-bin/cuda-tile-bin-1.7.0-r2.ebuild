@@ -5,9 +5,9 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=standalone
-# Since 1.8.0 upstream provides wheels through cp315 and requires
-# Python <3.16. verified 2026-11-05
-PYTHON_COMPAT=( python3_{12..15} )
+# Upstream provides wheels through cp314 and requires Python <3.15.
+PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_REQ_USE="sqlite"
 
 inherit distutils-r1
 
@@ -20,10 +20,9 @@ HOMEPAGE="
 	https://pypi.org/project/cuda-tile/
 "
 SRC_URI="
-	python_targets_python3_12? ( ${MY_BASE}/b4/94/c80ea5922875479c000326c379ece64e3375183179c3f226d43b6375a246/${MY_PN//-/_}-${MY_PV}-cp312-cp312-manylinux2014_x86_64.whl )
-	python_targets_python3_13? ( ${MY_BASE}/9d/cc/2034c4bb3cf86735dbd9a98002c9e4b187a897bfea45237a92e2f7b5091b/${MY_PN//-/_}-${MY_PV}-cp313-cp313-manylinux2014_x86_64.whl )
-	python_targets_python3_14? ( ${MY_BASE}/dd/5b/0d86be58ed288205cf1b125d814ee5a29aac9f362085e3310a3b0365ada4/${MY_PN//-/_}-${MY_PV}-cp314-cp314-manylinux2014_x86_64.whl )
-	python_targets_python3_15? ( ${MY_BASE}/73/99/eefbba7fad393014cb478e381e2d84de20b98f06b1b20cf575483b26b6fb/${MY_PN//-/_}-${MY_PV}-cp315-cp315-manylinux2014_x86_64.whl )
+	python_targets_python3_12? ( ${MY_BASE}/62/a1/071e186cc45859df593b80d292e03581af30755cadebbd180603b0fc6712/${MY_PN//-/_}-${MY_PV}-cp312-cp312-manylinux2014_x86_64.whl )
+	python_targets_python3_13? ( ${MY_BASE}/70/76/486f77b44f3f2407e98fb3b158f91fe0782050a241e0c20798690084d14a/${MY_PN//-/_}-${MY_PV}-cp313-cp313-manylinux2014_x86_64.whl )
+	python_targets_python3_14? ( ${MY_BASE}/f6/82/557c8bb7a73381cc287106d3f35a39858ea876f54af0805c9a9c3e8f958b/${MY_PN//-/_}-${MY_PV}-cp314-cp314-manylinux2014_x86_64.whl )
 "
 S="${WORKDIR}"
 
@@ -34,6 +33,8 @@ KEYWORDS="-* ~amd64"
 # Upstream publishes only wheels; required through flashinfer-python.
 RDEPEND="
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
+	>=dev-util/nvidia-cuda-toolkit-13.2
+	<dev-util/nvidia-cuda-toolkit-13.5
 "
 
 QA_PREBUILT="usr/lib/python3.*/site-packages/cuda/tile/*.so"

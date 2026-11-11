@@ -20,10 +20,10 @@ HOMEPAGE="
 	https://pypi.org/project/cuda-tile/
 "
 SRC_URI="
-	python_targets_python3_12? ( ${MY_BASE}/5f/7c/46c23641dc2423ae4a7f9607a7e812632aabd4201da43bed062637bea09c/${MY_PN//-/_}-${MY_PV}-cp312-cp312-manylinux2014_x86_64.whl )
-	python_targets_python3_13? ( ${MY_BASE}/08/66/93254c1aa0ce07745186a28c108ffb037a68faa2aef487f520038ffa8edf/${MY_PN//-/_}-${MY_PV}-cp313-cp313-manylinux2014_x86_64.whl )
-	python_targets_python3_14? ( ${MY_BASE}/94/58/f488c6f8e481b7f566e330d0a149ab173939ec912a302acedbb01672c6d8/${MY_PN//-/_}-${MY_PV}-cp314-cp314-manylinux2014_x86_64.whl )
-	python_targets_python3_15? ( ${MY_BASE}/e6/cf/3c0a855cbe6e6004d3c5baec8148bbefa05297154db1c02c9259bf4b0455/${MY_PN//-/_}-${MY_PV}-cp315-cp315-manylinux2014_x86_64.whl )
+	python_targets_python3_12? ( ${MY_BASE}/b4/94/c80ea5922875479c000326c379ece64e3375183179c3f226d43b6375a246/${MY_PN//-/_}-${MY_PV}-cp312-cp312-manylinux2014_x86_64.whl )
+	python_targets_python3_13? ( ${MY_BASE}/9d/cc/2034c4bb3cf86735dbd9a98002c9e4b187a897bfea45237a92e2f7b5091b/${MY_PN//-/_}-${MY_PV}-cp313-cp313-manylinux2014_x86_64.whl )
+	python_targets_python3_14? ( ${MY_BASE}/dd/5b/0d86be58ed288205cf1b125d814ee5a29aac9f362085e3310a3b0365ada4/${MY_PN//-/_}-${MY_PV}-cp314-cp314-manylinux2014_x86_64.whl )
+	python_targets_python3_15? ( ${MY_BASE}/73/99/eefbba7fad393014cb478e381e2d84de20b98f06b1b20cf575483b26b6fb/${MY_PN//-/_}-${MY_PV}-cp315-cp315-manylinux2014_x86_64.whl )
 "
 S="${WORKDIR}"
 
@@ -34,6 +34,8 @@ KEYWORDS="-* ~amd64"
 # Upstream publishes only wheels; required through flashinfer-python.
 RDEPEND="
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
+	>=dev-util/nvidia-cuda-toolkit-13.2
+	<dev-util/nvidia-cuda-toolkit-13.6
 "
 
 QA_PREBUILT="usr/lib/python3.*/site-packages/cuda/tile/*.so"
