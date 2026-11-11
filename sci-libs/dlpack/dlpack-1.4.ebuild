@@ -45,3 +45,9 @@ src_configure() {
 
 	cmake_src_configure
 }
+
+src_test() {
+	# Upstream does not register the mock with CTest. verified 2026-11-11
+	einfo "Running upstream DLPack mock"
+	"${S}/bin/mock" || die "DLPack mock failed"
+}
