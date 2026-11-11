@@ -17,40 +17,42 @@ HOMEPAGE="
 # transitive kissfft and kaldifst; prefetch and stage them to keep builds offline.
 # Keep kissfft as ZIP despite TarballAvailable: kaldi-native-fbank verifies that
 # filename and archive hash, so GitHub's tarball fails. Verified 2026-09-02.
+# 2.0.0 drops espeak-ng, piper-phonemize and cargs and adds utf8proc for
+# Unicode handling; TTS no longer needs extra archives. Verified 2026-10-24.
+# 2.0.2 adds kaldi_native_io and kaldi-hmm-gmm, both included unconditionally.
+# Verified 2026-11-19.
 SRC_URI="
 	https://github.com/k2-fsa/sherpa-onnx/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 	https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.bz2
-	https://github.com/likle/cargs/archive/refs/tags/v1.0.3.tar.gz
-		-> cargs-1.0.3.tar.gz
 	https://github.com/csukuangfj/hclust-cpp/archive/refs/tags/2026-02-25.tar.gz
 		-> hclust-cpp-2026-02-25.tar.gz
 	https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
 		-> json-3.12.0.tar.gz
-	https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.3.0.tar.gz
-		-> kaldi-decoder-0.3.0.tar.gz
-	https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.22.3.tar.gz
-		-> kaldi-native-fbank-1.22.3.tar.gz
+	https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.4.0.tar.gz
+		-> kaldi-decoder-0.4.0.tar.gz
+	https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.23.1.tar.gz
+		-> kaldi-native-fbank-1.23.1.tar.gz
+	https://github.com/csukuangfj/kaldi_native_io/archive/refs/tags/v1.23.2.tar.gz
+		-> kaldi_native_io-1.23.2.tar.gz
+	https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.2.1.tar.gz
+		-> kaldi-hmm-gmm-1.2.1.tar.gz
 	https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-07-09.tar.gz
 		-> openfst-1.8.5-2026-07-09.tar.gz
 	https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz
 		-> simple-sentencepiece-0.7.tar.gz
 	https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
 		-> kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
-	https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.8.0.tar.gz
-		-> kaldifst-1.8.0.tar.gz
+	https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.9.0.tar.gz
+		-> kaldifst-1.9.0.tar.gz
+	https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz
+		-> utf8proc-2.12.0.tar.gz
 	portaudio? (
 		https://files.portaudio.com/archives/pa_stable_v190700_20210406.tgz
 	)
 	python? (
 		https://github.com/pybind/pybind11/archive/refs/tags/v3.0.0.tar.gz
 			-> pybind11-3.0.0.tar.gz
-	)
-	tts? (
-		https://github.com/csukuangfj/espeak-ng/archive/ed530aa113046142eb5115cf2fc9157854d0ffe1.tar.gz
-			-> espeak-ng-ed530aa113046142eb5115cf2fc9157854d0ffe1.tar.gz
-		https://github.com/csukuangfj/piper-phonemize/archive/f3ff95afc03640bc1399e113e83361192a2fafb4.tar.gz
-			-> piper-phonemize-f3ff95afc03640bc1399e113e83361192a2fafb4.tar.gz
 	)
 	websocket? (
 		https://github.com/chriskohlhoff/asio/archive/refs/tags/asio-1-24-0.tar.gz
@@ -104,7 +106,7 @@ src_unpack() {
 }
 
 PATCHES=(
-	"${FILESDIR}/${PN}-1.13.4-compressed-tarballs.patch"
+	"${FILESDIR}/${PN}-2.0.2-compressed-tarballs.patch"
 )
 
 src_configure() {
@@ -145,6 +147,8 @@ src_install() {
 		# Put bindings in site-packages; their private libraries resolve via LDPATH.
 		local opt_pylib="${ED}/opt/sherpa-onnx/lib"
 		local pylib_dst_rel="$(python_get_sitedir)/sherpa_onnx/lib"
+		# dodir and ED add EPREFIX; python_get_sitedir already includes it.
+		pylib_dst_rel=${pylib_dst_rel#"${EPREFIX}"}
 
 		dodir "${pylib_dst_rel}"
 		local so
