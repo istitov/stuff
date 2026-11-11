@@ -1,0 +1,35 @@
+--- a/onnxruntime/test/optimizer/qdq_matmulnbits_transformer_test.cc
++++ b/onnxruntime/test/optimizer/qdq_matmulnbits_transformer_test.cc
+@@ -515,7 +515,20 @@
+                      std::unique_ptr<IExecutionProvider> ep = nullptr) {
+   auto build_test_case = [&](ModelTestBuilder& builder) {
+-    auto* input_arg = builder.MakeInput(input1_shape, -100.0f, 100.0f);
++    // Binary-grid data makes this fusion test independent of accumulation
++    // order while preserving signs, block boundaries, and quantized types.
++    const auto grid_data = [](const std::vector<int64_t>& shape, int period, int offset, float step) {
++      size_t count = 1;
++      for (auto dimension : shape) {
++        count *= static_cast<size_t>(dimension);
++      }
++      std::vector<float> data(count);
++      for (size_t i = 0; i < count; ++i) {
++        data[i] = (static_cast<int>((i * 17 + 5) % static_cast<size_t>(period)) + offset) * step;
++      }
++      return data;
++    };
++    auto* input_arg = builder.MakeInput<float>(input1_shape, grid_data(input1_shape, 25, -12, 8.0f));
+     auto* output_arg = builder.MakeOutput();
+ 
+     // add DQ
+     NodeAttributes attrs;
+@@ -532,8 +545,8 @@
+     auto* dq2_output = builder.MakeIntermediate();
+     auto* matmul1_output = builder.MakeIntermediate();
+ 
+-    auto* scales1_arg = builder.MakeInitializer(scale1_shape, 8.0f, 12.0f);
+-    auto* scales2_arg = builder.MakeInitializer(scale2_shape, 8.0f, 12.0f);
++    auto* scales1_arg = builder.MakeInitializer<float>(scale1_shape, grid_data(scale1_shape, 2, 2, 4.0f));
++    auto* scales2_arg = builder.MakeInitializer<float>(scale2_shape, grid_data(scale2_shape, 2, 2, 4.0f));
+     if constexpr (use_zp) {
+       auto* zp1_arg = builder.MakeInitializer(scale1_shape, T(0, 0), T(2, 0));
+       auto* zp2_arg = builder.MakeInitializer(scale2_shape, T(0, 0), T(2, 0));

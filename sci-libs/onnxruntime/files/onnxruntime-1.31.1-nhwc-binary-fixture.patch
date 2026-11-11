@@ -1,7 +1,3 @@
-Use exactly representable products and sums in the layout-selection test.
-The Conv and NCHWc paths can otherwise differ solely through accumulation
-order even when both satisfy the existing tolerance against a reference.
-
 --- a/onnxruntime/test/optimizer/nhwc_transformer_test.cc
 +++ b/onnxruntime/test/optimizer/nhwc_transformer_test.cc
 @@ -547,7 +547,17 @@
