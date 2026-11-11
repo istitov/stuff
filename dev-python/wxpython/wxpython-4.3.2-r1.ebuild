@@ -37,6 +37,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
+	dev-python/numpy[${PYTHON_USEDEP}]
 "
 # Upstream requires sip >=6.10,<7; the floor is the 6.17.1 its released
 # bindings were generated with. verified 2026-11-12
@@ -44,19 +45,18 @@ BDEPEND="
 	app-text/doxygen
 	>=dev-python/cython-3.0.10[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.26[${PYTHON_USEDEP}]
-	>=dev-python/setuptools-70.1[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 	>=dev-python/sip-6.17.1[${PYTHON_USEDEP}]
 	<dev-python/sip-7[${PYTHON_USEDEP}]
 	test? (
 		${VIRTUALX_DEPEND}
 		dev-python/appdirs[${PYTHON_USEDEP}]
-		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/pillow[${PYTHON_USEDEP}]
 		x11-base/xorg-server[xvfb]
 	)
 "
 
-EPYTEST_PLUGINS=( pytest-forked )
+EPYTEST_PLUGINS=( pytest-forked pytest-rerunfailures pytest-timeout )
 EPYTEST_XDIST=1
 distutils_enable_tests pytest
 
