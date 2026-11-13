@@ -3,6 +3,8 @@
 
 EAPI=9
 
+inherit toolchain-funcs
+
 MY_PV=${PV//./-}
 VGMSTREAM_COMMIT="301d49bdd492aaa326e6411710ba7270c36795a9"
 
@@ -24,11 +26,12 @@ DEPEND_COMMON="
 	media-sound/deadbeef
 	media-libs/libvorbis
 	media-sound/mpg123
-	media-video/ffmpeg
+	media-video/ffmpeg:=
 "
 
 RDEPEND="${DEPEND_COMMON}"
 DEPEND="${DEPEND_COMMON}"
+BDEPEND="virtual/pkgconfig"
 
 src_unpack() {
 	default
@@ -45,8 +48,15 @@ src_prepare() {
 }
 
 src_compile() {
+	local pc_deps=( libmpg123 vorbis vorbisfile libavcodec libavformat libavutil )
+	local pc_cflags pc_libs
+	pc_cflags=$("$(tc-getPKG_CONFIG)" --cflags "${pc_deps[@]}") || die
+	pc_libs=$("$(tc-getPKG_CONFIG)" --libs "${pc_deps[@]}") || die
+	tc-export CC
+	# Upstream's ?= defaults do not append codec flags to Portage's flags.
 	# Bundled sources require -fPIC for the shared-object link. Verified 2026-07-06.
-	emake CFLAGS="${CFLAGS} -fPIC"
+	emake CC="${CC}" CFLAGS="${CFLAGS} -fPIC ${pc_cflags}" \
+		LDFLAGS="${LDFLAGS} ${pc_libs}"
 }
 
 src_install() {
