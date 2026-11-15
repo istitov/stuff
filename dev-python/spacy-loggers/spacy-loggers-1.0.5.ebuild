@@ -19,3 +19,15 @@ SRC_URI="https://github.com/explosion/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+
+BDEPEND="test? ( >=dev-python/spacy-3.0.0[${PYTHON_USEDEP}] )"
+
+PATCHES=( "${FILESDIR}/${P}-test-boolean.patch" )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	cd "${BUILD_DIR}" || die
+	epytest --import-mode=importlib "${S}/spacy_loggers/tests"
+}
