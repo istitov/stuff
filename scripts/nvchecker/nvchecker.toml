@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (312) ---
+# --- pypi (320) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -993,6 +993,38 @@ pypi = "sparse"
 ["dev-python/spconv-cu126"]
 source = "pypi"
 pypi = "spconv-cu126"
+
+["dev-python/sphinx"]
+source = "pypi"
+pypi = "sphinx"
+
+["dev-python/sphinxcontrib-applehelp"]
+source = "pypi"
+pypi = "sphinxcontrib-applehelp"
+
+["dev-python/sphinxcontrib-devhelp"]
+source = "pypi"
+pypi = "sphinxcontrib-devhelp"
+
+["dev-python/sphinxcontrib-htmlhelp"]
+source = "pypi"
+pypi = "sphinxcontrib-htmlhelp"
+
+["dev-python/sphinxcontrib-jsmath"]
+source = "pypi"
+pypi = "sphinxcontrib-jsmath"
+
+["dev-python/sphinxcontrib-qthelp"]
+source = "pypi"
+pypi = "sphinxcontrib-qthelp"
+
+["dev-python/sphinxcontrib-serializinghtml"]
+source = "pypi"
+pypi = "sphinxcontrib-serializinghtml"
+
+["dev-python/sphinxcontrib-websupport"]
+source = "pypi"
+pypi = "sphinxcontrib-websupport"
 
 ["dev-python/sqlalchemy-utils"]
 source = "pypi"
