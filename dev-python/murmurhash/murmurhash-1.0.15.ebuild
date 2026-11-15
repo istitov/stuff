@@ -26,3 +26,11 @@ BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 "
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	cd "${BUILD_DIR}" || die
+	epytest --pyargs murmurhash.tests
+}
