@@ -1,0 +1,120 @@
+--- a/tests/test_builders/test_build_html_code.py
++++ b/tests/test_builders/test_build_html_code.py
+@@ -40,6 +40,7 @@
+ 
+ @pytest.mark.sphinx('html', testroot='reST-code-role')
+ def test_html_code_role(app: SphinxTestApp) -> None:
++    dq = '"' if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 21) else '&quot;'
+     if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 19):
+         sp = '<span class="w"> </span>'
+     else:
+@@ -57,7 +58,7 @@
+         '<span class="o">+</span> '
+         '<span class="kc">None</span> '
+         '<span class="o">+</span> '
+-        '<span class="s2">&quot;abc&quot;</span>'
++        f'<span class="s2">{dq}abc{dq}</span>'
+         '<span class="p">):</span> '
+         '<span class="k">pass</span>'
+     )
+--- a/tests/test_extensions/test_ext_viewcode.py
++++ b/tests/test_extensions/test_ext_viewcode.py
+@@ -16,6 +16,7 @@
+ 
+ 
+ def check_viewcode_output(app: SphinxTestApp) -> str:
++    dq = '"' if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 21) else '&quot;'
+     if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 19):
+         sp = '<span> </span>'
+     else:
+@@ -52,7 +53,7 @@
+     assert f'<span>class</span>{sp}<span>Class1</span><span>:</span>\n' in result
+     assert (
+         '<span>    </span>'
+-        '<span>&quot;&quot;&quot;this is Class1&quot;&quot;&quot;</span></div>\n'
++        f'<span>{dq * 3}this is Class1{dq * 3}</span></div>\n'
+     ) in result
+ 
+     return result
+--- a/tests/test_highlighting.py
++++ b/tests/test_highlighting.py
+@@ -84,13 +84,14 @@
+ 
+ @mock.patch('sphinx.highlighting.logger')
+ def test_default_highlight(logger):
++    dq = '"' if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 21) else '&quot;'
+     bridge = PygmentsBridge('html')
+ 
+     # default: highlights as python3
+     ret = bridge.highlight_block('print "Hello sphinx world"', 'default')
+     assert ret == (
+         '<div class="highlight"><pre><span></span><span class="nb">print</span> '
+-        '<span class="s2">&quot;Hello sphinx world&quot;</span>\n</pre></div>\n'
++        f'<span class="s2">{dq}Hello sphinx world{dq}</span>\n</pre></div>\n'
+     )
+ 
+     # default: fallbacks to none if highlighting failed
+@@ -104,7 +105,7 @@
+     assert ret == (
+         '<div class="highlight"><pre><span></span><span class="nb">print</span>'
+         '<span class="p">(</span>'
+-        '<span class="s2">&quot;Hello sphinx world&quot;</span>'
++        f'<span class="s2">{dq}Hello sphinx world{dq}</span>'
+         '<span class="p">)</span>\n</pre></div>\n'
+     )
+ 
+@@ -113,7 +114,7 @@
+     assert ret == (
+         '<div class="highlight"><pre><span></span><span class="nb">print</span>'
+         '<span class="p">(</span>'
+-        '<span class="s2">&quot;Hello sphinx world&quot;</span>'
++        f'<span class="s2">{dq}Hello sphinx world{dq}</span>'
+         '<span class="p">)</span>\n</pre></div>\n'
+     )
+ 
+--- a/tests/test_intl/test_intl.py
++++ b/tests/test_intl/test_intl.py
+@@ -1520,6 +1520,7 @@
+ @pytest.mark.sphinx('html', testroot='intl')
+ @pytest.mark.test_params(shared_result='test_intl_basic')
+ def test_additional_targets_should_not_be_translated(app):
++    sq = "'" if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 21) else '&#39;'
+     if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 19):
+         sp = '<span class="w"> </span>'
+     else:
+@@ -1534,7 +1535,7 @@
+     assert_count(expected_expr, result, 2)
+ 
+     # ruby code block should not be translated but be highlighted
+-    expected_expr = """<span class="s1">&#39;result&#39;</span>"""
++    expected_expr = f"""<span class="s1">{sq}result{sq}</span>"""
+     assert_count(expected_expr, result, 1)
+ 
+     # C code block without lang should not be translated and *ruby* highlighted
+@@ -1608,6 +1609,8 @@
+     },
+ )
+ def test_additional_targets_should_be_translated(app):
++    modern_quotes = tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 21)
++    dq, sq = ('"', "'") if modern_quotes else ('&quot;', '&#39;')
+     if tuple(map(int, pygments.__version__.split('.')[:2])) >= (2, 19):
+         sp = '<span class="w"> </span>'
+     else:
+@@ -1625,7 +1628,7 @@
+     assert_count(expected_expr, result, 1)
+ 
+     # literalinclude should be translated
+-    expected_expr = '<span class="s2">&quot;HTTPS://SPHINX-DOC.ORG&quot;</span>'
++    expected_expr = f'<span class="s2">{dq}HTTPS://SPHINX-DOC.ORG{dq}</span>'
+     assert_count(expected_expr, result, 1)
+ 
+     # title should be translated
+@@ -1633,7 +1636,7 @@
+     assert_count(expected_expr, result, 2)
+ 
+     # ruby code block should be translated and be highlighted
+-    expected_expr = """<span class="s1">&#39;RESULT&#39;</span>"""
++    expected_expr = f"""<span class="s1">{sq}RESULT{sq}</span>"""
+     assert_count(expected_expr, result, 1)
+ 
+     # C code block without lang should be translated and *ruby* highlighted

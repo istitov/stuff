@@ -1,0 +1,128 @@
+--- a/tests/test_extensions/test_ext_autodoc.py
++++ b/tests/test_extensions/test_ext_autodoc.py
+@@ -938,10 +938,14 @@
+     }
+     if sys.version_info >= (3, 13, 0, 'alpha', 5):
+         options['exclude-members'] = '__static_attributes__,__firstlineno__'
++    if sys.version_info >= (3, 14, 0, 'alpha', 7):
++        ann_attr_name = '__annotations_cache__'
++    else:
++        ann_attr_name = '__annotations__'
+     actual = do_autodoc(app, 'class', 'target.Class', options)
+     assert list(filter(lambda l: '::' in l, actual)) == [
+         '.. py:class:: Class(arg)',
+-        '   .. py:attribute:: Class.__annotations__',
++        f'   .. py:attribute:: Class.{ann_attr_name}',
+         '   .. py:attribute:: Class.__dict__',
+         '   .. py:method:: Class.__init__(arg)',
+         '   .. py:attribute:: Class.__module__',
+--- a/tests/test_util/test_util_typing.py
++++ b/tests/test_util/test_util_typing.py
+@@ -205,7 +205,7 @@
+             zipfile.Path,
+             zipfile.CompleteDirs,
+         )
+-    if sys.version_info[:2] >= (3, 13):
++    if sys.version_info[:2] == (3, 13):
+         invalid_types += (
+             # pathlib
+             Path,
+@@ -217,7 +217,7 @@
+         )
+ 
+     invalid_names = {(cls.__module__, cls.__qualname__) for cls in invalid_types}
+-    if sys.version_info[:2] < (3, 13):
++    if sys.version_info[:2] != (3, 13):
+         invalid_names |= {
+             ('pathlib._local', 'Path'),
+             ('pathlib._local', 'PosixPath'),
+@@ -231,7 +231,7 @@
+             ('zipfile._path', 'Path'),
+             ('zipfile._path', 'CompleteDirs'),
+         }
+-    assert _INVALID_BUILTIN_CLASSES.keys() == invalid_names
++    assert set(_INVALID_BUILTIN_CLASSES) == invalid_names
+ 
+ 
+ def test_restify_type_hints_containers():
+--- a/tests/test_extensions/test_ext_autosummary.py
++++ b/tests/test_extensions/test_ext_autosummary.py
+@@ -271,7 +271,7 @@
+         '_Exc',
+         '__all__',
+         '__builtins__',
+-        '__cached__',
++        *(['__cached__'] if sys.version_info < (3, 15) else []),
+         '__doc__',
+         '__file__',
+         '__name__',
+@@ -382,7 +382,7 @@
+         '_Exc',
+         '__all__',
+         '__builtins__',
+-        '__cached__',
++        *(['__cached__'] if sys.version_info < (3, 15) else []),
+         '__doc__',
+         '__file__',
+         '__name__',
+@@ -430,7 +430,7 @@
+         '_Exc',
+         '__all__',
+         '__builtins__',
+-        '__cached__',
++        *(['__cached__'] if sys.version_info < (3, 15) else []),
+         '__doc__',
+         '__file__',
+         '__loader__',
+@@ -447,8 +447,12 @@
+     ]
+     assert context['functions'] == ['bar']
+     assert context['all_functions'] == ['_quux', 'bar']
+-    assert context['classes'] == ['Class', 'Foo']
+-    assert context['all_classes'] == ['Class', 'Foo', '_Baz']
++    if sys.version_info >= (3, 14, 0, 'alpha', 5):
++        assert context['classes'] == ['Class', 'Foo', 'Union']
++        assert context['all_classes'] == ['Class', 'Foo', 'Union', '_Baz']
++    else:
++        assert context['classes'] == ['Class', 'Foo']
++        assert context['all_classes'] == ['Class', 'Foo', '_Baz']
+     assert context['exceptions'] == ['Exc']
+     assert context['all_exceptions'] == ['Exc', '_Exc']
+     assert context['attributes'] == ['CONSTANT1', 'qux', 'quuz', 'non_imported_member']
+@@ -492,7 +496,7 @@
+         'InheritedAttrClass',
+         '__all__',
+         '__builtins__',
+-        '__cached__',
++        *(['__cached__'] if sys.version_info < (3, 15) else []),
+         '__doc__',
+         '__file__',
+         '__loader__',
+--- a/tests/test_extensions/test_ext_autodoc_autofunction.py
++++ b/tests/test_extensions/test_ext_autodoc_autofunction.py
+@@ -136,10 +136,13 @@
+ 
+ @pytest.mark.sphinx('html', testroot='ext-autodoc')
+ def test_cfunction(app: SphinxTestApp) -> None:
++    import time
++
++    signature = time.asctime.__doc__.splitlines()[0]
+     actual = do_autodoc(app, 'function', 'time.asctime')
+     assert list(actual) == [
+         '',
+-        '.. py:function:: asctime([tuple]) -> string',
++        f'.. py:function:: {signature}',
+         '   :module: time',
+         '',
+         "   Convert a time tuple to a string, e.g. 'Sat Jun 06 16:26:11 1998'.",
+--- a/tests/test_util/test_util_display.py
++++ b/tests/test_util/test_util_display.py
+@@ -42,6 +42,8 @@
+ 
+ @pytest.mark.sphinx('dummy', testroot='root')
+ def test_status_iterator_verbosity_0(app, monkeypatch):
++    monkeypatch.delenv('NO_COLOR', raising=False)
++    monkeypatch.delenv('NO_COLOUR', raising=False)
+     monkeypatch.setenv('FORCE_COLOR', '1')
+     logging.setup(app, app.status, app.warning)
+ 

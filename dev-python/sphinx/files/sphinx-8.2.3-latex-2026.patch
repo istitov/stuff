@@ -1,0 +1,24 @@
+--- a/sphinx/texinputs/sphinxlatextables.sty
++++ b/sphinx/texinputs/sphinxlatextables.sty
+@@ -59,6 +59,10 @@
+ % Extends tabulary and longtable via patches and custom macros to support
+ % merged cells possibly containing code-blocks in complex tables
+ 
++% Backport upstream #14484 for the June 2026 array/colortbl changes.
++\IfFileExists{array-2024-06-01.sty}
++   {\RequirePackage{array}[=v2.6]}
++   {\RequirePackage{array}}
+ \RequirePackage{tabulary}
+ % tabulary has a bug with its re-definition of \multicolumn in its first pass
+ % which is not \long. But now Sphinx does not use LaTeX's \multicolumn but its
+@@ -77,7 +81,9 @@
+ % using here T (for Tabulary) feels less of a problem than the X could be
+ \newcolumntype{T}{J}%
+ % For tables allowing pagebreaks
+-\RequirePackage{longtable}
++\IfFileExists{longtable-2020-01-07.sty}
++   {\RequirePackage{longtable}[=v4.13]}
++   {\RequirePackage{longtable}}
+ % User interface to set-up whitespace before and after tables:
+ \newcommand*\sphinxtablepre {0pt}%
+ \newcommand*\sphinxtablepost{\medskipamount}%
