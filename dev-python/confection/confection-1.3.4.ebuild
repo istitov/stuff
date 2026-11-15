@@ -22,3 +22,26 @@ KEYWORDS="~amd64 ~arm ~arm64"
 # conditional dependency is typing-extensions on Python <3.11, outside our
 # targets. pydantic is imported only if present, to recognise BaseModel
 # schemas, and srsly is not imported at all. verified 2026-10-27
+
+BDEPEND="
+	test? (
+		dev-python/catalogue[${PYTHON_USEDEP}]
+		dev-python/hypothesis[${PYTHON_USEDEP}]
+		dev-python/pydantic[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	local test_dir="${T}/tests-${EPYTHON}"
+	mkdir -p "${test_dir}" || die
+	cp -r "${S}/tests" "${test_dir}/" || die
+	# Both source distributions omit this identical upstream helper.
+	cp "${FILESDIR}/confection-1.3-test-strategies.py" \
+		"${test_dir}/tests/strategies.py" || die
+	cd "${BUILD_DIR}" || die
+	local -x PYTHONPATH="${test_dir}${PYTHONPATH:+:${PYTHONPATH}}"
+	epytest --import-mode=importlib "${test_dir}/tests"
+}
