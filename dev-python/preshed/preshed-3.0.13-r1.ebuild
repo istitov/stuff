@@ -19,6 +19,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+PATCHES=(
+	"${FILESDIR}/${P}-cython33-uint64-keys.patch"
+)
+
 # spaCy and Thinc require Preshed <3.1.
 RDEPEND="
 	${PYTHON_DEPS}
@@ -32,3 +36,11 @@ BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 "
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	cd "${BUILD_DIR}" || die
+	epytest --pyargs preshed.tests
+}
