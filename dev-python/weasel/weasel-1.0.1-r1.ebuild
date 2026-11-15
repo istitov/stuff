@@ -18,7 +18,6 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# The 1.0 line exists only on PyPI and satisfies spaCy's >=1,<2 constraint.
 # httpx is deprecated in ::gentoo but remains mandatory upstream.
 # requests stands in for upstream's smart-open[http] extra.
 RDEPEND="
@@ -29,7 +28,7 @@ RDEPEND="
 	>=dev-python/confection-1.3.4[${PYTHON_USEDEP}]
 	<dev-python/confection-2[${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.24.0[${PYTHON_USEDEP}]
-	dev-python/packaging[${PYTHON_USEDEP}]
+	>=dev-python/packaging-20.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/smart-open-5.2.1[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
