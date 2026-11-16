@@ -18,8 +18,7 @@ SRC_URI="https://github.com/HDFGroup/h5pyd/archive/refs/tags/v${PV}.tar.gz -> ${
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-# Tests require a live HSDS server.
-RESTRICT="test"
+PATCHES=( "${FILESDIR}/${P}-offline-datatypes.patch" )
 
 BDEPEND=">=dev-python/setuptools-61[${PYTHON_USEDEP}]"
 
@@ -29,3 +28,13 @@ RDEPEND="
 	dev-python/pytz[${PYTHON_USEDEP}]
 	dev-python/requests-unixsocket[${PYTHON_USEDEP}]
 "
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	# Datatype tests are offline; server integration requires a live HSDS instance.
+	cp "${S}/h5pyd/_hl/h5type_test.py" "${T}/test_h5type.py" || die
+	cd "${T}" || die
+	epytest test_h5type.py
+}

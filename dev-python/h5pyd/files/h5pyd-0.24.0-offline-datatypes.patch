@@ -1,0 +1,40 @@
+--- a/h5pyd/_hl/h5type_test.py
++++ b/h5pyd/_hl/h5type_test.py
+@@ -12,10 +12,10 @@
+ import unittest
+ import logging
+ import numpy as np
+-from h5type import special_dtype
+-from h5type import check_dtype
+-from base import Reference
+-import h5type
++from h5pyd._hl.h5type import special_dtype
++from h5pyd._hl.h5type import check_dtype
++from h5pyd._hl.base import Reference
++from h5pyd._hl import h5type
+ 
+ 
+ class H5TypeTest(unittest.TestCase):
+@@ -120,12 +120,16 @@
+         self.assertTrue('base' not in typeItem)
+ 
+     def testVlenDataItem(self):
+-        dt = special_dtype(vlen=np.dtype('int32'))
+-        typeItem = h5type.getTypeItem(dt)
+-        self.assertEqual(typeItem['class'], 'H5T_VLEN')
+-        self.assertEqual(typeItem['size'], 'H5T_VARIABLE')
+-        baseItem = typeItem['base']
+-        self.assertEqual(baseItem['base'], 'H5T_STD_I32LE')
++        for dtype in ("<i4", ">i4", "<i8", ">i8", "<f8", ">f8"):
++            with self.subTest(dtype=dtype):
++                base_dtype = np.dtype(dtype)
++                dt = special_dtype(vlen=base_dtype)
++                typeItem = h5type.getTypeItem(dt)
++                self.assertEqual(typeItem["class"], "H5T_VLEN")
++                self.assertEqual(typeItem["size"], "H5T_VARIABLE")
++                self.assertEqual(h5type.createDataType(typeItem["base"]), base_dtype)
++                restored = h5type.createDataType(typeItem)
++                self.assertEqual(check_dtype(vlen=restored), base_dtype)
+ 
+     def testCompoundTypeItem(self):
+         dt = np.dtype([("temp", np.float32), ("pressure", np.float32), ("wind", np.int16)])
