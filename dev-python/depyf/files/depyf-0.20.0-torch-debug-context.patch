@@ -1,0 +1,150 @@
+--- a/depyf/explain/_compilation_context.py
++++ b/depyf/explain/_compilation_context.py
+@@ -0,0 +1,75 @@
++"""Associate deferred graph compilation with its originating debug session."""
++from contextlib import contextmanager
++from threading import Lock, RLock
++import sys
++
++_session_lock = Lock()
++_map_lock = RLock()
++_names = {}
++_graphs = {}
++
++
++@contextmanager
++def debug_session():
++    # The upstream debug hooks are process-global, not independently nestable.
++    if not _session_lock.acquire(blocking=False):
++        raise RuntimeError("Overlapping debug sessions are unsupported")
++    try:
++        with _map_lock:
++            _names.clear()
++            _graphs.clear()
++        yield
++    finally:
++        with _map_lock:
++            _names.clear()
++            _graphs.clear()
++        _session_lock.release()
++
++
++def current_name():
++    from torch._dynamo.output_graph import OutputGraph
++    from torch._dynamo import bytecode_transformation
++    from torch._guards import CompileContext
++
++    compile_id = CompileContext.current_compile_id()
++    is_compiled_fn_name = getattr(
++        bytecode_transformation, "is_compiled_fn_name",
++        lambda value: value.startswith("__compiled_fn_"),
++    )
++    frame = sys._getframe(1)
++    name = None
++    try:
++        while frame is not None:
++            if frame.f_code is OutputGraph.compile_and_call_fx_graph.__code__:
++                candidate = frame.f_locals.get("name")
++                if isinstance(candidate, str) and is_compiled_fn_name(candidate):
++                    name = candidate
++                    break
++            frame = frame.f_back
++    finally:
++        del frame
++    with _map_lock:
++        if name is not None:
++            if compile_id is not None:
++                existing = _names.setdefault(compile_id, name)
++                if existing != name:
++                    raise RuntimeError("Ambiguous graph names for compilation ID")
++            return name
++        if compile_id is not None and compile_id in _names:
++            return _names[compile_id]
++    raise RuntimeError("No graph name recorded for the active compilation")
++
++
++def graph_name(graph):
++    from torch._guards import CompileContext
++    try:
++        return current_name()
++    except RuntimeError:
++        # Export can format an FX graph without allocating a Dynamo function.
++        # Never use this path to conceal a missing active compilation mapping.
++        if CompileContext.current_compile_id() is not None:
++            raise
++        with _map_lock:
++            if graph not in _graphs:
++                _graphs[graph] = "fx_graph_code_" + str(len(_graphs))
++            return _graphs[graph]
+--- a/depyf/explain/utils.py
++++ b/depyf/explain/utils.py
+@@ -329,10 +329,5 @@
+ 
+ 
+ def get_current_compiled_fn_name():
+-    import torch
+-    from torch._dynamo.bytecode_transformation import _unique_id_counter
+-    from copy import copy
+-    # torch.compile already called the next, we should add minus 1 to get the
+-    # correct name
+-    current_count = next(copy(_unique_id_counter)) - 1
+-    return "__compiled_fn_" + str(current_count)
++    from ._compilation_context import current_name
++    return current_name()
+--- a/depyf/explain/patched_load_by_key_path.py
++++ b/depyf/explain/patched_load_by_key_path.py
+@@ -3,6 +3,7 @@
+     path: str,
+     linemap=None,
+     attrs=None,
++    **kwargs,
+ ):
+     from depyf.explain.global_variables import data
+     from depyf.explain.utils import write_code_to_file_template, get_current_compiled_fn_name
+@@ -18,4 +19,4 @@
+     new_filepath = write_code_to_file_template(src, os.path.join(
+         dump_src_dir, func_name + ".kernel_" + "%s" + ".py"))
+     path = new_filepath
+-    return unpatched_load_by_key_path(key, path, linemap, attrs)
++    return unpatched_load_by_key_path(key, path, linemap, attrs, **kwargs)
+--- a/depyf/explain/patched_lazy_format_graph_code.py
++++ b/depyf/explain/patched_lazy_format_graph_code.py
+@@ -5,7 +5,8 @@
+     # a dumped dict of the nn_module_stack of a node in the module after the ':'
+     if ':' in name: 
+         name = name.split(':')[0]
+-    func_name = get_current_compiled_fn_name()
++    from depyf.explain._compilation_context import graph_name
++    func_name = graph_name(gm)
+     file_name = name if name != func_name else "Captured Graph"
+     file_name = file_name.replace(" ", "_")
+     file_name = func_name + "." + file_name
+--- a/depyf/explain/enable_debugging.py
++++ b/depyf/explain/enable_debugging.py
+@@ -104,7 +104,7 @@
+ 
+ 
+ @contextlib.contextmanager
+-def prepare_debug(dump_src_dir, clean_wild_fx_code=True, log_bytecode=False):
++def _prepare_debug(dump_src_dir, clean_wild_fx_code=True, log_bytecode=False):
+     """
+     A context manager to dump debugging information for torch.compile.
+     It should wrap the code that actually triggers the compilation, rather than
+@@ -226,6 +226,17 @@
+                 data["is_inside_prepare_debug"] = False
+ 
+ @contextlib.contextmanager
++def prepare_debug(dump_src_dir, clean_wild_fx_code=True, log_bytecode=False):
++    from ._compilation_context import debug_session
++    with debug_session():
++        with _prepare_debug(dump_src_dir, clean_wild_fx_code, log_bytecode):
++            yield
++
++
++prepare_debug.__doc__ = _prepare_debug.__doc__
++
++
++@contextlib.contextmanager
+ def debug():
+     """
+     A context manager to debug the compiled code. Essentially, it sets a breakpoint to pause the program and allows you to check the full source code in files with prefix ``full_code_for_`` in the ``dump_src_dir`` argument of :func:`depyf.prepare_debug`, and set breakpoints in their separate ``__transformed_code_`` files according to the function name. Then continue your debugging.

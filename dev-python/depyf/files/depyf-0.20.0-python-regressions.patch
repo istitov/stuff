@@ -1,0 +1,224 @@
+--- a/tests/compat_semantics.py
++++ b/tests/compat_semantics.py
+@@ -0,0 +1,117 @@
++import dis
++import json
++import sys
++
++import depyf
++
++
++def bound_local(values):
++    value = "original"
++    result = [value * 2 for value in values]
++    return result, value
++
++
++def unbound_local(values):
++    result = [value * 2 for value in values]
++    return result, "value" in locals()
++
++
++def nested_local(values):
++    value = "original"
++    result = [[value + 1 for value in values] for value in values]
++    return result, value
++
++
++def generator():
++    received = yield 1
++    yield received * 2
++    return "done"
++
++
++class Manager:
++    def __init__(self, suppress=False):
++        self.events = []
++        self.suppress = suppress
++
++    def __enter__(self):
++        self.events.append("enter")
++        return 7
++
++    def __exit__(self, kind, value, traceback):
++        self.events.append(["exit", None if kind is None else kind.__name__])
++        return self.suppress
++
++
++def with_normal(manager):
++    with manager as value:
++        result = value * 2
++    return result
++
++
++def with_return(manager):
++    with manager as value:
++        return value * 3
++
++
++def with_raise(manager):
++    with manager:
++        raise ValueError("expected")
++    return "suppressed"
++
++
++def with_nested(first, second):
++    with first as a:
++        with second as b:
++            return a + b
++
++
++def restore(function):
++    namespace = dict(function.__globals__)
++    source = depyf.decompile(function)
++    exec(compile(source, "<depyf-semantics>", "exec"), namespace)
++    return namespace[function.__name__]
++
++
++def evaluate(function, arguments):
++    try:
++        result = {"value": function(*arguments)}
++    except Exception as error:
++        result = {"error": type(error).__name__, "args": error.args}
++    result["events"] = [arg.events for arg in arguments if isinstance(arg, Manager)]
++    return result
++
++
++results = []
++cases = [(fn, lambda: ([],)) for fn in (bound_local, unbound_local, nested_local)]
++cases += [(fn, lambda: ([1, 2, 3],)) for fn in (bound_local, unbound_local, nested_local)]
++cases += [(with_normal, lambda: (Manager(),)), (with_return, lambda: (Manager(),)),
++          (with_raise, lambda: (Manager(False),)), (with_raise, lambda: (Manager(True),)),
++          (with_nested, lambda: (Manager(), Manager()))]
++for function, make_arguments in cases:
++    try:
++        restored = restore(function)
++        expected = evaluate(function, make_arguments())
++        actual = evaluate(restored, make_arguments())
++        assert actual == expected, (expected, actual)
++        results.append({"case": function.__name__, "status": "pass"})
++    except Exception as error:
++        results.append({"case": function.__name__, "status": "fail", "error": str(error)})
++try:
++    restored = restore(generator)()
++    assert next(restored) == 1
++    assert restored.send(4) == 8
++    try:
++        next(restored)
++    except StopIteration as stop:
++        assert stop.value == "done"
++    else:
++        raise AssertionError("Generator did not finish")
++    results.append({"case": "generator_send_return", "status": "pass"})
++except Exception as error:
++    results.append({"case": "generator_send_return", "status": "fail", "error": str(error)})
++print(json.dumps({"python": sys.version.split()[0], "results": results}, indent=2))
++if sys.version_info >= (3, 14):
++    for function in (with_normal, with_return, with_raise):
++        print(function.__name__, [(i.offset, i.opname, i.arg, str(i.argval))
++                                  for i in dis.get_instructions(function)])
++raise SystemExit(any(item["status"] == "fail" for item in results))
+--- a/tests/compat_tuple_branches.py
++++ b/tests/compat_tuple_branches.py
+@@ -0,0 +1,28 @@
++import builtins
++import itertools
++import json
++import types
++
++import depyf
++
++
++def sample(a, b, c, d):
++    return tuple(value for value in [a, b, c, d] if value is not None)
++
++
++def replacement(values):
++    return ["replacement", *values]
++
++
++source = depyf.decompile(sample)
++comparisons = 0
++for constructor in (builtins.tuple, replacement):
++    namespace = {"tuple": constructor}
++    original = types.FunctionType(sample.__code__, namespace)
++    exec(compile(source, "<depyf-tuple-branches>", "exec"), namespace)
++    restored = namespace["sample"]
++    for values in itertools.product((None, -1, 0, 2), repeat=4):
++        assert restored(*values) == original(*values), values
++        comparisons += 1
++print(json.dumps({"status": "pass", "comparisons": comparisons,
++                  "branches": ["builtin", "replacement"]}))
+--- a/tests/compat_builtins.py
++++ b/tests/compat_builtins.py
+@@ -0,0 +1,70 @@
++"""Intrinsic bytecode operations must not resolve shadowed global builtins."""
++import types
++
++import depyf
++
++
++def boolean(value):
++    return 1 if value else 0
++
++
++def string(value):
++    return f"{value!s}"
++
++
++def representation(value):
++    return f"{value!r}"
++
++
++def ascii_representation(value):
++    return f"{value!a}"
++
++
++def simple_format(value):
++    return f"{value}"
++
++
++def specified_format(value):
++    return f"{value:>8}"
++
++
++def converted_format(value):
++    return f"{value!r:>8}"
++
++
++class FormatProbe:
++    def __str__(self):
++        return "string-result"
++
++    def __repr__(self):
++        return "representation-result"
++
++    def __format__(self, spec):
++        return "custom-format[" + spec + "]"
++
++
++def annotations():
++    def annotated(value: "token") -> "result":
++        return value
++    return annotated.__annotations__
++
++
++def forbidden(*args, **kwargs):
++    raise AssertionError("Intrinsic operation resolved a shadowed builtin")
++
++
++checks = 0
++for function in (boolean, string, representation, ascii_representation,
++                 simple_format, specified_format, converted_format, annotations):
++    namespace = dict(function.__globals__)
++    namespace.update({name: forbidden for name in
++                      ("bool", "str", "repr", "ascii", "format", "dict", "zip")})
++    original = types.FunctionType(function.__code__, namespace)
++    source = depyf.decompile(original)
++    exec(compile(source, "<depyf-builtins-regression>", "exec"), namespace)
++    restored = namespace[function.__name__]
++    cases = [()] if function is annotations else [(value,) for value in (0, 1, "", "\u00e9", FormatProbe())]
++    for arguments in cases:
++        assert restored(*arguments) == original(*arguments), (function.__name__, arguments)
++        checks += 1
++print("PASS: shadowed builtins; comparisons:", checks)

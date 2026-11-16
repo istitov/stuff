@@ -1,0 +1,421 @@
+--- a/depyf/__init__.py
++++ b/depyf/__init__.py
+@@ -2,6 +2,7 @@
+ import warnings
+ 
+ from .decompiler import Decompiler, decompile
++from . import _python_compat
+ 
+ try:
+     import torch
+--- a/depyf/_python_compat.py
++++ b/depyf/_python_compat.py
+@@ -0,0 +1,408 @@
++"""Compatibility handlers for CPython's revised bytecode stack conventions."""
++import dataclasses
++import os
++from pathlib import Path
++import runpy
++import sys
++
++from depyf.code_transform import Instruction
++from depyf.decompiler import Decompiler
++
++old_jump_target = Instruction.get_jump_target
++old_binary = Decompiler.BINARY_OP
++
++
++def jump_target(self):
++    if sys.version_info >= (3, 13) and self.is_jump():
++        if not isinstance(self.argval, int):
++            raise TypeError("Expected a resolved numeric jump target")
++        return self.argval
++    return old_jump_target(self)
++
++
++def combined(self, inst):
++    names = inst.argval
++    if not isinstance(names, tuple) or len(names) != 2:
++        raise TypeError("Expected two resolved local names")
++    actions = {
++        "LOAD_FAST_LOAD_FAST": ("generic_load", "generic_load"),
++        "LOAD_FAST_BORROW_LOAD_FAST_BORROW": ("generic_load", "generic_load"),
++        "STORE_FAST_LOAD_FAST": ("generic_store", "generic_load"),
++        "STORE_FAST_STORE_FAST": ("generic_store", "generic_store"),
++    }[inst.opname]
++    for name, action in zip(names, actions):
++        getattr(self, action)(dataclasses.replace(inst, argval=name, argrepr=name))
++
++
++def builtin_name(self, name):
++    temporary = self.get_temp_name()
++    self.state.source_code += f'import builtins as {temporary}\n'
++    return f'{temporary}.{name}'
++
++
++def to_bool(self, inst):
++    self.state.stack.append(f"{builtin_name(self, 'bool')}({self.state.stack.pop()})")
++
++
++def no_op(self, inst):
++    return None
++
++
++def binary(self, inst):
++    if inst.argrepr == "[]":
++        index = self.state.stack.pop()
++        value = self.state.stack.pop()
++        self.state.stack.append(f"{value}[{index}]")
++    else:
++        return old_binary(self, inst)
++
++
++Instruction.get_jump_target = jump_target
++Decompiler.LOAD_FAST_BORROW = Decompiler.generic_load
++Decompiler.LOAD_SMALL_INT = Decompiler.LOAD_CONST
++Decompiler.TO_BOOL = to_bool
++Decompiler.NOT_TAKEN = no_op
++# FOR_ITER already removes the modeled iterator when constructing the loop.
++Decompiler.POP_ITER = no_op
++Decompiler.BINARY_OP = binary
++for opcode in ("LOAD_FAST_LOAD_FAST", "LOAD_FAST_BORROW_LOAD_FAST_BORROW",
++               "STORE_FAST_LOAD_FAST", "STORE_FAST_STORE_FAST"):
++    setattr(Decompiler, opcode, combined)
++
++import ast
++import opcode
++
++original_for = Decompiler.FOR_ITER
++original_call = Decompiler.CALL
++original_call_ex = Decompiler.CALL_FUNCTION_EX
++original_load_global = Decompiler.LOAD_GLOBAL
++original_load_attr = Decompiler.LOAD_ATTR
++original_make = Decompiler.MAKE_FUNCTION
++original_list_append = Decompiler.LIST_APPEND
++original_set_add = Decompiler.SET_ADD
++original_map_add = Decompiler.MAP_ADD
++
++
++def modern_global(self, inst):
++    if sys.version_info < (3, 13):
++        return original_load_global(self, inst)
++    self.state.stack.append(inst.argval)
++    if inst.arg & 1:
++        self.state.stack.append(None)
++
++
++def modern_attr(self, inst):
++    original_load_attr(self, inst)
++    if sys.version_info >= (3, 13) and inst.arg & 1:
++        self.state.stack.append(None)
++
++
++def take_callable(self):
++    receiver = self.state.stack.pop()
++    function = self.state.stack.pop()
++    return function, [] if receiver is None else [receiver]
++
++
++def modern_call(self, inst):
++    if sys.version_info < (3, 13):
++        return original_call(self, inst)
++    keywords = ast.literal_eval(self.state.stack.pop()) if inst.opname == 'CALL_KW' else ()
++    arguments = [self.state.stack.pop() for _ in range(inst.argval)][::-1]
++    function, receiver = take_callable(self)
++    positional = arguments[:len(arguments) - len(keywords)]
++    named = [f'{name}={value}' for name, value in zip(keywords, arguments[len(positional):])]
++    self.state.stack.append(f"{function}({', '.join(receiver + positional + named)})")
++    self.replace_mutable_tos_with_temp()
++
++
++def modern_call_ex(self, inst):
++    if sys.version_info < (3, 13):
++        return original_call_ex(self, inst)
++    kwargs = self.state.stack.pop() if sys.version_info >= (3, 14) or inst.argval & 1 else None
++    arguments = self.state.stack.pop()
++    function, receiver = take_callable(self)
++    parts = receiver + [f'*{arguments}']
++    if kwargs is not None:
++        parts.append(f'**{kwargs}')
++    self.state.stack.append(f"{function}({', '.join(parts)})")
++    self.replace_mutable_tos_with_temp()
++
++
++def modern_for(self, inst):
++    if sys.version_info >= (3, 13):
++        # Preserve the VM's iterator until POP_TOP/POP_ITER removes it.
++        self.state.stack.insert(len(self.state.stack) - 1, self.state.stack[-1])
++    return original_for(self, inst)
++
++
++def modern_list_append(self, inst):
++    if sys.version_info < (3, 13):
++        return original_list_append(self, inst)
++    value = self.state.stack.pop()
++    container = self.state.stack[-inst.argval]
++    self.state.source_code += f'{container}.append({value})\n'
++
++
++def modern_set_add(self, inst):
++    if sys.version_info < (3, 13):
++        return original_set_add(self, inst)
++    value = self.state.stack.pop()
++    container = self.state.stack[-inst.argval]
++    self.state.source_code += f'{container}.add({value})\n'
++
++
++def modern_map_add(self, inst):
++    if sys.version_info < (3, 13):
++        return original_map_add(self, inst)
++    value = self.state.stack.pop()
++    key = self.state.stack.pop()
++    container = self.state.stack[-inst.argval]
++    self.state.source_code += f'{container}.__setitem__({key}, {value})\n'
++
++
++def modern_make(self, inst):
++    if sys.version_info >= (3, 13):
++        inst = dataclasses.replace(inst, arg=0, argval=0)
++    elif inst.argval & 4:
++        annotations = self.state.stack[-2 - bool(inst.argval & 8)]
++        saved = self.get_temp_name()
++        self.state.source_code += f'{saved} = {annotations}\n'
++        position = self.index_of(inst.offset)
++        result = original_make(self, inst)
++        function = (self.instructions[position + 1].argval
++                    if result == position + 2 else self.state.stack[-1])
++        dictionary = builtin_name(self, 'dict')
++        zipper = builtin_name(self, 'zip')
++        self.state.source_code += f'{function}.__annotations__ = {dictionary}({zipper}({saved}[::2], {saved}[1::2]))\n'
++        return result
++    return original_make(self, inst)
++
++
++def function_attribute(self, inst):
++    function = self.state.stack.pop()
++    value = self.state.stack.pop()
++    attributes = {1: '__defaults__', 2: '__kwdefaults__', 16: '__annotate__'}
++    if inst.arg in attributes:
++        self.state.source_code += f'{function}.{attributes[inst.arg]} = {value}\n'
++    elif inst.arg == 4:
++        temporary = self.get_temp_name()
++        self.state.source_code += f'{temporary} = {value}\n'
++        dictionary = builtin_name(self, 'dict')
++        zipper = builtin_name(self, 'zip')
++        self.state.source_code += f'{function}.__annotations__ = {dictionary}({zipper}({temporary}[::2], {temporary}[1::2]))\n'
++    elif inst.arg != 8:
++        raise NotImplementedError(f'Unknown function attribute {inst.arg}')
++    # Nested generated definitions capture free variables lexically.
++    self.state.stack.append(function)
++
++
++def common_constant(self, inst):
++    value = opcode._common_constants[inst.arg]
++    if value.__module__ != 'builtins':
++        raise NotImplementedError('Non-builtin common constant')
++    temporary = self.get_temp_name()
++    self.state.source_code += f'import builtins as {temporary}\n'
++    self.state.stack.append(f'{temporary}.{value.__name__}')
++
++
++def convert_value(self, inst):
++    conversion = {1: 'str', 2: 'repr', 3: 'ascii'}[inst.arg]
++    self.state.stack.append(f'{builtin_name(self, conversion)}({self.state.stack.pop()})')
++
++
++def format_simple(self, inst):
++    self.state.stack.append(f"{builtin_name(self, 'format')}({self.state.stack.pop()})")
++
++
++def format_spec(self, inst):
++    spec = self.state.stack.pop()
++    value = self.state.stack.pop()
++    self.state.stack.append(f"{builtin_name(self, 'format')}({value}, {spec})")
++
++
++def legacy_format(self, inst):
++    conversion, has_spec = inst.argval
++    spec = self.state.stack.pop() if has_spec else "''"
++    value = self.state.stack.pop()
++    if conversion is not None:
++        value = f'{builtin_name(self, conversion.__name__)}({value})'
++    self.state.stack.append(f"{builtin_name(self, 'format')}({value}, {spec})")
++
++
++Decompiler.LOAD_GLOBAL = modern_global
++Decompiler.LOAD_ATTR = modern_attr
++Decompiler.CALL = Decompiler.CALL_KW = modern_call
++Decompiler.CALL_FUNCTION_EX = modern_call_ex
++Decompiler.FOR_ITER = modern_for
++Decompiler.POP_ITER = Decompiler.POP_TOP
++Decompiler.LIST_APPEND = modern_list_append
++Decompiler.SET_ADD = modern_set_add
++Decompiler.MAP_ADD = modern_map_add
++Decompiler.MAKE_FUNCTION = modern_make
++Decompiler.SET_FUNCTION_ATTRIBUTE = function_attribute
++Decompiler.LOAD_COMMON_CONSTANT = common_constant
++Decompiler.CONVERT_VALUE = convert_value
++Decompiler.FORMAT_SIMPLE = format_simple
++Decompiler.FORMAT_WITH_SPEC = format_spec
++Decompiler.FORMAT_VALUE = legacy_format
++
++original_return = Decompiler.RETURN_VALUE
++original_store = Decompiler.generic_store
++
++
++@dataclasses.dataclass
++class SavedLocal:
++    name: str
++    snapshot: str
++    builtins: str
++
++
++def save_local(self, inst):
++    snapshot = self.get_temp_name()
++    builtins = self.get_temp_name()
++    self.state.source_code += f'import builtins as {builtins}\n'
++    self.state.source_code += f'try:\n    {snapshot} = ({inst.argval},)\n'
++    self.state.source_code += f'except {builtins}.UnboundLocalError:\n    {snapshot} = ()\n'
++    self.state.stack.append(SavedLocal(inst.argval, snapshot, builtins))
++
++
++def restore_or_store(self, inst):
++    if self.state.stack and isinstance(self.state.stack[-1], SavedLocal):
++        saved = self.state.stack.pop()
++        if inst.argval != saved.name:
++            raise ValueError('Mismatched saved comprehension local')
++        self.state.source_code += f'if {saved.snapshot}:\n    {saved.name} = {saved.snapshot}[0]\n'
++        self.state.source_code += f'else:\n    try:\n        del {saved.name}\n'
++        self.state.source_code += f'    except {saved.builtins}.UnboundLocalError:\n        pass\n'
++    else:
++        return original_store(self, inst)
++
++
++def return_value(self, inst):
++    original_return(self, inst)
++    return len(self.instructions)
++
++
++def return_constant(self, inst):
++    self.LOAD_CONST(inst)
++    return return_value(self, inst)
++
++
++def yield_value(self, inst):
++    value = self.state.stack.pop()
++    received = self.get_temp_name()
++    self.state.source_code += f'{received} = (yield {value})\n'
++    self.state.stack.append(received)
++
++
++Decompiler.LOAD_FAST_AND_CLEAR = save_local
++Decompiler.generic_store = Decompiler.STORE_FAST = restore_or_store
++Decompiler.RETURN_VALUE = return_value
++Decompiler.RETURN_CONST = return_constant
++Decompiler.YIELD_VALUE = yield_value
++
++
++import dis
++import textwrap
++
++previous_init = Decompiler.__init__
++previous_call = Decompiler.CALL
++
++
++@dataclasses.dataclass
++class ContextExit:
++    name: str
++
++
++def context_init(self, code):
++    previous_init(self, code)
++    self.context_body_offsets = {}
++    if sys.version_info >= (3, 14):
++        raw = list(dis.get_instructions(self.code))
++        pattern = ['COPY', 'LOAD_SPECIAL', 'SWAP', 'SWAP', 'LOAD_SPECIAL', 'CALL']
++        for index in range(len(raw) - len(pattern)):
++            group = raw[index:index + len(pattern)]
++            if [instruction.opname for instruction in group] != pattern:
++                continue
++            if [instruction.arg for instruction in group] != [1, 1, 2, 3, 0, 0]:
++                raise NotImplementedError('Unrecognized context-manager entry sequence')
++            first = self.index_of(group[0].offset)
++            self.instructions[first] = dataclasses.replace(
++                self.instructions[first], opname='BEFORE_WITH')
++            for instruction in group[1:]:
++                position = self.index_of(instruction.offset)
++                self.instructions[position] = dataclasses.replace(
++                    self.instructions[position], opname='NOP')
++            self.context_body_offsets[group[0].offset] = raw[index + len(pattern)].offset
++
++
++def context_call(self, inst):
++    position = len(self.state.stack) - inst.arg - 2
++    if position >= 0 and isinstance(self.state.stack[position], ContextExit):
++        arguments = self.state.stack[position + 1:]
++        if any(argument not in (None, 'None') for argument in arguments):
++            return previous_call(self, inst)
++        del self.state.stack[position:]
++        self.state.stack.append('None')
++        return
++    return previous_call(self, inst)
++
++
++def structured_with(self, inst):
++    start = self.index_of(inst.offset)
++    body_offset = self.context_body_offsets.get(inst.offset, self.instructions[start + 1].offset)
++    entries = [entry for entry in dis.Bytecode(self.code).exception_entries
++               if entry.start == body_offset]
++    if len(entries) != 1:
++        raise NotImplementedError('Ambiguous context-manager exception region')
++    entry = entries[0]
++    handler = self.index_of(entry.target)
++    raw = list(dis.get_instructions(self.code))
++    raw_handler = next(i for i, instruction in enumerate(raw) if instruction.offset == entry.target)
++    cleanup = next(i for i in range(raw_handler, len(raw)) if raw[i].opname == 'POP_EXCEPT')
++    continuation = cleanup + 1
++    while raw[continuation].opname == 'POP_TOP':
++        continuation += 1
++    manager = self.state.stack.pop()
++    base = self.state.stack.copy()
++    temporary = self.get_temp_name()
++    stack = base + [ContextExit(temporary)]
++    if sys.version_info >= (3, 14):
++        stack.append(None)
++    stack.append(temporary)
++    with self.new_state(stack):
++        self.decompile_range(self.index_of(body_offset), handler)
++        body = self.state.source_code
++    self.state.stack = base
++    self.state.source_code += f'with {manager} as {temporary}:\n'
++    self.state.source_code += textwrap.indent(body or 'pass\n', ' ' * self.indentation)
++    return self.index_of(raw[continuation].offset)
++
++
++Decompiler.__init__ = context_init
++Decompiler.BEFORE_WITH = structured_with
++Decompiler.CALL = context_call
++
++
++original_conditional = Decompiler.generic_jump_if
++
++
++def returning_branch(self, inst):
++    before = self.state.stack.copy()
++    target = self.index_of(inst.get_jump_target())
++    current = self.index_of(inst.offset)
++    result = original_conditional(self, inst)
++    if (inst.opname.startswith('POP_JUMP') and target > current
++            and result == target
++            and self.instructions[target - 1].opname in ('RETURN_VALUE', 'RETURN_CONST', 'RAISE_VARARGS')):
++        self.state.stack = before[:-1]
++    return result
++
++
++for name in ('POP_JUMP_IF_TRUE', 'POP_JUMP_IF_FALSE', 'POP_JUMP_IF_NONE', 'POP_JUMP_IF_NOT_NONE',
++             'POP_JUMP_FORWARD_IF_TRUE', 'POP_JUMP_FORWARD_IF_FALSE',
++             'POP_JUMP_BACKWARD_IF_TRUE', 'POP_JUMP_BACKWARD_IF_FALSE',
++             'POP_JUMP_FORWARD_IF_NONE', 'POP_JUMP_FORWARD_IF_NOT_NONE',
++             'POP_JUMP_BACKWARD_IF_NONE', 'POP_JUMP_BACKWARD_IF_NOT_NONE'):
++    setattr(Decompiler, name, returning_branch)
++
