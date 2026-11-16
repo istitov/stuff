@@ -18,9 +18,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# Keep ninja and requests for JIT compilation; make the module-level
-# ninja_syntax import optional so prebuilt modules import without Python ninja.
-# verified 2026-06-17
+# JIT compilation needs both the Ninja executable and its Python writer.
+# verified 2026-11-16
 BDEPEND="
 	>=dev-python/setuptools-41.0[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
@@ -28,6 +27,7 @@ BDEPEND="
 
 RDEPEND="
 	dev-build/ninja
+	dev-python/ninja[${PYTHON_USEDEP}]
 	dev-python/pybind11[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 "
