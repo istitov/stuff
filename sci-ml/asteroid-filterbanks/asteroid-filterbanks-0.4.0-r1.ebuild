@@ -20,6 +20,11 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+PATCHES=(
+	"${FILESDIR}/${P}-numpy-aliases.patch"
+	"${FILESDIR}/${P}-decoder-length.patch"
+)
+
 RDEPEND="
 	>=sci-ml/pytorch-1.8.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '

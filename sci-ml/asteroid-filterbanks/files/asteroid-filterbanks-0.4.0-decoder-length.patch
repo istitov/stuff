@@ -1,0 +1,12 @@
+--- a/asteroid_filterbanks/enc_dec.py
++++ b/asteroid_filterbanks/enc_dec.py
+@@ -291,7 +291,8 @@
+         )
+         wav = self.filterbank.post_synthesis(wav)
+         if length is not None:
+-            length = min(length, wav.shape[-1])
++            if length > wav.shape[-1]:
++                wav = F.pad(wav, (0, length - wav.shape[-1]))
+             return wav[..., :length]
+         return wav
+ 

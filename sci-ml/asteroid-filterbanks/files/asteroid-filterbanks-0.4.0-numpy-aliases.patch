@@ -1,0 +1,28 @@
+--- a/asteroid_filterbanks/multiphase_gammatone_fb.py
++++ b/asteroid_filterbanks/multiphase_gammatone_fb.py
+@@ -1,3 +1,5 @@
++import math
++
+ import numpy as np
+ import torch
+ from .enc_dec import Filterbank
+@@ -59,7 +61,7 @@
+         # Generate all filters for all phase shifts
+         for phase_index in range(phase_pair_count[i]):
+             # First half of filtes: phase_shifts in [0,pi)
+-            current_phase_shift = np.float(phase_index) / phase_pair_count[i] * np.pi
++            current_phase_shift = float(phase_index) / phase_pair_count[i] * np.pi
+             filterbank[index, :] = gammatone_impulse_response(
+                 samplerate_hz,
+                 len_sec,
+@@ -87,8 +89,8 @@
+     """ Generate single parametrized gammatone filter """
+     p = 2  # filter order
+     erb = 24.7 + 0.108 * center_freq_hz  # equivalent rectangular bandwidth
+-    divisor = (np.pi * np.math.factorial(2 * p - 2) * np.power(2, float(-(2 * p - 2)))) / np.square(
+-        np.math.factorial(p - 1)
++    divisor = (np.pi * math.factorial(2 * p - 2) * np.power(2, float(-(2 * p - 2)))) / np.square(
++        math.factorial(p - 1)
+     )
+     b = erb / divisor  # bandwidth parameter
+     a = 1.0  # amplitude. This is varied later by the normalization process.
