@@ -1,0 +1,44 @@
+--- a/exspy/tests/models/test_eelsmodel.py
++++ b/exspy/tests/models/test_eelsmodel.py
+@@ -217,7 +217,12 @@
+         # self.m.signal.axes_manager[-1].is_binned = False
+         self.m.two_area_background_estimation()
+         np.testing.assert_allclose(
+-            self.m._background_components[0].A.value, 2.1451237089380295
++            self.m._background_components[0].A.value,
++            (
++                2.144731549489754
++                if Version(hs.__version__) >= Version("2.5")
++                else 2.1451237089380295
++            ),
+         )
+         np.testing.assert_allclose(
+             self.m._background_components[0].r.value, 3.0118980767392736
+@@ -229,7 +234,12 @@
+         # self.m.signal.axes_manager[-1].is_binned = False
+         self.m.two_area_background_estimation()
+         np.testing.assert_allclose(
+-            self.m._background_components[0].A.value, 2.3978438900878087
++            self.m._background_components[0].A.value,
++            (
++                2.3840461431531437
++                if Version(hs.__version__) >= Version("2.5")
++                else 2.3978438900878087
++            ),
+         )
+         np.testing.assert_allclose(
+             self.m._background_components[0].r.value, 3.031884021065014
+@@ -243,7 +253,12 @@
+         # self.m.signal.axes_manager[-1].is_binned = False
+         self.m.two_area_background_estimation()
+         np.testing.assert_allclose(
+-            self.m._background_components[0].A.value, 2.6598803469440986
++            self.m._background_components[0].A.value,
++            (
++                2.620672751174053
++                if Version(hs.__version__) >= Version("2.5")
++                else 2.6598803469440986
++            ),
+         )
+         np.testing.assert_allclose(
+             self.m._background_components[0].r.value, 3.0494030409062058
