@@ -1,0 +1,99 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,40 +1,6 @@
+ cmake_minimum_required(VERSION 3.15)
++project(NinjaPythonDistributions LANGUAGES NONE)
+ 
+-project(NinjaPythonDistributions)
+-
+-set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_MODULE_PATH})
+-
+-# Verify that the Ninja source directory is available
+-if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/ninja-upstream/CMakeLists.txt")
+-  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
+-    set(_details "Make sure to initialize submodules: git submodule update --init --recursive.")
+-  else()
+-    set(_details "Source distribution appears to be incomplete or invalid.")
+-  endif()
+-  message(FATAL_ERROR "Missing ninja-upstream sources at [${CMAKE_CURRENT_SOURCE_DIR}/ninja-upstream]. ${_details}")
+-endif()
+-
+-# Options
+-option(RUN_NINJA_TEST "Run Ninja test suite" OFF)
+-
+-message(STATUS "************************************")
+-message(STATUS "Ninja Python Distribution")
+-message(STATUS "")
+-message(STATUS "  RUN_NINJA_TEST : ${RUN_NINJA_TEST}")
+-message(STATUS "************************************")
+-
+-set(BUILD_TESTING "${RUN_NINJA_TEST}" CACHE BOOL "Build the testing tree." FORCE)
+-set_property(CACHE BUILD_TESTING PROPERTY TYPE INTERNAL)
+-
+-add_subdirectory(ninja-upstream)
+-
+-if(RUN_NINJA_TEST)
+-  add_custom_target(
+-    run_ninja_test ALL "$<TARGET_FILE:ninja_test>" ${TEST_OPTS}
+-    DEPENDS ninja_test
+-    WORKING_DIRECTORY "$<TARGET_FILE_DIR:ninja_test>"
+-  )
+-endif()
+-
+-install(TARGETS ninja COMPONENT python DESTINATION "${SKBUILD_SCRIPTS_DIR}")
+-install(FILES "${ninja_SOURCE_DIR}/misc/ninja_syntax.py" COMPONENT python DESTINATION ninja)
++# The executable is provided by the system Ninja package.
++install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/ninja-upstream/misc/ninja_syntax.py"
++        COMPONENT python DESTINATION ninja)
+--- a/tests/test_ninja.py
++++ b/tests/test_ninja.py
+@@ -1,9 +1,11 @@
+ from __future__ import annotations
+ 
+ import os
++import shutil
+ import subprocess
+ import sys
+ import sysconfig
++import zipfile
+ 
+ import pytest
+ from importlib_metadata import distribution
+@@ -22,13 +24,8 @@
+ 
+ 
+ def _get_scripts():
+-    dist = distribution("ninja")
+-    scripts_paths = [os.path.abspath(sysconfig.get_path("scripts", scheme)) for scheme in sysconfig.get_scheme_names()]
+-    scripts = []
+-    for file in dist.files:
+-        if os.path.abspath(str(file.locate().parent)) in scripts_paths:
+-            scripts.append(file.locate().resolve(strict=True))
+-    return scripts
++    with zipfile.ZipFile(os.environ["NINJA_TEST_WHEEL"]) as wheel:
++        return [name for name in wheel.namelist() if ".data/scripts/" in name]
+ 
+ 
+ def test_ninja_module():
+@@ -36,15 +33,16 @@
+ 
+ 
+ def test_ninja_package():
+-    expected_version = "1.13.2.git.kitware.jobserver-pipe-1"
++    expected_version = subprocess.check_output(["ninja", "--version"], text=True).strip()
+     output = subprocess.check_output([sys.executable, "-m", "ninja", "--version"]).decode("ascii")
+     assert output.splitlines()[0] == expected_version
+ 
+ 
+ def test_ninja_script():
+-    expected_version = "1.13.2.git.kitware.jobserver-pipe-1"
++    expected_version = subprocess.check_output(["ninja", "--version"], text=True).strip()
+     scripts = _get_scripts()
+-    assert len(scripts) == 1
+-    assert scripts[0].stem == "ninja"
+-    output = subprocess.check_output([str(scripts[0]), "--version"]).decode("ascii")
++    assert scripts == []
++    executable = shutil.which("ninja")
++    assert executable is not None
++    output = subprocess.check_output([executable, "--version"]).decode("ascii")
+     assert output.splitlines()[0] == expected_version
