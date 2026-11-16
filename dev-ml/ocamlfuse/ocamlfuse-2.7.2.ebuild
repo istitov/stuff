@@ -26,6 +26,8 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	dev-ml/camlidl
+	>=dev-ml/dune-3.7
 	dev-ml/dune-configurator
 "
 
