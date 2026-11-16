@@ -1,0 +1,85 @@
+Emit GNU stack permissions for ELF executables and shared libraries.
+Honor explicit stack policy and preserve executable input markers when
+merging sections; otherwise use a non-executable stack.
+
+--- a/tcc.h
++++ b/tcc.h
+@@ -745,6 +745,7 @@
+     unsigned char rdynamic; /* if true, all symbols are exported */
+     unsigned char symbolic; /* if true, resolve symbols in the current module first */
+     unsigned char znodelete; /* Set DF_1_NODELETE in dynamic section */
++    unsigned char gnu_stack_policy; /* 0: input markers, 1: noexec, 2: exec */
+     unsigned char filetype; /* file type for compilation (NONE,C,ASM) */
+     unsigned char optimize; /* only to #define __OPTIMIZE__ */
+     unsigned char option_pthread; /* -pthread option */
+--- a/libtcc.c
++++ b/libtcc.c
+@@ -1481,7 +1481,12 @@
+         } else if (link_option(&o, "O")) {
+             ignoring = 1;
+         } else if (link_option(&o, "z=")) {
+-            ignoring = 1;
++            if (!strcmp(o.arg, "execstack"))
++                s->gnu_stack_policy = 2;
++            else if (!strcmp(o.arg, "noexecstack"))
++                s->gnu_stack_policy = 1;
++            else
++                ignoring = 1;
+         } else if (link_option(&o, "L:")) {
+             tcc_add_library_path(s, o.arg);
+         } else if (link_option(&o, "l:")) {
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -2296,6 +2296,20 @@
+     int i, f, n, phnum, phfill;
+     int file_offset;
+ 
++    int stack_flags = PF_R | PF_W;
++
++    /* Collect markers before sort_sections discards empty sections. */
++    if (s1->gnu_stack_policy == 2)
++        stack_flags |= PF_X;
++    else if (!s1->gnu_stack_policy) {
++        for (i = 1; i < s1->nb_sections; ++i) {
++            s = s1->sections[i];
++            if (!strcmp(s->name, ".note.GNU-stack")
++                && (s->sh_flags & SHF_EXECINSTR))
++                stack_flags |= PF_X;
++        }
++    }
++
+     /* compute number of program headers */
+     phnum = sort_sections(s1, sec_order, d);
+     phfill = 0; /* set to 1 to have dll's with a PT_PHDR */
+@@ -2310,6 +2324,8 @@
+         ++phnum;
+     if (d->roinf)
+         ++phnum;
++    if (s1->output_format == TCC_OUTPUT_FORMAT_ELF)
++        ++phnum;
+     d->phnum = phnum;
+     d->phdr = tcc_mallocz(phnum * sizeof(ElfW(Phdr)));
+ 
+@@ -2432,6 +2448,12 @@
+         fill_phdr(++ph, PT_GNU_EH_FRAME, eh_frame_hdr_section);
+     if (d->roinf)
+         fill_phdr(++ph, PT_GNU_RELRO, d->roinf)->p_flags |= PF_W;
++    if (s1->output_format == TCC_OUTPUT_FORMAT_ELF) {
++        ++ph;
++        ph->p_type = PT_GNU_STACK;
++        ph->p_flags = stack_flags;
++        ph->p_align = PTR_SIZE;
++    }
+     if (d->interp)
+         fill_phdr(&d->phdr[1], PT_INTERP, d->interp);
+     if (phfill) {
+@@ -3271,6 +3293,9 @@
+                 tcc_error_noabort("section type conflict: %s %02x <> %02x", s->name, sh->sh_type, s->sh_type);
+                 goto the_end;
+             }
++            /* Any executable input marker must survive section merging. */
++            if (!strcmp(sh_name, ".note.GNU-stack"))
++                s->sh_flags |= sh->sh_flags & SHF_EXECINSTR;
+             if (!strncmp(sh_name, ".gnu.linkonce", 13)) {
+                 /* if a 'linkonce' section is already present, we
+                    do not add it again. It is a little tricky as

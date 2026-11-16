@@ -5,6 +5,11 @@ EAPI=9
 
 inherit flag-o-matic toolchain-funcs
 
+PATCHES=(
+	"${FILESDIR}/${P}-stack-section-types.patch"
+	"${FILESDIR}/${P}-gnu-stack-policy.patch"
+)
+
 MY_COMMIT="234e2dd2bf920e1fdb2deaa4ab549ba85e11e9d7"
 DESCRIPTION="A very small C compiler for ix86/amd64"
 HOMEPAGE="https://bellard.org/tcc/ https://repo.or.cz/tinycc.git/"

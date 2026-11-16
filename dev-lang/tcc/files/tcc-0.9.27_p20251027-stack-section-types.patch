@@ -1,0 +1,14 @@
+Accept the stack-marker section types emitted by different toolchains.
+The upstream linker applies the same exception alongside .eh_frame.
+https://github.com/TinyCC/tinycc/blob/mob/tccelf.c
+
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -3268,5 +3268,7 @@
+             if (sh->sh_type != s->sh_type
+                 && strcmp (s->name, ".eh_frame")
++                /* The stack marker may be SHT_NOTE or SHT_PROGBITS. */
++                && strcmp (s->name, ".note.GNU-stack")
+                 ) {
+                 tcc_error_noabort("section type conflict: %s %02x <> %02x", s->name, sh->sh_type, s->sh_type);
+                 goto the_end;
