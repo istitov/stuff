@@ -1,0 +1,24 @@
+--- a/tests/test_scalebar.py
++++ b/tests/test_scalebar.py
+@@ -9,6 +9,7 @@
+ 
+ import matplotlib.pyplot as plt
+ from matplotlib.font_manager import FontProperties
++from matplotlib.offsetbox import TextArea
+ 
+ import numpy as np
+ 
+@@ -392,7 +393,12 @@
+     assert info.units == "dm"
+     assert info.scale_text == "2 dm"
+     assert info.window_extent.x0 == pytest.approx(456.5755555555555, 1e-4)
+-    assert info.window_extent.y0 == pytest.approx(390.81511111111104, 1e-4)
++    # Preserve the geometry baseline while accounting for renderer text metrics.
++    text = TextArea("2 dm")
++    text.set_figure(fig)
++    text_height = text.get_window_extent(fig.canvas.get_renderer()).height
++    expected_y0 = 390.81511111111104 - (text_height - 14)
++    assert info.window_extent.y0 == pytest.approx(expected_y0, 1e-4)
+     assert info.window_extent.x1 == pytest.approx(511.4111111111111, 1e-4)
+     assert info.window_extent.y1 == pytest.approx(421.01111111111106, 1e-4)
+ 

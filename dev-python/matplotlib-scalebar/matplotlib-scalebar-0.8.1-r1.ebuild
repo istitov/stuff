@@ -15,11 +15,9 @@ HOMEPAGE="https://github.com/ppinard/matplotlib-scalebar"
 SRC_URI="$(pypi_sdist_url --no-normalize "${MYPN}" "${PV}")"
 S=${WORKDIR}/${MYP}
 
-LICENSE="BSD"
+LICENSE="BSD-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="test"
-RESTRICT="!test? ( test )"
 
 RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
@@ -31,6 +29,19 @@ BDEPEND="
 		dev-util/ruff
 	)
 "
+
+PATCHES=( "${FILESDIR}/${P}-test-apis.patch" )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	local testdir="${T}/tests-${EPYTHON}"
+	mkdir -p "${testdir}" || die
+	cp "${S}"/matplotlib_scalebar/test_*.py "${testdir}/" || die
+	cd "${testdir}" || die
+	MPLBACKEND=Agg epytest
+}
 
 src_prepare() {
 	# Update versioneer's ConfigParser APIs for Python 3.12.

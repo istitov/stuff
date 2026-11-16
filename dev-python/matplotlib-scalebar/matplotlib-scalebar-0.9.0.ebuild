@@ -10,11 +10,9 @@ inherit distutils-r1 pypi
 DESCRIPTION="Artist for matplotlib to display a scale bar"
 HOMEPAGE="https://github.com/ppinard/matplotlib-scalebar"
 
-LICENSE="BSD"
+LICENSE="BSD-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="test"
-RESTRICT="!test? ( test )"
 
 RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
@@ -27,3 +25,16 @@ BDEPEND="
 	)
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-renderer-metrics.patch" )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	local testdir="${T}/tests-${EPYTHON}"
+	mkdir -p "${testdir}" || die
+	cp "${S}"/tests/test_*.py "${testdir}/" || die
+	cd "${testdir}" || die
+	MPLBACKEND=Agg epytest
+}

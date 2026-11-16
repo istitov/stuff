@@ -1,0 +1,43 @@
+--- a/matplotlib_scalebar/test_scalebar.py
++++ b/matplotlib_scalebar/test_scalebar.py
+@@ -2,12 +2,13 @@
+ 
+ # Standard library modules.
+ 
++import warnings
++
+ # Third party modules.
+ import matplotlib
+ 
+ matplotlib.use("agg")
+ import matplotlib.pyplot as plt
+-from matplotlib.testing.decorators import cleanup
+ from matplotlib.font_manager import FontProperties
+ 
+ import numpy as np
+@@ -21,7 +22,6 @@
+ 
+ 
+ @pytest.fixture
+-@cleanup
+ def scalebar():
+     fig = plt.figure()
+     ax = fig.add_subplot(111)
+@@ -35,6 +35,7 @@
+     yield scalebar
+ 
+     plt.draw()
++    plt.close(fig)
+ 
+ 
+ def test_mpl_rcParams_update():
+@@ -313,7 +314,8 @@
+ 
+ 
+ def test_warnings():
+-    with pytest.warns(None) as record:
++    with warnings.catch_warnings(record=True) as record:
++        warnings.simplefilter("always")
+         fig = plt.figure()
+         ax = fig.add_subplot(111)
+ 
