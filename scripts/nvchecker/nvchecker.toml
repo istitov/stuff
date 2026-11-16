@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (321) ---
+# --- pypi (323) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -493,6 +493,10 @@ pypi = "larixite"
 ["dev-python/latex2sympy2-extended"]
 source = "pypi"
 pypi = "latex2sympy2_extended"
+
+["dev-python/librosa"]
+source = "pypi"
+pypi = "librosa"
 
 ["dev-python/link-traits"]
 source = "pypi"
@@ -981,6 +985,10 @@ pypi = "sip"
 ["dev-python/sitka-spruce"]
 source = "pypi"
 pypi = "sitka_spruce"
+
+["dev-python/soxr"]
+source = "pypi"
+pypi = "soxr"
 
 ["dev-python/spacy-curated-transformers"]
 source = "pypi"
