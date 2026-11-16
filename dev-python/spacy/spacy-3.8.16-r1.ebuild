@@ -9,6 +9,8 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
+PATCHES=( "${FILESDIR}/${PN}-3.8.15-character-embed-registration.patch" )
+
 DESCRIPTION="Industrial-strength Natural Language Processing (NLP) in Python"
 HOMEPAGE="
 	https://spacy.io
