@@ -1,0 +1,33 @@
+SciPy 1.18 removes iprint; retain verbosity handling for older solver APIs.
+https://docs.scipy.org/doc/scipy/release/1.18.0-notes.html
+
+--- a/dask_glm/algorithms.py
++++ b/dask_glm/algorithms.py
+@@ -7,6 +7,7 @@
+ import numpy as np
+ from dask import compute, delayed, persist
+ from dask.array.utils import normalize_to_array
++from inspect import signature
+ from scipy.optimize import fmin_l_bfgs_b
+ 
+ from dask_glm.families import Logistic
+@@ -402,15 +403,18 @@
+         loss, gradient = compute(loss_fn, gradient_fn)
+         return normalize_to_array(loss), normalize_to_array(gradient.copy())
+ 
++    solver_options = {}
++    if "iprint" in signature(fmin_l_bfgs_b).parameters:
++        solver_options["iprint"] = (verbose > 0) - 1
+     with dask.config.set(fuse_ave_width=0):  # optimizations slows this down
+         beta, loss, info = fmin_l_bfgs_b(
+             compute_loss_grad,
+             beta0,
+             fprime=None,
+             args=(X, y),
+-            iprint=(verbose > 0) - 1,
+             pgtol=tol,
+             maxiter=max_iter,
++            **solver_options,
+         )
+     beta = maybe_to_cupy(beta, X)
+     return beta

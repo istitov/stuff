@@ -8,6 +8,11 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
+PATCHES=(
+	"${FILESDIR}/${P}-scipy-lbfgs-verbosity.patch"
+	"${FILESDIR}/${P}-empty-array-backend.patch"
+)
+
 DESCRIPTION="Generalized linear models with Dask"
 HOMEPAGE="
 	https://github.com/dask/dask-glm

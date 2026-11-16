@@ -1,0 +1,12 @@
+Dask metadata arrays are empty but still identify the required array backend.
+Do not replace CuPy metadata with a NumPy allocation during normalization.
+
+--- a/dask_glm/utils.py
++++ b/dask_glm/utils.py
+@@ -43,5 +43,5 @@
+ def zeros(shape, arr=None, **kwargs):
+-    if arr is not None and arr.size > 0:
++    if arr is not None:
+         return np.zeros_like(arr, shape=shape, **kwargs)
+     else:
+         return np.zeros(shape=shape, **kwargs)
