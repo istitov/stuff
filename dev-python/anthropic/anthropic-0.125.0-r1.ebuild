@@ -20,16 +20,25 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
+	<dev-python/anyio-5[${PYTHON_USEDEP}]
 	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
+	<dev-python/distro-2[${PYTHON_USEDEP}]
 	>=dev-python/docstring-parser-0.15[${PYTHON_USEDEP}]
+	<dev-python/docstring-parser-1[${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.25.0[${PYTHON_USEDEP}]
+	<dev-python/httpx-1[${PYTHON_USEDEP}]
 	>=dev-python/jiter-0.4.0[${PYTHON_USEDEP}]
+	<dev-python/jiter-1[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
-	dev-python/sniffio[${PYTHON_USEDEP}]
+	<dev-python/pydantic-3[${PYTHON_USEDEP}]
+	>=dev-python/sniffio-1[${PYTHON_USEDEP}]
+	<dev-python/sniffio-2[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
+	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/hatch-fancy-pypi-readme[${PYTHON_USEDEP}]
+	>=dev-python/hatch-fancy-pypi-readme-22.4[${PYTHON_USEDEP}]
+	<dev-python/hatch-fancy-pypi-readme-26[${PYTHON_USEDEP}]
 "
 
 # Tests require a Node.js Stainless mock server and npm fixtures.
