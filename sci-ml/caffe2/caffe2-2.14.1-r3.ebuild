@@ -95,7 +95,7 @@ RDEPEND="
 	)
 	fbgemm? ( >=sci-ml/FBGEMM-1.4 <sci-ml/FBGEMM-1.5 )
 	gloo? ( >=sci-ml/gloo-2025.06.04[cuda?,rocm?] )
-	kineto? ( ~sci-ml/kineto-0.4.0_p20260323 )
+	kineto? ( ~sci-ml/kineto-0.4.0_p20260925[cuda?] )
 	mimalloc? ( dev-libs/mimalloc )
 	mpi? ( virtual/mpi )
 	nnpack? (
@@ -198,6 +198,8 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-2.14.0-mimalloc.patch.xz
 	# Preserve 2.14's expanded activity list while guarding Kineto.
 	"${FILESDIR}"/${PN}-2.14.0-removekineto-pr178960.patch.xz
+	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer.
+	"${FILESDIR}"/${PN}-2.14.1-flash-philox-state.patch.xz
 
 	# Skip the submodule check for tarballs with system/prestaged deps.
 	# verified 2026-07-18
@@ -459,6 +461,8 @@ src_configure() {
 		)
 	fi
 
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_configure
 }
 
@@ -482,6 +486,8 @@ python_install() {
 }
 
 src_install() {
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_install
 
 	# Drop the bundled /usr/lib aotriton copy; use the system libdir copy.
