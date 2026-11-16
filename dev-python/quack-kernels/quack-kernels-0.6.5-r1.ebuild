@@ -22,14 +22,12 @@ KEYWORDS="~amd64"
 # Tests compile and execute CUDA kernels.
 RESTRICT="test"
 
-# Pure Python with kernels JIT-compiled through apache-tvm-ffi and CUTLASS DSL.
-# Pin CUTLASS 4.6.2 exactly: generated kernels are ABI-bound to it.
-# verified 2026-08-08
+# Kernels are JIT-compiled through apache-tvm-ffi and CUTLASS DSL.
 RDEPEND="
 	dev-python/torch-c-dlpack-ext[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		~dev-python/nvidia-cutlass-dsl-4.6.2[${PYTHON_USEDEP}]
+		>=dev-python/nvidia-cutlass-dsl-4.7[${PYTHON_USEDEP}]
 		>=dev-python/apache-tvm-ffi-0.1.6[${PYTHON_USEDEP}]
 		<dev-python/apache-tvm-ffi-0.2[${PYTHON_USEDEP}]
 		dev-python/cuda-bindings[${PYTHON_USEDEP}]
@@ -38,3 +36,5 @@ RDEPEND="
 		virtual/triton[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES+=( "${FILESDIR}/${P}-small-async-copy.patch" )

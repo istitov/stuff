@@ -9,6 +9,8 @@ DISTUTILS_SINGLE_IMPL=1
 
 inherit distutils-r1 pypi
 
+PATCHES=( "${FILESDIR}/${PN}-0.6.5-small-async-copy.patch" )
+
 DESCRIPTION="Collection of CuTe-based CUDA kernels"
 HOMEPAGE="
 	https://github.com/Dao-AILab/quack
@@ -22,12 +24,14 @@ KEYWORDS="~amd64"
 # Tests compile and execute CUDA kernels.
 RESTRICT="test"
 
-# Kernels are JIT-compiled through apache-tvm-ffi and CUTLASS DSL.
+# Pure Python with kernels JIT-compiled through apache-tvm-ffi and CUTLASS DSL.
+# Pin CUTLASS 4.6: generated kernels remain ABI-bound below 4.7.
+# verified 2026-08-06
 RDEPEND="
 	dev-python/torch-c-dlpack-ext[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		>=dev-python/nvidia-cutlass-dsl-4.7[${PYTHON_USEDEP}]
+		~dev-python/nvidia-cutlass-dsl-4.6.1[${PYTHON_USEDEP}]
 		>=dev-python/apache-tvm-ffi-0.1.6[${PYTHON_USEDEP}]
 		<dev-python/apache-tvm-ffi-0.2[${PYTHON_USEDEP}]
 		dev-python/cuda-bindings[${PYTHON_USEDEP}]

@@ -1,0 +1,49 @@
+--- a/quack/copy_utils.py
++++ b/quack/copy_utils.py
+@@ -309,7 +309,7 @@
+     dtype: Type[cutlass.Numeric], num_copy_elems: int, is_async: bool = False, *, loc=None, ip=None
+ ) -> cute.CopyAtom:
+     num_copy_bits = const_expr(min(128, num_copy_elems * dtype.width))
+-    copy_op = cpasync.CopyG2SOp() if is_async else cute.nvgpu.CopyUniversalOp()
++    copy_op = cpasync.CopyG2SOp() if is_async and num_copy_bits >= 32 else cute.nvgpu.CopyUniversalOp()
+     return cute.make_copy_atom(copy_op, dtype, num_bits_per_copy=num_copy_bits)
+ 
+ 
+@@ -326,6 +326,10 @@
+ ) -> None:
+     num_copy_elems = src.shape[0][0]
+     copy_atom = get_copy_atom(src.element_type, num_copy_elems, is_async)
++    if const_expr(is_async and num_copy_elems * src.element_type.width < 32):
++        zero = cute.make_rmem_tensor_like(dst)
++        zero.fill(0)
++        cute.autovec_copy(zero, dst)
+     cute.copy(copy_atom, src, dst, pred=pred, loc=loc, ip=ip, **kwargs)
+ 
+ 
+@@ -333,7 +337,7 @@
+     dtype: Type[cutlass.Numeric], num_threads: int, num_copy_elems: int = 1, is_async: bool = False
+ ) -> cute.TiledCopy:
+     num_copy_bits = num_copy_elems * dtype.width
+-    copy_op = cpasync.CopyG2SOp() if is_async else cute.nvgpu.CopyUniversalOp()
++    copy_op = cpasync.CopyG2SOp() if is_async and num_copy_bits >= 32 else cute.nvgpu.CopyUniversalOp()
+     copy_atom = cute.make_copy_atom(copy_op, dtype, num_bits_per_copy=num_copy_bits)
+     thr_layout = cute.make_layout(num_threads)
+     val_layout = cute.make_layout(num_copy_elems)
+@@ -369,7 +373,7 @@
+     is_async: bool = False,
+ ) -> cute.TiledCopy:
+     num_copy_bits = num_copy_elems * dtype.width
+-    copy_op = cpasync.CopyG2SOp() if is_async else cute.nvgpu.CopyUniversalOp()
++    copy_op = cpasync.CopyG2SOp() if is_async and num_copy_bits >= 32 else cute.nvgpu.CopyUniversalOp()
+     copy_atom = cute.make_copy_atom(copy_op, dtype, num_bits_per_copy=num_copy_bits)
+     assert num_threads % threads_per_row == 0
+     thr_layout = cute.make_ordered_layout(
+@@ -401,7 +405,7 @@
+ # ) -> cute.TiledCopy:
+ #     num_copy_bits = math.gcd(major_mode_size, 128 // dtype.width) * dtype.width
+ #     copy_elems = num_copy_bits // dtype.width
+-#     copy_op = cpasync.CopyG2SOp() if is_async else cute.nvgpu.CopyUniversalOp()
++#     copy_op = cpasync.CopyG2SOp() if is_async and num_copy_bits >= 32 else cute.nvgpu.CopyUniversalOp()
+ #     copy_atom = cute.make_copy_atom(copy_op, dtype, num_bits_per_copy=num_copy_bits)
+ #     gmem_threads_per_row = major_mode_size // copy_elems
+ #     assert num_threads % gmem_threads_per_row == 0
