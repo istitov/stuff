@@ -1,0 +1,30 @@
+Use the supported NumPy reduction name, including the invalid-shape error path.
+https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html
+
+--- a/pyUSID/io/hdf_utils/simple.py
++++ b/pyUSID/io/hdf_utils/simple.py
+@@ -352,7 +352,7 @@
+ 
+     # TODO: This is where the dimension type will need to be taken into account
+     lhs = main_shape[main_dim]
+-    rhs = np.product([len(x.values) for x in dims])
++    rhs = np.prod([len(x.values) for x in dims])
+     if lhs != rhs:
+         raise ValueError(dim_category +
+                          ' dimensions in main data of size: {} do not match '
+--- a/pyUSID/io/hdf_utils/model.py
++++ b/pyUSID/io/hdf_utils/model.py
+@@ -402,11 +402,11 @@
+         ds_pos = make_indices_matrix(pos_dims, is_position=True)
+ 
+     elif h5_spec is not None and h5_pos is not None:
+-        if ds_pos.shape[0] * ds_spec.shape[1] != np.product(data_n_dim.shape):
++        if ds_pos.shape[0] * ds_spec.shape[1] != np.prod(data_n_dim.shape):
+             raise ValueError('The product ({}) of the number of positions ({}) and spectroscopic ({}) observations is '
+                              'not equal to the product ({}) of the data shape ({})'
+                              '.'.format(ds_pos.shape[0] * ds_spec.shape[1], ds_pos.shape[0], ds_spec.shape[1],
+-                                        np.product(data_n_dim.shape), data_n_dim.shape))
++                                        np.prod(data_n_dim.shape), data_n_dim.shape))
+ 
+         if ds_pos.shape[1] + ds_spec.shape[0] != data_n_dim.ndim:
+             # This may mean that the dummy position or spectroscopic axes has been squeezed out!

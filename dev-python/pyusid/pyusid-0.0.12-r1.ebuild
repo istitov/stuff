@@ -12,6 +12,8 @@ PYPI_PN="pyUSID"
 
 inherit distutils-r1 pypi
 
+PATCHES=( "${FILESDIR}/${P}-numpy-product.patch" )
+
 DESCRIPTION="Framework for Universal Spectroscopic and Imaging Data (USID) in HDF5"
 HOMEPAGE="
 	https://github.com/pycroscopy/pyUSID
