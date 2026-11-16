@@ -10,7 +10,7 @@ inherit distutils-r1 pypi
 
 DESCRIPTION="An extra command for MkDocs that infers required PyPI packages"
 HOMEPAGE="
-	https://github.com/mkdocs/get-deps
+	https://github.com/oprypin/mkdocs-get-deps
 	https://pypi.org/project/mkdocs-get-deps/
 "
 

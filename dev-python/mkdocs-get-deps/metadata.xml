@@ -7,6 +7,6 @@
   </maintainer>
   <upstream>
     <remote-id type="pypi">mkdocs-get-deps</remote-id>
-    <remote-id type="github">mkdocs/get-deps</remote-id>
+    <remote-id type="github">oprypin/mkdocs-get-deps</remote-id>
   </upstream>
 </pkgmetadata>
