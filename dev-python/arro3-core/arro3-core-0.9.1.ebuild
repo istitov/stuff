@@ -341,6 +341,8 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 RDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/typing-extensions-4.0[${PYTHON_USEDEP}]
