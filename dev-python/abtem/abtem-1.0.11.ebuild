@@ -48,6 +48,7 @@ RDEPEND="
 	>=dev-python/zarr-3.1[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/deepdiff-8.6.1[${PYTHON_USEDEP}]
 		>=dev-python/hypothesis-6.151.5[${PYTHON_USEDEP}]

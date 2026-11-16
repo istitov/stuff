@@ -39,6 +39,10 @@ RDEPEND="
 DEPEND="${RDEPEND}
 "
 
+BDEPEND="
+	>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]
+"
+
 python_test() {
 	virtx epytest
 }
