@@ -1,0 +1,76 @@
+Request plain atom fields for machine parsing. Terminal color escapes
+are presentation data, not category names, slots, versions or USE metadata.
+
+--- a/src/portconf.in
++++ b/src/portconf.in
+@@ -1184,7 +1184,7 @@
+ 					eend $? 2>/dev/null
+ 					unset _cp
+ 				fi
+-			done <<< "$(qatom "${atom}")"
++			done <<< "$(qatom -C "${atom}")"
+ 		done <<< "${atoms}"
+ 	fi
+ }
+@@ -1300,7 +1300,7 @@
+ 		[[ -n "${files}" || -n "${dirs}" ]] || break
+ 
+ 		while read file;do
+-			atom="$(qatom "${file}")"
++			atom="$(qatom -C "${file}")"
+ 			atom="$(sed -e '/^$/d' <<< "${atom}")"
+ 			while read category pn ver rev slot;do
+ 				[[ "${category}" == "(null)" || "${pn}" == "(null)" ]] && continue
+@@ -1486,10 +1486,10 @@
+ 		atoms=""
+ 		if [[ -n "${IGNORE}" ]];then
+ 			content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g' | grep -v "${IGNORE}" || true)"
+-			[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++			[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 		else
+ 			content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g')"
+-			[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++			[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 		fi
+ 		count="$(wc -l <<< "${atoms}")"
+ 		((count--))
+@@ -1508,10 +1508,10 @@
+ 				atoms=""
+ 				if [[ -n "${IGNORE}" ]];then
+ 					content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g' | grep -v "${IGNORE}" || true)"
+-					[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++					[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 				else
+ 					content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g')"
+-					[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++					[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 				fi
+ 				count="$(wc -l <<< "${atoms}")"
+ 				((count--))
+@@ -1800,7 +1800,7 @@
+ 			set -f
+ 			while IFS= read -r line;do
+ 				atom="$(awk '{print $1}' <<< "${line}")"
+-				category="$(awk '{print $1}' <<< "$(qatom "${atom}")")"
++				category="$(awk '{print $1}' <<< "$(qatom -C "${atom}")")"
+ 				# Skip non-atoms: a blank / comment-blanked line gives an empty
+ 				# atom and qatom reports category "(null)" (legacy) or "<unset>"
+ 				# (portage-utils 0.97+) — without this guard those lines were
+@@ -1909,7 +1909,7 @@
+ 			[[ -z "${slot}" ]] && slot="(null)"
+ 			[[ -z "${pfx}" ]] && pfx="(null)"
+ 			echo "${pfx} ${cat} ${pn} ${pv} ${pr} ${slot} ${file}"
+-		done <<< "$(qatom -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]|%[pfx]' "${atom}")"
++		done <<< "$(qatom -C -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]|%[pfx]' "${atom}")"
+ 	done
+ }
+ # all_mask_trash: scan all package.mask + package.unmask for stale or overlapping entries.
+@@ -2063,7 +2063,7 @@
+ 	for atom in $(eix -Tc#);do
+ 		lines="$(grep "${atom}" "${file}" || true)"
+ 		while IFS= read -r line;do
+-			entry="$(qatom "$(tr -d '<>=~#' <<< "${line}")" | awk '{print $1,$2}' | tr ' ' '/')"
++			entry="$(qatom -C "$(tr -d '<>=~#' <<< "${line}")" | awk '{print $1,$2}' | tr ' ' '/')"
+ 			if [[ "${atom}" == "${entry}" ]];then
+ 				if ! eix -qe --installed-masked "${entry}";then
+ 					if eix -Iqe "${atom}" > /dev/null;then

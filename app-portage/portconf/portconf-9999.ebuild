@@ -5,6 +5,8 @@ EAPI=9
 
 inherit autotools git-r3
 
+PATCHES=( "${FILESDIR}/${PN}-2.0.6-colorless-conversion.patch" )
+
 DESCRIPTION="/etc/portage configuration cleaner and manager (live)"
 HOMEPAGE="https://github.com/istitov/portconf"
 EGIT_REPO_URI="https://github.com/istitov/portconf.git"

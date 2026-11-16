@@ -1,0 +1,96 @@
+Request plain atom fields for machine parsing. Terminal color escapes
+are presentation data, not category names, slots, versions or USE metadata.
+
+--- a/src/portconf.in
++++ b/src/portconf.in
+@@ -1899,7 +1899,7 @@
+ 					eend $? 2>/dev/null
+ 					unset _cp
+ 				fi
+-			done <<< "$(qatom "${atom}")"
++			done <<< "$(qatom -C "${atom}")"
+ 		done <<< "${atoms}"
+ 	fi
+ }
+@@ -2138,7 +2138,7 @@
+ 						eend $? 2>/dev/null
+ 					fi
+ 				fi
+-			done <<< "$(qatom -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]' "${parse_file}" 2>/dev/null || true)"
++			done <<< "$(qatom -C -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]' "${parse_file}" 2>/dev/null || true)"
+ 			if (( parse_ok == 0 ));then
+ 				printf '%b\n' "${red}Unreferenced${restore} ${green}${file}${restore} (unparseable)"
+ 			fi
+@@ -2296,10 +2296,10 @@
+ 		atoms=""
+ 		if [[ -n "${IGNORE}" ]];then
+ 			content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g' | grep -v "${IGNORE}" || true)"
+-			[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++			[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 		else
+ 			content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g')"
+-			[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++			[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 		fi
+ 		count="$(wc -l <<< "${atoms}")"
+ 		((count--))
+@@ -2318,10 +2318,10 @@
+ 				atoms=""
+ 				if [[ -n "${IGNORE}" ]];then
+ 					content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g' | grep -v "${IGNORE}" || true)"
+-					[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++					[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 				else
+ 					content="$(awk '{print $1}' "${file}" | tr -d "<>=~" | sed -e 's|^#.*||g')"
+-					[[ -n "${content}" ]] && atoms="$(qatom ${content})"
++					[[ -n "${content}" ]] && atoms="$(qatom -C ${content})"
+ 				fi
+ 				count="$(wc -l <<< "${atoms}")"
+ 				((count--))
+@@ -2620,7 +2620,7 @@
+ 				[[ "${line}" == \#* ]] && continue
+ 				atom="$(awk '{print $1}' <<< "${line}")"
+ 				[[ -n "${atom}" ]] || continue
+-				if ! qatom_output="$(qatom "${atom}")";then
++				if ! qatom_output="$(qatom -C "${atom}")";then
+ 					printf '%b\n' "${red}Could not parse atom${restore}: ${atom}; ${package} unchanged"
+ 					return 1
+ 				fi
+@@ -2770,7 +2770,7 @@
+ 			[[ -z "${slot}" ]] && slot="(null)"
+ 			[[ -z "${pfx}" ]] && pfx="(null)"
+ 			echo "${pfx} ${cat} ${pn} ${pv} ${pr} ${slot} ${file}"
+-		done <<< "$(qatom -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]|%[pfx]' "${atom}")"
++		done <<< "$(qatom -C -F '%{CATEGORY}|%{PN}|%{PV}|%[PR]|%[SLOT]|%[pfx]' "${atom}")"
+ 	done
+ }
+ # all_mask_trash: scan all package.mask + package.unmask for stale or overlapping entries.
+@@ -2943,7 +2943,7 @@
+ 	for atom in $(eix -Tc#);do
+ 		lines="$(grep "${atom}" "${file}" || true)"
+ 		while IFS= read -r line;do
+-			entry="$(qatom "$(tr -d '<>=~#' <<< "${line}")" | awk '{print $1,$2}' | tr ' ' '/')"
++			entry="$(qatom -C "$(tr -d '<>=~#' <<< "${line}")" | awk '{print $1,$2}' | tr ' ' '/')"
+ 			if [[ "${atom}" == "${entry}" ]];then
+ 				if ! eix -qe --installed-masked "${entry}";then
+ 					if eix -Iqe "${atom}" > /dev/null;then
+--- a/tests/unit/conversions.bats
++++ b/tests/unit/conversions.bats
+@@ -109,6 +109,7 @@
+ 	printf 'app-misc/foo bar\n' > "${TEST_PORT_ETC}/package.mask"
+ 	printf 'dev-libs/baz qux\n' > "${TEST_PORT_ETC}/package.use"
+ 	qatom() {
++		[[ "$1" == '-C' ]] && shift
+ 		[[ "$1" == 'dev-libs/baz' ]] && return 1
+ 		printf 'app-misc foo\n'
+ 	}
+--- a/tests/integration/env_not_installed.bats
++++ b/tests/integration/env_not_installed.bats
+@@ -183,6 +183,7 @@
+ 	: > "${PORT_ETC}/env/cat-test/broken"
+ 	qatom() {
++		[[ "$1" == '-C' ]] && shift
+ 		if [[ "${3:-}" == "cat-test/broken" ]]; then
+ 			return 0
+ 		fi
+ 		command qatom "$@"

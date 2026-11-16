@@ -3,6 +3,8 @@
 
 EAPI=9
 
+PATCHES=( "${FILESDIR}/${PN}-2.0.5-colorless-conversion.patch" )
+
 DESCRIPTION="/etc/portage configuration cleaner and manager"
 HOMEPAGE="https://github.com/istitov/portconf"
 SRC_URI="https://github.com/istitov/portconf/releases/download/${PV}/${P}.tar.xz"
