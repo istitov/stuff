@@ -217,7 +217,9 @@ def audit_github(name: str, conf: dict, pv: str | None) -> dict:
     # any version-like tag the filter EXCLUDES whose numeric core exceeds our matched
     # latest — dropping intended exclusions (prereleases, nightly/calver-alpha channels).
     # Require a dotted core so ancient single-segment tags (faiss v20180223) don't flag.
-    mk = vkey(numcore(matched_latest_tag))
+    # Compare against the transformed release value: raw suffixes such as
+    # _Linux and underscore-separated versions otherwise rank as junk.
+    mk = vkey(val)
     suspects = [t for t in all_tags
                 if looks_versionish(t) and not matches(t, conf)
                 and "." in numcore(t)
