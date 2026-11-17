@@ -19,7 +19,7 @@ RDEPEND="
 	dev-cpp/libxmlpp:2.6
 	dev-libs/libsigc++:2
 	net-libs/libinfinity:0.7[gtk3]
-	net-misc/gsasl
+	>=net-misc/gsasl-0.2.21
 	>=net-libs/gnutls-3.0.20
 	x11-libs/gtk+:3
 	x11-libs/gtksourceview:4
