@@ -88,6 +88,8 @@ DEPEND="
 src_unpack() {
 	# Identically structured shim archives overwrite each other; unpack one.
 	local hippkg=$(best_version -d dev-util/hip)
+	[[ -n ${hippkg} ]] ||
+		die "HIP build dependency is missing; cannot select an AOTriton shim"
 	local rocmver="$(ver_cut 1-2 "${hippkg#*hip-}")"
 	# Upstream stopped this release's shims at rocm7.16 (ROCm 10.1); 0.15b
 	# adds 7.17, but caffe2 2.15 pins <0.15. The shim only links
