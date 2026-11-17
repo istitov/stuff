@@ -20,6 +20,6 @@ RDEPEND="
 	>=dev-python/pygments-2.0[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.27[${PYTHON_USEDEP}]
 	dashboard? ( dev-python/flask[${PYTHON_USEDEP}] )
-	dill? ( dev-python/multiprocess[${PYTHON_USEDEP}] )
+	dill? ( >=dev-python/multiprocess-0.70.15[${PYTHON_USEDEP}] )
 	numpy? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
