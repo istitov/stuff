@@ -11,15 +11,4 @@ DESCRIPTION="efficiently count the number of line breaks in a file"
 LICENSE="|| ( Artistic GPL-2 )"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-IUSE="test"
-RESTRICT="!test? ( test )"
-DEPEND="
-	dev-perl/Module-Build
-	${COMMON_DEPEND}
-	test? (
-		>=virtual/perl-Test-Simple-0.01
-	)
-"
-RDEPEND="
-	${COMMON_DEPEND}
-"
+BDEPEND=">=dev-perl/Module-Build-0.360.0"
