@@ -21,3 +21,4 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	>=virtual/perl-ExtUtils-MakeMaker-6.420.0
 "
+BDEPEND="test? ( dev-perl/Test-Fatal )"
