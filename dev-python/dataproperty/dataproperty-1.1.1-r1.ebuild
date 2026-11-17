@@ -19,11 +19,14 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="
-	dev-python/mbstrdecoder[${PYTHON_USEDEP}]
-	dev-python/typepy[${PYTHON_USEDEP}]
+	>=dev-python/mbstrdecoder-1.0.0[${PYTHON_USEDEP}]
+	<dev-python/mbstrdecoder-2[${PYTHON_USEDEP}]
+	>=dev-python/typepy-1.3.2[${PYTHON_USEDEP}]
+	<dev-python/typepy-3[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
