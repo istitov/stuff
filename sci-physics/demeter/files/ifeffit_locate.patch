@@ -5,7 +5,7 @@
      } else {
        ($pgplot_location, $compile_flags, $linker_flags) = (q{}, q{});
 -      $iffdir = `ifeffit -i 2>/dev/null`;
-+      # ifeffit is upstream-deleted and absent on this system; use the
++      # Do not assume ifeffit is installed; use the
 +      # empty-iffdir path that prints 'Install Larch to use Demeter'
 +      # and skips compiling src/ifeffit_wrap.c.
 +      $iffdir = '';
