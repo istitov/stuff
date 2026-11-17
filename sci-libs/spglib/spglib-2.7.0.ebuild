@@ -109,7 +109,7 @@ python_install() {
 	distutils-r1_python_install
 
 	# Use the CMake-installed headers and library.
-	rm -r "${ED}"/$(python_get_sitedir)/spglib/{$(get_libdir),include} || die
+	rm -r "${D}$(python_get_sitedir)"/spglib/{"$(get_libdir)",include} || die
 }
 
 src_install() {
