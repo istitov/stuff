@@ -9,7 +9,7 @@ DESCRIPTION="GTK-based collaborative editor"
 HOMEPAGE="https://gobby.github.io/"
 SRC_URI="https://github.com/${PN}/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
-LICENSE="GPL-2"
+LICENSE="ISC"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="avahi nls"
