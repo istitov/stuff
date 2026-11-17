@@ -10,7 +10,7 @@ inherit distutils-r1 pypi
 DESCRIPTION="openNCEM's Python Package"
 HOMEPAGE="https://github.com/ercius/openNCEM"
 
-LICENSE="GPL-3 MIT"
+LICENSE="GPL-3+ MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
@@ -25,3 +25,5 @@ BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
+
+PATCHES=( "${FILESDIR}/${PN}-1.15-cli-dimensions.patch" )
