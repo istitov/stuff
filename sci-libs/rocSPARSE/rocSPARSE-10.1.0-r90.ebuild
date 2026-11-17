@@ -15,30 +15,30 @@ SRC_URI="
 	https://github.com/ROCm/rocm-libraries/releases/download/therock-${PV%.0}/rocsparse.tar.gz
 		-> rocsparse-${PV}.tar.gz
 test? (
-http://sparse-files.engr.tamu.edu/MM/SNAP/amazon0312.tar.gz -> ${PN}_amazon0312.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Muite/Chebyshev4.tar.gz -> ${PN}_Chebyshev4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/FEMLAB/sme3Dc.tar.gz -> ${PN}_sme3Dc.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/webbase-1M.tar.gz -> ${PN}_webbase-1M.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Bova/rma10.tar.gz -> ${PN}_rma10.tar.gz
-http://sparse-files.engr.tamu.edu/MM/JGD_BIBD/bibd_22_8.tar.gz -> ${PN}_bibd_22_8.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mac_econ_fwd500.tar.gz -> ${PN}_mac_econ_fwd500.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mc2depi.tar.gz -> ${PN}_mc2depi.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Hamm/scircuit.tar.gz -> ${PN}_scircuit.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Sandia/ASIC_320k.tar.gz -> ${PN}_ASIC_320k.tar.gz
-http://sparse-files.engr.tamu.edu/MM/GHS_psdef/bmwcra_1.tar.gz -> ${PN}_bmwcra_1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos1.tar.gz -> ${PN}_nos1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos2.tar.gz -> ${PN}_nos2.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos3.tar.gz -> ${PN}_nos3.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos4.tar.gz -> ${PN}_nos4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos5.tar.gz -> ${PN}_nos5.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos6.tar.gz -> ${PN}_nos6.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos7.tar.gz -> ${PN}_nos7.tar.gz
-http://sparse-files.engr.tamu.edu/MM/DNVS/shipsec1.tar.gz -> ${PN}_shipsec1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Cote/mplate.tar.gz -> ${PN}_mplate.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Bai/qc2534.tar.gz -> ${PN}_qc2534.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron2.tar.gz -> ${PN}_Chevron2.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron3.tar.gz -> ${PN}_Chevron3.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron4.tar.gz -> ${PN}_Chevron4.tar.gz
+https://distfiles.gentoo.org/distfiles/be/rocSPARSE_amazon0312.tar.gz
+https://distfiles.gentoo.org/distfiles/ad/rocSPARSE_Chebyshev4.tar.gz
+https://distfiles.gentoo.org/distfiles/47/rocSPARSE_sme3Dc.tar.gz
+https://distfiles.gentoo.org/distfiles/1b/rocSPARSE_webbase-1M.tar.gz
+https://distfiles.gentoo.org/distfiles/cb/rocSPARSE_rma10.tar.gz
+https://distfiles.gentoo.org/distfiles/df/rocSPARSE_bibd_22_8.tar.gz
+https://distfiles.gentoo.org/distfiles/63/rocSPARSE_mac_econ_fwd500.tar.gz
+https://distfiles.gentoo.org/distfiles/24/rocSPARSE_mc2depi.tar.gz
+https://distfiles.gentoo.org/distfiles/72/rocSPARSE_scircuit.tar.gz
+https://distfiles.gentoo.org/distfiles/1d/rocSPARSE_ASIC_320k.tar.gz
+https://distfiles.gentoo.org/distfiles/11/rocSPARSE_bmwcra_1.tar.gz
+https://distfiles.gentoo.org/distfiles/15/rocSPARSE_nos1.tar.gz
+https://distfiles.gentoo.org/distfiles/ee/rocSPARSE_nos2.tar.gz
+https://distfiles.gentoo.org/distfiles/c4/rocSPARSE_nos3.tar.gz
+https://distfiles.gentoo.org/distfiles/8d/rocSPARSE_nos4.tar.gz
+https://distfiles.gentoo.org/distfiles/46/rocSPARSE_nos5.tar.gz
+https://distfiles.gentoo.org/distfiles/c0/rocSPARSE_nos6.tar.gz
+https://distfiles.gentoo.org/distfiles/bc/rocSPARSE_nos7.tar.gz
+https://distfiles.gentoo.org/distfiles/5c/rocSPARSE_shipsec1.tar.gz
+https://distfiles.gentoo.org/distfiles/dc/rocSPARSE_mplate.tar.gz
+https://distfiles.gentoo.org/distfiles/d2/rocSPARSE_qc2534.tar.gz
+https://distfiles.gentoo.org/distfiles/f1/rocSPARSE_Chevron2.tar.gz
+https://distfiles.gentoo.org/distfiles/d9/rocSPARSE_Chevron3.tar.gz
+https://distfiles.gentoo.org/distfiles/29/rocSPARSE_Chevron4.tar.gz
 )"
 
 S="${WORKDIR}/rocsparse"
