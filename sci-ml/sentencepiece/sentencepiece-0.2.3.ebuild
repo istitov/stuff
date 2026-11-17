@@ -18,6 +18,8 @@ SRC_URI="https://github.com/google/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="Apache-2.0 BSD BSD-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 # Protobuf targets require Abseil. 0.2.3 compiles the Lite converter, and
 # its FlatBuffers schema, into libsentencepiece itself.
@@ -38,6 +40,10 @@ BDEPEND="
 		>=dev-python/pybind11-2.13[${PYTHON_USEDEP}]
 	')
 	virtual/pkgconfig
+	test? (
+		dev-python/protobuf[${PYTHON_USEDEP}]
+		dev-python/pytest[${PYTHON_USEDEP}]
+	)
 "
 
 DOCS=(

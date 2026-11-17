@@ -16,6 +16,8 @@ SRC_URI="https://github.com/google/${PN}/archive/refs/tags/v${PV}.tar.gz
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 # Protobuf targets require Abseil.
 RDEPEND="
@@ -29,6 +31,10 @@ BDEPEND="
 		>=dev-python/pybind11-2.12[${PYTHON_USEDEP}]
 	')
 	virtual/pkgconfig
+	test? (
+		dev-python/protobuf[${PYTHON_USEDEP}]
+		dev-python/pytest[${PYTHON_USEDEP}]
+	)
 "
 
 DOCS=(
