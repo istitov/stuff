@@ -27,6 +27,10 @@ done
 unset X
 
 RDEPEND="
+	dev-libs/glib:2[introspection]
+	x11-libs/gdk-pixbuf:2[introspection]
+	x11-libs/gtk+:3[introspection]
+	x11-libs/pango[introspection]
 	$(python_gen_cond_dep '
 		dev-python/pygobject:3[${PYTHON_USEDEP}]
 		dev-python/python-mpd2[${PYTHON_USEDEP}]
@@ -37,9 +41,11 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	mpd? ( media-sound/mpd )
-	x11-libs/gtk+:3
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	sys-devel/gettext
+	virtual/pkgconfig
+"
 
 distutils_enable_tests unittest
 
@@ -68,4 +74,9 @@ src_install() {
 	distutils-r1_src_install
 	doicon -s 128 sonata/pixmaps/sonata.png
 	rm -r "${ED}"/usr/share/sonata || die
+}
+
+python_test() {
+	# Repository-wide discovery imports the example plugin before GTK is selected.
+	eunittest -s sonata/tests -t .
 }
