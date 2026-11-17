@@ -45,3 +45,6 @@ RDEPEND="
 		>=dev-python/tqdm-4.46.1[${PYTHON_USEDEP}]
 	')
 "
+
+# setup.cfg accepts filename patterns, not Python tuple syntax.
+PATCHES+=( "${FILESDIR}/${PN}-license-files.patch" )

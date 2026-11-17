@@ -1,0 +1,6 @@
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -1,2 +1,2 @@
+ [metadata]
+-license_files = ("LICENSE.txt",)
++license_files = LICENSE.txt
