@@ -4,7 +4,7 @@
 EAPI=9
 
 DESCRIPTION="Open source XRD and Rietveld refinement engine"
-# bgmn.de has no TLS endpoint. verified 2026-05-09
+# The upstream homepage fails TLS negotiation. verified 2026-11-17
 HOMEPAGE="https://www.profex-xrd.org http://www.bgmn.de/"
 SRC_URI="https://www.profex-xrd.org/wp-content/uploads/2022/10/${P}-x86_64.tar.gz"
 S="${WORKDIR}/${PN}-${PV}"
