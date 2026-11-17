@@ -52,6 +52,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2025.1-nanobind-flags.patch
+	"${FILESDIR}"/${P}-test-capabilities.patch
 )
 
 EPYTEST_PLUGINS=()

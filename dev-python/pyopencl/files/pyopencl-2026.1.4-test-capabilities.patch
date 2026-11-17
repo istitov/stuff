@@ -1,0 +1,46 @@
+--- a/test/test_array.py
++++ b/test/test_array.py
+@@ -2355,7 +2355,7 @@
+     a = np.array([1, 2, 3, 4, 5]).astype(np.float32)
+     a_gpu = cl_array.to_device(queue, a)
+ 
+-    xdg_dir = "tmpdir_pyopencl_xdg_test"
++    xdg_dir = os.path.abspath("tmpdir_pyopencl_xdg_test")
+ 
+     # PyOpenCL uses pytools.PersistentDict for invoker caches,
+     # which is why xdg_dir will always exist. Therefore, check
+--- a/test/test_wrapper.py
++++ b/test/test_wrapper.py
+@@ -131,6 +131,23 @@
+                 print(info_cls, info_name)
+                 info = getattr(info_cls, info_name)
+ 
++                # These queries require cl_khr_mipmap_image, not just OpenCL 2.0.
++                if (info_cls is cl.sampler_info
++                        and info_name in {
++                            "MIP_FILTER_MODE", "MIP_FILTER_MODE_KHR",
++                            "LOD_MIN", "LOD_MIN_KHR", "LOD_MAX", "LOD_MAX_KHR"}
++                        and "cl_khr_mipmap_image" not in device.extensions.split()):
++                    import pytest
++
++                    with pytest.raises(cl.LogicError) as exc:
++                        func(info)
++                    assert exc.value.code == cl.status_code.INVALID_VALUE
++                    if try_attr_form:
++                        with pytest.raises(cl.LogicError) as exc:
++                            getattr(cl_obj, info_name.lower())
++                        assert exc.value.code == cl.status_code.INVALID_VALUE
++                    continue
++
+                 if find_quirk(CRASH_QUIRKS, cl_obj, info):
+                     print("not executing get_info", type(cl_obj), info_name)
+                     print("(known crash quirk for %s)" % platform.name)
+@@ -228,7 +245,7 @@
+         assert img.shape == (128, 256)
+ 
+         img.depth  # ruff:ignore[useless-expression]
+-        img.image.depth  # ruff:ignore[useless-expression]
++        assert img.depth == img.get_image_info(cl.image_info.DEPTH)
+         do_test(img, cl.image_info,
+                 lambda info: img.get_image_info(info))
+ 
