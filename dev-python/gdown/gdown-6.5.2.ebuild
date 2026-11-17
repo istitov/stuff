@@ -17,8 +17,6 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
-# Tests download from Google Drive.
-RESTRICT="test"
 
 # Dynamic version and readme metadata require hatch-vcs and
 # hatch-fancy-pypi-readme under no-build-isolation. verified 2026-09-29
@@ -37,6 +35,16 @@ RDEPEND="
 	dev-python/tqdm[${PYTHON_USEDEP}]
 	dev-python/urllib3[${PYTHON_USEDEP}]
 "
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	# Keep external-service download tests separate from offline checks.
+	epytest "${S}/tests/test_parse_url.py" \
+		"${S}/tests/test_get_filename_from_response.py" \
+		"${S}/tests/test_extractall.py"
+}
 
 pkg_postinst() {
 	optfeature "decrypting Chromium cookies from the keyring (--cookies-from-browser)" \
