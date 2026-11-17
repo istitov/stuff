@@ -11,8 +11,8 @@ DESCRIPTION="A dynamic Perl interface to gnuplot"
 
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-RDEPEND="
+RDEPEND="sci-visualization/gnuplot"
+BDEPEND="
 	dev-perl/Module-Build
-	sci-visualization/gnuplot
+	test? ( sci-visualization/gnuplot )
 "
-DEPEND="${RDEPEND}"
