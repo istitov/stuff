@@ -18,5 +18,8 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
-# Linux has no runtime dependencies; upstream's sole dependency is macOS-only.
+RDEPEND="kernel_linux? (
+	dev-libs/glib:2
+	gnome-base/gsettings-desktop-schemas
+)"
 BDEPEND=">=dev-python/setuptools-61.2[${PYTHON_USEDEP}]"
