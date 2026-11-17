@@ -22,7 +22,7 @@ SRC_URI="https://github.com/uiri/${PN}/archive/${PV}.tar.gz -> ${P}-1.gh.tar.gz
 	)
 "
 
-LICENSE="BSD"
+LICENSE="MIT"
 SLOT="0"
 KEYWORDS="amd64 ~arm ~arm64 x86"
 
