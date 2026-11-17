@@ -39,6 +39,8 @@ BDEPEND="
 
 # CUDA, ROCm, GDS, and NUMA are loaded dynamically; CPU use needs only the C++
 # runtime. verified 2026-09-07
+PATCHES=( "${FILESDIR}/fastsafetensors-0.3.3-reader-lifetime.patch" )
+
 pkg_postinst() {
 	optfeature "progress reporting" dev-python/tqdm
 	optfeature "CUDA and GPUDirect Storage support" dev-util/nvidia-cuda-toolkit

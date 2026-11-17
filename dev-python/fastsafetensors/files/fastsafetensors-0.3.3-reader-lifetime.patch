@@ -1,0 +1,41 @@
+--- a/fastsafetensors/cpp/ext.cpp
++++ b/fastsafetensors/cpp/ext.cpp
+@@ -794,16 +794,7 @@
+ 
+ nogds_file_reader::~nogds_file_reader() {
+     std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+-    if (this->_s._read_buffer != nullptr) {
+-        auto buf_len = this->_s._bbuf_size_kb * 1024 * this->_s._max_threads;
+-        _fns->cudaFreeHost(this->_s._read_buffer);
+-        if (debug_log) {
+-            std::printf("[DEBUG] cudaFreeHost, addr=%p, size=%" PRIi64 "\n",
+-                reinterpret_cast<void *>(this->_s._read_buffer), buf_len);
+-        }
+-        this->_s._read_buffer = nullptr;
+-        mc.bounce_buffer_bytes -= buf_len;
+-    }
++    // Workers must finish before their shared bounce buffer is released.
+     if (this->_threads != nullptr) {
+         for (uint64_t i = 0; i < this->_s._max_threads; ++i) {
+             std::thread * t = this->_threads[i];
+@@ -812,9 +803,19 @@
+                 delete(t);
+             }
+         }
+-        delete(this->_threads);
++        delete[] this->_threads;
+         this->_threads = nullptr;
+     }
++    if (this->_s._read_buffer != nullptr) {
++        auto buf_len = this->_s._bbuf_size_kb * 1024 * this->_s._max_threads;
++        _fns->cudaFreeHost(this->_s._read_buffer);
++        if (debug_log) {
++            std::printf("[DEBUG] cudaFreeHost, addr=%p, size=%" PRIi64 "\n",
++                reinterpret_cast<void *>(this->_s._read_buffer), buf_len);
++        }
++        this->_s._read_buffer = nullptr;
++        mc.bounce_buffer_bytes -= buf_len;
++    }
+     if (debug_log) {
+         std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+         std::printf("[DEBUG] ~nogds_file_reader: elapsed=%" PRId64 " us\n",
