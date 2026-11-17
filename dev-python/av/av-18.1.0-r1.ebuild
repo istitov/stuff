@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 
@@ -19,8 +19,12 @@ RESTRICT="test"
 
 RDEPEND="media-video/ffmpeg:="
 DEPEND="${RDEPEND}"
+# av 19 needs Cython >=3.3 to build, while cupy, cuda-bindings and cuda-core
+# cap it below 3.3 upstream, and Cython is unslotted. This is the newest av
+# that can be built on a system with those. verified 2026-10-07
 BDEPEND="
-	>=dev-python/cython-3.3.0[${PYTHON_USEDEP}]
+	>=dev-python/cython-3.1.0[${PYTHON_USEDEP}]
 	<dev-python/cython-4[${PYTHON_USEDEP}]
-	>=dev-python/setuptools-78[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+	virtual/pkgconfig
 "

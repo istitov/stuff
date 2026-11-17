@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 
@@ -23,4 +23,5 @@ BDEPEND="
 	>=dev-python/cython-3.3.0[${PYTHON_USEDEP}]
 	<dev-python/cython-4[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-78[${PYTHON_USEDEP}]
+	virtual/pkgconfig
 "
