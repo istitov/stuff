@@ -176,8 +176,8 @@ src_configure() {
 	rocm_use_clang
 
 	# cmake.eclass clears release flags, leaving rocisa assertions active. Match
-	# AMD's NDEBUG Release build and hipBLASLt. rocisa/stinkytofu compilation is
-	# verified, but device codegen is not: this host's gfx1150 is unsupported.
+	# AMD's NDEBUG Release build and hipBLASLt for rocisa/stinkytofu.
+	# Device code generation for gfx1150 remains unverified.
 	# build-verified 2026-08-30
 	append-cflags "-DNDEBUG"
 	append-cxxflags "-DNDEBUG"
