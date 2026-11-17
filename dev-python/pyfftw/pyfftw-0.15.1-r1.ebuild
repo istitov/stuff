@@ -36,6 +36,8 @@ BDEPEND="
 	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/${PN}-0.15.1-native-loader.patch" )
+
 distutils_enable_tests unittest
 
 src_configure() {

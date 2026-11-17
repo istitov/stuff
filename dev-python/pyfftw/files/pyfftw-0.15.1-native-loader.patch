@@ -1,0 +1,31 @@
+Prefer the linked FFTW implementation over globally loaded compatibility
+symbols, which do not implement all FFTW plans. Limit the loader override
+to the extension and restore it even when importing the extension fails.
+
+--- a/pyfftw/__init__.py
++++ b/pyfftw/__init__.py
+@@ -15,6 +15,24 @@
+ 
+ import os
+ import re
++import sys as _sys
++
++if (_sys.platform.startswith("linux")
++        and hasattr(os, "RTLD_DEEPBIND")
++        and hasattr(_sys, "getdlopenflags")
++        and hasattr(_sys, "setdlopenflags")):
++    # Initialize NumPy outside the scoped native FFTW loader override.
++    import numpy as _numpy
++    import importlib as _importlib
++
++    _dlopen_flags = _sys.getdlopenflags()
++    try:
++        _sys.setdlopenflags(_dlopen_flags | os.RTLD_DEEPBIND)
++        _importlib.import_module(".pyfftw", __name__)
++    finally:
++        _sys.setdlopenflags(_dlopen_flags)
++    del _dlopen_flags, _importlib, _numpy
++del _sys
+ 
+ from .pyfftw import (
+     FFTW,
