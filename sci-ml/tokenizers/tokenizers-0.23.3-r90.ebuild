@@ -27,8 +27,8 @@ SRC_URI="
 	https://github.com/huggingface/${PN}/archive/refs/tags/v${PV}.tar.gz
 	-> ${P}.gh.tar.gz
 	${CARGO_CRATE_URIS}
-	https://dev.gentoo.org/~tupone/distfiles/${P}-crates.tar.xz
-	https://dev.gentoo.org/~tupone/distfiles/${PN}-python-${PV}-crates.tar.xz
+	https://distfiles.gentoo.org/distfiles/68/${P}-crates.tar.xz
+	https://distfiles.gentoo.org/distfiles/73/${PN}-python-${PV}-crates.tar.xz
 "
 
 LICENSE="Apache-2.0"
