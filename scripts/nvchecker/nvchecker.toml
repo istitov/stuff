@@ -3128,7 +3128,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (31) ---
+# --- special (32) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3262,6 +3262,13 @@ to_pattern = '0_pre\1'
 ["sci-ml/unsloth"]
 source = "pypi"
 pypi = "unsloth"
+
+["sci-physics/demeter"]
+source = "github"
+github = "bruceravel/demeter"
+use_max_tag = true
+include_regex = '\d+(?:\.\d+)+'
+sort_version_key = "parse_version"
 
 ["sci-physics/oommf"]
 source = "regex"
@@ -3429,7 +3436,6 @@ prefix = "v"
 # ["sci-ml/bigcode-eval"] skipped: we track main HEAD via 0_pre<date>; upstream's sole tag v0.1.0 (2024-04-20) is far behind
 # ["sci-ml/flm-q4nx-converter"] skipped: ROCm/FLM_Q4NX_Converter has no tags or releases (verified 2026-10-11: 0 tags, 0 releases; the ebuild pins MY_COMMIT, the tip of main)
 # ["sci-physics/bgmn"] skipped: custom upstream at www.profex-xrd.org; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
-# ["sci-physics/demeter"] skipped: Demeter removed from CPAN; no public upstream tracking possible
 # ["sci-physics/ifeffit"] skipped: custom upstream at sourceforge.net; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["sci-visualization/gwyddion"] skipped: custom upstream at gwyddion.net; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["sys-kernel/pf-sources"] skipped: branch-tip signal tracked in maintainer-local nvchecker-local.toml — pf-sources uses a GA-only curated-patch model where 'ship vs upstream tag' is not the right drift question; what matters is when codeberg pf-kernel/linux gains a new -pfN tag we want to evaluate for inclusion
