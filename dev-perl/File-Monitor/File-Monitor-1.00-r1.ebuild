@@ -11,8 +11,4 @@ DESCRIPTION="Monitor files and directories for changes"
 
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-RDEPEND="
-	dev-perl/Module-Build
-"
-
-DEPEND="${RDEPEND}"
+BDEPEND=">=dev-perl/Module-Build-0.360.0"
