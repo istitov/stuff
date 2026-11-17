@@ -11,6 +11,15 @@ inherit distutils-r1 pypi
 DESCRIPTION="Pydantic models for OpenAPI schemas"
 HOMEPAGE="https://pypi.org/project/openapi-pydantic/"
 
+# The release sdist omits the upstream tests and their JSON fixtures.
+TEST_COMMIT=82fd769f2820f6ff2acf650f551a97a7b8fbe189
+SRC_URI+="
+	test? (
+		https://github.com/mike-oakley/${PN}/archive/${TEST_COMMIT}.tar.gz
+			-> ${P}-tests-${TEST_COMMIT}.gh.tar.gz
+	)
+"
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -27,3 +36,10 @@ BDEPEND="
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+python_prepare_all() {
+	if use test; then
+		cp -r "${WORKDIR}/${PN}-${TEST_COMMIT}/tests" "${S}/" || die
+	fi
+	distutils-r1_python_prepare_all
+}
