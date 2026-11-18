@@ -1,0 +1,69 @@
+--- a/test-unit/hotswap/rewriter/CMakeLists.txt
++++ b/test-unit/hotswap/rewriter/CMakeLists.txt
+@@ -18,8 +18,12 @@
+   # definition so non-inlined builds (e.g. -O0 / ASan) resolve.
+   ${PROJECT_SOURCE_DIR}/src/comgr-env.cpp)
+ 
+-llvm_map_components_to_libnames(COMGR_TEST_UNIT_ELF_LIBS
+-  BinaryFormat Object Support TargetParser)
++if (LLVM_LINK_LLVM_DYLIB)
++  set(COMGR_TEST_UNIT_ELF_LIBS LLVM)
++else()
++  llvm_map_components_to_libnames(COMGR_TEST_UNIT_ELF_LIBS
++    BinaryFormat Object Support TargetParser)
++endif()
+ 
+ target_link_libraries(HotswapElfTests PRIVATE
+   ${COMGR_GTEST_LIBS}
+@@ -64,19 +68,23 @@
+   ${PROJECT_SOURCE_DIR}/src/hotswap/rewriter/profile.cpp
+   ${PROJECT_SOURCE_DIR}/src/time-stat/time-stat.cpp)
+ 
+-llvm_map_components_to_libnames(COMGR_TEST_UNIT_MC_LIBS
+-  BinaryFormat
+-  MC
+-  MCDisassembler
+-  MCParser
+-  Object
+-  Support
+-  TargetParser
+-  AMDGPUAsmParser
+-  AMDGPUCodeGen
+-  AMDGPUDesc
+-  AMDGPUDisassembler
+-  AMDGPUInfo)
++if (LLVM_LINK_LLVM_DYLIB)
++  set(COMGR_TEST_UNIT_MC_LIBS LLVM)
++else()
++  llvm_map_components_to_libnames(COMGR_TEST_UNIT_MC_LIBS
++    BinaryFormat
++    MC
++    MCDisassembler
++    MCParser
++    Object
++    Support
++    TargetParser
++    AMDGPUAsmParser
++    AMDGPUCodeGen
++    AMDGPUDesc
++    AMDGPUDisassembler
++    AMDGPUInfo)
++endif()
+ 
+ target_link_libraries(HotswapMCTests PRIVATE
+   ${COMGR_GTEST_LIBS}
+@@ -109,8 +117,12 @@
+   ${PROJECT_SOURCE_DIR}/src/hotswap/rewriter/profile.cpp
+   ${PROJECT_SOURCE_DIR}/src/time-stat/time-stat.cpp)
+ 
+-llvm_map_components_to_libnames(COMGR_TEST_UNIT_PROFILE_LIBS
+-  BinaryFormat Object Support TargetParser)
++if (LLVM_LINK_LLVM_DYLIB)
++  set(COMGR_TEST_UNIT_PROFILE_LIBS LLVM)
++else()
++  llvm_map_components_to_libnames(COMGR_TEST_UNIT_PROFILE_LIBS
++    BinaryFormat Object Support TargetParser)
++endif()
+ 
+ target_link_libraries(HotswapProfileTests PRIVATE
+   ${COMGR_GTEST_LIBS}

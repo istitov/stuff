@@ -5,8 +5,9 @@ EAPI=8
 
 # Keep the subslot-pinned ROCm closure on one LLVM major.
 LLVM_COMPAT=( 23 )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake llvm-r2
+inherit cmake llvm-r2 python-any-r1
 
 # Use the matching TheRock archive after retirement of rocm-* releases. Keep
 # MY_P aligned with rocm-device-libs so both reuse one distfile.
@@ -29,6 +30,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-6.4.1-extend-isa-compatibility-check.patch"
 	"${FILESDIR}/${PN}-10.0.0-add-missing-headers.patch"
 	"${FILESDIR}/${PN}-10.0.0-hotswap-llvm-dylib.patch"
+	"${FILESDIR}/${PN}-10.0.0-link-tests-shared-llvm.patch"
+	"${FILESDIR}/${PN}-10.0.0-link-raiser-shared-llvm.patch"
+	"${FILESDIR}/${PN}-10.0.0-llvm23-remark-name.patch"
 )
 
 RDEPEND="
@@ -44,7 +48,13 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 # Tests require a functional HIP compiler, creating a build cycle.
-BDEPEND="test? ( dev-util/hip:${SLOT} )"
+BDEPEND="${PYTHON_DEPS}
+	test? ( dev-util/hip:${SLOT} )"
+
+pkg_setup() {
+	llvm-r2_pkg_setup
+	python-any-r1_pkg_setup
+}
 
 CMAKE_BUILD_TYPE=Release
 
@@ -77,6 +87,7 @@ src_configure() {
 	llvm_prepend_path "${LLVM_SLOT}"
 
 	local mycmakeargs=(
+		-DPython3_EXECUTABLE="${PYTHON}"
 		-DCMAKE_STRIP=""  # Preserve artifacts; upstream strips by default.
 		-DBUILD_TESTING=$(usex test ON OFF)
 		# Requires ROCm's SPIRV-LLVM-Translator fork.

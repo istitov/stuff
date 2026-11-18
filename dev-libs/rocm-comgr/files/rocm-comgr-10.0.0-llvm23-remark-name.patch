@@ -1,0 +1,12 @@
+Use LLVM 23's pass name in the code-generation diagnostic assertion.
+
+--- a/test/compile_log_remarks_test.c
++++ b/test/compile_log_remarks_test.c
+@@ -87,6 +87,6 @@
+   checkLogs("AMD_COMGR_ACTION_CODEGEN_BC_TO_ASSEMBLY", DataSetAsm,
+             "remark: <unknown>:0:0: 8 stack bytes in function 'f' "
+-            "[-Rpass-analysis=prologepilog]");
++            "[-Rpass-analysis=prolog-epilog]");
+ 
+   Status = amd_comgr_destroy_data_set(DataSetCl);
+   checkError(Status, "amd_comgr_destroy_data_set");
