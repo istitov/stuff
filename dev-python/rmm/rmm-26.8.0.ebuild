@@ -15,7 +15,7 @@ MY_PV="26.08.00"
 DESCRIPTION="RAPIDS Memory Manager — Python (Cython) bindings"
 HOMEPAGE="
 	https://github.com/rapidsai/rmm
-	https://pypi.org/project/rmm/
+	https://pypi.org/project/rmm-cu13/
 "
 SRC_URI="
 	https://github.com/rapidsai/rmm/archive/refs/tags/v${MY_PV}.tar.gz
