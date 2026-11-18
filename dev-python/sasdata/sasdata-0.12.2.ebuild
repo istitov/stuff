@@ -27,7 +27,6 @@ RDEPEND="
 "
 BDEPEND="
 	dev-python/hatch-requirements-txt[${PYTHON_USEDEP}]
-	dev-python/hatch-sphinx[${PYTHON_USEDEP}]
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 "
 
@@ -38,6 +37,7 @@ src_prepare() {
 	grep -qF '[tool.hatch.build.targets.wheel.force-include]' pyproject.toml ||
 		die "force-include anchor moved"
 	sed -i \
+		-e '/^\[build-system\]/,/^\[/ { /^[[:space:]]*"\(hatch-sphinx\|h5py\|lxml\|numpy\)",[[:space:]]*$/d; }' \
 		-e '/^\[\[tool\.hatch\.build\.targets\.wheel\.hooks\.sphinx/,/^\[[^[]/{/^\[[^[]/!d}' \
 		-e '/^\[tool\.hatch\.build\.targets\.wheel\.force-include\]/,/^\[/{/build\/docs/d}' \
 		pyproject.toml || die
