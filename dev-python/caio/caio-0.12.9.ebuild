@@ -20,5 +20,5 @@ BDEPEND="
 	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 "
 
-# Tests require unpackaged aiomisc.
+# Tests import aiomisc, which depends on caio at runtime.
 RESTRICT="test"
