@@ -210,6 +210,8 @@ LICENSE+=" ISC openssl SSLeay MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 PATCHES=(
 	"${FILESDIR}/${PN}-0.1.9-cargo-lock-rustsec.patch"
 )
