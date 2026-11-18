@@ -36,6 +36,7 @@ RDEPEND="
 # The suite uses responses as a library, not a pytest plugin, and does not use
 # the pytest-mock fixture listed in upstream's dev extra.
 BDEPEND="
+	>=dev-python/setuptools-68[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/responses-0.20[${PYTHON_USEDEP}]
 	)
