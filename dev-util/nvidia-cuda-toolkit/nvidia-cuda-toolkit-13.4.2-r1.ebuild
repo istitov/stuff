@@ -318,15 +318,16 @@ src_install() {
 }
 
 pkg_postinst_check() {
+	local gcc_host="${EPREFIX}/usr/${CHOST}/gcc-bin/${GCC_MAX_VER}/g++"
+	local clang_host="${EPREFIX}/usr/lib/llvm/${CLANG_MAX_VER}/bin/clang++"
+
 	if tc-is-gcc &&
 		ver_test "$(gcc-major-version)" -gt "${GCC_MAX_VER}"; then
 			ewarn
 			ewarn "gcc > ${GCC_MAX_VER} will not work with CUDA"
 			ewarn
-			ewarn "Append --ccbin= pointing to a gcc bindir to the nvcc compiler flags (NVCCFLAGS)"
-			ewarn "or set NVCC_CCBIN to the same bindir."
-			ewarn "	NVCCFLAGS=\"--ccbin=$(eval echo "${EPREFIX}/usr/*-linux-gnu/gcc-bin/${GCC_MAX_VER}")\""
-			ewarn "	NVCC_CCBIN=$(eval echo "${EPREFIX}/usr/*-linux-gnu/gcc-bin/${GCC_MAX_VER}")"
+			ewarn "With GCC ${GCC_MAX_VER} installed, append -ccbin=${gcc_host} to the nvcc flags"
+			ewarn "or set NVCC_CCBIN=${gcc_host}."
 			ewarn
 	fi
 
@@ -335,10 +336,8 @@ pkg_postinst_check() {
 			ewarn
 			ewarn "clang > ${CLANG_MAX_VER} will not work with CUDA"
 			ewarn
-			ewarn "Append --ccbin= pointing to a clang bindir to the nvcc compiler flags (NVCCFLAGS)"
-			ewarn "or set NVCC_CCBIN to the same bindir."
-			ewarn "	NVCCFLAGS=\"--ccbin=$(eval echo "${EPREFIX}/usr/lib/llvm/*/bin${CLANG_MAX_VER}")\""
-			ewarn "	NVCC_CCBIN=$(eval echo "${EPREFIX}/usr/lib/llvm/*/bin${CLANG_MAX_VER}")"
+			ewarn "With Clang ${CLANG_MAX_VER} installed, append -ccbin=${clang_host} to the nvcc flags"
+			ewarn "or set NVCC_CCBIN=${clang_host}."
 			ewarn
 	fi
 }
