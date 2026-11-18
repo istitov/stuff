@@ -13,6 +13,8 @@ HOMEPAGE="
 	https://github.com/geopandas/xyzservices
 	https://pypi.org/project/xyzservices/
 "
+# The Git tag archive and the PyPI sdist have different contents.
+SRC_URI="$(pypi_sdist_url) -> ${P}.pypi.tar.gz"
 
 LICENSE="BSD"
 SLOT="0"
