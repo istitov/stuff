@@ -14,3 +14,7 @@ SLOT="0"
 
 DEPEND=">=x11-wm/enlightenment-0.27"
 RDEPEND="${DEPEND}"
+BDEPEND="
+	dev-libs/efl
+	sys-devel/gettext
+"
