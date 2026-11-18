@@ -18,5 +18,7 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+BDEPEND=">=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]"
+
 # Tests query pubchem.ncbi.nlm.nih.gov.
 RESTRICT="test"
