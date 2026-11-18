@@ -22,15 +22,21 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 # allow it. Omit runtime setuptools: the installed tree never imports it.
 # verified 2026-07-27
 RDEPEND="
-	dev-python/dataproperty[${PYTHON_USEDEP}]
-	dev-python/mbstrdecoder[${PYTHON_USEDEP}]
-	dev-python/pathvalidate[${PYTHON_USEDEP}]
-	dev-python/tabledata[${PYTHON_USEDEP}]
-	dev-python/tcolorpy[${PYTHON_USEDEP}]
-	dev-python/typepy[${PYTHON_USEDEP}]
+	>=dev-python/dataproperty-1.1.0[${PYTHON_USEDEP}]
+	<dev-python/dataproperty-2[${PYTHON_USEDEP}]
+	>=dev-python/mbstrdecoder-1.0.0[${PYTHON_USEDEP}]
+	<dev-python/mbstrdecoder-2[${PYTHON_USEDEP}]
+	>=dev-python/pathvalidate-2.3.0[${PYTHON_USEDEP}]
+	<dev-python/pathvalidate-4[${PYTHON_USEDEP}]
+	>=dev-python/tabledata-1.3.1[${PYTHON_USEDEP}]
+	<dev-python/tabledata-2[${PYTHON_USEDEP}]
+	>=dev-python/tcolorpy-0.0.5[${PYTHON_USEDEP}]
+	<dev-python/tcolorpy-1[${PYTHON_USEDEP}]
+	>=dev-python/typepy-1.3.2[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
