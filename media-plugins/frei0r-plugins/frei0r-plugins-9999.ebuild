@@ -15,13 +15,12 @@ KEYWORDS=""
 IUSE="doc"
 
 RDEPEND="x11-libs/cairo
-	>=media-libs/opencv-2.3.0
 	>=media-libs/gavl-1.2.0"
-DEPEND="${RDEPEND}
-	virtual/pkgconfig
-	doc? ( app-text/doxygen )"
+DEPEND="${RDEPEND}"
+BDEPEND="virtual/pkgconfig
+	doc? ( app-text/doxygen[dot] )"
 
-DOCS=( AUTHORS ChangeLog README.md TODO )
+DOCS=( AUTHORS.md ChangeLog README.md )
 
 src_prepare() {
 	default
@@ -51,9 +50,7 @@ src_compile() {
 	cmake_src_compile
 
 	if use doc; then
-		pushd doc
-		doxygen || die
-		popd
+		doxygen docs/Doxyfile || die
 	fi
 }
 
@@ -62,6 +59,6 @@ src_install() {
 
 	if use doc; then
 		docinto html
-		dodoc -r doc/html/.
+		dodoc -r docs/public/codedoc/html/.
 	fi
 }
