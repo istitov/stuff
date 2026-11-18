@@ -10,7 +10,7 @@ inherit distutils-r1
 
 MY_WHEEL="${PN//-/_}-${PV}-py3-none-any.whl"
 
-DESCRIPTION="Metapackage pulling cuda-bindings and cuda-pathfinder"
+DESCRIPTION="Metapackage for CUDA Python bindings, core APIs, and library discovery"
 HOMEPAGE="
 	https://github.com/NVIDIA/cuda-python
 	https://nvidia.github.io/cuda-python/
