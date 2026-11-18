@@ -18,4 +18,6 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+BDEPEND=">=dev-python/setuptools-77[${PYTHON_USEDEP}]"
+
 DOCS=( CHANGELOG.txt README.rst )
