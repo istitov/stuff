@@ -19,6 +19,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="$(python_gen_cond_dep '
+	>=dev-python/setuptools-46.4.0[${PYTHON_USEDEP}]
+')"
+
 # spandrel imports PyTorch directly; do not rely on torchvision's transitive
 # pin. Verified 2026-07-27.
 RDEPEND="
