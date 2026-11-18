@@ -67,14 +67,18 @@ src_install() {
 	exeinto /usr/share/sofastats
 	doexe sofa_main/*.py*
 	doexe sofa_main/*/*.py*
-	dosym ../share/sofastats/start.py /usr/bin/sofastats
+	# Upstream starts the module from its package parent, not as a script.
+	newbin - sofastats <<-EOF
+		#!/bin/sh
+		cd "${EPREFIX}/usr/share" || exit 1
+		exec "${PYTHON}" -m sofastats.start "\$@"
+	EOF
 	make_desktop_entry sofastats ${PN} /usr/share/sofastats/images/sofa_32x32.ico "Science;"
 }
 
 pkg_postinst() {
 	elog
-	elog "SOFA's PDF and image export features call out to wkhtmltopdf"
-	elog "and pdftk at runtime, but neither is in ::gentoo any more."
-	elog "All other functionality works without them."
+	elog "PDF export requires the external wkhtmltopdf executable."
+	elog "Image export from PDF also uses ImageMagick's convert."
 	elog
 }
