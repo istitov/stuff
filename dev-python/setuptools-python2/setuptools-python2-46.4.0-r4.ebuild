@@ -39,7 +39,9 @@ PDEPEND="
 DISTUTILS_IN_SOURCE_BUILD=1
 DOCS=( {CHANGES,README}.rst docs/{easy_install.txt,pkg_resources.txt,setuptools.txt} )
 
-src_prepare_all() {
+src_prepare() {
+	default
+
 	# Silence verbose Python 2 warnings that break output-sensitive consumers.
 	sed -i -e '/py2_warn/d' pkg_resources/__init__.py || die
 
