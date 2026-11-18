@@ -63,6 +63,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-hdf5-extra-libraries.patch"
 	"${FILESDIR}/${PN}-automagic.patch"
 )
 
@@ -82,10 +83,9 @@ src_prepare() {
 }
 
 src_configure() {
-	use doc && export GTK_DOC_PATH=/usr/share/gtk-doc
-
+	# The release ships HTML but omits XML inputs needed to regenerate it.
 	econf \
-		$(use_enable doc gtk-doc) \
+		--disable-gtk-doc \
 		$(use_enable introspection) \
 		$(use_enable nls) \
 		$(use_enable openmp) \
@@ -106,6 +106,9 @@ src_configure() {
 
 src_install() {
 	default
+	if ! use doc; then
+		rm -r "${ED}/usr/share/gtk-doc" || die
+	fi
 	find "${ED}" -type f -name "*.la" -delete || die
 }
 

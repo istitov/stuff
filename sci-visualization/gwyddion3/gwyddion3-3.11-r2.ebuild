@@ -49,6 +49,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-hdf5-extra-libraries.patch"
 	"${FILESDIR}/${PN}-automagic.patch"
 )
 
