@@ -12,7 +12,7 @@ MY_P="opentelemetry-python-${PV}"
 DESCRIPTION="OpenTelemetry Semantic Conventions"
 HOMEPAGE="
 	https://opentelemetry.io/
-	https://pypi.org/project/opentelemetry-sdk/
+	https://pypi.org/project/opentelemetry-semantic-conventions/
 	https://github.com/open-telemetry/opentelemetry-python/
 "
 SRC_URI="
