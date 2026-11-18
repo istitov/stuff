@@ -1,0 +1,14 @@
+UnRAR 7.2.6 uses LargePageAlloc on Unix as well as Windows. Include
+its implementation just as the upstream UnRAR makefile does; otherwise
+the shared plugin links but cannot be loaded by the player.
+
+--- a/Makefile
++++ b/Makefile
+@@ -30,6 +30,7 @@
+ BIN = $(APP).so
+ 
+ UNRAR_OBJS = filestr.o recvol.o rs.o scantree.o qopen.o
++UNRAR_OBJS += largepage.o
+ UNRAR_OBJS += strlist.o \
+ 	      strfn.o \
+ 	      pathfn.o \

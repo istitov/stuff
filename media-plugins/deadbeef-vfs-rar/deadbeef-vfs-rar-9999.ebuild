@@ -25,6 +25,7 @@ RDEPEND="${DEPEND}"
 PATCHES=(
 	"${FILESDIR}/${PN}-unrar-no-isnt.patch"
 	"${FILESDIR}/${PN}-unrar7-port.patch"
+	"${FILESDIR}/${PN}-unrar-largepage.patch"
 )
 
 src_unpack() {
