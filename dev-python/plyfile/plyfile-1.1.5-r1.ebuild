@@ -18,4 +18,4 @@ LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-RDEPEND="dev-python/numpy[${PYTHON_USEDEP}]"
+RDEPEND=">=dev-python/numpy-2.0[${PYTHON_USEDEP}]"
