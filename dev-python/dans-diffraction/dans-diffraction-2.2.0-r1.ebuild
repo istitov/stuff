@@ -20,3 +20,10 @@ RDEPEND="
 	>=dev-python/scipy-0.15[${PYTHON_USEDEP}]
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 "
+
+src_prepare() {
+	# NumPy 1.24 removed these aliases for the Python builtin types.
+	sed -i -E 's/\bnp\.(float|int|complex)\b/\1/g' \
+		Dans_Diffraction/{classes_{crystal,orientation,scattering},functions_{crystallography,general,plotting,scattering},tensor_scattering}.py || die
+	distutils-r1_src_prepare
+}
