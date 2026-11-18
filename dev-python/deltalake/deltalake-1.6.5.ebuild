@@ -861,7 +861,7 @@ HOMEPAGE="
 	https://delta-io.github.io/delta-rs/
 "
 # PyPI is wheel-only. The monorepo omits Cargo.lock, so CRATES comes from a
-# generated workspace lock; see the deltalake memory for the recipe.
+# workspace lock made with `cargo generate-lockfile`; regenerate it per bump.
 SRC_URI="
 	https://github.com/delta-io/delta-rs/archive/refs/tags/python-v${PV}.tar.gz -> ${P}.gh.tar.gz
 	${CARGO_CRATE_URIS}
