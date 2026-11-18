@@ -197,7 +197,7 @@ src_install() {
 	# Clang 23 hardcodes <hip-path>/lib/libamdhip64.so regardless of --hip-path
 	# or --rocm-path. Provide a multilib compat link, except when lib is already
 	# the native libdir. verified 2026-08-29 with clang 23.1.0
-	if [[ $(get_libdir) != lib ]]; then
+	if use hip && use video_cards_amdgpu && [[ $(get_libdir) != lib ]]; then
 		dosym -r "/usr/$(get_libdir)/libamdhip64.so" /usr/lib/libamdhip64.so
 	fi
 }
