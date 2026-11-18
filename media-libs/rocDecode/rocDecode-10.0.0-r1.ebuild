@@ -21,10 +21,9 @@ KEYWORDS="~amd64"
 
 IUSE="+ffmpeg"
 
-# Older libva silently clears Libva_FOUND instead of failing configuration.
-# verified 2026-08-30
+# CMake checks the VA API header version; API 1.22 ships in libva 2.22.
 RDEPEND="
-	>=media-libs/libva-1.22
+	>=media-libs/libva-2.22.0
 	dev-libs/rocprofiler-register:${SLOT}
 	dev-util/hip:${SLOT}
 	x11-libs/libdrm[video_cards_amdgpu]
