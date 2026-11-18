@@ -22,7 +22,7 @@ KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="
 	${PYTHON_DEPS}
-	dev-python/docopt[${PYTHON_USEDEP}]
+	>=dev-python/docopt-0.6.2[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
