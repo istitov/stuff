@@ -17,6 +17,7 @@ LICENSE="LGPL-2.1+ gpl? ( GPL-2+ )"
 SLOT="0/5"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="cuda doc +gpl openmp test"
+REQUIRED_USE="cuda? ( gpl )"
 RESTRICT="!test? ( test )"
 
 DEPEND=">=sci-libs/suitesparseconfig-${Sparse_PV}
@@ -97,7 +98,7 @@ pkg_postinst() {
 			"${EROOT}"/opt/cuda/include/cuda.h 2>/dev/null)
 		if [[ -n ${cuda_ver} && ${cuda_ver} -ge 13000 ]]; then
 			elog
-			elog "Built with SUITESPARSE_CUDA_ARCHITECTURES=\"75;80\""
+			elog "The default is SUITESPARSE_CUDA_ARCHITECTURES=\"75;80\""
 			elog "(Turing + Ampere). The upstream default is \"52;75;80\","
 			elog "but CUDA 13 dropped support for compute capability < 7.5"
 			elog "so compute_52 was removed."
