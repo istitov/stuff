@@ -16,17 +16,20 @@ HOMEPAGE="
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
-# Include the commonly required datetime extra.
+# Make the widely used datetime extra unconditional. Version 2 drops pytz for
+# zoneinfo; upstream's tzdata dependency is Windows-only. verified 2026-07-27
 RDEPEND="
-	dev-python/mbstrdecoder[${PYTHON_USEDEP}]
-	dev-python/python-dateutil[${PYTHON_USEDEP}]
-	dev-python/pytz[${PYTHON_USEDEP}]
+	>=dev-python/mbstrdecoder-1.0.0[${PYTHON_USEDEP}]
+	<dev-python/mbstrdecoder-2[${PYTHON_USEDEP}]
+	>=dev-python/python-dateutil-2.8.0[${PYTHON_USEDEP}]
+	<dev-python/python-dateutil-3.0.0[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
