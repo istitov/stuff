@@ -24,12 +24,17 @@ DEPEND="
 "
 RDEPEND="
 	${KCDEPEND}
+	sys-apps/gentoo-functions
 	parallel? ( sys-process/parallel )
 "
 
 src_prepare() {
 	default
 	use parallel || eapply "${S}/no_parallel.patch"
+	grep -qxF 'source /usr/lib*/portage/bin/isolated-functions.sh' kernel-cleaner ||
+		die "Recheck the upstream shell helper"
+	sed -i 's|^source /usr/lib\*/portage/bin/isolated-functions\.sh$|. /lib/gentoo/functions.sh|' \
+		kernel-cleaner || die
 }
 
 src_install() {
