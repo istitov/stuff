@@ -28,6 +28,7 @@ RDEPEND="
 	dev-libs/crc32c
 "
 DEPEND="${RDEPEND}"
+BDEPEND="dev-python/wheel[${PYTHON_USEDEP}]"
 
 # Use the system crc32c library.
 export CRC32C_INSTALL_PREFIX="${EPREFIX}/usr"
