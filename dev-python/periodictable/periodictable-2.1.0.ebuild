@@ -26,6 +26,7 @@ RDEPEND="
 "
 
 BDEPEND="
+	dev-python/wheel[${PYTHON_USEDEP}]
 	test? (
 		dev-python/matplotlib[${PYTHON_USEDEP}]
 		dev-python/uncertainties[${PYTHON_USEDEP}]
