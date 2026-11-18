@@ -153,7 +153,8 @@ src_configure() {
 
 src_test() {
 	DESTDIR=. cmake_build install
-	cmake_src_test
+	# xrt-smi is tested from the temporary install, not the build tree.
+	LD_LIBRARY_PATH="${BUILD_DIR}${EPREFIX}/usr/$(get_libdir)${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" cmake_src_test
 }
 
 src_install() {
