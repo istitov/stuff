@@ -1,0 +1,13 @@
+The Fortran test removes *.hdf in the shared working directory. Run it
+after the C tests to avoid removing files they are about to reopen.
+
+--- a/hdf/test/Makefile.am
++++ b/hdf/test/Makefile.am
+@@ -13,6 +13,7 @@
+ if HDF_BUILD_FORTRAN
+ TEST_PROG = testhdf buffer fortest
+ check_PROGRAMS = testhdf buffer fortest fortestF
++fortest.chkexe_: testhdf.chkexe_ buffer.chkexe_
+ else
+ TEST_PROG = testhdf buffer
+ check_PROGRAMS = testhdf buffer

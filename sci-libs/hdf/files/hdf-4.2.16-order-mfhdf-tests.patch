@@ -1,0 +1,13 @@
+The shell driver reruns all three native tests in the same directory.
+Do not run it concurrently with the individual test invocations.
+
+--- a/mfhdf/test/Makefile.am
++++ b/mfhdf/test/Makefile.am
+@@ -22,6 +22,7 @@
+ TEST_PROG = cdftest hdfnctest hdftest
+ TEST_SCRIPT = testmfhdf.sh
+ check_PROGRAMS = cdftest hdfnctest hdftest
++testmfhdf.sh.chkexe_: cdftest.chkexe_ hdfnctest.chkexe_ hdftest.chkexe_
+ check_SCRIPTS = testmfhdf.sh
+ 
+ cdftest_SOURCES = cdftest.c

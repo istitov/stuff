@@ -26,6 +26,11 @@ RDEPEND="virtual/zlib
 DEPEND="${RDEPEND}
 	test? ( virtual/szip )"
 
+PATCHES=(
+	"${FILESDIR}"/${PN}-4.2.16-order-fortran-test.patch
+	"${FILESDIR}"/${PN}-4.2.16-order-mfhdf-tests.patch
+)
+
 src_prepare() {
 	default
 
