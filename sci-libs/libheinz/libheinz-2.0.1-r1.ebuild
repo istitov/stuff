@@ -19,6 +19,9 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 src_prepare() {
+	# Resolve the installed headers relative to the selected package config.
+	sed -i 's|@CMAKE_INSTALL_PREFIX@/include|${PACKAGE_PREFIX_DIR}/include|' Config.cmake.in || die
+
 	# Install package files where find_package searches by default.
 	sed -i 's|DESTINATION cmake |DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LibHeinz |' \
 		CMakeLists.txt || die

@@ -1,0 +1,13 @@
+Consumers compile the public headers, including the DoubleOrComplex
+concept. Carry their language requirement on the exported interface.
+
+--- a/heinz/CMakeLists.txt
++++ b/heinz/CMakeLists.txt
+@@ -2,6 +2,7 @@
+ 
+ add_library(LibHeinz INTERFACE)
+ add_library(LibHeinz::LibHeinz ALIAS LibHeinz)
++target_compile_features(LibHeinz INTERFACE cxx_std_20)
+ 
+ target_include_directories(LibHeinz
+     INTERFACE

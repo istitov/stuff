@@ -18,6 +18,8 @@ LICENSE="0BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+PATCHES=( "${FILESDIR}/${P}-export-cxx20.patch" )
+
 src_configure() {
 	local mycmakeargs=(
 		-DPEDANTIC=OFF
