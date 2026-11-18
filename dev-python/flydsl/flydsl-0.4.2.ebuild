@@ -34,19 +34,21 @@ DLPACK_COMMIT="84d107bf416c6bab9ae68ad285876600d230490d"
 # which the system nanobind 3 fails; build against upstream's 2.12.0.
 # verified 2026-10-28
 NANOBIND_PV="2.12.0"
+# Preserve the original release source; upstream moved the v0.4.2 tag.
+FLYDSL_COMMIT="3cc26273aac8c2737ec2a75675c6350f952cd1e2"
 
 DESCRIPTION="Python DSL and MLIR compiler for AMD GPU kernels"
 HOMEPAGE="https://github.com/ROCm/FlyDSL"
 SRC_URI="
-	https://github.com/ROCm/FlyDSL/archive/refs/tags/v${PV}.tar.gz
-		-> ${P}.gh.tar.gz
+	https://github.com/ROCm/FlyDSL/archive/${FLYDSL_COMMIT}.tar.gz
+		-> ${P}-${FLYDSL_COMMIT}.gh.tar.gz
 	https://github.com/llvm/llvm-project/archive/${LLVM_COMMIT}.tar.gz
 		-> llvm-project-${LLVM_COMMIT}.gh.tar.gz
 	https://github.com/dmlc/dlpack/archive/${DLPACK_COMMIT}.tar.gz
 		-> dlpack-${DLPACK_COMMIT}.gh.tar.gz
 	$(pypi_sdist_url nanobind "${NANOBIND_PV}")
 "
-S="${WORKDIR}/FlyDSL-${PV}"
+S="${WORKDIR}/FlyDSL-${FLYDSL_COMMIT}"
 
 # FlyDSL and dlpack are Apache-2.0, the embedded MLIR and lld are
 # Apache-2.0-with-LLVM-exceptions, nanobind is BSD and its robin_map MIT.
