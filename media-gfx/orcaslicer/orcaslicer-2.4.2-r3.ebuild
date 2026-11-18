@@ -69,7 +69,7 @@ RDEPEND="
 	app-crypt/libsecret
 	dev-cpp/nlohmann_json:=
 	dev-cpp/tbb:=
-	dev-libs/boost:=[nls]
+	>=dev-libs/boost-1.83.0:=[nls]
 	dev-libs/cereal
 	dev-libs/expat
 	dev-libs/glib:2
