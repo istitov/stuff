@@ -4,7 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
-inherit cmake flag-o-matic git-r3 python-single-r1
+inherit cmake flag-o-matic git-r3 locale-utils python-single-r1
 
 DESCRIPTION="Open source multimedia framework for television broadcasting"
 HOMEPAGE="https://www.mltframework.org/"
@@ -165,12 +165,22 @@ src_configure() {
 }
 
 src_test() {
+	elocale_gen en_US.UTF-8 de_DE.UTF-8
+	local -x QT_QPA_PLATFORM=offscreen
 	local -x MLT_REPOSITORY="${BUILD_DIR}/out/lib/mlt"
 	local -x MLT_DATA="${BUILD_DIR}/out/share/mlt"
 	local -x MLT_PROFILES_PATH="${BUILD_DIR}/out/share/mlt/profiles"
 	local -x MLT_PRESETS_PATH="${BUILD_DIR}/out/share/mlt/presets"
 	local -x LD_LIBRARY_PATH="${BUILD_DIR}/out/lib:${LD_LIBRARY_PATH}"
 	local -x PATH="${BUILD_DIR}/out/bin:${PATH}"
+
+	# Match the installed data layout when testing from the build tree.
+	if [[ ! -e ${MLT_DATA}/chain_normalizers.ini ]]; then
+		ln -s "${S}/src/framework/chain_normalizers.ini" "${MLT_DATA}/" || die
+	fi
+	if use qt6 && [[ ! -e ${MLT_DATA}/qt6 ]]; then
+		ln -s "${S}/src/modules/qt" "${MLT_DATA}/qt6" || die
+	fi
 
 	local CMAKE_SKIP_TESTS=()
 	use !xml && CMAKE_SKIP_TESTS+=( QtTest:xml )
