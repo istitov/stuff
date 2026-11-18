@@ -23,14 +23,13 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# Leave upstream's optional x86_64 Triton fast path undeclared: gfx1150 showed
-# no useful gain, and virtual/triton remains unvalidated here on CUDA. The
-# pure-PyTorch fallback is functional.
+# Word alignment has fallbacks when the optional Triton kernels cannot load.
 
 # Block Graphite's unrelated dev-python/whisper; both install `whisper`.
 RDEPEND="
 	!dev-python/whisper
 	${PYTHON_DEPS}
+	media-video/ffmpeg
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/more-itertools[${PYTHON_USEDEP}]
@@ -41,19 +40,19 @@ RDEPEND="
 	')
 "
 DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
+BDEPEND="
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '>=dev-python/setuptools-61.2[${PYTHON_USEDEP}]')
+"
 
 # Tests download model checkpoints and require substantial GPU memory.
 RESTRICT="test"
 
 pkg_postinst() {
-	elog "openai-whisper has been installed without sci-ml/triton — the"
-	elog "Triton-fused attention decoder fastpath is unavailable on this"
-	elog "system. Decoding falls back to the pure-PyTorch path: functional"
-	elog "but slower for long-form transcription."
+	elog "Triton is optional for accelerated word alignment on CUDA."
 	elog ""
-	elog "Models download from huggingface.co into ~/.cache/whisper/ on"
-	elog "first use. Recommended starting points:"
+	elog "On first use, named checkpoints are downloaded to the Whisper"
+	elog "cache (by default ~/.cache/whisper/). Example English models:"
 	elog "  whisper.load_model('base.en')   # 74M params, English only"
 	elog "  whisper.load_model('small.en')  # 244M params, English only"
 	elog "  whisper.load_model('medium')    # 769M params, multilingual"
