@@ -24,7 +24,7 @@ RDEPEND="
 	virtual/libiconv
 	virtual/libintl
 	x11-libs/cairo
-	>=x11-libs/gtk+-2.18:2
+	>=x11-libs/gtk+-2.24:2
 	x11-libs/libXmu
 	x11-libs/pango
 	bzip2? ( app-arch/bzip2 )
@@ -40,7 +40,7 @@ RDEPEND="
 		dev-python/pycairo-python2
 	)
 	ruby? ( dev-ruby/narray )
-	unique? ( dev-libs/libunique:3 )
+	unique? ( dev-libs/libunique:1 )
 	sourceview? ( x11-libs/gtksourceview:2.0 )
 	xml? ( dev-libs/libxml2:2= )
 	zlib? ( virtual/zlib:= )
@@ -52,6 +52,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-hdf5-extra-libraries.patch"
 	"${FILESDIR}/${PN}-2.70-automagic.patch"
 )
 

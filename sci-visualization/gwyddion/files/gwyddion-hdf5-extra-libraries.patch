@@ -1,0 +1,11 @@
+HDF5's CMake build can report Extra libraries as a semicolon-separated
+list. Split this field before classifying flags for the generated Makefile.
+
+--- a/m4/gwy-hdf5.m4
++++ b/m4/gwy-hdf5.m4
+@@ -134,3 +134,4 @@
+                 | $GREP 'FLAGS\|Extra libraries:' \
+-                | $AWK -F: '{printf("%s "), $[]2}' )
++                | $AWK -F: '/Extra libraries:/ {gsub(/;/, " ", $[]2)}
++                            {printf("%s "), $[]2}' )
+ 
