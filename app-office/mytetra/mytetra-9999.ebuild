@@ -25,6 +25,9 @@ src_prepare() {
 	xzcat "${FILESDIR}/${PN}-1.44.232-qt6.patch.xz" > "${T}/${PN}-1.44.232-qt6.patch" || die
 	eapply "${T}/${PN}-1.44.232-qt6.patch"
 	default
+	grep -qx 'BUILD_TYPE="debug"' app/app.pro || die "Unexpected qmake build type"
+	sed -i "s/^BUILD_TYPE=\"debug\"$/BUILD_TYPE=\"$(usex debug debug release)\"/" \
+		app/app.pro || die
 	sed -i 's|/usr/local/bin|/usr/bin|' app/app.pro || die
 
 	# Legacy text and regex APIs require Qt5Compat under Qt 6.
