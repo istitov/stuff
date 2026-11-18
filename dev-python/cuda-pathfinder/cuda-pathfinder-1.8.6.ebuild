@@ -45,7 +45,7 @@ src_prepare() {
 	grep -qF '[tool.setuptools_scm]' pyproject.toml ||
 		die "setuptools_scm section moved"
 	sed -i \
-		-e '/setuptools_scm/d' \
+		-e '/^[[:space:]]*"setuptools_scm/d' \
 		-e 's/dynamic = \["version", "readme"\]/dynamic = ["readme"]/' \
 		-e "/^name = \"cuda-pathfinder\"/a version = \"${PV}\"" \
 		-e '/^\[tool\.setuptools_scm\]/,/^\[/{/^\[tool\.setuptools_scm\]/d; /^\[/!d}' \
