@@ -1310,7 +1310,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (259) ---
+# --- github (258) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1432,12 +1432,6 @@ github = "adplug/libbinio"
 use_max_tag = true
 include_regex = '^libbinio-\d+\.\d+$'
 prefix = "libbinio-"
-
-["dev-cpp/safeint"]
-source = "github"
-github = "dcleblanc/SafeInt"
-use_max_tag = true
-prefix = "v"
 
 ["dev-debug/rocr-debug-agent"]
 source = "github"
@@ -3138,7 +3132,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (32) ---
+# --- special (33) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3150,6 +3144,11 @@ source = "github"
 github = "lierdakil/pandoc-crossref"
 use_latest_release = true
 prefix = "v"
+
+["dev-cpp/safeint"]
+source = "github"
+github = "dcleblanc/SafeInt"
+use_latest_release = true
 
 ["dev-libs/cudnn"]
 source = "regex"

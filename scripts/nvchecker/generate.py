@@ -619,6 +619,12 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # The older 3.24 tag sorts above its successor 3.0.28a.
+    "dev-cpp/safeint": {
+        "source": "github",
+        "github": "dcleblanc/SafeInt",
+        "use_latest_release": True,
+    },
     "sci-physics/demeter": {
         "source": "github",
         "github": "bruceravel/demeter",
