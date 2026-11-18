@@ -27,7 +27,7 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 RDEPEND="
 	dev-lang/python:2.7
-	x11-libs/cairo
+	>=x11-libs/cairo-1.13.1
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
