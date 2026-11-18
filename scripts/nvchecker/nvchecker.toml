@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (323) ---
+# --- pypi (324) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -922,6 +922,10 @@ pypi = "QtPy"
 source = "pypi"
 pypi = "quack-kernels"
 
+["dev-python/rcssmin"]
+source = "pypi"
+pypi = "rcssmin"
+
 ["dev-python/rdfpy"]
 source = "pypi"
 pypi = "rdfpy"
@@ -1306,7 +1310,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (258) ---
+# --- github (259) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2056,6 +2060,12 @@ prefix = "v"
 ["dev-python/spacy-loggers"]
 source = "github"
 github = "explosion/spacy-loggers"
+use_max_tag = true
+prefix = "v"
+
+["dev-python/sphinx-design"]
+source = "github"
+github = "executablebooks/sphinx-design"
 use_max_tag = true
 prefix = "v"
 
