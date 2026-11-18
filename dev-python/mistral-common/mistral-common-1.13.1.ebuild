@@ -12,6 +12,14 @@ PYPI_PN=mistral_common
 
 inherit distutils-r1 pypi
 
+# Three unit modules are present in the release commit but not its sdist.
+TEST_URI="https://raw.githubusercontent.com/mistralai/mistral-common/6b5ca46f7324be39d0c1e9c011d641e39bc187fc/tests/unit"
+SRC_URI+=" test? (
+	${TEST_URI}/test_base.py -> ${P}-test_base.py
+	${TEST_URI}/test_deprecation.py -> ${P}-test_deprecation.py
+	${TEST_URI}/test_imports.py -> ${P}-test_imports.py
+)"
+
 DESCRIPTION="Mistral-common: library of common utilities for Mistral AI"
 HOMEPAGE="
 	https://github.com/mistralai/mistral-common
@@ -46,16 +54,33 @@ RDEPEND="
 	image? ( >=media-libs/opencv-4.0.0[python,${PYTHON_USEDEP}] )
 "
 
+BDEPEND="
+	dev-python/build[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-42[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+src_unpack() {
+	unpack "${PYPI_PN}-${PV}.tar.gz"
+	if use test; then
+		local name
+		mkdir -p "${S}"/tests/unit || die
+		for name in base deprecation imports; do
+			cp "${DISTDIR}/${P}-test_${name}.py" "${S}/tests/unit/test_${name}.py" || die
+		done
+	fi
+}
 
 python_test() {
 	# Other tests require optional extras or omitted fixtures.
 	epytest \
-		tests/test_base.py \
-		tests/test_deprecation.py \
+		tests/unit/test_base.py \
+		tests/unit/test_deprecation.py \
 		tests/test_image.py \
-		tests/test_imports.py \
+		tests/unit/test_imports.py \
 		tests/test_model_settings.py
 	"${EPYTHON}" -c \
 		"from mistral_common.experimental.app.main import cli; assert cli.name == 'cli'" || die

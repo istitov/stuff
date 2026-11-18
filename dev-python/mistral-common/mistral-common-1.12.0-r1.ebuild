@@ -49,6 +49,12 @@ RDEPEND="
 	image? ( >=media-libs/opencv-4.0.0[python,${PYTHON_USEDEP}] )
 "
 
+BDEPEND="
+	dev-python/build[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-42[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
+
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
