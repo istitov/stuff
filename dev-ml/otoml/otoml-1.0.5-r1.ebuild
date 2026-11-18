@@ -19,7 +19,7 @@ RESTRICT="!test? ( test )"
 DOCS=( README.md CHANGELOG.md )
 
 RDEPEND="
-	dev-ml/menhir:=[ocamlopt?]
+	>=dev-ml/menhir-20200525:=[ocamlopt?]
 	>=dev-ml/uutf-1.0.0:=[ocamlopt?]
 	>=dev-lang/ocaml-4.08:=[ocamlopt?]
 	>=dev-ml/dune-2.0.0
@@ -30,3 +30,4 @@ DEPEND="
 		dev-ml/ounit2:=[ocamlopt?]
 	)
 "
+BDEPEND="dev-ml/menhir"
