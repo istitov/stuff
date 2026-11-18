@@ -25,4 +25,5 @@ RESTRICT="test"
 
 RDEPEND="
 	>=dev-python/sqlalchemy-1.4[${PYTHON_USEDEP}]
+	<dev-python/sqlalchemy-2.1[${PYTHON_USEDEP}]
 "
