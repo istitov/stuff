@@ -31,6 +31,8 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
 
+PATCHES=( "${FILESDIR}/${PN}-host-argument.patch" )
+
 src_prepare() {
 	default
 
