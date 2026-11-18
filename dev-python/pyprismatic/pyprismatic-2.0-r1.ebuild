@@ -26,6 +26,7 @@ RDEPEND="
 	dev-libs/boost:=
 	sci-libs/fftw:3.0=[threads]
 	sci-libs/hdf5:=[cxx]
+	gpu? ( dev-util/nvidia-cuda-toolkit:= )
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-1.13.0[${PYTHON_USEDEP}]
 		dev-python/h5py[${PYTHON_USEDEP}]
