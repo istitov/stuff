@@ -1,0 +1,10 @@
+--- a/AmuletCore/CMakeLists.txt
++++ b/AmuletCore/CMakeLists.txt
+@@ -44,6 +44,7 @@
+ set(AmuletCore_PUBLIC_HEADERS
+     AmuletCore_global.hpp
++    codec_properties.hpp
+     icodec_plugin.hpp
+     icodec_provider.hpp
+     icodec_widget.hpp
+     idecoder_process.hpp

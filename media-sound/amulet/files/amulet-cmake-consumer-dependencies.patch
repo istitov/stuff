@@ -1,0 +1,20 @@
+--- a/AmuletCore/CMakeLists.txt
++++ b/AmuletCore/CMakeLists.txt
+@@ -80,3 +80,6 @@
+-install(EXPORT AmuletCoreConfig DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/amulet)
++install(EXPORT AmuletCoreConfig FILE AmuletCoreTargets.cmake
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/amulet)
++install(FILES AmuletCoreConfig.cmake
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/amulet)
+ 
+ export (TARGETS amulet_core FILE AmuletCoreConfig.cmake)
+--- /dev/null
++++ b/AmuletCore/AmuletCoreConfig.cmake
+@@ -0,0 +1,7 @@
++include(CMakeFindDependencyMacro)
++find_dependency(Qt6 COMPONENTS Core Gui Widgets)
++if(NOT TARGET PkgConfig::TagLib)
++    find_dependency(PkgConfig)
++    pkg_check_modules(TagLib REQUIRED IMPORTED_TARGET taglib)
++endif()
++include("${CMAKE_CURRENT_LIST_DIR}/AmuletCoreTargets.cmake")

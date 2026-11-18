@@ -27,4 +27,6 @@ BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
 	"${FILESDIR}"/amulet-9999-qt6.patch
+	"${FILESDIR}"/amulet-install-codec-properties.patch
+	"${FILESDIR}"/amulet-cmake-consumer-dependencies.patch
 )
