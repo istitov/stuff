@@ -10,7 +10,7 @@ HOMEPAGE="https://strophe.im/libstrophe/"
 EGIT_REPO_URI="https://github.com/strophe/${PN}.git"
 
 LICENSE="|| ( MIT GPL-3 )"
-# Track SONAME .1; older releases lacked one.
+# Keep the live ebuild in the same subslot as the Gentoo releases.
 SLOT="0/0.1"
 KEYWORDS=""
 IUSE="doc expat gnutls"
