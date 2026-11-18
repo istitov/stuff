@@ -19,7 +19,7 @@ RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/pyside:6[${PYTHON_USEDEP}]
-	media-libs/opencv[${PYTHON_USEDEP}]
+	media-libs/opencv[python,${PYTHON_USEDEP}]
 	dev-python/pandas[${PYTHON_USEDEP}]
 	dev-python/scipy[${PYTHON_USEDEP}]
 	>=dev-python/scikit-image-0.18[${PYTHON_USEDEP}]
@@ -28,3 +28,9 @@ RDEPEND="
 PATCHES=(
 	"${FILESDIR}"/pynida-0.1.16-pyside6.patch
 )
+
+src_prepare() {
+	# setup.py reads this file when generating the installed metadata.
+	sed -i -e 's/^PyQt5$/PySide6/' requirements.txt || die
+	distutils-r1_src_prepare
+}
