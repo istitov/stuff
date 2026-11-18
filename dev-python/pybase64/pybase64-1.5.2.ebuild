@@ -23,4 +23,5 @@ KEYWORDS="~amd64 ~arm ~arm64"
 # Build the bundled libbase64 with CMake; no system library is used.
 BDEPEND="
 	>=dev-build/cmake-3.12
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 "
