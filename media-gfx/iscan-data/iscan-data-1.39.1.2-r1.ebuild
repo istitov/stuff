@@ -9,8 +9,8 @@ DESCRIPTION="Image Scan! for Linux data files"
 # Epson's portal returns HTTP 403; use its archived landing page.
 # verified 2026-05-10
 HOMEPAGE="https://web.archive.org/web/20191230072555/http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX"
-# Upstream and Gentoo mirrors lack the tarball; Wayback serves the byte-identical
-# 2019 snapshot, with `if_` requesting raw bytes. verified 2026-05-02
+# Wayback's if_ modifier returns the archived tarball without rewriting it.
+# The 2019 snapshot matches both Manifest hashes (verified 2026-11-18).
 SRC_URI="https://web.archive.org/web/20191023164257if_/http://support.epson.net/linux/src/scanner/iscan/${PN}_$(ver_rs 3 -).tar.gz"
 S="${WORKDIR}/${PN}-$(ver_cut 1-3)"
 LICENSE="GPL-2"
