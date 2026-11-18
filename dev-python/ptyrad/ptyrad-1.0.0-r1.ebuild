@@ -54,3 +54,12 @@ RDEPEND="
 # Load no third-party pytest plugins.
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+src_prepare() {
+	# The core imports NumPy; only the starter notebooks need Jupyter.
+	sed -i \
+		-e 's/^  "jupyter",/  "numpy",/' \
+		-e '/^\[project.optional-dependencies\]/a examples = ["jupyter"]' \
+		pyproject.toml || die
+	distutils-r1_src_prepare
+}
