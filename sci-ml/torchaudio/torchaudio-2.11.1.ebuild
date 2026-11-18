@@ -21,9 +21,8 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# CPU-only pending USE-driven CUDA/ROCm setup. Each ebuild pins one PyTorch
-# minor so Portage can backtrack between them: 2.11.0 and its -r1 cover 2.11
-# and 2.13, and 2.11.1 covers 2.14. verified 2026-10-29
+# Build the native extension without CUDA or ROCm. The PyTorch 2.14
+# minor-version pin is a packaging choice, not an upstream upper bound.
 RDEPEND="
 	=sci-ml/pytorch-2.14*[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '

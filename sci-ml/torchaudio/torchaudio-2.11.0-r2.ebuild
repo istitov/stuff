@@ -21,10 +21,8 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# CPU-only pending USE-driven CUDA/ROCm setup. Upstream audio remains 2.11;
-# revisions pin the matching PyTorch 2.11, 2.13 or 2.14 frontend so Portage
-# can backtrack between them. This 2.14 revision stays beside 2.11.1 because
-# vllm 0.33.0 pins torchaudio==2.11.0. verified 2026-11-04
+# Build the native extension without CUDA or ROCm. This revision pairs
+# PyTorch 2.14 with consumers that require TorchAudio 2.11.0.
 RDEPEND="
 	=sci-ml/pytorch-2.14*[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
