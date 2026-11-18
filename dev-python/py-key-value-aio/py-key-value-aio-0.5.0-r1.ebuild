@@ -19,7 +19,7 @@ RDEPEND="
 	>=dev-python/beartype-0.20.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.15.0[${PYTHON_USEDEP}]
 	>=dev-python/cachetools-5.0.0[${PYTHON_USEDEP}]
-	>=dev-python/aiofile-3.5.0[${PYTHON_USEDEP}]
+	>=dev-python/aiofile-3.12.3[${PYTHON_USEDEP}]
 	>=dev-python/anyio-4.4.0[${PYTHON_USEDEP}]
 	>=dev-python/keyring-25.6.0[${PYTHON_USEDEP}]
 "
