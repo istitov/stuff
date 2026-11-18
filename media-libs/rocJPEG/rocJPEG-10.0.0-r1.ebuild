@@ -34,10 +34,9 @@ IUSE="${IUSE_TARGETS[*]/#/+} test"
 REQUIRED_USE="${ROCM_REQUIRED_USE}"
 RESTRICT="!test? ( test )"
 
-# Older libva merely clears Libva_FOUND, leading to a silent empty build.
-# verified 2026-08-30
+# CMake checks the VA API header version; API 1.22 ships in libva 2.22.
 RDEPEND="
-	>=media-libs/libva-1.22
+	>=media-libs/libva-2.22.0
 	dev-libs/rocprofiler-register:${SLOT}
 	dev-util/hip:${SLOT}
 	x11-libs/libdrm[video_cards_amdgpu]

@@ -34,8 +34,6 @@ IUSE="${IUSE_TARGETS[*]/#/+} test"
 REQUIRED_USE="${ROCM_REQUIRED_USE}"
 RESTRICT="!test? ( test )"
 
-# Older libva merely clears Libva_FOUND, leading to a silent empty build.
-# verified 2026-08-30
 RDEPEND="
 	>=media-libs/libva-1.22
 	dev-libs/rocprofiler-register:${SLOT}
