@@ -27,6 +27,7 @@ RDEPEND="
 
 # The shared XML fixture helper requires pyparsing during collection.
 BDEPEND="
+	>=dev-python/setuptools-61.0.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/pyparsing[${PYTHON_USEDEP}]
 	)
