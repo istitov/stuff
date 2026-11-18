@@ -18,11 +18,11 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="doc"
 
 DEPEND="
-dev-lang/tcl:=
+<dev-lang/tcl-9:=
 dev-lang/tk:="
 RDEPEND="${DEPEND}"
 # pimake runs under tclsh on the build host.
-BDEPEND="dev-lang/tcl"
+BDEPEND="<dev-lang/tcl-9"
 
 src_compile() {
 	# pimake's upgrade target only clears files left by an older in-place
