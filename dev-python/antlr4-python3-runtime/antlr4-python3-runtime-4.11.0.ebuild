@@ -25,11 +25,10 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# Retain 4.11 for lm-eval's exact runtime assertion and math packages' exact
-# pins; ::gentoo consumers are unversioned. verified 2026-05-11
+# Retain 4.11 for sci-ml/lm-eval[math], which requires the 4.11 series.
 
 src_prepare() {
-	# Backport upstream's assertEqual rename; 16 tests pass. verified 2026-05-11
+	# unittest no longer provides the assertEquals alias used by these tests.
 	sed -i -e 's:assertEquals:assertEqual:' tests/TestIntervalSet.py || die
 
 	distutils-r1_src_prepare
