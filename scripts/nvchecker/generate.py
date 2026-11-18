@@ -1095,7 +1095,7 @@ SKIP_PKGS: dict[str, str] = {
     "dev-python/diff-gaussian-rasterization": _TRELLIS_SNAPSHOT,
     "dev-python/diffoctreerast":           _TRELLIS_SNAPSHOT,
     "dev-python/vox2seq":                  _TRELLIS_SNAPSHOT,
-    "dev-python/utils3d":                  _TRELLIS_SNAPSHOT,
+    "dev-python/utils3d":                  "TRELLIS pins commit 9a4eb15e in setup.sh; a newer utils3d release tag does not update that consumer pin",
     "media-gfx/comfyui-if-trellis":        _TRELLIS_SNAPSHOT,
     # --- TeX Live (imported from the texlive-stuff overlay 2026-05-28) ---
     # The dev-texlive/* collections and the core/split build components are
