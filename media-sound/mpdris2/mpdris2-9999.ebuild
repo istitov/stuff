@@ -41,6 +41,11 @@ src_prepare() {
 	eautoreconf
 }
 
+src_install() {
+	default
+	python_fix_shebang "${ED}/usr/bin/mpDris2"
+}
+
 pkg_postinst() {
 	elog "Translations can be selected via the LINGUAS environment variable."
 	elog "See https://wiki.gentoo.org/wiki/Localization/Guide"
