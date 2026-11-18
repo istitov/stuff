@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=scikit-build-core
 PYTHON_COMPAT=( python3_{12..14} )
 
@@ -18,5 +19,5 @@ LICENSE="BSD MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# The sdist bundles xatlas and pybind11 for an offline build; numpy, scipy, and
-# trimesh are test-only.
+# The native API takes and returns NumPy arrays via the bundled pybind11.
+RDEPEND="dev-python/numpy[${PYTHON_USEDEP}]"
