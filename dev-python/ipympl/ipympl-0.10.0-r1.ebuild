@@ -36,14 +36,8 @@ BDEPEND="
 EPYTEST_PLUGINS=( nbval )
 distutils_enable_tests pytest
 
-src_prepare() {
-	# The source archive includes built frontend assets; avoid rebuilding with npm.
-	grep -qF '[tool.hatch.build.hooks.jupyter-builder]' pyproject.toml ||
-		die "jupyter-builder anchor moved"
-	sed -i '/^\[tool\.hatch\.build\.hooks\.jupyter-builder/,/^\[/{/^\[tool\.hatch\.build\.hooks\.jupyter-builder/d;/^\[/!d}' \
-		pyproject.toml || die
-	distutils-r1_src_prepare
-}
+# The sdist includes built frontend assets and reads its version from Python.
+PATCHES=( "${FILESDIR}/${P}-prebuilt-frontend.patch" )
 
 python_install_all() {
 	distutils-r1_python_install_all

@@ -1,0 +1,36 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,8 +1,6 @@
+ [build-system]
+ requires = [
+     "hatchling",
+-    "jupyterlab==4.*",
+-    "hatch-nodejs-version>=0.3.2",
+ ]
+ build-backend = "hatchling.build"
+ 
+@@ -96,24 +94,6 @@
+     ".github",
+ ]
+ 
+-[tool.hatch.build.hooks.jupyter-builder]
+-build-function = "hatch_jupyter_builder.npm_builder"
+-dependencies = [
+-    "hatch-jupyter-builder>=0.8.3",
+-]
+-ensured-targets = [
+-    "ipympl/nbextension/index.js",
+-    "lib/plugin.js",
+-]
+-
+-[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+-path = "."
+-build_cmd = "build:prod"
+-npm = ["jlpm"]
+-
+-[tool.hatch.build.hooks.jupyter-builder.editable-build-kwargs]
+-npm = ["jlpm"]
+-
+ [tool.hatch.version]
+ path = "ipympl/_version.py"
+ source = "code"
