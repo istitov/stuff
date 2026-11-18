@@ -19,11 +19,14 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="
-	dev-python/dataproperty[${PYTHON_USEDEP}]
-	dev-python/typepy[${PYTHON_USEDEP}]
+	>=dev-python/dataproperty-1.0.1[${PYTHON_USEDEP}]
+	<dev-python/dataproperty-2[${PYTHON_USEDEP}]
+	>=dev-python/typepy-1.2.0[${PYTHON_USEDEP}]
+	<dev-python/typepy-2[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
 export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"

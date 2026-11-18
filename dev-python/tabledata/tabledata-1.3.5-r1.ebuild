@@ -20,10 +20,13 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="
 	>=dev-python/dataproperty-1.0.2[${PYTHON_USEDEP}]
+	<dev-python/dataproperty-2[${PYTHON_USEDEP}]
 	>=dev-python/typepy-1.2.0[${PYTHON_USEDEP}]
+	<dev-python/typepy-3[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 "
 
 # Upstream uses the nondefault test/ directory.
