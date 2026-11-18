@@ -28,8 +28,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="openrc systemd ui"
 
-# vite 8.1.0 and rolldown require node ^20.19.0 || >=22.12.0; no 22.x below
-# 22.12 exists in ::gentoo. verified 2026-09-15
+# The locked Vite and Rolldown releases require Node ^20.19.0 || >=22.12.0.
+# Gentoo has no Node provider between 21 and 22.12 that this floor would admit.
 BDEPEND="
 	>=dev-lang/go-1.27.3
 	ui? ( >=net-libs/nodejs-20.19.0[npm] )
