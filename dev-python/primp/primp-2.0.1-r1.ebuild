@@ -447,6 +447,8 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/primp.*.so"
 
 # Tests require live network access.
