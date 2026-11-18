@@ -22,7 +22,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="
-	dev-libs/libgpiod[python]
+	>=dev-libs/libgpiod-2.0[python]
 	>=dev-python/gpiodevice-0.1.0[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	>=dev-python/spidev-3.4[${PYTHON_USEDEP}]
