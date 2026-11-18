@@ -44,6 +44,7 @@ RDEPEND="
 "
 BDEPEND="
 	$(python_gen_cond_dep '
+		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 		dev-python/wheel[${PYTHON_USEDEP}]
 	')
