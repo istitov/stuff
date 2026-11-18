@@ -44,7 +44,7 @@ LICENSE+=" MIT MPL-2.0"
 SLOT="0"
 
 src_unpack() {
-	git-r3_checkout
+	git-r3_src_unpack
 	cargo_src_unpack
 }
 
