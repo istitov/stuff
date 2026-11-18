@@ -8,10 +8,10 @@ EAPI=8
 # https://github.com/gentoo-zh-drafts/codex/blob/crate-dist/.github/workflows/crates.yml
 # Treat this third-party artifact as untrusted: its checksum files authenticate
 # packages but have empty file maps; Manifest pins only the received archive.
-# Verify every bump byte-for-byte against crates.io:
-#   tar xJf "${DISTDIR}"/codex-rust-v${PV}-crates.tar.xz -C /tmp/cx
-#   ../bin/verify-crate-tarball.py \
-#       <src>/codex-rs/Cargo.lock /tmp/cx/cargo_home/gentoo
+# For each registry crate in codex-rs/Cargo.lock, verify the crates.io
+# archive against its locked checksum. Compare its file list and contents
+# with the corresponding cargo_home/gentoo directory in the vendor bundle,
+# excluding only Cargo's generated .cargo-checksum.json from the comparison.
 # 0.164.0: all 1,297 crates in the tarball match crates.io; the eight
 # microsoft/mxc crates collapse into one mxc-sdk at b2112016, the rmcp
 # git pin moved to 98a54789 (same crate paths), the other git pins hold,
