@@ -27,10 +27,7 @@ RDEPEND="
 	virtual/zlib:=
 	virtual/tex-base
 "
-DEPEND="
-	${RDEPEND}
-	test? ( >=dev-cpp/gtest-1.11 )
-"
+DEPEND="${RDEPEND}"
 BDEPEND="
 	app-text/asciidoc
 	app-text/xmlto
