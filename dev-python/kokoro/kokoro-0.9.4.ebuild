@@ -53,5 +53,5 @@ pkg_postinst() {
 	elog "  from kokoro import KPipeline"
 	elog "  pipeline = KPipeline(lang_code='a')  # American English"
 	elog "  for graphemes, phonemes, audio in pipeline(text, voice='af_heart'):"
-	elog "      ...  # audio is a 24 kHz numpy array"
+	elog "      ...  # audio is a 24 kHz PyTorch tensor"
 }
