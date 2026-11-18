@@ -10,8 +10,11 @@ inherit ada fcaps multiprocessing shell-completion
 
 DESCRIPTION="Utility for HomePlug AV2 power line adapters with Broadcom chipsets"
 HOMEPAGE="https://github.com/serock/pla-util"
-SRC_URI="https://github.com/serock/${PN}/archive/refs/tags/${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
+# The 3.0.0 tag moved after release. Preserve the original source tree.
+MY_COMMIT=cecebb098db81f23ef636521796c87019e7911db
+SRC_URI="https://github.com/serock/${PN}/archive/${MY_COMMIT}.tar.gz
+	-> ${P}-${MY_COMMIT}.gh.tar.gz"
+S="${WORKDIR}/${PN}-${MY_COMMIT}"
 
 # Source SPDX headers and alire.toml specify GPL-3.0-or-later despite GitHub's
 # GPL-3.0 label.
