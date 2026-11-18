@@ -22,6 +22,10 @@ RDEPEND="
 	>=dev-python/scipy-1.9[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 python_prepare_all() {
 	rm -rf tests || die
