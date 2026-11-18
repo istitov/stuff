@@ -4,20 +4,22 @@
 EAPI=8
 
 ROCM_VERSION=${PV}
-LLVM_COMPAT=( 22 )
+# Keep the subslot-pinned ROCm closure on one LLVM major.
+LLVM_COMPAT=( 23 )
 
 inherit cmake flag-o-matic llvm-r2 rocm
 
 DESCRIPTION="AMD's Machine Intelligence Library"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/miopen"
-SRC_URI="https://github.com/ROCm/rocm-libraries/releases/download/rocm-${PV}/miopen.tar.gz -> miopen-${PV}.tar.gz"
+# AMD retired rocm-* releases; use the matching TheRock component asset.
+SRC_URI="https://github.com/ROCm/rocm-libraries/releases/download/therock-$(ver_cut 1-2)/miopen.tar.gz -> miopen-${PV}.tar.gz"
 S="${WORKDIR}/miopen"
 
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
 
-IUSE="composable-kernel debug +hipblaslt +rocblas roctracer test"
+IUSE="composable-kernel debug +hipblaslt +rocblas roctracer"
 
 REQUIRED_USE="
 	${ROCM_REQUIRED_USE}
@@ -26,7 +28,7 @@ REQUIRED_USE="
 	)
 "
 
-# Tests can freeze some GPU/kernel combinations.
+# Upstream tests can freeze some GPU/kernel combinations.
 RESTRICT="test"
 
 RDEPEND="
@@ -43,15 +45,13 @@ RDEPEND="
 	roctracer? ( dev-util/roctracer:${SLOT} )
 "
 
-# hipBLASLt's non-propagating DEPEND does not provide the hipblas-common CMake
-# config here; declare it as build-only. verified 2026-07-27
+# hipBLASLt's non-propagating DEPEND does not satisfy MIOpen's separate required
+# hipblas-common lookup; add it as build-only. # verified 2026-07-27
 DEPEND="
 	${RDEPEND}
-	dev-cpp/nlohmann_json
+	>=dev-cpp/nlohmann_json-3.9.1
 	>=dev-libs/half-1.12.0-r1
 	hipblaslt? ( sci-libs/hipBLAS-common:${SLOT} )
-	test? ( dev-cpp/gtest )
-
 	amdgpu_targets_gfx908? ( =dev-cpp/frugally-deep-0.15* dev-cpp/eigen:3 )
 	amdgpu_targets_gfx940? ( =dev-cpp/frugally-deep-0.15* dev-cpp/eigen:3 )
 	amdgpu_targets_gfx941? ( =dev-cpp/frugally-deep-0.15* dev-cpp/eigen:3 )
@@ -59,22 +59,24 @@ DEPEND="
 "
 
 BDEPEND="
-	dev-build/rocm-cmake
+	dev-build/rocm-cmake:${SLOT}
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-6.1.1-build-all-tests.patch
+	"${FILESDIR}"/${PN}-10.0.0-ciso646.patch
 )
 
 src_prepare() {
 	cmake_src_prepare
 
+	# Assert anchors before disabling fatal clang-tidy and upstream stripping.
+	grep -qF 'MIOPEN_TIDY_ERRORS ALL' CMakeLists.txt ||
+		die 'MIOPEN_TIDY_ERRORS ALL anchor moved in CMakeLists.txt'
+	grep -qF 'FLAGS_RELEASE} -s' CMakeLists.txt ||
+		die 'FLAGS_RELEASE} -s anchor moved in CMakeLists.txt'
 	sed -e '/MIOPEN_TIDY_ERRORS ALL/d' \
 		-e 's/FLAGS_RELEASE} -s/FLAGS_RELEASE}/g' \
 		-i CMakeLists.txt || die
-
-	sed -e "/add_test/s:--build \${CMAKE_CURRENT_BINARY_DIR}:--build ${BUILD_DIR}:" \
-		-i test/CMakeLists.txt || die
 }
 
 src_configure() {
@@ -107,32 +109,19 @@ src_configure() {
 		-DMIOPEN_USE_ROCBLAS=$(usex rocblas ON OFF)
 		-DMIOPEN_USE_HIPBLASLT=$(usex hipblaslt ON OFF)
 		-DMIOPEN_USE_COMPOSABLEKERNEL=$(usex composable-kernel ON OFF)
-		-DBUILD_TESTING=$(usex test ON OFF)
+		-DBUILD_TESTING=OFF
 		-DROCM_SYMLINK_LIBS=OFF
 		-DMIOPEN_HIP_COMPILER="${ESYSROOT}/usr/bin/hipcc"
-		-DMIOPEN_AMDGCN_ASSEMBLER="$(get_llvm_prefix)/bin/clang"
-		-DMIOPEN_OFFLOADBUNDLER_BIN="$(get_llvm_prefix)/bin/clang-offload-bundler"
-		-DHIP_OC_COMPILER="$(get_llvm_prefix)/bin/clang"
+		# Use rocm_use_clang's toolchain for compilation and assembly. Mixing it
+		# with system LLVM fails when hipcc[amd-llvm] emits AMD-only gfx assembly.
+		# verified 2026-08-30
+		-DMIOPEN_AMDGCN_ASSEMBLER="${CC}"
+		-DMIOPEN_OFFLOADBUNDLER_BIN="${CC%/*}/clang-offload-bundler"
+		-DHIP_OC_COMPILER="${CC}"
 		-DMIOPEN_ENABLE_AI_KERNEL_TUNING=${use_ai_tuning}
 		-DMIOPEN_ENABLE_AI_IMMED_MODE_FALLBACK=${use_ai_tuning}
 	)
-
-	if use test; then
-		mycmakeargs+=(
-			-DMIOPEN_TEST_ALL=ON
-			-DMIOPEN_TEST_GDB=OFF
-		)
-		# Needed by rocminfo.
-		addpredict /dev/random
-		check_amdgpu
-	fi
-
 	cmake_src_configure
-}
-
-src_test() {
-	check_amdgpu
-	LD_LIBRARY_PATH="${BUILD_DIR}"/lib MIOPEN_SYSTEM_DB_PATH="${BUILD_DIR}"/share/miopen/db/ cmake_src_test -j1
 }
 
 src_install() {
