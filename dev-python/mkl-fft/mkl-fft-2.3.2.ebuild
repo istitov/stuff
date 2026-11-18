@@ -27,6 +27,7 @@ BDEPEND="
 	>=dev-build/cmake-3.15
 	>=dev-build/meson-1.8.3
 	dev-build/ninja
+	>=dev-python/meson-python-0.13.0[${PYTHON_USEDEP}]
 	dev-python/cython[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 "
