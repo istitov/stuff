@@ -1,0 +1,15 @@
+Initialize the request path as StaticFileHandler.get does before validation.
+The Bokeh 3.10.2 fixture uses the same sequence.
+
+--- a/tests/unit/bokeh/server/views/test_multi_root_static_handler.py
++++ b/tests/unit/bokeh/server/views/test_multi_root_static_handler.py
+@@ -75,7 +75,8 @@
+         assert issubclass(cls, bsvm.MultiRootStaticHandler)
+ 
+         handler = cls(dispatcher.application, dispatcher.request, **dispatcher.handler_kwargs)
+-        absolute_path = handler.get_absolute_path(handler.root, str(Path("js") / "bokeh.min.js"))
++        handler.path = handler.parse_url_path(str(Path("js") / "bokeh.min.js"))
++        absolute_path = handler.get_absolute_path(handler.root, handler.path)
+         absolute_path = handler.validate_absolute_path(handler.root, absolute_path)
+ 
+         assert absolute_path is not None

@@ -10,6 +10,12 @@ inherit distutils-r1 optfeature pypi
 DESCRIPTION="Statistical and interactive HTML plots for Python"
 HOMEPAGE="https://bokeh.org/"
 
+# The sdist ships BokehJS but omits the unit suite and its fixtures.
+TEST_COMMIT="1605765de30309a46a17ea1874abb437a695f65f"
+SRC_URI+=" test? (
+	https://github.com/bokeh/bokeh/archive/${TEST_COMMIT}.tar.gz -> ${P}-tests.gh.tar.gz
+)"
+
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -34,16 +40,24 @@ BDEPEND="
 		dev-python/nbconvert[${PYTHON_USEDEP}]
 		dev-python/nbformat[${PYTHON_USEDEP}]
 		dev-python/pydot[${PYTHON_USEDEP}]
+		dev-python/pygraphviz[${PYTHON_USEDEP}]
 		dev-python/pytz[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
 		dev-python/selenium[${PYTHON_USEDEP}]
+		dev-python/sphinx[${PYTHON_USEDEP}]
 	)
 "
 
-EPYTEST_PLUGINS=()
+EPYTEST_PLUGINS=( pytest-asyncio )
 distutils_enable_tests pytest
 
 src_prepare() {
+	if use test; then
+		pushd "${WORKDIR}/${PN}-${TEST_COMMIT}" >/dev/null || die
+		eapply "${FILESDIR}/${P}-tornado-test-path.patch"
+		popd >/dev/null || die
+	fi
+
 	# Pin the version in the VCS-less sdist.
 	grep -qF 'dynamic = ' pyproject.toml || die "dynamic anchor moved"
 	grep -qF '[project]' pyproject.toml || die "project anchor moved"
@@ -57,6 +71,7 @@ src_prepare() {
 }
 
 python_test() {
+	cd "${WORKDIR}/${PN}-${TEST_COMMIT}" || die
 	# Skip network-dependent tests.
 	local SKIP_TESTS=" \
 		not (test___init__ and TestWarnings and test_filters) and \
@@ -75,7 +90,9 @@ python_test() {
 		not test_ext and \
 		not test_detect_current_filename \
 	"
-	epytest -m "not sampledata" tests/unit -k "${SKIP_TESTS}"
+	# epytest clears upstream's warning policy; this test expects a raised warning.
+	epytest -W "error:Duplicate qualified model definition" \
+		-m "not sampledata" tests/unit -k "${SKIP_TESTS}"
 }
 
 pkg_postinst() {
