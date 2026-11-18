@@ -22,6 +22,7 @@ KEYWORDS="~amd64 ~arm64"
 # scipy is absent from pyproject but imported at module load via optimizer.py.
 # Verified 2026-05-16.
 RDEPEND="
+	>=dev-python/docopt-0.6.2[${PYTHON_USEDEP}]
 	>=dev-python/filelock-3.17.0[${PYTHON_USEDEP}]
 	>=dev-python/optuna-4.2.0[${PYTHON_USEDEP}]
 	>=sci-ml/pyannote-core-6.0[${PYTHON_USEDEP}]
