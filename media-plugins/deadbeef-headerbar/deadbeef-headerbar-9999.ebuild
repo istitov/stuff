@@ -33,6 +33,7 @@ src_prepare() {
 }
 
 src_install() {
-	default
+	emake DESTDIR="${D}" pkglibdir='$(libdir)/deadbeef' install
+	einstalldocs
 	find "${ED}" -type f -name '*.la' -delete || die
 }
