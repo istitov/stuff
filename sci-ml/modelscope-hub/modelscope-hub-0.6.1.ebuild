@@ -10,9 +10,14 @@ inherit distutils-r1 pypi
 
 DESCRIPTION="Model and dataset hub client core for ModelScope"
 HOMEPAGE="
-	https://github.com/modelscope/modelscope
+	https://github.com/modelscope/modelscope_hub
 	https://pypi.org/project/modelscope-hub/
 "
+
+TEST_COMMIT="339e4aeb54550f3a61ae0bef58934f66b2473c3b"
+SRC_URI+=" test? (
+	https://github.com/modelscope/modelscope_hub/archive/${TEST_COMMIT}.tar.gz -> ${P}-tests.gh.tar.gz
+) "
 
 LICENSE="Apache-2.0"
 SLOT="0"
@@ -39,9 +44,17 @@ BDEPEND="
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
+python_prepare_all() {
+	if use test; then
+		local fixtures="${WORKDIR}/modelscope_hub-${TEST_COMMIT}/tests"
+		mkdir -p tests/data || die
+		cp "${fixtures}/data/openapi.json" tests/data/ || die
+		cp "${fixtures}"/{__init__,download_corruption_harness}.py tests/ || die
+	fi
+	distutils-r1_python_prepare_all
+}
+
 python_test() {
-	# `remote` tests require ModelScope credentials. The OpenAPI coverage tests
-	# need tests/data/openapi.json, which is absent from the sdist.
-	local EPYTEST_DESELECT=( tests/test_openapi_coverage.py )
+	# Remote tests require ModelScope credentials.
 	epytest -m "not remote"
 }
