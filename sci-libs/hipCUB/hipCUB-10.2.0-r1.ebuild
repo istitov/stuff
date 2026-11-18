@@ -29,6 +29,7 @@ REQUIRED_USE="
 RESTRICT="!test? ( test )"
 
 RDEPEND="
+	sci-libs/rocPRIM:${SLOT}
 	benchmark? (
 		dev-util/amdsmi:${SLOT}
 		dev-util/hip:${SLOT}
@@ -37,7 +38,6 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-util/hip:${SLOT}
-	sci-libs/rocPRIM:${SLOT}
 	test? ( dev-cpp/gtest )
 "
 
