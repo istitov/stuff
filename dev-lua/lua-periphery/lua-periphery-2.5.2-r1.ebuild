@@ -21,7 +21,7 @@ RESTRICT="test"
 
 RDEPEND="
 	${LUA_DEPS}
-	>=dev-libs/c-periphery-2.5.0:=
+	>=dev-libs/c-periphery-2.5.1:=
 "
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
@@ -29,6 +29,7 @@ BDEPEND="virtual/pkgconfig"
 PATCHES=(
 	"${FILESDIR}"/${PN}-2.5.0-system-c-periphery.patch
 	"${FILESDIR}"/${PN}-2.5.0-mmio-read64-hex.patch
+	"${FILESDIR}"/${PN}-2.5.1-mmio-doc-base.patch
 )
 
 src_prepare() {
