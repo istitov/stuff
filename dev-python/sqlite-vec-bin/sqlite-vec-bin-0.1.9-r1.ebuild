@@ -6,6 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=no
 DISTUTILS_EXT=1
 PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_REQ_USE="sqlite"
 
 inherit distutils-r1
 
