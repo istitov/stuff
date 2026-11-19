@@ -26,10 +26,9 @@ HOMEPAGE="
 # last-listed first, so it is listed first to be asked last.
 # verified 2026-10-04
 MY_TLNET_SNAPSHOT="https://texlive.info/tlnet-archive/2026/08/17/tlnet/archive"
+# The historic mirror's source tarball differs from CTAN's (2026-11-19).
 SRC_URI="
 	https://mirrors.ctan.org/systems/texlive/Source/${MY_SOURCE_FILE}
-	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/${MY_SOURCE_FILE}
-	https://dev.gentoo.org/~flow/distfiles/texlive/${MY_SOURCE_FILE}
 	${MY_TLNET_SNAPSHOT}/${MY_P_TEXLIVE}
 	https://mirrors.ctan.org/systems/texlive/tlnet/archive/${MY_P_TEXLIVE}
 	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final/archive/${MY_P_TEXLIVE}
