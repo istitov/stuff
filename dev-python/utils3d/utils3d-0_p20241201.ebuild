@@ -20,6 +20,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+BDEPEND="
+	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/plyfile[${PYTHON_USEDEP}]
