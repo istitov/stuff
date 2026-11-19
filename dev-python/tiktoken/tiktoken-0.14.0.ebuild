@@ -59,7 +59,10 @@ RDEPEND="
 	dev-python/regex[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 "
-BDEPEND="dev-python/setuptools-rust[${PYTHON_USEDEP}]"
+BDEPEND="
+	>=dev-python/setuptools-rust-1.5.2[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 # Tests require ::guru-only blobfile and network-fetched encodings.
 RESTRICT="test"
