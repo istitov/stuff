@@ -39,7 +39,9 @@ RDEPEND="
 	dev-python/platformdirs[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
 PATCHES=( "${FILESDIR}/${P}-package-discovery.patch" )
