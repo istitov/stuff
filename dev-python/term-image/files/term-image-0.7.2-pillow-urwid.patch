@@ -1,0 +1,80 @@
+Use the replacement Pillow pixel API and the relocated Urwid screen class
+when available, keeping the original APIs for older supported libraries.
+
+--- a/src/term_image/image/common.py
++++ b/src/term_image/image/common.py
+@@ -84,6 +84,13 @@
+         return func(self, *args, **kwargs)
+ 
+     return close_validated_wrapper
++
++
++# Pillow 12.1 introduced get_flattened_data as the replacement for getdata.
++try:
++    _get_pixels = Image.Image.get_flattened_data
++except AttributeError:
++    _get_pixels = Image.Image.getdata
+ 
+ 
+ class Hidden:
+@@ -1496,7 +1503,7 @@
+         if alpha is None or img.mode in {"1", "L", "RGB", "HSV", "CMYK"}:
+             convert_resize_img("RGB")
+             if pixel_data:
+-                rgb = list(img.getdata())
++                rgb = list(_get_pixels(img))
+                 a = [255] * mul(*size)
+         else:
+             convert_resize_img("RGBA")
+@@ -1512,7 +1519,7 @@
+                     a = [255] * mul(*size)
+             else:
+                 if pixel_data:
+-                    a = list(img.getdata(3))
++                    a = list(_get_pixels(img, 3))
+                     if round_alpha:
+                         alpha = round(alpha * 255)
+                         a = [0 if val < alpha else 255 for val in a]
+@@ -1527,7 +1534,7 @@
+                     img = bg
+ 
+             if pixel_data:
+-                rgb = list((img if img.mode == "RGB" else img.convert("RGB")).getdata())
++                rgb = list(_get_pixels(img if img.mode == "RGB" else img.convert("RGB")))
+ 
+         return (img, *(pixel_data and (rgb, a) or (None, None)))
+ 
+@@ -2005,7 +2012,7 @@
+                 self._close_image(orig_img)
+ 
+             img = quantized_img
+-            rgb = [index + 16 for index in img.getdata(0)]
++            rgb = [index + 16 for index in _get_pixels(img, 0)]
+ 
+         return (img, rgb, a)
+ 
+--- a/src/term_image/widget/urwid.py
++++ b/src/term_image/widget/urwid.py
+@@ -7,6 +7,13 @@
+ from typing import Optional, Tuple
+ 
+ import urwid
++
++try:
++    from urwid.display.raw import Screen as _RawScreen
++except ModuleNotFoundError as exc:
++    if exc.name not in ("urwid.display", "urwid.display.raw"):
++        raise
++    from urwid.raw_display import Screen as _RawScreen
+ 
+ from .. import ctlseqs
+ 
+@@ -491,7 +498,7 @@
+         return new_pad_side1, trim_image_side1, trim_image_side2, new_pad_side2
+ 
+ 
+-class UrwidImageScreen(urwid.raw_display.Screen):
++class UrwidImageScreen(_RawScreen):
+     """A screen that supports drawing images.
+ 
+     It monitors images of some :ref:`graphics-based <graphics-based>` render styles

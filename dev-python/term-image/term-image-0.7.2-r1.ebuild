@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
-DESCRIPTION="Display images in the terminal — sixel, kitty, iTerm2, block-art"
+DESCRIPTION="Display terminal images using Kitty, iTerm2 or Unicode blocks"
 HOMEPAGE="
 	https://github.com/AnonymouX47/term-image
 	https://pypi.org/project/term-image/
@@ -20,18 +20,19 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# Tests require a TTY with kitty, iTerm2, and Sixel protocols.
 RESTRICT="test"
 
-# Relax Dependabot's Pillow <11 cap; all used APIs work with in-tree 12.2.0.
-# Main has updated the cap but has no newer release. verified 2026-05-09
+# src_prepare relaxes the release's Pillow cap; keep its Requests bounds.
 RDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/pillow-9.1[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.23[${PYTHON_USEDEP}]
+	<dev-python/requests-3[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
+
+PATCHES=( "${FILESDIR}/${P}-pillow-urwid.patch" )
 
 src_prepare() {
 	sed -i 's/"pillow>=9\.1,<11"/"pillow>=9.1"/' setup.py || die
