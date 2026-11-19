@@ -63,9 +63,11 @@ python_prepare_all() {
 }
 
 python_compile() {
+	# Finding an existing rmm makes CMake skip the native install targets.
 	# rmm checks rapids-cmake out from its moving release/X.Y branch; pin the
 	# matching release tag instead. # verified 2026-10-08
 	local -x CMAKE_ARGS="${CMAKE_ARGS}
+		-DCMAKE_DISABLE_FIND_PACKAGE_rmm=ON
 		-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=${WORKDIR}/rapids-cmake-${MY_PV}
 	"
 	distutils-r1_python_compile
