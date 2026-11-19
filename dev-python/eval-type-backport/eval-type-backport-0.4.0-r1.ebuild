@@ -18,7 +18,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-BDEPEND+="dev-python/setuptools-scm[${PYTHON_USEDEP}]"
+BDEPEND+="
+	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
