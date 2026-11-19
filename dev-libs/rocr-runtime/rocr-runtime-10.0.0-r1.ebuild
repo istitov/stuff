@@ -39,7 +39,10 @@ DEPEND="${COMMON_DEPEND}
 "
 RDEPEND="${DEPEND}"
 # xxd provider.
-BDEPEND="app-editors/vim-core"
+BDEPEND="
+	app-editors/vim-core
+	virtual/pkgconfig
+"
 
 # Force dev-libs/roct-thunk-interface instead of vendored libhsakmt.
 PATCHES=(

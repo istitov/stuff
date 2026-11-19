@@ -37,7 +37,10 @@ DEPEND="${COMMON_DEPEND}
 "
 RDEPEND="${DEPEND}"
 # xxd provider.
-BDEPEND="app-editors/vim-core"
+BDEPEND="
+	app-editors/vim-core
+	virtual/pkgconfig
+"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-7.2.0-use-system-hsakmt.patch"
