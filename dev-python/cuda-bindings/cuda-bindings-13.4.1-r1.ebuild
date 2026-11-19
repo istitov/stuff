@@ -37,7 +37,7 @@ RESTRICT="test"
 # build_hooks.py parses CUDA headers with Cython 3.2.x. Required profiler
 # headers make the toolkit's profiler USE flag mandatory.
 RDEPEND="
-	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
+	>=dev-python/cuda-pathfinder-1.4.2[${PYTHON_USEDEP}]
 	dev-util/nvidia-cuda-toolkit:=[profiler]
 "
 DEPEND="${RDEPEND}"
