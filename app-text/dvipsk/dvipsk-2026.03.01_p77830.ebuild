@@ -8,11 +8,8 @@ inherit flag-o-matic texlive-common
 TL_VERSION="$(ver_cut 1)$(ver_cut 2)$(ver_cut 3)"
 DESCRIPTION="DVI-to-PostScript translator"
 HOMEPAGE="https://tug.org/texlive/"
-SRC_URI="
-	https://mirrors.ctan.org/systems/texlive/Source/texlive-${TL_VERSION}-source.tar.xz
-	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/$(ver_cut 1)/texlive-${TL_VERSION}-source.tar.xz
-	https://dev.gentoo.org/~flow/distfiles/texlive/texlive-${TL_VERSION}-source.tar.xz
-"
+# The historic mirror serves different bytes under this name (2026-11-19).
+SRC_URI="https://mirrors.ctan.org/systems/texlive/Source/texlive-${TL_VERSION}-source.tar.xz"
 
 DVIPS_REVISION=$(ver_cut 5)
 EXTRA_TL_MODULES="dvips.r${DVIPS_REVISION}"
