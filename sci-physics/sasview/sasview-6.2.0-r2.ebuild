@@ -43,7 +43,7 @@ RDEPEND="
 	dev-python/pylint[${PYTHON_USEDEP}]
 	dev-python/pyopengl[${PYTHON_USEDEP}]
 	dev-python/pyparsing[${PYTHON_USEDEP}]
-	dev-python/pyside[${PYTHON_USEDEP},datavis(-),qml,quick,webchannel,webengine]
+	dev-python/pyside[${PYTHON_USEDEP},datavis(-),qml,quick,svg,webchannel,webengine]
 	dev-python/pytools[${PYTHON_USEDEP}]
 	dev-python/qtconsole[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
@@ -91,6 +91,17 @@ src_prepare() {
 		-e '/^xhtml2pdf$/d' \
 		-e '/^pywin32;/d' \
 		build_tools/requirements.txt || die
+
+	# Hatchling can reuse the sdist metadata instead of reading requirements.txt.
+	sed -i 's/^zope$/zope.interface/' build_tools/requirements.txt || die
+	sed -i \
+		-e '/^Requires-Dist: xhtml2pdf[[:space:]]*$/d' \
+		-e 's/^Requires-Dist: zope[[:space:]]*$/Requires-Dist: zope.interface/' \
+		PKG-INFO || die
+	if ! use opencl; then
+		sed -i '/^pyopencl$/d' build_tools/requirements.txt || die
+		sed -i '/^Requires-Dist: pyopencl[[:space:]]*$/d' PKG-INFO || die
+	fi
 
 	distutils-r1_src_prepare
 }
