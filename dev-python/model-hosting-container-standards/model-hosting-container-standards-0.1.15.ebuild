@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=poetry
+DISTUTILS_USE_PEP517=poetry-core
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
@@ -31,6 +31,11 @@ RDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	>=dev-python/starlette-0.49.1[${PYTHON_USEDEP}]
 	>=app-admin/supervisor-4.2.0
+"
+
+BDEPEND="
+	>=dev-python/poetry-core-2[${PYTHON_USEDEP}]
+	<dev-python/poetry-core-3[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=( pytest-asyncio )
