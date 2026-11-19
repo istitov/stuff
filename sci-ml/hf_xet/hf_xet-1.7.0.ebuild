@@ -453,6 +453,8 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 src_configure() {
 	cargo_src_configure
 	distutils-r1_src_configure
