@@ -22,10 +22,11 @@ KEYWORDS="~amd64 ~arm64"
 # version 1.0.0 is bundled while ::gentoo remains on 0.10.x.
 # verified 2026-09-10
 RDEPEND="
-	dev-python/texttable[${PYTHON_USEDEP}]
+	>=dev-python/texttable-1.6.2[${PYTHON_USEDEP}]
 "
 BDEPEND="
-	dev-build/cmake
+	>=dev-build/cmake-3.18
+	>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 	virtual/pkgconfig
 "
 
