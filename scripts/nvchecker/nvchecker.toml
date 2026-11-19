@@ -1310,7 +1310,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (258) ---
+# --- github (257) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2477,12 +2477,6 @@ github = "paullouisageneau/libdatachannel"
 use_max_tag = true
 prefix = "v"
 
-["net-libs/libinfinity"]
-source = "github"
-github = "gobby/libinfinity"
-use_max_tag = true
-prefix = "v"
-
 ["net-libs/libjuice"]
 source = "github"
 github = "paullouisageneau/libjuice"
@@ -3132,7 +3126,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (33) ---
+# --- special (34) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3260,6 +3254,13 @@ use_max_tag = true
 ["sci-libs/onnxruntime"]
 source = "pypi"
 pypi = "onnxruntime"
+
+["net-libs/libinfinity"]
+source = "github"
+github = "gobby/libinfinity"
+use_max_tag = true
+include_regex = '^[0-9]+(?:\.[0-9]+)+$'
+sort_version_key = "parse_version"
 
 ["sci-misc/stable-diffusion-cpp"]
 source = "github"

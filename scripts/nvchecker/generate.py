@@ -619,6 +619,14 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # The release tarball mirror does not identify the repository that tags it.
+    "net-libs/libinfinity": {
+        "source": "github",
+        "github": "gobby/libinfinity",
+        "use_max_tag": True,
+        "include_regex": r"^[0-9]+(?:\.[0-9]+)+$",
+        "sort_version_key": "parse_version",
+    },
     # The older 3.24 tag sorts above its successor 3.0.28a.
     "dev-cpp/safeint": {
         "source": "github",
