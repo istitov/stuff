@@ -8,7 +8,7 @@ DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 
 DESCRIPTION="A library of convenience functions for wxPython"
-HOMEPAGE="https://github.com/newville/wxutils"
+HOMEPAGE="https://github.com/seescience/wxutils"
 
 LICENSE="MIT"
 SLOT="0"
