@@ -27,3 +27,7 @@ RDEPEND="
 	>=dev-python/tqdm-4.64.0[${PYTHON_USEDEP}]
 	>=dev-python/urllib3-1.26[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	>=dev-python/setuptools-69[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
