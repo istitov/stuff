@@ -17,7 +17,7 @@ SLOT="0/7"
 KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="openmp"
 
-# SuiteSparse_config links BLAS, so retain it for consumers at runtime.
+# BLAS discovery configures SuiteSparse_config.h for downstream libraries.
 DEPEND="virtual/blas"
 RDEPEND="${DEPEND}"
 
