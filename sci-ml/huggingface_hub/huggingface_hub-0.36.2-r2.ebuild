@@ -24,13 +24,14 @@ PATCHES=( "${FILESDIR}/huggingface_hub-0.36-cache-filename-validation.patch" )
 RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/filelock[${PYTHON_USEDEP}]
-		dev-python/fsspec[${PYTHON_USEDEP}]
-		dev-python/packaging[${PYTHON_USEDEP}]
-		dev-python/pyyaml[${PYTHON_USEDEP}]
+		>=dev-python/fsspec-2023.5.0[${PYTHON_USEDEP}]
+		>=dev-python/packaging-20.9[${PYTHON_USEDEP}]
+		>=dev-python/pyyaml-5.1[${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
-		dev-python/tqdm[${PYTHON_USEDEP}]
-		dev-python/typing-extensions[${PYTHON_USEDEP}]
-		sci-ml/hf_xet[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.42.1[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-3.7.4.3[${PYTHON_USEDEP}]
+		>=sci-ml/hf_xet-1.1.3[${PYTHON_USEDEP}]
+		<sci-ml/hf_xet-2[${PYTHON_USEDEP}]
 	')
 "
 
