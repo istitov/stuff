@@ -27,7 +27,8 @@ KEYWORDS="~amd64"
 # Install the empty metadata wheel instead of fetching the monorepo; its sole
 # purpose is to pull the CUDA Python components.
 RDEPEND="
-	~dev-python/cuda-bindings-${PV}[${PYTHON_USEDEP}]
+	>=dev-python/cuda-bindings-${PV}[${PYTHON_USEDEP}]
+	<dev-python/cuda-bindings-13.5[${PYTHON_USEDEP}]
 	>=dev-python/cuda-core-1.2.0[${PYTHON_USEDEP}]
 	<dev-python/cuda-core-1.3[${PYTHON_USEDEP}]
 	>=dev-python/cuda-pathfinder-1.1[${PYTHON_USEDEP}]

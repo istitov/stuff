@@ -17,7 +17,7 @@ HOMEPAGE="
 	https://pypi.org/project/cuda-python/
 "
 SRC_URI="
-	https://files.pythonhosted.org/packages/e1/2c/04c83864345051c6281396cd29d7190de1a23e2a533fa038c30b5552eb59/${MY_WHEEL}
+	https://files.pythonhosted.org/packages/1f/35/b8f202f657a692cbd37bcdb0d95ad21c10df5c71777a6603576b302bb8f1/${MY_WHEEL}
 "
 S="${WORKDIR}"
 
@@ -27,7 +27,8 @@ KEYWORDS="~amd64"
 # Install the empty metadata wheel instead of fetching the monorepo; its sole
 # purpose is to pull the CUDA Python components.
 RDEPEND="
-	~dev-python/cuda-bindings-${PV}[${PYTHON_USEDEP}]
+	>=dev-python/cuda-bindings-${PV}[${PYTHON_USEDEP}]
+	<dev-python/cuda-bindings-13.6[${PYTHON_USEDEP}]
 	>=dev-python/cuda-core-1.2.0[${PYTHON_USEDEP}]
 	<dev-python/cuda-core-1.3[${PYTHON_USEDEP}]
 	>=dev-python/cuda-pathfinder-1.1[${PYTHON_USEDEP}]
