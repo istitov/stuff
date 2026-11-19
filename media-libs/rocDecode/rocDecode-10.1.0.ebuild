@@ -15,7 +15,7 @@ SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/therock-$(ver_cu
 S="${WORKDIR}/rocdecode"
 
 LICENSE="MIT"
-# Slot by ROCm release, not upstream's VERSION=1.9.0.
+# Slot by ROCm release, independently of the rocDecode library version.
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
 
