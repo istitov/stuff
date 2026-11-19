@@ -3,7 +3,7 @@
 
 EAPI=9
 
-DESCRIPTION="Designed for remove broken kernels from /boot and source_dirs/modules_dirs"
+DESCRIPTION="Identify and remove obsolete kernel images, modules, and source trees"
 HOMEPAGE="https://github.com/megabaks/kernel-cleaner"
 SRC_URI="https://github.com/megabaks/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
