@@ -11,9 +11,9 @@ MY_P=${PN%-core}-${TL_SOURCE_VERSION}-source
 DESCRIPTION="A complete TeX distribution"
 HOMEPAGE="https://tug.org/texlive/"
 GENTOO_TEX_PATCHES_NUM=6
+# The historic mirror's source tarball differs from CTAN's (2026-11-19).
 SRC_URI="
 	https://mirrors.ctan.org/systems/texlive/Source/${MY_P}.tar.xz
-	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${PV}/${MY_P}.tar.xz
 	https://gitweb.gentoo.org/proj/tex-patches.git/snapshot/tex-patches-${GENTOO_TEX_PATCHES_NUM}.tar.bz2
 		-> gentoo-tex-patches-${GENTOO_TEX_PATCHES_NUM}.tar.bz2
 	https://bugs.gentoo.org/attachment.cgi?id=908573
