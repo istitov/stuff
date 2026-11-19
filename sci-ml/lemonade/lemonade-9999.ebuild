@@ -30,8 +30,8 @@ RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox )"
 
 # Keep the systemd account/state across USE changes; OpenRC uses LEMONADE_USER.
 # Linux always links libdrm_amdgpu; require its flag. verified 2026-07-18
-# Derive TheRock bounds from backend_versions.json on each live sync: main pins
-# 10.0.0 and lemond accepts a major.minor match, so <10.1.
+# Match the TheRock major.minor in backend_versions.json; lemond uses
+# that pair to select a compatible system runtime.
 # brotli is macOS-only; zstd-1.5.5 is upstream's floor.
 # verified 2026-10-12 against main
 # Digest verification links a found mbedtls; only slot 0 matches the probe's
@@ -54,7 +54,7 @@ RDEPEND="
 	system-sdcpp? ( sci-misc/stable-diffusion-cpp )
 	system-kokoro? ( sci-ml/kokoros )
 	system-rocm? ( dev-util/hip )
-	system-therock? ( >=dev-util/therock-bin-10.0.0 <dev-util/therock-bin-10.1 )
+	system-therock? ( >=dev-util/therock-bin-10.1.0 <dev-util/therock-bin-10.2 )
 	webui? (
 		app-misc/jq
 		x11-misc/xdg-utils
@@ -311,7 +311,7 @@ pkg_postinst() {
 		elog "  export ROCM_PATH=${_rp}"
 		if use system-therock; then
 			elog "dev-util/therock-bin must major.minor-match lemond's pinned ROCm"
-			elog "(10.0); the RDEPEND holds it to the 10.0 line. A mismatched version"
+			elog "as specified by this ebuild's dependency range. A mismatched version"
 			elog "file makes lemond reject it and download TheRock anyway."
 		fi
 		elog ""
