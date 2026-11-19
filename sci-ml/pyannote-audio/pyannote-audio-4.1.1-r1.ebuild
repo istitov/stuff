@@ -29,8 +29,8 @@ IUSE="cli"
 # default of 28.6 degrees here would still run, with a meaningless loss.
 # verified 2026-11-01
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/torchaudio[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.8.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchaudio-2.8.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchcodec-0.7[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchmetrics-1.6.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/lightning-2.4[${PYTHON_SINGLE_USEDEP}]
@@ -40,14 +40,14 @@ RDEPEND="
 	<sci-ml/pytorch-metric-learning-3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.28.1[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		>=sci-ml/pyannote-core-6.0.1[${PYTHON_USEDEP}]
-		>=sci-ml/pyannote-database-6.1.1[${PYTHON_USEDEP}]
-		>=sci-ml/pyannote-metrics-4.0[${PYTHON_USEDEP}]
-		>=sci-ml/pyannote-pipeline-4.0.0[${PYTHON_USEDEP}]
+		>=sci-ml/pyannote-core-6.1.0[${PYTHON_USEDEP}]
+		>=sci-ml/pyannote-database-6.3.0[${PYTHON_USEDEP}]
+		>=sci-ml/pyannote-metrics-4.2.0[${PYTHON_USEDEP}]
+		>=sci-ml/pyannote-pipeline-4.1.0[${PYTHON_USEDEP}]
 		>=sci-ml/pyannoteai-sdk-0.3.0[${PYTHON_USEDEP}]
 		>=sci-ml/safetensors-0.5.2[${PYTHON_USEDEP}]
 		>=dev-python/einops-0.8.1[${PYTHON_USEDEP}]
-		>=dev-python/matplotlib-3.10.0[${PYTHON_USEDEP}]
+		>=dev-python/matplotlib-3.11.0[${PYTHON_USEDEP}]
 		dev-python/networkx[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-api-1.34.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-sdk-1.34.0[${PYTHON_USEDEP}]
@@ -57,7 +57,10 @@ RDEPEND="
 		dev-python/scikit-learn[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
-		cli? ( >=dev-python/typer-0.15.1[${PYTHON_USEDEP}] )
+		cli? (
+			>=dev-python/filelock-3.18.0[${PYTHON_USEDEP}]
+			>=dev-python/typer-0.15.1[${PYTHON_USEDEP}]
+		)
 	')
 "
 

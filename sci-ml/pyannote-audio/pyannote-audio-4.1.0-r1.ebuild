@@ -29,8 +29,8 @@ IUSE="cli"
 # default of 28.6 degrees here would still run, with a meaningless loss.
 # verified 2026-11-01
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/torchaudio[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.8.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchaudio-2.8.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchcodec-0.7[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchmetrics-1.6.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/lightning-2.4[${PYTHON_SINGLE_USEDEP}]
