@@ -361,6 +361,7 @@ BDEPEND="
 	test? ( sci-ml/datasets[${PYTHON_SINGLE_USEDEP}] )
 	$(python_gen_cond_dep '
 		dev-python/setuptools-rust[${PYTHON_USEDEP}]
+		<dev-util/maturin-2[${PYTHON_USEDEP}]
 	')
 "
 
