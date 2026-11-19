@@ -6,7 +6,7 @@
     <name>Ivan S. Titov</name>
   </maintainer>
   <upstream>
-    <remote-id type="pypi">pyqode.core</remote-id>
+    <remote-id type="pypi">pyqode-core</remote-id>
     <remote-id type="github">pyQode/pyqode.core</remote-id>
   </upstream>
 </pkgmetadata>
