@@ -39,7 +39,11 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RDEPEND="dev-libs/oniguruma"
+RDEPEND="
+	dev-libs/oniguruma
+	>=sci-ml/huggingface_hub-0.16.4[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/huggingface_hub-2[${PYTHON_SINGLE_USEDEP}]
+"
 BDEPEND="
 	test? ( sci-ml/datasets[${PYTHON_SINGLE_USEDEP}] )
 	$(python_gen_cond_dep '
