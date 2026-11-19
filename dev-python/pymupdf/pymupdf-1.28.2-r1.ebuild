@@ -27,13 +27,14 @@ KEYWORDS="~amd64 ~arm64"
 DEPEND="
 	dev-python/mupdf:=[${PYTHON_USEDEP}]
 	dev-python/pymupdf-fonts[${PYTHON_USEDEP}]
-	dev-python/pipcl[${PYTHON_USEDEP}]
 "
 RDEPEND="
 	${DEPEND}
 "
 BDEPEND="
 	dev-lang/swig
+	dev-python/pipcl[${PYTHON_USEDEP}]
+	virtual/pkgconfig
 	test? (
 		dev-python/flake8[${PYTHON_USEDEP}]
 		dev-python/mypy[${PYTHON_USEDEP}]
