@@ -9,13 +9,8 @@ MY_SOURCE_FILE="texlive-${PV#*_p}-source.tar.xz"
 
 DESCRIPTION="Path searching library for TeX-related files"
 HOMEPAGE="https://tug.org/texlive/"
-# Portage expansion cannot conveniently extract the year from _pYYYYMMDD;
-# update the hardcoded historic URL annually.
-SRC_URI="
-	https://mirrors.ctan.org/systems/texlive/Source/${MY_SOURCE_FILE}
-	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/${MY_SOURCE_FILE}
-	https://dev.gentoo.org/~flow/distfiles/texlive/${MY_SOURCE_FILE}
-"
+# The historic mirror serves different bytes under this name (2026-11-19).
+SRC_URI="https://mirrors.ctan.org/systems/texlive/Source/${MY_SOURCE_FILE}"
 
 TL_REVISION=79498
 EXTRA_TL_MODULES="kpathsea.r${TL_REVISION}"
