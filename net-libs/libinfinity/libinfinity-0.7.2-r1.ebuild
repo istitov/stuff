@@ -9,8 +9,7 @@ MY_PV=$(ver_cut 1-2)
 
 DESCRIPTION="An implementation of the Infinote protocol written in GObject-based C"
 HOMEPAGE="https://gobby.github.io/"
-SRC_URI="https://github.com/gobby/${PN}/archive/${PV}.tar.gz -> ${P}.tar.gz
-	http://releases.0x539.de/${PN}/${P}.tar.gz"
+SRC_URI="http://releases.0x539.de/${PN}/${P}.tar.gz"
 
 LICENSE="LGPL-2.1"
 SLOT="0.7"
