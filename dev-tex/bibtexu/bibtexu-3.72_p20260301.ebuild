@@ -7,12 +7,8 @@ inherit flag-o-matic texlive-common
 
 DESCRIPTION="8-bit Implementation of BibTeX 0.99 with a Very Large Capacity"
 HOMEPAGE="https://tug.org/texlive/"
-# Keep the historic URL year aligned with the TeX Live snapshot.
-SRC_URI="
-	https://mirrors.ctan.org/systems/texlive/Source/texlive-${PV#*_p}-source.tar.xz
-	https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/texlive-${PV#*_p}-source.tar.xz
-	https://dev.gentoo.org/~flow/distfiles/texlive/texlive-${PV#*_p}-source.tar.xz
-"
+# The historic mirror serves different bytes under this name (2026-11-19).
+SRC_URI="https://mirrors.ctan.org/systems/texlive/Source/texlive-${PV#*_p}-source.tar.xz"
 
 # bibtex8 and bibtexu revisions diverged in TL2026; track them separately.
 BIBTEX8_REVISION=75712
