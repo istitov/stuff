@@ -39,6 +39,8 @@ RESTRICT="!test? ( test )"
 
 CMAKE_BUILD_TYPE=Release
 
+BDEPEND="virtual/pkgconfig"
+
 PATCHES=(
 	"${FILESDIR}/${PN}-10.2.0-functions.patch"
 	"${FILESDIR}/kfdtest-6.1.0-skipIPCtest.patch"

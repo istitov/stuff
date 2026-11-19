@@ -36,6 +36,8 @@ DEPEND="${RDEPEND}
 		dev-cpp/gtest
 	)"
 
+BDEPEND="virtual/pkgconfig"
+
 IUSE="test"
 RESTRICT="!test? ( test )"
 
