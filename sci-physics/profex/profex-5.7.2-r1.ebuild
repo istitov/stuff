@@ -19,7 +19,7 @@ IUSE="bgmn"
 # Upstream's Qt 6 build expects bundled zlib, QuaZIP, and ALGLIB projects.
 RDEPEND="
 	bgmn? ( sci-physics/bgmn )
-	dev-qt/qtbase:6=[concurrent,gui,network,sql,widgets,xml]
+	dev-qt/qtbase:6=[concurrent,gui,network,sql,sqlite,widgets,xml]
 	dev-qt/qtdeclarative:6
 	dev-qt/qtimageformats:6
 	dev-qt/qtsvg:6
