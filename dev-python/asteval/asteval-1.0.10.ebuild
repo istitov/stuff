@@ -23,7 +23,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=()
