@@ -48,7 +48,14 @@ BDEPEND="
 	virtual/pkgconfig
 	doc? ( dev-util/gtk-doc )
 	introspection? ( dev-util/glib-utils )
+	test? ( $(python_gen_any_dep '
+		dev-python/fonttools[${PYTHON_USEDEP}]
+	') )
 "
+
+python_check_deps() {
+	! use test || python_has_version "dev-python/fonttools[${PYTHON_USEDEP}]"
+}
 
 src_prepare() {
 	default
