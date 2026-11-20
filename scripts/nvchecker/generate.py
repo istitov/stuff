@@ -612,6 +612,10 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
     # also carries the FlyDSL kernel-source tarball, which the classifier
     # prefers, so it would track ROCm/FlyDSL. verified 2026-09-26.
     "sci-libs/aotriton": "ROCm/aotriton",
+
+    # The source mirror does not identify the upstream repository. The
+    # GitHub archive in SRC_URI is CUTLASS, an optional CUDA build input.
+    "sci-libs/onnxruntime": "microsoft/onnxruntime",
 }
 
 
