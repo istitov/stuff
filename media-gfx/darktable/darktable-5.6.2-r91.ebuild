@@ -21,15 +21,18 @@ if [[ ${PV} == *9999* ]]; then
 	LANGS=" af ca cs da de el es fi fr gl he hu it ja nb nl pl pt-BR pt-PT ro ru sk sl sq sv th uk zh-CN zh-TW"
 else
 	DOC_PV="4.6"
+	DOC_ARCHIVE="https://web.archive.org/web"
+	DOC_ORIGIN="https://docs.darktable.org/usermanual/${DOC_PV}"
 	MY_PV="${PV/_/}"
 	MY_P="${P/_/.}"
 
 	SRC_URI="https://github.com/darktable-org/${PN}/releases/download/release-${MY_PV}/${MY_P}.tar.xz
 		doc? (
-			https://docs.darktable.org/usermanual/${DOC_PV}/en/${PN}_user_manual.pdf -> ${PN}-usermanual-${DOC_PV}.en.pdf
+			${DOC_ARCHIVE}/20241001065803id_/${DOC_ORIGIN}/en/${PN}_user_manual.pdf
+				-> ${PN}-usermanual-${DOC_PV}-20241001.en.pdf
 			l10n_uk? (
-				https://docs.darktable.org/usermanual/${DOC_PV}/uk/${PN}_user_manual.pdf
-					-> ${PN}-usermanual-${DOC_PV}.uk.pdf
+				${DOC_ARCHIVE}/20241001024731id_/${DOC_ORIGIN}/uk/${PN}_user_manual.pdf
+					-> ${PN}-usermanual-${DOC_PV}-20241001.uk.pdf
 			)
 		)"
 
@@ -174,8 +177,8 @@ src_configure() {
 src_install() {
 	cmake_src_install
 	if use doc; then
-		dodoc "${DISTDIR}"/${PN}-usermanual-${DOC_PV}.en.pdf
-		use l10n_uk && dodoc "${DISTDIR}"/${PN}-usermanual-${DOC_PV}.uk.pdf
+		newdoc "${DISTDIR}/${PN}-usermanual-${DOC_PV}-20241001.en.pdf" "${PN}-usermanual-${DOC_PV}.en.pdf"
+		use l10n_uk && newdoc "${DISTDIR}/${PN}-usermanual-${DOC_PV}-20241001.uk.pdf" "${PN}-usermanual-${DOC_PV}.uk.pdf"
 	fi
 
 	for lang in ${LANGS} ; do
