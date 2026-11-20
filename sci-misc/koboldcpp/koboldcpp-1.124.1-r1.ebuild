@@ -27,11 +27,11 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 # The launcher dlopens C++ backends but uses Jinja2 for chat templates. psutil is
 # optional; customtkinter is unpackaged, so this remains CLI-only. Repo-wide
 # requirements for conversion scripts are not launcher dependencies.
-# verified against 1.124.2 on 2026-11-03
+# verified against 1.124.1 on 2026-11-01
 RDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_cond_dep '
-		dev-python/jinja2[${PYTHON_USEDEP}]
+		>=dev-python/jinja2-3.1[${PYTHON_USEDEP}]
 	')
 	vulkan? ( media-libs/vulkan-loader )
 "
