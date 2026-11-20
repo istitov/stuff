@@ -30,6 +30,7 @@ RDEPEND="
 	>=dev-python/uncertainties-3.2.2[${PYTHON_USEDEP}]
 "
 BDEPEND="
+	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 "
 
