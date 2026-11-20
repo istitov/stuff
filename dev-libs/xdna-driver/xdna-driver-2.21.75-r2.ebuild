@@ -159,8 +159,7 @@ src_install() {
 		popd &>/dev/null || die
 	fi
 
-	# Prefer the out-of-tree module over Linux 6.10+'s in-tree copy through
-	# normal depmod ordering. verified 2026-05-16
+	# Prefer the module in extra/ when the kernel also supplies amdxdna.
 	insinto /etc/depmod.d
 	newins - amdxdna.conf <<-EOF
 		override amdxdna * extra
