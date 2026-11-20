@@ -67,6 +67,7 @@ RDEPEND="
 
 	python? (
 		${PYTHON_DEPS}
+		~sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 		dev-python/flatbuffers[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.21.6[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
