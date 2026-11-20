@@ -22,7 +22,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="bindist mirror"
 
-RDEPEND="sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]"
+RDEPEND="sci-ml/pytorch[cuda(-),${PYTHON_SINGLE_USEDEP}]"
 DEPEND="${RDEPEND}"
 BDEPEND="
 	$(python_gen_cond_dep '
