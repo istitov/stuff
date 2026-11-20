@@ -27,11 +27,13 @@ LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
-RDEPEND="${PYTHON_DEPS}"
-DEPEND="${RDEPEND}
-	sys-kernel/linux-headers
+RDEPEND="${PYTHON_DEPS}
 	x11-libs/libdrm[video_cards_amdgpu]
 "
+DEPEND="${RDEPEND}
+	sys-kernel/linux-headers
+"
+BDEPEND="virtual/pkgconfig"
 
 # The unwanted example target remains under rocm_smi/, despite its absence at
 # the archive root. # verified 2026-08-30

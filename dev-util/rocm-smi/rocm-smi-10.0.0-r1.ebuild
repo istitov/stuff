@@ -16,7 +16,9 @@ if [[ ${PV} == *9999 ]] ; then
 	EGIT_REPO_URI="https://github.com/ROCm/rocm-systems.git"
 	S="${WORKDIR}/${P}/projects/rocm-smi-lib"
 else
-	SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/rocm-${PV}/rocm-smi-lib.tar.gz -> rocm-smi-${PV}.tar.gz"
+	# Post-7.2.4 component assets use therock-* tags; ROCm 10 renumbers the
+	# 7.13/7.14 line. The asset itself remains unversioned.
+	SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/therock-$(ver_cut 1-2)/rocm-smi-lib.tar.gz -> rocm-smi-${PV}.tar.gz"
 	KEYWORDS="~amd64"
 	S="${WORKDIR}/rocm-smi-lib"
 fi
@@ -25,15 +27,18 @@ LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
-RDEPEND="${PYTHON_DEPS}"
-DEPEND="${RDEPEND}
-	sys-kernel/linux-headers
+RDEPEND="${PYTHON_DEPS}
 	x11-libs/libdrm[video_cards_amdgpu]
 "
+DEPEND="${RDEPEND}
+	sys-kernel/linux-headers
+"
+BDEPEND="virtual/pkgconfig"
 
+# The unwanted example target remains under rocm_smi/, despite its absence at
+# the archive root. # verified 2026-08-30
 PATCHES=(
-	"${FILESDIR}"/${PN}-5.7.1-no-strip.patch
-	"${FILESDIR}"/${PN}-5.7.1-remove-example.patch
+	"${FILESDIR}"/${PN}-10.0.0-remove-example.patch
 )
 
 CONFIG_CHECK="~HSA_AMD ~DRM_AMDGPU"
@@ -41,16 +46,19 @@ CONFIG_CHECK="~HSA_AMD ~DRM_AMDGPU"
 src_prepare() {
 	cmake_src_prepare
 
-	# Avoid Git probes in release archives.
-	grep -qF 'find_program (GIT NAMES git)' CMakeLists.txt || die "Git anchor moved"
-	sed -e "/find_program (GIT NAMES git)/d" -i CMakeLists.txt || die
+	# Disable .git probes and guard sed anchors because no-match succeeds. Match
+	# both historical find_program spellings. # verified 2026-08-29
+	grep -qE 'find_program ?\(GIT NAMES git\)' CMakeLists.txt ||
+		die "GIT find_program anchor moved"
+	sed -e "/find_program \?(GIT NAMES git)/d" -i CMakeLists.txt || die
+
 	grep -qF 'num_change_since_prev_pkg(${VERSION_PREFIX})' cmake_modules/utils.cmake ||
-		die "version-count anchor moved"
+		die "num_change_since_prev_pkg anchor moved"
 	sed -e "/num_change_since_prev_pkg(\${VERSION_PREFIX})/d" -i cmake_modules/utils.cmake || die
 
 	local rocm_lib="${EPREFIX}/usr/$(get_libdir)/librocm_smi64.so.@VERSION_MAJOR@"
-	grep -qE 'path_librocm =.+__file__' python_smi_tools/rsmiBindingsInit.py.in ||
-		die "library-path anchor moved"
+	grep -qE 'path_librocm =.+__file__.+' python_smi_tools/rsmiBindingsInit.py.in ||
+		die "path_librocm anchor moved; python bindings would load the wrong soname"
 	sed -E "s|path_librocm =.+__file__.+|path_librocm = '${rocm_lib}'|" \
 		-i python_smi_tools/rsmiBindingsInit.py.in || die
 }
