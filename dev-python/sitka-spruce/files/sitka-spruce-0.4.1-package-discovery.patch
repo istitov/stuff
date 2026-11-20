@@ -1,6 +1,6 @@
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -8,7 +8,7 @@ version_scheme = "post-release"
+@@ -8,6 +8,6 @@ version_scheme = "post-release"
  
  [tool.setuptools.packages.find]
 -include = ["sitka_spruce"]
