@@ -41,7 +41,7 @@ RDEPEND="
 	>=dev-python/pillow-10.3.0[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-extra-types-2.10.5[${PYTHON_USEDEP}]
-	dev-python/pycountry[${PYTHON_USEDEP}]
+	>=dev-python/pycountry-23[${PYTHON_USEDEP}]
 	>=dev-python/fastapi-0.118.3[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-settings-2.9.1[${PYTHON_USEDEP}]
 	>=dev-python/click-8.1.0[${PYTHON_USEDEP}]

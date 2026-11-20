@@ -13,7 +13,7 @@ PYPI_PN=mistral_common
 inherit distutils-r1 pypi
 
 # Three unit modules are present in the release commit but not its sdist.
-TEST_URI="https://raw.githubusercontent.com/mistralai/mistral-common/6b5ca46f7324be39d0c1e9c011d641e39bc187fc/tests/unit"
+TEST_URI="https://raw.githubusercontent.com/mistralai/mistral-common/df71fdd07de23091c9fd1c57f91d6d8ae54479be/tests/unit"
 SRC_URI+=" test? (
 	${TEST_URI}/test_base.py -> ${P}-test_base.py
 	${TEST_URI}/test_deprecation.py -> ${P}-test_deprecation.py
@@ -35,6 +35,7 @@ IUSE="image"
 # installed CLI also imports its server dependencies.
 RDEPEND="
 	>=dev-python/pydantic-2.12[${PYTHON_USEDEP}]
+	<dev-python/pydantic-3[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/tiktoken-0.7.0[${PYTHON_USEDEP}]
 	' python3_13)
@@ -46,7 +47,7 @@ RDEPEND="
 	>=dev-python/pillow-10.3.0[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-extra-types-2.10.5[${PYTHON_USEDEP}]
-	dev-python/pycountry[${PYTHON_USEDEP}]
+	>=dev-python/pycountry-23[${PYTHON_USEDEP}]
 	>=dev-python/fastapi-0.118.3[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-settings-2.9.1[${PYTHON_USEDEP}]
 	>=dev-python/click-8.1.0[${PYTHON_USEDEP}]
