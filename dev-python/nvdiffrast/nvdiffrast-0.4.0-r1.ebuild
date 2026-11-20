@@ -23,7 +23,7 @@ RESTRICT="bindist mirror"
 # 0.4.0 builds _nvdiffrast_c through torch cpp_extension; pin CC/CXX to the
 # CUDA-compatible GCC. The legacy GL context delegates to the CUDA backend.
 RDEPEND="
-	sci-ml/caffe2[cuda,${PYTHON_SINGLE_USEDEP}]
+	sci-ml/pytorch[cuda(-),${PYTHON_SINGLE_USEDEP}]
 	app-alternatives/ninja
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
