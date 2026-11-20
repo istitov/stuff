@@ -1,0 +1,19 @@
+Test the member type without reading an uninitialized count or ignoring the
+must-check return value of refcount_inc_not_zero(). Otherwise -Werror can
+select the integer compatibility branch on kernels using refcount_t.
+
+--- a/drivers/accel/tools/configure_kernel.sh
++++ b/drivers/accel/tools/configure_kernel.sh
+@@ -428,11 +428,7 @@ EOF
+ #Test shmem->pages_use_count type
+ try_compile HAVE_6_16_shmem_pages_use_count_refcnt << 'EOF'
+ #include <drm/drm_gem_shmem_helper.h>
+-int main(void)
+-{
+-	struct drm_gem_shmem_object shmem;
+-	refcount_inc_not_zero(&shmem.pages_use_count);
+-}
++static_assert(__same_type(((struct drm_gem_shmem_object *)0)->pages_use_count, refcount_t));
+ EOF
+ 
+ #Test drmm_alloc_ordered_workqueue exists

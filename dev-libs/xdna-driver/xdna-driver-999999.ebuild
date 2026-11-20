@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit linux-mod-r1 multiprocessing optfeature toolchain-funcs
+PYTHON_COMPAT=( python3_{13..15} )
+
+inherit linux-mod-r1 multiprocessing optfeature python-any-r1 toolchain-funcs
 
 DESCRIPTION="AMD XDNA Driver"
 HOMEPAGE="https://github.com/amd/xdna-driver"
@@ -13,10 +15,6 @@ if [[ ${PV} == 999999 ]] ; then
 	EGIT_SUBMODULES=()
 	inherit git-r3
 
-	BDEPEND="
-		app-misc/jq
-		net-misc/wget
-	"
 else
 	SRC_URI="https://github.com/amd/xdna-driver/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 	KEYWORDS="~amd64"
@@ -44,7 +42,7 @@ else
 	done
 fi
 
-S="${WORKDIR}/${P}/src/driver/amdxdna"
+S="${WORKDIR}/${P}/drivers/accel/amdxdna"
 LICENSE="GPL-2 linux-fw-redistributable"
 SLOT="0"
 # Match linux-firmware's compression flags.
@@ -52,6 +50,7 @@ IUSE="compress-xz compress-zstd"
 REQUIRED_USE="?? ( compress-xz compress-zstd )"
 
 BDEPEND="
+	${PYTHON_DEPS}
 	compress-xz? ( app-arch/xz-utils )
 	compress-zstd? ( app-arch/zstd )
 "
@@ -72,6 +71,7 @@ pkg_setup() {
 		linux-info_pkg_setup
 	fi
 	linux-mod-r1_pkg_setup
+	python-any-r1_pkg_setup
 }
 
 pkg_info() {
@@ -93,15 +93,8 @@ src_unpack() {
 	if [[ ${PV} == 999999 ]] ; then
 		git-r3_src_unpack
 
-		while IFS=$'\t' read -r device pci_dev_id pci_rev_id fw_name url; do
-			outdir="${firmware_dir}/${pci_dev_id}_${pci_rev_id}"
-			mkdir -p "${outdir}" || die
-			wget -O "${outdir}/${fw_name}" "${url}" || die
-		done < <(
-			jq -r '.firmwares[] |
-				[.device, .pci_device_id, .pci_revision_id, .fw_name, .url]
-				| @tsv' "${WORKDIR}/${P}/tools/info.json" || die
-		) || die
+		"${EPYTHON}" "${WORKDIR}/${P}/tools/sync_from_whence.py" firmware \
+			--out "${firmware_dir}" || die
 	else
 		default
 
@@ -118,19 +111,19 @@ src_unpack() {
 src_prepare() {
 	sed -e "s/-Werror//" -i Kbuild || die
 
-	pushd "${WORKDIR}/${P}" || die
-	eapply "${FILESDIR}/${PN}-2.21.75-try-compile-config.patch"
-	popd || die
+	pushd "${WORKDIR}/${P}" >/dev/null || die
+	eapply "${FILESDIR}/${PN}-999999-refcount-probe.patch"
+	popd >/dev/null || die
 
 	default
 }
 
 src_configure() {
-	cd "${WORKDIR}/${P}/src" || die
+	cd "${WORKDIR}/${P}" || die
 	KERNEL_SRC="${KERNEL_DIR}" \
 	KERNEL_VER="${KV_FULL}" \
 	ARCH="$(tc-arch-kernel)" \
-	CC="${KERNEL_CC}" ./driver/tools/configure_kernel.sh || die
+	CC="${KERNEL_CC}" ./drivers/accel/tools/configure_kernel.sh || die
 }
 
 src_compile() {
@@ -147,17 +140,27 @@ src_install() {
 	if use compress-xz || use compress-zstd; then
 		pushd "${ED}/lib/firmware/amdnpu" &>/dev/null || die
 		einfo "Compressing firmware ..."
-		local compressor
+		local compressor suffix
 
 		if use compress-xz; then
 			compressor="xz -T1 -C crc32"
+			suffix=".xz"
 		elif use compress-zstd; then
 			compressor="zstd -15 -T1 -C -q --rm"
+			suffix=".zst"
 		fi
 		# shellcheck disable=SC2086
 		find . -type f -print0 | \
 			xargs -0 -P $(makeopts_jobs) -I'{}' ${compressor} '{}'
 		assert
+		# WHENCE aliases must follow the compressed target filenames.
+		local link target
+		while IFS= read -r -d '' link; do
+			[[ -d ${link} ]] && continue
+			target=$(readlink "${link}") || die
+			ln -s "${target}${suffix}" "${link}${suffix}" || die
+			rm "${link}" || die
+		done < <(find . -type l ! -name "*${suffix}" -print0)
 		popd &>/dev/null || die
 	fi
 
