@@ -14,8 +14,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~x86"
 IUSE="test"
 RESTRICT="!test? ( test )"
-# Map upstream PDL 2.099 to Gentoo's 2.99.0 floor. MakeMaker is build-only;
-# tests need unpackaged Test::PDL. verified 2026-07-27
+# Map upstream PDL 2.099 to Gentoo's 2.99.0 floor. MakeMaker is build-only.
 RDEPEND="
 	>=dev-perl/PDL-2.99.0
 "
