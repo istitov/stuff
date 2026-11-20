@@ -30,6 +30,8 @@ REQUIRED_USE="vllm? ( || ( $(python_gen_useflags python3_{13..14}) ) )"
 # onnxruntime-genai. rechecked 2026-09-10
 # math asserts antlr4 4.11 at task load; ifeval needs nltk>=3.9.1 for punkt fixes
 # (#2210, nltk #3266). verified 2026-05-13
+BDEPEND="$(python_gen_cond_dep '>=dev-python/setuptools-64.0[${PYTHON_USEDEP}]')"
+
 # datasets/evaluate are single-impl; wrap the remaining Python dependencies.
 RDEPEND="
 	>=sci-ml/datasets-2.16.0[${PYTHON_SINGLE_USEDEP}]
