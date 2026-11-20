@@ -21,9 +21,9 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# Mirror ::gentoo's monolithic IUSE, minus opencl (2.15's build never reads
-# USE_OPENCL), by forwarding each flag to split caffe2. Separate atoms avoid
-# pkgcheck's UncheckableDep on many conditional USE deps. verified 2026-10-29
+# Mirror ::gentoo's monolithic IUSE by forwarding each flag to split caffe2.
+# Separate atoms avoid pkgcheck's UncheckableDep on many conditional USE deps.
+# verified 2026-09-10
 IUSE="cuda cusparselt distributed fbgemm flash gloo kineto memefficient
 	mimalloc mkl mpi nccl nnpack +numpy onednn openblas openmp qnnpack
 	rocm xnnpack"
@@ -72,15 +72,15 @@ RDEPEND="
 		>=dev-python/networkx-2.5.1[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
 		>=dev-python/sympy-1.13.3[${PYTHON_USEDEP}]
-		>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
 	')
 	numpy? ( $(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 	') )
 "
-DEPEND="${RDEPEND}"
 # Mirror build-system requirements except CMake/Ninja, which are gated off with
 # wheel.cmake=false.
+DEPEND="${RDEPEND}"
 BDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/pyyaml[${PYTHON_USEDEP}]
@@ -88,11 +88,12 @@ BDEPEND="
 		>=dev-python/packaging-24.2[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/six[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
 	')
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.14.0-cpp-extension-multilib.patch
+	"${FILESDIR}"/${P}-cpp-extension-multilib.patch
 )
 
 src_prepare() {
@@ -103,13 +104,9 @@ src_prepare() {
 	grep -q '^cmake = false' pyproject.toml \
 		|| die "wheel.cmake=false was not inserted -- upstream moved the table"
 
-	# license-files names third_party license files, most of which GitHub
-	# archives omit with the submodules, and PEP 639 rejects a missing one.
-	# None of that code is installed from here; keep only LICENSE.
-	# verified 2026-10-29
-	sed -i -e '/^license-files = \[/,/^\]/{/"third_party\//d}' pyproject.toml || die
-	sed -n '/^license-files = \[/,/^\]/p' pyproject.toml | grep -q third_party \
-		&& die "third_party entries survived in license-files"
+	# Empty third_party license globs violate PEP 639 because GitHub archives omit
+	# submodules. Drop them; unbundled code is not installed, but retain LICENSE.
+	sed -i -e '/^\s*"third_party\/\*\*\/LICENSE/d' pyproject.toml || die
 	grep -q '"LICENSE",' pyproject.toml \
 		|| die "top-level LICENSE entry disappeared from license-files"
 

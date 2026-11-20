@@ -80,18 +80,20 @@ RDEPEND="
 "
 # Mirror build-system requirements except CMake/Ninja, which are gated off with
 # wheel.cmake=false.
-DEPEND="${RDEPEND}
+DEPEND="${RDEPEND}"
+BDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		>=dev-python/scikit-build-core-1.0[${PYTHON_USEDEP}]
 		>=dev-python/packaging-24.2[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/six[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
 	')
 "
 
 PATCHES=(
-	"${FILESDIR}"/${P}-cpp-extension-multilib.patch
+	"${FILESDIR}"/${PN}-2.14.0-cpp-extension-multilib.patch
 )
 
 src_prepare() {
