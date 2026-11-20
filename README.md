@@ -331,7 +331,7 @@ overlay.
 - **Niche tools** — [`dev-lang/tcc`](https://repo.or.cz/w/tinycc.git),
   [`dev-vcs/fossil`](https://fossil-scm.org/),
   [`app-office/mytetra`](http://webhamster.ru/site/page/index/articles/projectcode/138),
-  `app-misc/tudu`, [`app-misc/mc6`](https://github.com/blue-panels/mc6)
+  `app-misc/tudu`, [`app-misc/mcommander`](https://github.com/blue-panels/mcommander)
   (Midnight Commander fork with panel plugins; installs `/usr/bin/mc` and
   therefore blocks `app-misc/mc`),
   [`sys-fs/google-drive-ocamlfuse`](https://github.com/astrada/google-drive-ocamlfuse),
