@@ -6,7 +6,7 @@ EAPI=8
 inherit cmake
 
 DESCRIPTION="Component Unified Identifier: deterministic hardware IDs for GPUs, CPUs and NICs"
-HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/cuid"
+HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/therock-10.0/projects/cuid"
 # AMD retired rocm-* releases; use the cuid asset from the matching TheRock
 # release.
 SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/therock-$(ver_cut 1-2)/cuid.tar.gz -> cuid-${PV}.tar.gz"

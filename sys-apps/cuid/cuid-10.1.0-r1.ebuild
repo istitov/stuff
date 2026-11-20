@@ -6,7 +6,7 @@ EAPI=8
 inherit cmake
 
 DESCRIPTION="Component Unified Identifier: deterministic hardware IDs for GPUs, CPUs and NICs"
-HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/cuid"
+HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/therock-10.1/projects/cuid"
 # AMD retired rocm-* releases; use the cuid asset from the matching TheRock
 # release.
 SRC_URI="https://github.com/ROCm/rocm-systems/releases/download/therock-$(ver_cut 1-2)/cuid.tar.gz -> cuid-${PV}.tar.gz"
@@ -20,15 +20,7 @@ KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="examples test"
 RESTRICT="!test? ( test )"
 
-# Without system OpenSSL, upstream FetchContent-clones a vendored copy during
-# configuration, violating network sandbox. # verified 2026-08-31
-RDEPEND="
-	dev-libs/openssl:=
-"
-DEPEND="
-	${RDEPEND}
-	test? ( dev-cpp/gtest )
-"
+DEPEND="test? ( dev-cpp/gtest )"
 
 src_configure() {
 	local mycmakeargs=(
@@ -62,7 +54,7 @@ pkg_postinst() {
 		elog
 		elog "    /usr/share/amdcuid/amdcuid_setup_hmac.sh"
 		elog
-		elog "It writes 32 bytes from openssl rand to /etc/amdcuid/hmac_key.bin."
+		elog "It writes 32 bytes from /dev/urandom to /etc/amdcuid/hmac_key.bin."
 		elog "Keep that file: the fingerprint-derived IDs change if it does."
 	fi
 }

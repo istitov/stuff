@@ -6,7 +6,7 @@ EAPI=8
 inherit cmake
 
 DESCRIPTION="Component Unified Identifier: deterministic hardware IDs for GPUs, CPUs and NICs"
-HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/cuid"
+HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/therock-10.2/projects/cuid"
 # AMD retired rocm-* releases; use the cuid asset from the matching TheRock
 # release.
 # 10.2 builds HMAC/SHA-256 from the monorepo's shared/sha256 component (MIT),
