@@ -21,7 +21,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/dask-glm-0.2.0[${PYTHON_USEDEP}]
-	>=dev-python/dask-2025.1.0[${PYTHON_USEDEP}]
+	>=dev-python/dask-2025.1.0[dataframe,${PYTHON_USEDEP}]
 	>=dev-python/distributed-2025.1.0[${PYTHON_USEDEP}]
 	>=dev-python/multipledispatch-0.4.9[${PYTHON_USEDEP}]
 	>=dev-python/numba-0.51.0[${PYTHON_USEDEP}]
