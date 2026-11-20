@@ -30,7 +30,9 @@ RDEPEND="
 
 BDEPEND="
 	>=dev-python/hatch-jupyter-builder-0.8.3[${PYTHON_USEDEP}]
+	>=dev-python/hatchling-1.18.0[${PYTHON_USEDEP}]
 	>=dev-python/jupyterlab-4.0.6[${PYTHON_USEDEP}]
+	<dev-python/jupyterlab-5.0.0_alpha0[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=( pytest-asyncio )
