@@ -14,7 +14,7 @@ SLOT="0"
 
 RDEPEND="
 	dev-qt/qt5compat:6[qml]
-	dev-qt/qtbase:6[gui,network,opengl,sql,widgets]
+	dev-qt/qtbase:6[gui,network,opengl,sql,sqlite,widgets]
 	dev-qt/qtdeclarative:6[opengl,sql]
 "
 DEPEND="${RDEPEND}"
