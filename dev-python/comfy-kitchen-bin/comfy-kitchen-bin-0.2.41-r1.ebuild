@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=no
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..14} )
@@ -29,11 +30,14 @@ KEYWORDS="-* ~amd64 ~arm64"
 IUSE="cuda"
 RESTRICT="bindist mirror strip"
 
-RDEPEND="sci-ml/caffe2[${PYTHON_SINGLE_USEDEP},cuda?]"
+RDEPEND="sci-ml/pytorch[${PYTHON_SINGLE_USEDEP},cuda(-)?]"
 
 BDEPEND="$(python_gen_cond_dep '
 	dev-python/installer[${PYTHON_USEDEP}]
-')"
+	cuda? ( dev-python/wheel[${PYTHON_USEDEP}] )
+')
+	cuda? ( dev-util/patchelf )
+"
 
 QA_PREBUILT="usr/lib/python3.*/site-packages/comfy_kitchen/*"
 
@@ -46,6 +50,21 @@ src_unpack() {
 src_compile() { :; }
 
 python_install() {
-	"${EPYTHON}" -m installer --destdir="${D}" "${WORKDIR}/${A}" || die
+	local wheel="${WORKDIR}/${A}"
+	if use cuda; then
+		local unpacked="${T}/wheel/comfy_kitchen-${PV}"
+		"${EPYTHON}" -m wheel unpack -d "${T}/wheel" "${wheel}" || die
+		# Only the amd64 wheel also ships a HIP backend.
+		if use amd64; then
+			rm "${unpacked}/comfy_kitchen/backends/hip/_C.abi3.so" || die
+		fi
+		patchelf --remove-rpath "${unpacked}/comfy_kitchen/backends/cuda/_C.abi3.so" || die
+		# Regenerate RECORD after changing the native payload.
+		"${EPYTHON}" -m wheel pack -d "${T}/wheel" "${unpacked}" || die
+		local wheels=( "${T}"/wheel/*.whl )
+		[[ ${#wheels[@]} == 1 && -f ${wheels[0]} ]] || die "Expected one repacked wheel"
+		wheel=${wheels[0]}
+	fi
+	"${EPYTHON}" -m installer --destdir="${D}" "${wheel}" || die
 	python_optimize
 }
