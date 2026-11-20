@@ -37,9 +37,9 @@ RDEPEND="${PYTHON_DEPS}
 	dev-python/torchsde[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/comfyui-frontend-package-1.59.6[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/comfyui-embedded-docs-0.5.17[${PYTHON_SINGLE_USEDEP}]
+	~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_SINGLE_USEDEP},cuda=]
 	$(python_gen_cond_dep '
 		~dev-python/comfy-aimdo-bin-0.6.0[${PYTHON_USEDEP},cuda=]
-		~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_USEDEP},cuda=]
 		>=sci-ml/safetensors-0.4.2[${PYTHON_USEDEP}]
 		sci-ml/sentencepiece[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.25.0[${PYTHON_USEDEP}]

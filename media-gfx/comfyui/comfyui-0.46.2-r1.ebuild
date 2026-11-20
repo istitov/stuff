@@ -30,6 +30,7 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}
 # comfy_kitchen in eight, so both are hard dependencies. verified 2026-10-06
 # The GGUF freeze entry belongs to a custom node, not core. verified 2026-09-09
 RDEPEND="${PYTHON_DEPS}
+	~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_SINGLE_USEDEP},cuda=]
 	sci-ml/caffe2[${PYTHON_SINGLE_USEDEP},cuda?,rocm?]
 	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.50.3[${PYTHON_SINGLE_USEDEP}]
@@ -39,7 +40,6 @@ RDEPEND="${PYTHON_DEPS}
 	~dev-python/comfyui-embedded-docs-0.5.17[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		~dev-python/comfy-aimdo-bin-0.6.0[${PYTHON_USEDEP},cuda=]
-		~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_USEDEP},cuda=]
 		>=sci-ml/safetensors-0.4.2[${PYTHON_USEDEP}]
 		sci-ml/sentencepiece[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.25.0[${PYTHON_USEDEP}]
