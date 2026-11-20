@@ -22,6 +22,8 @@ KEYWORDS="~amd64 ~arm64"
 DEPEND=">=sci-libs/libheinz-2.0.0 <sci-libs/libheinz-3"
 RDEPEND="${DEPEND}"
 
+PATCHES=( "${FILESDIR}/${P}-relocatable-config.patch" )
+
 src_prepare() {
 	# Replace upstream's hardcoded lib directory with the multilib path.
 	sed -i -e 's|DESTINATION lib$|DESTINATION ${CMAKE_INSTALL_LIBDIR}|' \

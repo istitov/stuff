@@ -1,0 +1,29 @@
+Resolve the header-only dependency in the consuming project instead of
+exporting the absolute directory found while compiling the library.
+
+--- a/Config.cmake.in
++++ b/Config.cmake.in
+@@ -1,4 +1,10 @@
+ @PACKAGE_INIT@
+ 
+-set(formfactor_INCLUDE_DIR "@CMAKE_INSTALL_PREFIX@/include")
+-include("${CMAKE_CURRENT_LIST_DIR}/formfactorTargets.cmake")
++set(formfactor_INCLUDE_DIR "${PACKAGE_PREFIX_DIR}/include")
++include(CMakeFindDependencyMacro)
++find_dependency(LibHeinz CONFIG)
++if(NOT TARGET formfactor)
++    include("${CMAKE_CURRENT_LIST_DIR}/formfactorTargets.cmake")
++    set_property(TARGET formfactor APPEND PROPERTY
++        INTERFACE_INCLUDE_DIRECTORIES "${LibHeinz_INCLUDE_DIR}")
++endif()
+--- a/ff/CMakeLists.txt
++++ b/ff/CMakeLists.txt
+@@ -19,7 +19,7 @@
+     "$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>"
+     "$<INSTALL_INTERFACE:include>"
+     )
+-target_include_directories(${lib} PUBLIC "${LibHeinz_INCLUDE_DIR}")
++target_include_directories(${lib} PUBLIC "$<BUILD_INTERFACE:${LibHeinz_INCLUDE_DIR}>")
+ 
+ set_target_properties(
+     ${lib} PROPERTIES
