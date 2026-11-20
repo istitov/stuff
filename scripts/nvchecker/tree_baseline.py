@@ -78,12 +78,16 @@ def _pv_sort_key(pv: str) -> tuple:
     Normalises Portage suffixes to PEP 440 and uses packaging.version if
     available; falls back to a tuple-of-(int-or-str) parts otherwise.
     """
+    base, _, revision = pv.partition("-r")
+    # Revisions do not change the upstream version, but the winning recipe
+    # supplies any per-recipe metadata. Compare -r10 above -r9.
+    tie = (base, int(revision or "0"), pv)
     normalized = pv
     for pat, repl in _PORTAGE_TO_PEP440:
         normalized = pat.sub(repl, normalized)
     if _HAVE_PACKAGING:
         try:
-            return (0, Version(normalized), pv)
+            return (0, Version(normalized), *tie)
         except InvalidVersion:
             pass
     # Fallback: split on separators and compare numerically where possible.
@@ -94,7 +98,7 @@ def _pv_sort_key(pv: str) -> tuple:
             int_parts.append((0, int(p)))
         except ValueError:
             int_parts.append((1, p))
-    return (1, tuple(int_parts), pv)
+    return (1, tuple(int_parts), *tie)
 
 
 def _released_ebuilds(pkgdir: Path, pkg: str) -> list[tuple[str, Path]]:
