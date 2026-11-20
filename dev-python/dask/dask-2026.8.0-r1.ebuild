@@ -24,6 +24,8 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+IUSE="dataframe"
+
 RDEPEND="
 	>=dev-python/click-8.1[${PYTHON_USEDEP}]
 	>=dev-python/cloudpickle-3.0.0[${PYTHON_USEDEP}]
@@ -32,6 +34,11 @@ RDEPEND="
 	>=dev-python/partd-1.4.0[${PYTHON_USEDEP}]
 	>=dev-python/pyyaml-5.4.1[${PYTHON_USEDEP}]
 	>=dev-python/toolz-0.12.0[${PYTHON_USEDEP}]
+	dataframe? (
+		>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
+		>=dev-python/pandas-2.0[${PYTHON_USEDEP}]
+		>=dev-python/pyarrow-16.0[${PYTHON_USEDEP}]
+	)
 "
 BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]

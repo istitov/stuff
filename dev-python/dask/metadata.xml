@@ -15,6 +15,9 @@
     small ones.
   </longdescription>
   <stabilize-allarches/>
+  <use>
+    <flag name="dataframe">Install the dependencies for Dask DataFrame operations.</flag>
+  </use>
   <upstream>
     <remote-id type="pypi">dask</remote-id>
     <remote-id type="github">dask/dask</remote-id>
