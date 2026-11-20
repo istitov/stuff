@@ -27,10 +27,10 @@ DEPEND="
 	dev-cpp/cli11
 	dev-cpp/bshoshany-thread-pool
 	dev-libs/pocketfft
+	test? ( >=dev-cpp/catch-3:0 )
 "
 BDEPEND="
 	doc? ( app-text/doxygen )
-	test? ( dev-cpp/catch )
 "
 RESTRICT="!test? ( test )"
 
