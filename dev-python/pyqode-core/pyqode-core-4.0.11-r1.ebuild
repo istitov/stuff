@@ -12,7 +12,7 @@ MY_PN="pyqode.core"
 
 DESCRIPTION="Core framework for pyqode - Qt source-code editor widget"
 HOMEPAGE="
-	https://github.com/pyQode/pyqode.core/
+	https://github.com/open-cogsci/pyqode.core/
 	https://pypi.org/project/pyqode-core/
 "
 # PyPI dash-normalized this legacy sdist's filename.
