@@ -19,14 +19,14 @@ KEYWORDS="~amd64"
 
 IUSE="+rocr"
 
-# rocr installs upstream-built HSACO images, so exclude them from host stripping
-# and declare them prebuilt. They cover gfx700 through gfx942 only: gfx11/12 lack
-# librdc_rocr diagnostics, but amd_smi telemetry still works. verified 2026-08-31
+# rocr installs prebuilt diagnostic kernels, including gfx950 and selected gfx10
+# targets. No gfx11 or gfx12 images are shipped. Keep host strip away from them.
 QA_PREBUILT="usr/lib*/rdc/hsaco/*/*.hsaco"
 
 # gRPC 1.78.1, libcap, and amd_smi 27.0.0 are required with no bundled fallback;
 # default-on ESMI also supplies CPU metrics. verified 2026-08-31
 RDEPEND="
+	dev-libs/protobuf:=[protobuf(+)]
 	>=net-libs/grpc-1.78.1:=
 	dev-util/amdsmi:${SLOT}
 	sys-libs/libcap
@@ -34,6 +34,7 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	dev-libs/protobuf[protoc(+)]
 	>=net-libs/grpc-1.78.1
 "
 
@@ -66,12 +67,15 @@ src_install() {
 
 pkg_postinst() {
 	elog "rdcd is the telemetry daemon and rdci the client that talks to it."
-	elog "No service file is installed: upstream's systemd unit is generated for"
-	elog "its .deb only, and it expects a dedicated 'rdc' user this package does"
-	elog "not create. To try it out without a service:"
+	elog "The service template is installed in /usr/libexec/rdc/, not in the"
+	elog "system service directory. It expects a dedicated 'rdc' user, which"
+	elog "this package does not create. To try it without a service:"
 	elog
-	elog "    rdcd -u          # unauthenticated, listens on localhost:50051"
+	elog "    rdcd -a 127.0.0.1 -u  # unauthenticated, loopback only"
 	elog "    rdci discovery -l"
+	elog
+	elog "Without an explicit listen address, rdcd listens on all IPv4 interfaces."
+	elog "Do not expose an unauthenticated listener to untrusted clients."
 	elog
 	elog "Run rdcd as root, or as a user with CAP_DAC_OVERRIDE, for full"
 	elog "telemetry access. Upstream's sample options file is installed under"
