@@ -22,7 +22,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="
-	>=dev-libs/libgpiod-2.1.3[python]
+	>=dev-libs/libgpiod-2.1.3[python,${PYTHON_USEDEP}]
 	>=dev-python/ads1015-1.0.0[${PYTHON_USEDEP}]
 	dev-python/astral[${PYTHON_USEDEP}]
 	dev-python/font-roboto[${PYTHON_USEDEP}]
