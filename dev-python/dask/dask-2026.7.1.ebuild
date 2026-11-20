@@ -12,7 +12,7 @@ inherit distutils-r1
 
 DESCRIPTION="Task scheduling and blocked algorithms for parallel processing"
 HOMEPAGE="
-	https://www.dask.org/
+	https://dask.org/
 	https://github.com/dask/dask/
 	https://pypi.org/project/dask/
 "
