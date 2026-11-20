@@ -87,7 +87,9 @@ if $first_run; then
     echo "stuff-nvchecker: baseline established ($count entries tracked)"
     echo "future runs will report drift."
 else
-    drift="$(nvcmp -c "$RUN_CFG" 2>&1 || true)"
+    # Without --exit-status, ordinary drift succeeds. On comparison errors,
+    # leave the previous baseline in place for the next run.
+    drift="$(nvcmp -c "$RUN_CFG")"
 
     # Surface entries that produced no version in BOTH this run and the
     # previous one. nvchecker logs the empty-filter case ('include_regex
@@ -98,7 +100,7 @@ else
     # needing no log parsing. Requiring a miss in two consecutive runs drops
     # transient fetch/rate-limit blips; $NEW/$OLD are still this run / last
     # run here (rotation happens below).
-    silent="$(python3 "$HERE/silent_entries.py" "$CONFIG" "$NEW" "$OLD" 2>/dev/null || true)"
+    silent="$(python3 "$HERE/silent_entries.py" "$CONFIG" "$NEW" "$OLD")"
 
     if [[ -n "$drift" || -n "$silent" ]]; then
         echo "stuff overlay — nvchecker report"

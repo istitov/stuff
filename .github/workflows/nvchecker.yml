@@ -170,8 +170,9 @@ jobs:
         run: |
           set -euo pipefail
           drift_out="$RUNNER_TEMP/drift.txt"
-          # nvcmp exits non-zero if anything drifted; that's normal here.
-          ~/.local/bin/nvcmp -c "$RUNNER_TEMP/run.toml" > "$drift_out" 2>&1 || true
+          # Without --exit-status, differences are output, not failures.
+          # A comparison error must stop the job before it closes the issue.
+          ~/.local/bin/nvcmp -c "$RUNNER_TEMP/run.toml" > "$drift_out"
           count=$(wc -l < "$drift_out")
           echo "Drift entries: ${count}"
           echo "count=${count}" >> "$GITHUB_OUTPUT"
@@ -263,9 +264,8 @@ jobs:
             const driftLines = readLines(path.join(process.env.RUNTEMP, 'drift.txt'));
             const silentLines = readLines(path.join(process.env.RUNTEMP, 'silent.txt'));
 
-            // Parse "atom old -> new" lines from nvcmp; skip malformed
-            // (transient fetch-error lines slip into drift.txt because
-            // nvcmp captures stderr). nvcmp orders versions with PEP 440,
+            // Parse version comparisons from nvcmp's stdout.
+            // nvcmp orders versions with PEP 440,
             // which reads a trailing letter as a pre-release, so an
             // upstream re-release of the version we ship prints backwards:
             // "0.3.25 <- 0.3.25a". Keep that one "<-" shape, where upstream
