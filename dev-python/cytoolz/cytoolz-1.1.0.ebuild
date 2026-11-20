@@ -39,6 +39,7 @@ python_prepare_all() {
 	sed -i \
 		-e 's/^dynamic = \["version"\]/version = "'${PV}'"/' \
 		-e 's/^enabled = true/enabled = false/' \
+		-e '/^[[:space:]]*"setuptools-git-versioning >=2\.0",$/d' \
 		pyproject.toml || die
 	distutils-r1_python_prepare_all
 }
