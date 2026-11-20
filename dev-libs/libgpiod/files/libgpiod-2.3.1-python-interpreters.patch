@@ -1,0 +1,147 @@
+Build bindings for each selected Python ABI against the same native library.
+Keep the native tools and shared test data single-instance.
+
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -15,6 +15,9 @@
+ 
+ option('bindings-cxx', type: 'feature',
+   description: 'Build C++ bindings')
++
++option('python-interpreters', type: 'array', value: ['python3'],
++  description: 'Interpreters for Python bindings and their tests')
+ 
+ option('bindings-python', type: 'feature', value: 'disabled',
+   description: 'Build Python 3 bindings (requires Python >= 3.10)')
+--- a/bindings/python/meson.build
++++ b/bindings/python/meson.build
+@@ -1,7 +1,10 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ # SPDX-FileCopyrightText: 2026 Qualcomm Technologies, Inc. and/or its subsidiaries
+ 
+-py = import('python').find_installation('python3', required: true)
++pythons = []
++foreach interpreter : get_option('python-interpreters')
++  pythons += [import('python').find_installation(interpreter, required: true)]
++endforeach
+ 
+ subdir('gpiod')
+ 
+--- a/bindings/python/gpiod/meson.build
++++ b/bindings/python/gpiod/meson.build
+@@ -1,21 +1,23 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ # SPDX-FileCopyrightText: 2026 Qualcomm Technologies, Inc. and/or its subsidiaries
+ 
+-py.extension_module('_ext',
+-  sources: [
+-    'ext/chip.c',
+-    'ext/common.c',
+-    'ext/line-config.c',
+-    'ext/line-settings.c',
+-    'ext/module.c',
+-    'ext/request.c',
+-  ],
+-  include_directories: [libgpiod_inc],
+-  dependencies: [libgpiod_dep],
+-  c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
+-  subdir: 'gpiod',
+-  install: true,
+-)
++foreach py : pythons
++  py.extension_module('_ext',
++    sources: [
++      'ext/chip.c',
++      'ext/common.c',
++      'ext/line-config.c',
++      'ext/line-settings.c',
++      'ext/module.c',
++      'ext/request.c',
++    ],
++    include_directories: [libgpiod_inc],
++    dependencies: [libgpiod_dep],
++    c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
++    subdir: 'gpiod',
++    install: true,
++  )
++endforeach
+ 
+ py_sources = [
+   '__init__.py',
+@@ -34,7 +36,9 @@
+   'py.typed',
+ ]
+ 
+-py.install_sources(files(py_sources), subdir: 'gpiod')
++foreach py : pythons
++  py.install_sources(files(py_sources), subdir: 'gpiod')
++endforeach
+ 
+ fs = import('fs')
+ 
+--- a/bindings/python/tests/gpiosim/meson.build
++++ b/bindings/python/tests/gpiosim/meson.build
+@@ -1,13 +1,15 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ # SPDX-FileCopyrightText: 2026 Qualcomm Technologies, Inc. and/or its subsidiaries
+ 
+-py.extension_module('_ext',
+-  sources: ['ext.c'],
+-  include_directories: [libgpiosim_inc],
+-  link_with: [libgpiosim_lib],
+-  c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
+-  install: false,
+-)
++foreach py : pythons
++  py.extension_module('_ext',
++    sources: ['ext.c'],
++    include_directories: [libgpiosim_inc],
++    link_with: [libgpiosim_lib],
++    c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
++    install: false,
++  )
++endforeach
+ 
+ fs = import('fs')
+ 
+--- a/bindings/python/tests/system/meson.build
++++ b/bindings/python/tests/system/meson.build
+@@ -1,11 +1,13 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ # SPDX-FileCopyrightText: 2026 Qualcomm Technologies, Inc. and/or its subsidiaries
+ 
+-py.extension_module('_ext',
+-  sources: ['ext.c'],
+-  c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
+-  install: false,
+-)
++foreach py : pythons
++  py.extension_module('_ext',
++    sources: ['ext.c'],
++    c_args: ['-D_GNU_SOURCE=1', '-Wall', '-Wextra'],
++    install: false,
++  )
++endforeach
+ 
+ fs = import('fs')
+ 
+--- a/bindings/python/tests/meson.build
++++ b/bindings/python/tests/meson.build
+@@ -29,9 +29,11 @@
+ test_env.append('LD_LIBRARY_PATH', meson.global_build_root() / 'lib')
+ test_env.append('LD_LIBRARY_PATH', meson.global_build_root() / 'tests' / 'gpiosim')
+ 
+-test('python-tests',
+-  py,
+-  args: ['-B', '-m', 'tests'],
+-  env: test_env,
+-  is_parallel: false,
+-)
++foreach py : pythons
++  test('python-tests-' + py.language_version(),
++    py,
++    args: ['-B', '-m', 'tests'],
++    env: test_env,
++    is_parallel: false,
++  )
++endforeach

@@ -3126,7 +3126,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (34) ---
+# --- special (35) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3148,6 +3148,11 @@ use_latest_release = true
 source = "regex"
 url = "https://developer.download.nvidia.com/compute/cudnn/redist/"
 regex = 'redistrib_(\d+\.\d+\.\d+)\.json'
+
+["dev-libs/libgpiod"]
+source = "regex"
+url = "https://www.kernel.org/pub/software/libs/libgpiod/"
+regex = 'href="libgpiod-([0-9]+(?:\.[0-9]+)+)\.tar\.xz"'
 
 ["dev-lua/lsqlite3"]
 source = "regex"

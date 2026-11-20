@@ -623,6 +623,12 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # Native library releases are independent of the Python bindings on PyPI.
+    "dev-libs/libgpiod": {
+        "source": "regex",
+        "url": "https://www.kernel.org/pub/software/libs/libgpiod/",
+        "regex": r'href="libgpiod-([0-9]+(?:\.[0-9]+)+)\.tar\.xz"',
+    },
     # The release tarball mirror does not identify the repository that tags it.
     "net-libs/libinfinity": {
         "source": "github",
