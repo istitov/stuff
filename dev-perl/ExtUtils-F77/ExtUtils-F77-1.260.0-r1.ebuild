@@ -1,11 +1,11 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 DIST_AUTHOR=ETJ
 DIST_VERSION=1.26
-inherit perl-module toolchain-funcs
+inherit perl-module
 
 DESCRIPTION="Simple interface to F77 libs"
 
