@@ -25,8 +25,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
-# Upstream retains future for Python 2 compatibility, but no runtime imports
-# remain.
+# Imports from future.builtins are optional; Python 3 uses its own builtins
+# when future is unavailable.
 RDEPEND="
 	dev-python/qtpy[${PYTHON_USEDEP},gui,widgets]
 	dev-python/qtawesome[${PYTHON_USEDEP}]
