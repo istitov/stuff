@@ -22,7 +22,7 @@ KEYWORDS="~amd64"
 # Redistribution is conditional on the research-use license terms (sections 3-4).
 RESTRICT="bindist mirror"
 
-RDEPEND="sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]"
+RDEPEND="sci-ml/pytorch[cuda(-),${PYTHON_SINGLE_USEDEP}]"
 DEPEND="${RDEPEND}"
 BDEPEND="
 	$(python_gen_cond_dep '
