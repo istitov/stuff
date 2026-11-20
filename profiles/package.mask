@@ -37,9 +37,9 @@ sci-ml/unsloth-desktop-bin
 # Unmasked, 8.0.1 would replace it under every ::gentoo consumer (freecad,
 # kicad, prusaslicer, superslicer, netgen, gmsh, dealii, librepcb, opencv),
 # most of which do not cap it and were not written for 8.0; vtk caps it
-# below 8. Only orcaslicer 2.5.0 needs 8.0 (its Design tab); mantid and
-# orcaslicer 2.4.2-r2 are patched for it. Unmask both entries together to
-# use orcaslicer 2.5.0.
+# below 8. Orcaslicer 2.5.x requires OCCT 8 for its Design tab; the
+# retained 2.4.2 recipe can build with OCCT 7 or 8. To use the masked
+# Orcaslicer release, unmask both it and OCCT 8.
 # Built against 8.0.1: freecad-1.1.3, prusaslicer-2.9.7, superslicer-2.7.61.10,
 # dealii-9.8.0-r1[opencascade], gmsh-4.14.1[opencascade] and
 # librepcb-1.3.0-r1[opencascade] fail; netgen-6.2.2607[opencascade] builds;
