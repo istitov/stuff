@@ -1,0 +1,39 @@
+Make optional viewer installation independent of unrelated build-machine tools.
+The Java viewer remains disabled until its external decompiler is packaged.
+
+--- a/meson.build
++++ b/meson.build
+@@ -374,14 +374,12 @@
+ libpq = dependency('libpq', version: '>= 10', required: get_option('panel_plugin_postgres'))
+ 
+ # the external tools some Lua viewers run
+-chafa = find_program('chafa', required: false)
+-procyon = find_program('procyon', required: false)
+-script_tool = find_program('script', required: false)
+-env_tool = find_program('env', required: false)
+-readelf = find_program('readelf', required: false)
+-have_lua_chafa = lua.found() and chafa.found()
+-have_lua_java_class = lua.found() and procyon.found() and script_tool.found() and env_tool.found()
+-have_lua_readelf = lua.found() and readelf.found()
++chafa = find_program('chafa', required: get_option('lua_chafa'))
++readelf = find_program('readelf', required: get_option('lua_readelf'))
++have_lua_chafa = lua.found() and get_option('lua_chafa')
++# No packaged provider for the external Java decompiler.
++have_lua_java_class = false
++have_lua_readelf = lua.found() and get_option('lua_readelf')
+ 
+ # ---------------------------------------------------------------------------------------------
+ # Programs the build and the installed scripts use
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -22,6 +22,10 @@
+        description: 'ext2/3/4 file attributes (needs e2fsprogs)')
+ option('lua', type: 'feature', value: 'auto',
+        description: 'The Lua runtime plugin')
++option('lua_chafa', type: 'boolean', value: false,
++       description: 'Install the Lua viewer requiring chafa')
++option('lua_readelf', type: 'boolean', value: false,
++       description: 'Install the Lua viewer requiring readelf')
+ option('session', type: 'feature', value: 'auto',
+        description: 'The session runtime plugin: mc that outlives its terminal')
+ option('magic', type: 'feature', value: 'auto',

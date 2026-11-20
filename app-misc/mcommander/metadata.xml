@@ -22,6 +22,8 @@
     <flag name="ftp">Build the FTP/FTPS panel plugin (needs net-misc/curl)</flag>
     <flag name="jpeg">Compare JPEG pictures by content in the duplicates panel plugin (6.2.0 and newer)</flag>
     <flag name="lua">Build the Lua runtime extension</flag>
+    <flag name="lua-chafa">Install the additional Lua image viewer requiring chafa</flag>
+    <flag name="lua-readelf">Install the Lua ELF viewer requiring readelf</flag>
     <flag name="mongodb">Build the MongoDB browser panel plugin</flag>
     <flag name="png">Compare PNG pictures by content in the duplicates panel plugin (6.2.0 and newer)</flag>
     <flag name="postgres">Build the PostgreSQL browser panel plugin (6.2.0 and newer)</flag>

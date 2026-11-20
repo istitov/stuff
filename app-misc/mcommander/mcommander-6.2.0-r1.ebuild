@@ -4,7 +4,8 @@
 # meson.eclass supports EAPI 7 and 8 only. verified 2026-11-16
 EAPI=8
 
-inherit flag-o-matic meson optfeature
+PYTHON_COMPAT=( python3_{12..15} )
+inherit flag-o-matic meson optfeature python-any-r1
 
 DESCRIPTION="Midnight Commander fork with dynamically loaded panel plugins"
 HOMEPAGE="https://github.com/blue-panels/mcommander"
@@ -18,10 +19,14 @@ SRC_URI="https://github.com/blue-panels/mcommander/releases/download/v${PV}/${P}
 LICENSE="GPL-3+ LGPL-2.1+ BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="acl +edit ftp gpm jpeg lua mongodb nls png postgres s3 samba sftp +slang spell sqlite test X"
+IUSE="acl +edit ftp gpm jpeg lua lua-chafa lua-readelf mongodb nls png postgres s3 samba sftp +slang spell sqlite test X"
 
 # Spell check is compiled into the internal editor.
-REQUIRED_USE="spell? ( edit )"
+REQUIRED_USE="
+	lua-chafa? ( lua )
+	lua-readelf? ( lua )
+	spell? ( edit )
+"
 RESTRICT="!test? ( test )"
 
 # libarchive backs arcmc, the only remaining archive VFS. libmagic and zlib are
@@ -55,6 +60,7 @@ COMMON_DEPEND="
 
 DEPEND="
 	${COMMON_DEPEND}
+	test? ( >=dev-libs/check-0.9.10 )
 	X? ( x11-base/xorg-proto )
 "
 
@@ -63,6 +69,8 @@ RDEPEND="
 	${COMMON_DEPEND}
 	dev-lang/perl
 	!sftp? ( virtual/ssh )
+	lua-chafa? ( media-gfx/chafa[tools] )
+	lua-readelf? ( sys-devel/binutils )
 	spell? (
 		|| (
 			app-text/aspell
@@ -75,32 +83,31 @@ RDEPEND="
 # scripts; require both so their contents do not vary by build host. verified
 # 2026-11-16, meson.build:390-433
 BDEPEND="
+	sys-apps/file
 	dev-lang/perl
 	sys-apps/groff
 	virtual/pkgconfig
+	lua-chafa? ( media-gfx/chafa[tools] )
+	lua-readelf? ( sys-devel/binutils )
 	nls? ( sys-devel/gettext )
-	test? ( dev-libs/check )
+	test? ( ${PYTHON_DEPS} )
 "
 
 DOCS=( AUTHORS CHANGELOG.md README.md doc/{FAQ,NEWS,PLUGINS,README} )
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-gentoo-tools.patch
+	"${FILESDIR}/${P}-explicit-lua-viewers.patch"
 )
+
+pkg_setup() {
+	if use test ; then
+		python-any-r1_pkg_setup
+	fi
+}
 
 src_prepare() {
 	default
-
-	# The lua-chafa and lua-java-class viewers install only when chafa or
-	# procyon is on PATH at build time. Leave both out for reproducible
-	# contents: lua-sixel still discovers chafa at runtime, and procyon is
-	# unpackaged. verified 2026-11-16
-	sed -i \
-		-e "s/^chafa = find_program('chafa', required: false)$/chafa = dependency('', required: false)/" \
-		-e "s/^procyon = find_program('procyon', required: false)$/procyon = dependency('', required: false)/" \
-		meson.build || die
-	grep -q "^chafa = dependency(''" meson.build || die "chafa probe not disabled"
-	grep -q "^procyon = dependency(''" meson.build || die "procyon probe not disabled"
 
 	# The duplicates plugin compares JPEG and PNG pictures when it finds
 	# libjpeg or libpng and has no switch for either; USE decides instead.
@@ -130,6 +137,8 @@ src_configure() {
 		$(meson_feature kernel_linux ext2fs_attr)
 		$(meson_feature gpm)
 		$(meson_feature lua)
+		$(meson_use lua-chafa lua_chafa)
+		$(meson_use lua-readelf lua_readelf)
 		$(meson_feature nls)
 		$(meson_feature test tests)
 		$(meson_feature X x11)
@@ -152,6 +161,13 @@ src_configure() {
 		$(meson_feature sqlite panel_plugin_sqlite)
 	)
 	meson_src_configure
+}
+
+src_test() {
+	meson_src_test
+	# Upstream's default setup excludes this real pseudo-terminal workload.
+	# Its private XDG_RUNTIME_DIR must fit a Unix socket path even under a long T.
+	TMPDIR=/tmp meson_src_test --suite session
 }
 
 src_install() {
