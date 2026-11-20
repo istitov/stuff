@@ -3,7 +3,7 @@
 
 EAPI=9
 
-DESCRIPTION="ROCclr runtime implementation for non-AMD HIP platforms, like NVIDIA"
+DESCRIPTION="HIP backend headers for NVIDIA CUDA"
 HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/hipother"
 # Assets moved from rocm-* to therock-* after 7.2.4; ROCm 10 renumbers the
 # 7.13/7.14 line. Verified 2026-08-28.
