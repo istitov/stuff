@@ -1,4 +1,4 @@
-# Copyright 2025-2026 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -22,17 +22,16 @@ SRC_URI="
 
 LICENSE="BSD"
 SLOT="0"
-# Same-version copy of ::gentoo's 0.21.1, carried only for ~arm64, which
-# ::gentoo lacks; zarr 3.4, abtem and sitka-spruce need it there. Drop it
-# once ::gentoo keywords arm64. verified 2026-11-09
+# Keep ~arm64 for scientific consumers not covered by Gentoo's keywords.
 KEYWORDS="~alpha amd64 ~arm64"
 
 BDEPEND="
-	dev-python/cython[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 	test? (
 		dev-python/attrs[${PYTHON_USEDEP}]
 		dev-python/msgpack[${PYTHON_USEDEP}]
+		>=dev-python/pytest-9[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		dev-python/tomli-w[${PYTHON_USEDEP}]
 	)
