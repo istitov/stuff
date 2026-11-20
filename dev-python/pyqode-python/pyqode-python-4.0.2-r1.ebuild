@@ -12,7 +12,7 @@ MY_PN="pyqode.python"
 
 DESCRIPTION="Python backend for pyqode - adds Python code editing support"
 HOMEPAGE="
-	https://github.com/pyQode/pyqode.python/
+	https://github.com/open-cogsci/pyqode.python/
 	https://pypi.org/project/pyqode.python/
 "
 # PyPI keeps the dotted project name in this sdist.
