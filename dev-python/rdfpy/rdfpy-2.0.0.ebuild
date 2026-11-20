@@ -14,8 +14,6 @@ HOMEPAGE="https://github.com/by256/rdfpy"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-IUSE="test"
-RESTRICT="!test? ( test )"
 # Since 2.0.0, matplotlib is examples-only; core needs SciPy >=1.9 for workers.
 # Verified 2026-08-05.
 RDEPEND="
@@ -27,7 +25,16 @@ BDEPEND="
 	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
+distutils_enable_tests unittest
+
 python_prepare_all() {
-	rm -rf tests || die
+	# Keep the generic tests package out of setuptools' package discovery.
+	mkdir -p "${T}/rdfpy-suite" || die
+	mv tests "${T}/rdfpy-suite/" || die
 	distutils-r1_python_prepare_all
+}
+
+python_test() {
+	cd "${T}/rdfpy-suite" || die
+	eunittest
 }
