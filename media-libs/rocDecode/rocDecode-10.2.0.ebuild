@@ -21,8 +21,6 @@ KEYWORDS="~amd64"
 
 IUSE="+ffmpeg"
 
-# Older libva silently clears Libva_FOUND instead of failing configuration.
-# verified 2026-08-30
 RDEPEND="
 	>=media-libs/libva-1.22
 	dev-libs/rocprofiler-register:${SLOT}
@@ -41,7 +39,7 @@ src_configure() {
 	local mycmakeargs=(
 		# Override upstream's non-forced "lib" cache default.
 		-DCMAKE_INSTALL_LIBDIR="$(get_libdir)"
-		# 10.1's FindLibva and FindLibdrm_amdgpu search only TheRock's bundled
+		# The find modules bypass the default system paths in favor of bundled
 		# sysdeps (NO_DEFAULT_PATH), so name the system copies.
 		# verified 2026-10-09
 		-DLIBVA_INCLUDE_DIR="${ESYSROOT}/usr/include"
