@@ -7,8 +7,8 @@ inherit desktop qmake-utils xdg
 
 DESCRIPTION="Open source XRD and Rietveld refinement (Qt6)"
 HOMEPAGE="https://www.profex-xrd.org"
-# WordPress upload dates are not derivable from PV. verified 2026-10-17
-SRC_URI="https://www.profex-xrd.org/wp-content/uploads/2026/10/${P}.tar.gz"
+# Upstream replaced the 5.7.3 archive; keep the repack distinct in DISTDIR.
+SRC_URI="https://www.profex-xrd.org/wp-content/uploads/2026/10/${P}.tar.gz -> ${PF}.tar.gz"
 S="${WORKDIR}/${PN}-${PV}"
 
 LICENSE="GPL-2"
@@ -19,7 +19,7 @@ IUSE="bgmn"
 # Upstream's Qt 6 build expects bundled zlib, QuaZIP, and ALGLIB projects.
 RDEPEND="
 	bgmn? ( sci-physics/bgmn )
-	dev-qt/qtbase:6=[concurrent,gui,network,sql,widgets,xml]
+	dev-qt/qtbase:6=[concurrent,gui,network,sql,sqlite,widgets,xml]
 	dev-qt/qtdeclarative:6
 	dev-qt/qtimageformats:6
 	dev-qt/qtsvg:6
