@@ -1,0 +1,29 @@
+Use SciPy's replacement integration API when the legacy name is unavailable.
+
+--- a/peakutils/peak.py
++++ b/peakutils/peak.py
+@@ -4,7 +4,10 @@
+ 
+ import numpy as np
+ from scipy import optimize
+-from scipy.integrate import simps
++try:
++    from scipy.integrate import simps
++except ImportError:
++    from scipy.integrate import simpson as simps
+ 
+ eps = np.finfo(float).eps
+ 
+@@ -143,9 +146,9 @@
+     if x is None:
+         x = np.arange(yt.size, dtype="float") * dx
+ 
+-    normaliser = simps(yt, x)
+-    centroid = simps(x * yt, x) / normaliser
+-    var = simps((x - centroid) ** 2 * yt, x) / normaliser
++    normaliser = simps(yt, x=x)
++    centroid = simps(x * yt, x=x) / normaliser
++    var = simps((x - centroid) ** 2 * yt, x=x) / normaliser
+     return centroid, np.sqrt(var)
+ 
+ 
