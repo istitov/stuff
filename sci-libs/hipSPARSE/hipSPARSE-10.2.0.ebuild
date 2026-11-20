@@ -15,25 +15,25 @@ SRC_URI="
 	https://github.com/ROCm/rocm-libraries/releases/download/therock-${PV%.0}/hipsparse.tar.gz
 		-> hipsparse-${PV}.tar.gz
 test? (
-http://sparse-files.engr.tamu.edu/MM/SNAP/amazon0312.tar.gz -> rocSPARSE_amazon0312.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Muite/Chebyshev4.tar.gz -> rocSPARSE_Chebyshev4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/FEMLAB/sme3Dc.tar.gz -> rocSPARSE_sme3Dc.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/webbase-1M.tar.gz -> rocSPARSE_webbase-1M.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Bova/rma10.tar.gz -> rocSPARSE_rma10.tar.gz
-http://sparse-files.engr.tamu.edu/MM/JGD_BIBD/bibd_22_8.tar.gz -> rocSPARSE_bibd_22_8.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mac_econ_fwd500.tar.gz -> rocSPARSE_mac_econ_fwd500.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mc2depi.tar.gz -> rocSPARSE_mc2depi.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Hamm/scircuit.tar.gz -> rocSPARSE_scircuit.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Sandia/ASIC_320k.tar.gz -> rocSPARSE_ASIC_320k.tar.gz
-http://sparse-files.engr.tamu.edu/MM/GHS_psdef/bmwcra_1.tar.gz -> rocSPARSE_bmwcra_1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos1.tar.gz -> rocSPARSE_nos1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos2.tar.gz -> rocSPARSE_nos2.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos3.tar.gz -> rocSPARSE_nos3.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos4.tar.gz -> rocSPARSE_nos4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos5.tar.gz -> rocSPARSE_nos5.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos6.tar.gz -> rocSPARSE_nos6.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos7.tar.gz -> rocSPARSE_nos7.tar.gz
-http://sparse-files.engr.tamu.edu/MM/DNVS/shipsec1.tar.gz -> rocSPARSE_shipsec1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/SNAP/amazon0312.tar.gz -> rocSPARSE_amazon0312.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Muite/Chebyshev4.tar.gz -> rocSPARSE_Chebyshev4.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/FEMLAB/sme3Dc.tar.gz -> rocSPARSE_sme3Dc.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/webbase-1M.tar.gz -> rocSPARSE_webbase-1M.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Bova/rma10.tar.gz -> rocSPARSE_rma10.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/JGD_BIBD/bibd_22_8.tar.gz -> rocSPARSE_bibd_22_8.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/mac_econ_fwd500.tar.gz -> rocSPARSE_mac_econ_fwd500.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/mc2depi.tar.gz -> rocSPARSE_mc2depi.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Hamm/scircuit.tar.gz -> rocSPARSE_scircuit.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Sandia/ASIC_320k.tar.gz -> rocSPARSE_ASIC_320k.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/GHS_psdef/bmwcra_1.tar.gz -> rocSPARSE_bmwcra_1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos1.tar.gz -> rocSPARSE_nos1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos2.tar.gz -> rocSPARSE_nos2.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos3.tar.gz -> rocSPARSE_nos3.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos4.tar.gz -> rocSPARSE_nos4.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos5.tar.gz -> rocSPARSE_nos5.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos6.tar.gz -> rocSPARSE_nos6.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos7.tar.gz -> rocSPARSE_nos7.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/DNVS/shipsec1.tar.gz -> rocSPARSE_shipsec1.tar.gz
 )"
 S="${WORKDIR}/hipsparse"
 
