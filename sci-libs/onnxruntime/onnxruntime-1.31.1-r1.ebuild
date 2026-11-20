@@ -12,6 +12,7 @@ CUTLASS_VERSION="4.7.0"
 CUDNN_FRONTEND_VERSION="1.27.0"
 DEEP_GEMM_COMMIT="559d79fb6994a58b8a15b4b93bf13ccc16edf247"
 GTEST_VERSION="1.17.0"
+MY_SOURCE_SHA512="7fa5cb459c4d7d3146974db2ddae084f8c689e6b22dca3aad031aaf33b013dfa7b1ad1b116ec7a675a8c42ad6dd73873759d2129dab1301a5d885b1e34bf9568"
 
 DESCRIPTION="Cross-platform, high performance ML inferencing and training accelerator"
 HOMEPAGE="
@@ -19,7 +20,7 @@ HOMEPAGE="
 	https://github.com/microsoft/onnxruntime
 "
 SRC_URI="
-	https://github.com/microsoft/onnxruntime/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://src.fedoraproject.org/repo/pkgs/rpms/${PN}/${P}.tar.gz/sha512/${MY_SOURCE_SHA512}/${P}.tar.gz
 	https://gitlab.com/libeigen/eigen/-/archive/${EIGEN_COMMIT}/eigen-${EIGEN_COMMIT}.tar.bz2 ->
 		eigen-3.4.0_p20250216.tar.bz2
 	cuda? (
