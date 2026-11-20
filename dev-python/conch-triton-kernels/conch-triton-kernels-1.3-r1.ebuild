@@ -19,12 +19,10 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Map accelerator extras to unified virtual/triton; 1.3 also imports torch
-# through Caffe2. virtual/triton entered the tree on 2026-06-14. Caffe2 is
-# single-impl, so this package is too: a multi-impl ebuild cannot carry
-# ${PYTHON_SINGLE_USEDEP}, and Portage masked 1.3 as invalid. 2026-11-05
+# The kernel wrappers import the Python Torch frontend. Use its interpreter
+# and map the accelerator-specific Triton providers through the virtual.
 RDEPEND="
-	sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-1.26.4[${PYTHON_USEDEP}]
 		>=virtual/triton-3.3[${PYTHON_USEDEP}]
