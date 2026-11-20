@@ -21,7 +21,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-RDEPEND=">=dev-libs/libgpiod-2.0[python]"
+RDEPEND=">=dev-libs/libgpiod-2.0[python,${PYTHON_USEDEP}]"
 BDEPEND="dev-python/hatch-fancy-pypi-readme[${PYTHON_USEDEP}]"
 
 DOCS=( CHANGELOG.md README.md )
