@@ -70,8 +70,3 @@ LICENSE="GPL-2"
 LICENSE+=" MIT MPL-2.0 Unicode-DFS-2016"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
-
-src_unpack() {
-	unpack ${P}.tar.gz
-	cargo_src_unpack
-}
