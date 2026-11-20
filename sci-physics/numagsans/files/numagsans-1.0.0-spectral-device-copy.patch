@@ -1,0 +1,15 @@
+The CUDA kernels take the descriptor by value. Its device buffers are
+already initialized; copying a host descriptor into a new allocation
+loses that allocation and requests more bytes than it contains.
+
+--- a/src/NuMagSANSlib_SpectralData.h
++++ b/src/NuMagSANSlib_SpectralData.h
+@@ -308,8 +308,6 @@
+     cudaMemset(SpecData_gpu->A_Mag_sanspol_p,        0, len_A);
+     cudaMemset(SpecData_gpu->A_Mag_sanspol_m,        0, len_A);
+ 
+-    cudaMalloc(&SpecData_gpu, sizeof(SpectralData));
+-    cudaMemcpy(SpecData_gpu, SpecData, sizeof(ScatteringData), cudaMemcpyHostToDevice);
+ 
+ 	cudaDeviceSynchronize();
+ 	

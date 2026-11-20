@@ -20,6 +20,7 @@ RDEPEND="${DEPEND}"
 PATCHES=(
 	"${FILESDIR}/${P}-check-arguments.patch"
 	"${FILESDIR}/${P}-require-cuda.patch"
+	"${FILESDIR}/${P}-spectral-device-copy.patch"
 )
 
 src_prepare() {
