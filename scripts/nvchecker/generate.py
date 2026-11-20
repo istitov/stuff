@@ -623,6 +623,12 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # CTAN includes lettered releases that the GitHub tag ordering misses.
+    "dev-tex/biblatex": {
+        "source": "regex",
+        "url": "https://ctan.org/json/2.0/pkg/biblatex",
+        "regex": r'"version"\s*:\s*\{[^{}]*?"number"\s*:\s*"([0-9]+(?:\.[0-9]+)+[a-z]?)"',
+    },
     # Native library releases are independent of the Python bindings on PyPI.
     "dev-libs/libgpiod": {
         "source": "regex",

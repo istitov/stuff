@@ -1310,7 +1310,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (257) ---
+# --- github (256) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2104,13 +2104,6 @@ source = "github"
 github = "plk/biber"
 use_max_tag = true
 prefix = "v"
-
-["dev-tex/biblatex"]
-source = "github"
-github = "plk/biblatex"
-use_max_tag = true
-prefix = "v"
-# note: from HOMEPAGE
 
 ["dev-tex/latex2pydata"]
 source = "github"
@@ -3126,7 +3119,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (35) ---
+# --- special (36) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3213,6 +3206,11 @@ source = "pypi"
 pypi = "tokenspeed-triton"
 from_pattern = '^(\d+\.\d+\.\d+)\.post(\d+)$'
 to_pattern = '\1_p\2'
+
+["dev-tex/biblatex"]
+source = "regex"
+url = "https://ctan.org/json/2.0/pkg/biblatex"
+regex = '"version"\s*:\s*\{[^{}]*?"number"\s*:\s*"([0-9]+(?:\.[0-9]+)+[a-z]?)"'
 
 ["dev-tex/pgf"]
 source = "github"
