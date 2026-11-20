@@ -23,5 +23,5 @@ KEYWORDS="~amd64 ~arm64"
 RESTRICT="test"
 
 BDEPEND="$(python_gen_cond_dep '
-	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 ')"
