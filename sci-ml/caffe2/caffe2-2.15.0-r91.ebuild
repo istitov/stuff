@@ -179,6 +179,7 @@ BDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/flatbuffers
 	$(python_gen_cond_dep '
+		>=dev-python/packaging-24.2[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 	')
@@ -213,6 +214,8 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-2.15.0-mimalloc.patch.xz
 	# Preserve 2.14's expanded activity list while guarding Kineto.
 	"${FILESDIR}"/${PN}-2.15.0-removekineto-pr178960.patch.xz
+	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer.
+	"${FILESDIR}"/${PN}-2.14.1-flash-philox-state.patch.xz
 
 	# Skip the submodule check for tarballs with system/prestaged deps.
 	# verified 2026-07-18
@@ -479,6 +482,8 @@ src_configure() {
 		)
 	fi
 
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_configure
 }
 
@@ -502,6 +507,8 @@ python_install() {
 }
 
 src_install() {
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_install
 
 	# Drop the bundled /usr/lib aotriton copy; use the system libdir copy.
