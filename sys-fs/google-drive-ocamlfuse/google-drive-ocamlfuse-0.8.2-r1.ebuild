@@ -26,7 +26,7 @@ IUSE="ocamlopt test"
 RDEPEND="
 	>=dev-ml/gapi-ocaml-0.4.9:=
 	>=dev-ml/ocamlfuse-2.7.2:=
-	dev-ml/cryptokit:=
+	>=dev-ml/cryptokit-1.21:=
 	dev-ml/extlib:=
 	dev-ml/ocaml-sqlite3:=
 	dev-ml/otoml:=
