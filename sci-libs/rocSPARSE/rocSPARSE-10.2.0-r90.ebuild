@@ -15,30 +15,30 @@ SRC_URI="
 	https://github.com/ROCm/rocm-libraries/releases/download/therock-${PV%.0}/rocsparse.tar.gz
 		-> rocsparse-${PV}.tar.gz
 test? (
-http://sparse-files.engr.tamu.edu/MM/SNAP/amazon0312.tar.gz -> ${PN}_amazon0312.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Muite/Chebyshev4.tar.gz -> ${PN}_Chebyshev4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/FEMLAB/sme3Dc.tar.gz -> ${PN}_sme3Dc.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/webbase-1M.tar.gz -> ${PN}_webbase-1M.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Bova/rma10.tar.gz -> ${PN}_rma10.tar.gz
-http://sparse-files.engr.tamu.edu/MM/JGD_BIBD/bibd_22_8.tar.gz -> ${PN}_bibd_22_8.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mac_econ_fwd500.tar.gz -> ${PN}_mac_econ_fwd500.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Williams/mc2depi.tar.gz -> ${PN}_mc2depi.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Hamm/scircuit.tar.gz -> ${PN}_scircuit.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Sandia/ASIC_320k.tar.gz -> ${PN}_ASIC_320k.tar.gz
-http://sparse-files.engr.tamu.edu/MM/GHS_psdef/bmwcra_1.tar.gz -> ${PN}_bmwcra_1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos1.tar.gz -> ${PN}_nos1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos2.tar.gz -> ${PN}_nos2.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos3.tar.gz -> ${PN}_nos3.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos4.tar.gz -> ${PN}_nos4.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos5.tar.gz -> ${PN}_nos5.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos6.tar.gz -> ${PN}_nos6.tar.gz
-http://sparse-files.engr.tamu.edu/MM/HB/nos7.tar.gz -> ${PN}_nos7.tar.gz
-http://sparse-files.engr.tamu.edu/MM/DNVS/shipsec1.tar.gz -> ${PN}_shipsec1.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Cote/mplate.tar.gz -> ${PN}_mplate.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Bai/qc2534.tar.gz -> ${PN}_qc2534.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron2.tar.gz -> ${PN}_Chevron2.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron3.tar.gz -> ${PN}_Chevron3.tar.gz
-http://sparse-files.engr.tamu.edu/MM/Chevron/Chevron4.tar.gz -> ${PN}_Chevron4.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/SNAP/amazon0312.tar.gz -> ${PN}_amazon0312.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Muite/Chebyshev4.tar.gz -> ${PN}_Chebyshev4.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/FEMLAB/sme3Dc.tar.gz -> ${PN}_sme3Dc.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/webbase-1M.tar.gz -> ${PN}_webbase-1M.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Bova/rma10.tar.gz -> ${PN}_rma10.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/JGD_BIBD/bibd_22_8.tar.gz -> ${PN}_bibd_22_8.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/mac_econ_fwd500.tar.gz -> ${PN}_mac_econ_fwd500.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Williams/mc2depi.tar.gz -> ${PN}_mc2depi.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Hamm/scircuit.tar.gz -> ${PN}_scircuit.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Sandia/ASIC_320k.tar.gz -> ${PN}_ASIC_320k.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/GHS_psdef/bmwcra_1.tar.gz -> ${PN}_bmwcra_1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos1.tar.gz -> ${PN}_nos1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos2.tar.gz -> ${PN}_nos2.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos3.tar.gz -> ${PN}_nos3.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos4.tar.gz -> ${PN}_nos4.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos5.tar.gz -> ${PN}_nos5.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos6.tar.gz -> ${PN}_nos6.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/HB/nos7.tar.gz -> ${PN}_nos7.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/DNVS/shipsec1.tar.gz -> ${PN}_shipsec1.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Cote/mplate.tar.gz -> ${PN}_mplate.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Bai/qc2534.tar.gz -> ${PN}_qc2534.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Chevron/Chevron2.tar.gz -> ${PN}_Chevron2.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Chevron/Chevron3.tar.gz -> ${PN}_Chevron3.tar.gz
+https://www.cise.ufl.edu/research/sparse/MM/Chevron/Chevron4.tar.gz -> ${PN}_Chevron4.tar.gz
 )"
 
 S="${WORKDIR}/rocsparse"
@@ -81,9 +81,8 @@ src_prepare() {
 
 	cmake_src_prepare
 
-	# Test need download data from https://sparse-files.engr.tamu.edu (or other mirror site), check MD5,
-	# unpack and convert them into csr format
-	# This process is handled default by ${S}/cmake/ClientMatrices.cmake, but should be the responsibility of portage.
+	# Convert Portage-fetched Matrix Market fixtures to CSR locally instead of
+	# letting the upstream test build download them during configuration.
 	if use test; then
 		mkdir -p "${BUILD_DIR}"/clients/matrices || die
 		# compile and use the mtx2csr converter. Do not use any optimization flags, because it causes error!
