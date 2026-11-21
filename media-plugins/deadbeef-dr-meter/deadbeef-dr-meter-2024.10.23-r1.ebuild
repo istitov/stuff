@@ -28,6 +28,9 @@ BDEPEND="virtual/pkgconfig"
 src_compile() {
 	emake PREFIX="${EPREFIX}/usr/$(get_libdir)/deadbeef" \
 		-C dr_meter
+
+	# Resolve the private helper beside each plugin, even after relocation.
+	local -x RPATH="'\$\$ORIGIN'"
 	emake PREFIX="${EPREFIX}/usr/$(get_libdir)/deadbeef" \
 		DRMETER_DIR="${S}/dr_meter" -C dr_plugin
 	if use gtk2; then
