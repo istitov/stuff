@@ -1074,12 +1074,8 @@ _TRELLIS_SNAPSHOT = (
 )
 
 _TRITON_TRACKS_TORCH = (
-    "version is dictated by pytorch's .ci/docker/triton_version.txt, not by triton's own "
-    "release stream — v2.11.0 -> 3.6.0, v2.12.0 -> 3.7.0, v2.13.0 -> 3.7.1 (verified against "
-    "the tagged file 2026-09-02). 3.7.1 is the head of the line because 2.13.0 is the newest "
-    "torch in ::stuff or ::gentoo; triton 3.8.0 is pinned only by pytorch main, an unreleased "
-    "torch. Bumping triton is a step in a torch bump, never a standalone drift fix, so "
-    "sci-ml/pytorch is the canary that stays tracked"
+    "track sci-ml/pytorch instead: each PyTorch release pins its Triton version in "
+    ".ci/docker/triton_version.txt; check that file at the release tag before updating Triton"
 )
 
 SKIP_PKGS: dict[str, str] = {
