@@ -12,6 +12,7 @@ CUTLASS_VERSION="4.7.0"
 CUDNN_FRONTEND_VERSION="1.27.0"
 DEEP_GEMM_COMMIT="559d79fb6994a58b8a15b4b93bf13ccc16edf247"
 GTEST_VERSION="1.17.0"
+OBS_REV="80a478d2a4d6e75f3749c55ef072d33b"
 
 DESCRIPTION="Cross-platform, high performance ML inferencing and training accelerator"
 HOMEPAGE="
@@ -19,7 +20,8 @@ HOMEPAGE="
 	https://github.com/microsoft/onnxruntime
 "
 SRC_URI="
-	https://github.com/microsoft/onnxruntime/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://api.opensuse.org/public/source/openSUSE:Factory/onnxruntime/${P}.tar.zst?rev=${OBS_REV} ->
+		${P}-obs-${OBS_REV}.tar.zst
 	https://gitlab.com/libeigen/eigen/-/archive/${EIGEN_COMMIT}/eigen-${EIGEN_COMMIT}.tar.bz2 ->
 		eigen-3.4.0_p20250216.tar.bz2
 	cuda? (
@@ -62,6 +64,7 @@ RDEPEND="
 
 	python? (
 		${PYTHON_DEPS}
+		~sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 		dev-python/flatbuffers[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.21.6[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
@@ -90,6 +93,7 @@ DEPEND="
 # which cuda_gccdir cannot use. verified 2026-10-08
 BDEPEND="
 	${PYTHON_DEPS}
+	app-arch/zstd
 	cuda? ( <sys-devel/gcc-17_pre[cxx] )
 	python? ( >=dev-python/setuptools-61[${PYTHON_USEDEP}] )
 
@@ -112,18 +116,6 @@ PATCHES=(
 
 CMAKE_USE_DIR="${S}/cmake"
 
-# Microsoft removed microsoft/onnxruntime from GitHub without a redirect,
-# so the source archive fails to fetch; PyPI ships only wheels and the
-# Gentoo mirrors lack it. Tell users how to supply it. verified 2026-11-24
-pkg_nofetch() {
-	eerror "${P}.tar.gz may fail to fetch: Microsoft removed the"
-	eerror "microsoft/onnxruntime repository from GitHub (around 2026-11-18)."
-	eerror "If you have a copy of the GitHub archive of tag v${PV}, e.g. from"
-	eerror "another machine's distfiles, place it as ${P}.tar.gz in your"
-	eerror "distfiles directory, which 'portageq distdir' prints. It must match"
-	eerror "the Manifest checksums; an archive rebuilt from a git checkout will not."
-}
-
 # CUDA compilation uses >3 GiB per nvcc job; cap it at four without raising a
 # lower user limit. Installation does not need throttling.
 onnxruntime_cmake_phase() {
@@ -132,6 +124,24 @@ onnxruntime_cmake_phase() {
 		local -x MAKEOPTS="${MAKEOPTS} -j4"
 	fi
 	"$@"
+}
+
+src_unpack() {
+	local archive
+	for archive in ${A}; do
+		if [[ ${archive} == "${P}-obs-${OBS_REV}.tar.zst" ]]; then
+			tar --zstd -xf "${DISTDIR}/${archive}" || die
+		else
+			unpack "${archive}"
+		fi
+	done
+
+	# The distributor populated three git submodules absent from the release
+	# archive. Keep the original empty directories for system-library builds.
+	local module
+	for module in onnx emsdk libprotobuf-mutator; do
+		find "${S}/cmake/external/${module}" -mindepth 1 -delete || die
+	done
 }
 
 src_prepare() {
