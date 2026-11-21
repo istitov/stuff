@@ -21,8 +21,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="bindist mirror strip"
 
-# The binary directly needs libudev.so.1; Mesa provides it only with Vulkan.
-# verified 2026-08-26
+# The executable links directly to both Mesa's libgbm and libudev.
+# Keep virtual/libudev explicit regardless of Mesa's enabled features.
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	app-crypt/libsecret
