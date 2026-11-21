@@ -35,6 +35,7 @@ BDEPEND="
 	dev-build/ninja
 	dev-python/uv
 	dev-vcs/git
+	virtual/pkgconfig
 	|| ( dev-lang/rust dev-lang/rust-bin )
 "
 RDEPEND="
