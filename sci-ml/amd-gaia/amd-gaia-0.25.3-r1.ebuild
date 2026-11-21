@@ -102,6 +102,7 @@ RDEPEND="
 		)
 		eval? (
 			dev-python/anthropic[${PYTHON_USEDEP}]
+			>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 			dev-python/pyarrow[${PYTHON_USEDEP}]
 			dev-python/pypdf[${PYTHON_USEDEP}]
 			dev-python/reportlab[${PYTHON_USEDEP}]
@@ -109,7 +110,7 @@ RDEPEND="
 		)
 	')
 	ui? (
-		sci-libs/faiss[python,${PYTHON_SINGLE_USEDEP}]
+		>=sci-libs/faiss-1.7.0[python,${PYTHON_SINGLE_USEDEP}]
 	)
 "
 

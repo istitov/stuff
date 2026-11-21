@@ -111,6 +111,7 @@ RDEPEND="
 			dev-python/uvicorn[${PYTHON_USEDEP}]
 		)
 		eval? (
+			>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 			dev-python/pyarrow[${PYTHON_USEDEP}]
 			>=dev-python/pypdf-6.21.0[${PYTHON_USEDEP}]
 			dev-python/reportlab[${PYTHON_USEDEP}]
@@ -118,7 +119,7 @@ RDEPEND="
 		)
 	')
 	ui? (
-		sci-libs/faiss[python,${PYTHON_SINGLE_USEDEP}]
+		>=sci-libs/faiss-1.7.0[python,${PYTHON_SINGLE_USEDEP}]
 	)
 "
 
