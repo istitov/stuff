@@ -1,0 +1,14 @@
+Initialize each output element, not the element just beyond the array.
+The latter corrupts the stack before the conversion under test runs.
+
+--- a/tests/raw-data.c
++++ b/tests/raw-data.c
+@@ -77,7 +77,7 @@
+ {
+     gdouble converted[n];
+     for (guint i = 0; i < n; i++)
+-        converted[n] = simple_nan.v_double;
++        converted[i] = simple_nan.v_double;
+     gwy_convert_raw_data(raw_data, n, stride, raw_type, byte_order, converted, scale, offset);
+ 
+ #if 0

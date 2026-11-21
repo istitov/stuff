@@ -63,6 +63,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-3.11-test-raw-data-index.patch"
 	"${FILESDIR}/${PN}-hdf5-extra-libraries.patch"
 	"${FILESDIR}/${PN}-automagic.patch"
 )

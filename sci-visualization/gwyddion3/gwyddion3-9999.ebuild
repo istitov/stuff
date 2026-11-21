@@ -53,6 +53,10 @@ PATCHES=(
 )
 
 src_prepare() {
+	# Older checkouts initialize past the end of the raw-data test buffer.
+	if grep -qF 'converted[n] = simple_nan.v_double;' tests/raw-data.c; then
+		eapply "${FILESDIR}/${PN}-3.11-test-raw-data-index.patch"
+	fi
 	default
 	cp "${BROOT}"/usr/share/gettext/config.rpath build-aux/ || die
 	sh utils/update-potfiles.sh || die
