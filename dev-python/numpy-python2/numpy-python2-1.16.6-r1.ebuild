@@ -116,7 +116,7 @@ src_prepare() {
 		[[ $(tc-getFC) == *gfortran* ]] && NUMPY_FCONFIG+=" --fcompiler=gnu95"
 	fi
 
-	# Keep f2py unversioned; package selection handles coexistence.
+	# Generate f2py without a version suffix; src_install removes its public link.
 	sed -i -e '/f2py_exe/s: + os\.path.*$::' numpy/f2py/setup.py || die
 
 	# Disable fuzz tests.
