@@ -12,7 +12,10 @@ EGIT_REPO_URI="https://git.enlightenment.org/enlightenment/enlightenment-module-
 LICENSE="BSD-2"
 SLOT="0"
 
-DEPEND=">=x11-wm/enlightenment-0.27"
+DEPEND="
+	dev-libs/json-c:=
+	>=x11-wm/enlightenment-0.27
+"
 RDEPEND="${DEPEND}"
 BDEPEND="
 	dev-libs/efl
