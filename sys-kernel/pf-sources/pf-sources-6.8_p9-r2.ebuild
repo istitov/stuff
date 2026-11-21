@@ -20,7 +20,9 @@ detect_version
 DESCRIPTION="Linux kernel fork that includes the pf-kernel patchset and Gentoo's genpatches"
 HOMEPAGE="https://pfkernel.natalenko.name/
 	https://dev.gentoo.org/~alicef/genpatches/"
-SRC_URI="https://codeberg.org/pf-kernel/linux/archive/v${PFPV}.tar.gz -> linux-${PFPV}.tar.gz
+PF_COMMIT="5c8f81035816ce8a212cb160face65ffd53d2b9e"
+PF_ARCHIVE="linux-${PFPV}-${PF_COMMIT:0:12}.tar.gz"
+SRC_URI="https://codeberg.org/pf-kernel/linux/archive/${PF_COMMIT}.tar.gz -> ${PF_ARCHIVE}
 	https://dev.gentoo.org/~alicef/genpatches/tarballs/genpatches-${SHPV}-${K_GENPATCHES_VER}.base.tar.xz
 	https://dev.gentoo.org/~alicef/genpatches/tarballs/genpatches-${SHPV}-${K_GENPATCHES_VER}.extras.tar.xz"
 S="${WORKDIR}/linux-${PFPV}"
