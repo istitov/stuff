@@ -24,6 +24,13 @@ SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="strip"
 
+RDEPEND="
+	media-libs/vulkan-loader
+	x11-libs/libX11
+	x11-libs/libXext
+	x11-libs/libxcb
+"
+
 # installer is multi-impl despite this ebuild's single implementation.
 BDEPEND="$(python_gen_cond_dep '
 	dev-python/installer[${PYTHON_USEDEP}]
@@ -37,5 +44,8 @@ src_unpack() {
 
 src_install() {
 	${EPYTHON} -m installer --destdir="${D}" "${DISTDIR}/${MY_WHEEL}" || die
+	# The Electron ANGLE binary looks beside itself for the Vulkan loader.
+	local sitedir=$(python_get_sitedir)
+	dosym -r "/usr/$(get_libdir)/libvulkan.so.1" "${sitedir#${EPREFIX}}/comfy_angle/libs/libvulkan.so.1"
 	python_optimize
 }
