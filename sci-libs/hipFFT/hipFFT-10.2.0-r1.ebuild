@@ -9,7 +9,7 @@ inherit cmake rocm
 
 DESCRIPTION="CU / ROCM agnostic hip FFT implementation"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipfft"
-SRC_URI="https://github.com/ROCm/rocm-libraries/releases/download/rocm-${PV}/hipfft.tar.gz -> hipfft-${PV}.tar.gz"
+SRC_URI="https://github.com/ROCm/rocm-libraries/releases/download/therock-${PV%.0}/hipfft.tar.gz -> hipfft-${PV}.tar.gz"
 S="${WORKDIR}/hipfft"
 
 REQUIRED_USE="${ROCM_REQUIRED_USE}"
@@ -23,6 +23,7 @@ RDEPEND="
 	sci-libs/rocFFT:${SLOT}
 "
 DEPEND="${RDEPEND}"
+BDEPEND="dev-build/rocm-cmake"
 
 src_configure() {
 	rocm_use_clang
