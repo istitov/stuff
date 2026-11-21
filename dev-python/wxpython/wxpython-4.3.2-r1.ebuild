@@ -15,7 +15,7 @@ inherit distutils-r1 multilib multiprocessing virtualx wxwidgets pypi
 
 DESCRIPTION="A blending of the wxWindows C++ class library with Python"
 HOMEPAGE="
-	https://www.wxpython.org/
+	https://wxpython.org/
 	https://github.com/wxWidgets/Phoenix/
 	https://pypi.org/project/wxPython/
 "
