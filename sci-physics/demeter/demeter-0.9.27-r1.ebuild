@@ -74,7 +74,9 @@ DEPEND="${RDEPEND}
 	doc? ( dev-util/gtk-doc )
 "
 BDEPEND="
+	dev-perl/File-Copy-Recursive
 	dev-perl/File-Slurper
+	dev-perl/File-Which
 	dev-perl/Module-Build
 	dev-perl/Pod-ProjectDocs
 	virtual/perl-ExtUtils-CBuilder
