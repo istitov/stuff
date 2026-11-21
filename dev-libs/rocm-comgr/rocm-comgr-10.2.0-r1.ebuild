@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit cmake
+PYTHON_COMPAT=( python3_{12..15} )
+
+inherit cmake python-any-r1
 
 MY_P=llvm-project-therock-${PV%.0}
 components=( "amd/comgr" )
@@ -38,6 +40,7 @@ RDEPEND="
 	dev-util/hipcc:${SLOT}
 "
 DEPEND="${RDEPEND}"
+BDEPEND="${PYTHON_DEPS}"
 
 CMAKE_BUILD_TYPE=Release
 
@@ -60,6 +63,7 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
+		-DPython3_EXECUTABLE="${PYTHON}"
 		-DCMAKE_STRIP=""  # disable stripping defined at lib/comgr/CMakeLists.txt:58
 		-DBUILD_TESTING=OFF
 		-DCOMGR_DISABLE_SPIRV=ON  # requires ROCm/SPIRV-LLVM-Translator (fork of dev-util/spirv-llvm-translator)
