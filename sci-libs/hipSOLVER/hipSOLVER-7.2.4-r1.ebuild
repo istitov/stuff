@@ -32,6 +32,10 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}"
+BDEPEND="
+	dev-build/rocm-cmake
+	sparse? ( virtual/pkgconfig )
+"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-7.0.1-find-cholmod.patch
