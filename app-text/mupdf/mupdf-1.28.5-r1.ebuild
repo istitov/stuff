@@ -99,6 +99,7 @@ _emake() {
 	# verified against 1.28.5 on 2026-09-26
 	local myemakeargs=(
 		GENTOO_PV=${PV}
+		archive=$(usex archive)
 		HAVE_GLUT=$(usex opengl)
 		HAVE_LIBCRYPTO=$(usex ssl)
 		HAVE_X11=$(usex X)

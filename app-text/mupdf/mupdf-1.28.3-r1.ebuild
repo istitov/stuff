@@ -12,8 +12,7 @@ HOMEPAGE="https://mupdf.com/"
 SRC_URI="https://mupdf.com/downloads/archive/${P}-source.tar.gz"
 S="${WORKDIR}"/${P}-source
 
-# BSD-2 and MIT cover the bundled cmark-gfm, which backs the Markdown reader.
-LICENSE="AGPL-3 BSD-2 MIT"
+LICENSE="AGPL-3"
 SLOT="0/${PV}"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="archive barcode brotli +javascript +jpeg2k opengl ssl X"
@@ -52,7 +51,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-1.15-CFLAGS.patch
 	"${FILESDIR}"/${PN}-1.28.3-Makefile.patch
 	"${FILESDIR}"/${PN}-1.24.8-add-desktop-pc-files.patch
-	"${FILESDIR}"/${PN}-1.28.5-cross-fixes.patch
+	"${FILESDIR}"/${PN}-1.28.3-cross-fixes.patch
 	"${FILESDIR}"/${PN}-1.24.1-darwin.patch
 	# See bug #662352
 	"${FILESDIR}"/${PN}-1.28.3-openssl-x11.patch
@@ -94,11 +93,10 @@ _emake() {
 	# HAVE_OBJCOPY=yes produces QA warnings; USE_SYSTEM_LIBS selects upstream's
 	# recommended mix, not every system library. Keep patched freeglut for
 	# clipboard support (#653298) and Artifex's lcms2 fork. Recheck system mujs
-	# compatibility on bumps (#685244). Keep the bundled cmark-gfm: md.c includes
-	# its internal registry.h, which the system library does not install.
-	# verified against 1.28.5 on 2026-09-26
+	# compatibility on bumps (#685244).
 	local myemakeargs=(
 		GENTOO_PV=${PV}
+		archive=$(usex archive)
 		HAVE_GLUT=$(usex opengl)
 		HAVE_LIBCRYPTO=$(usex ssl)
 		HAVE_X11=$(usex X)

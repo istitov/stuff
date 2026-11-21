@@ -96,6 +96,7 @@ _emake() {
 	# compatibility on bumps (#685244).
 	local myemakeargs=(
 		GENTOO_PV=${PV}
+		archive=$(usex archive)
 		HAVE_GLUT=$(usex opengl)
 		HAVE_LIBCRYPTO=$(usex ssl)
 		HAVE_X11=$(usex X)
