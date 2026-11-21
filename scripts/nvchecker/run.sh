@@ -100,7 +100,7 @@ else
     # needing no log parsing. Requiring a miss in two consecutive runs drops
     # transient fetch/rate-limit blips; $NEW/$OLD are still this run / last
     # run here (rotation happens below).
-    silent="$(python3 "$HERE/silent_entries.py" "$CONFIG" "$NEW" "$OLD")"
+    silent="$(python3 "$HERE/silent_entries.py" "$RUN_CFG" "$NEW" "$OLD")"
 
     if [[ -n "$drift" || -n "$silent" ]]; then
         echo "stuff overlay — nvchecker report"
