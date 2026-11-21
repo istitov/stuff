@@ -20,9 +20,10 @@ KEYWORDS="~amd64 ~arm64"
 # Tests download large fixtures from Google Drive.
 RESTRICT="test"
 
-# Carry upstream's post-release NumPy 2 fixes. Drop stale ncempy and
-# scikit-learn caps; ncempy 1.13 retains the used io.read API, while newer
-# scikit-learn remains a runtime compatibility risk.
+# Carry upstream's post-release NumPy 2 fixes. Omit the ncempy cap: the DM
+# reader uses fileDM.getDataset and getMemmap, which retain RAM and mapped
+# reads with ncempy 1.15 through 1.17. The omitted scikit-learn cap is a
+# separate runtime compatibility risk.
 RDEPEND="
 	>=dev-python/colorspacious-1.1.2[${PYTHON_USEDEP}]
 	>=dev-python/dask-2.3.0[${PYTHON_USEDEP}]
