@@ -31,7 +31,9 @@ GENPATCHES_PATCHES=(
 	4567_distro-Gentoo-Kconfig.patch
 )
 
-SRC_URI="https://codeberg.org/pf-kernel/linux/archive/v${PFPV}.tar.gz -> linux-${PFPV}.tar.gz
+PF_COMMIT="d0c4e460e0f13c14cc60cefbdee7af281951ed0d"
+PF_ARCHIVE="linux-${PFPV}-${PF_COMMIT:0:12}.tar.gz"
+SRC_URI="https://codeberg.org/pf-kernel/linux/archive/${PF_COMMIT}.tar.gz -> ${PF_ARCHIVE}
 	https://raw.githubusercontent.com/istitov/extra-stuff/pf-genpatches-${SHPV}-r70-0/sys-kernel/pf-sources/pf-genpatches-${SHPV}.tar.xz -> pf-genpatches-${SHPV}-r70-0.tar.xz
 	https://codeberg.org/istitov/extra-stuff/raw/tag/pf-genpatches-${SHPV}-r70-0/sys-kernel/pf-sources/pf-genpatches-${SHPV}.tar.xz -> pf-genpatches-${SHPV}-r70-0.tar.xz
 	https://gitlab.com/istitov/extra-stuff/-/raw/pf-genpatches-${SHPV}-r70-0/sys-kernel/pf-sources/pf-genpatches-${SHPV}.tar.xz -> pf-genpatches-${SHPV}-r70-0.tar.xz"
@@ -51,7 +53,7 @@ pkg_setup() {
 }
 src_unpack() {
 	# The Codeberg archive contains full sources; bypass kernel-2 unpack logic.
-	unpack linux-${PFPV}.tar.gz pf-genpatches-${SHPV}-r70-0.tar.xz
+	unpack "${PF_ARCHIVE}" pf-genpatches-${SHPV}-r70-0.tar.xz
 	mv linux linux-${PFPV} || die "Failed to move source directory"
 	local p
 	for p in "${GENPATCHES_PATCHES[@]}"; do
