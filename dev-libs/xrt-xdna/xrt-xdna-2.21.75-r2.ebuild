@@ -63,12 +63,15 @@ DEPEND="
 	dev-debug/systemtap
 	dev-libs/boost
 	dev-libs/opencl-icd-loader
+	dev-libs/openssl
 	dev-libs/rapidjson
 	dev-util/opencl-headers
+	sys-libs/ncurses:=
 	x11-libs/libdrm
 "
 
 BDEPEND+="
+	virtual/pkgconfig
 	${PYTHON_DEPS}
 	$(python_gen_any_dep "
 		dev-python/pybind11[\${PYTHON_USEDEP}]
