@@ -30,6 +30,7 @@ DEPEND="
 	dev-util/hip:${SLOT}
 "
 BDEPEND="
+	dev-util/hipcc:${SLOT}
 	$(python_gen_any_dep "
 		dev-python/cppheaderparser[\${PYTHON_USEDEP}]
 		dev-python/ply[\${PYTHON_USEDEP}]
