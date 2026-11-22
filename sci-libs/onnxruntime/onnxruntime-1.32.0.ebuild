@@ -7,6 +7,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cuda cmake edo flag-o-matic multiprocessing python-r1
 
+ORT_COMMIT="fab30a46491a40f5e4c968b80e8a59acbbb91b53"
 EIGEN_VERSION="5.0.1"
 CUTLASS_VERSION="4.7.0"
 CUDNN_FRONTEND_VERSION="1.27.0"
@@ -19,7 +20,7 @@ HOMEPAGE="
 	https://github.com/microsoft/onnxruntime
 "
 SRC_URI="
-	https://github.com/microsoft/onnxruntime/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://codeload.github.com/ROCm/onnxruntime/tar.gz/${ORT_COMMIT} -> ${P}-${ORT_COMMIT}.tar.gz
 	https://gitlab.com/libeigen/eigen/-/archive/${EIGEN_VERSION}/eigen-${EIGEN_VERSION}.tar.bz2
 	cuda? (
 		https://github.com/NVIDIA/cutlass/archive/refs/tags/v${CUTLASS_VERSION}.tar.gz ->
@@ -34,6 +35,7 @@ SRC_URI="
 			googletest-${GTEST_VERSION}.tar.gz
 	)
 "
+S="${WORKDIR}/${PN}-${ORT_COMMIT}"
 
 LICENSE="Apache-2.0 BSD MIT"
 # tools/ci_build/gen_def.py exports every symbol under a single
