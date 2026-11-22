@@ -55,23 +55,24 @@ BDEPEND="dev-util/intltool
 	sys-devel/gettext
 	virtual/pkgconfig
 	test? ( >=dev-python/jsonschema-3.2.0 )"
-DEPEND="dev-db/sqlite:3
+DEPEND=">=dev-db/sqlite-3.26:3
+	>=dev-libs/glib-2.56:2
 	dev-libs/icu:=
 	dev-libs/json-glib
 	dev-libs/libxml2:2=
 	>=dev-libs/pugixml-1.8:=
 	gnome-base/librsvg:2
-	>=media-gfx/exiv2-0.25-r2:=[xmp]
+	>=media-gfx/exiv2-0.27.2:=[xmp]
 	media-gfx/potrace
 	media-libs/lcms:2
 	>=media-libs/lensfun-0.2.3:=
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:=
 	media-libs/tiff:=
-	net-misc/curl
+	>=net-misc/curl-7.56
 	virtual/zlib:=
 	x11-libs/cairo
-	>=x11-libs/gtk+-3.22:3[X?,wayland?]
+	>=x11-libs/gtk+-3.24.15:3[X?,wayland?]
 	x11-libs/pango
 	ai? (
 		app-arch/libarchive
