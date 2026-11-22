@@ -32,6 +32,7 @@ BDEPEND="
 	$(llvm_gen_dep "
 		llvm-core/clang:\${LLVM_SLOT}
 		llvm-core/lld:\${LLVM_SLOT}
+		llvm-core/llvm:\${LLVM_SLOT}
 	")
 "
 
@@ -56,9 +57,9 @@ src_unpack() {
 }
 
 src_prepare() {
-	sed -e "s:amdgcn/bitcode:lib/amdgcn/bitcode:" \
-		-i cmake/OCL.cmake \
-		-i cmake/Packages.cmake || die
+	# Clang's resource path already includes lib; prefix only the standalone path.
+	grep -q '"amdgcn/bitcode"' cmake/OCL.cmake || die "bitcode path anchor moved"
+	sed -e 's:"amdgcn/bitcode":"lib/amdgcn/bitcode":' -i cmake/OCL.cmake || die
 	# shellcheck disable=SC2016
 	sed -e 's:${CMAKE_INSTALL_DATADIR}/doc/${CPACK_PACKAGE_NAME}:${CMAKE_INSTALL_DOCDIR}:' \
 		-i CMakeLists.txt || die
