@@ -200,7 +200,7 @@ COMMON_DEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	cudnn? (
 		dev-cpp/abseil-cpp:=
-		dev-libs/cudnn:=
+		>=dev-libs/cudnn-7.5:=
 	)
 	contribdnn? (
 		dev-cpp/abseil-cpp:=

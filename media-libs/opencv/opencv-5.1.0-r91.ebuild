@@ -183,14 +183,18 @@ RESTRICT="!test? ( test )"
 # pulls it in only with contrib; the desktop profiles enable truetype
 # globally, and requiring contrib for it failed their defaults.
 # verified 2026-10-03
+# OpenCV 5.1 draws all text in imgproc, Hershey putText included, through
+# HarfBuzz's hb-raster library, which is stable API from 15.0.0 on. Upstream
+# falls back to a bundled copy; src_unpack removes it. verified 2026-11-06
 COMMON_DEPEND="
 	dev-libs/protobuf:=[protoc(+),protobuf(+),${MULTILIB_USEDEP}]
+	>=media-libs/harfbuzz-15.0.0:=[${MULTILIB_USEDEP}]
 	virtual/zlib:=[${MULTILIB_USEDEP}]
 	avif? ( media-libs/libavif:=[${MULTILIB_USEDEP}] )
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	cudnn? (
 		dev-cpp/abseil-cpp:=
-		dev-libs/cudnn:=
+		>=dev-libs/cudnn-7.5:=
 	)
 	contribdnn? (
 		dev-cpp/abseil-cpp:=
@@ -367,14 +371,8 @@ PATCHES=(
 
 	"${FILESDIR}/${PN}-4.11.0-cmake-CMP0177.patch"
 
-	# Restore the dropped Caffe schema and regenerate it with system protobuf;
-	# upstream's stale protoc-3.19 output no longer compiles. istitov/stuff#271;
-	# contribdnn build verified 2026-06-07.
-	"${FILESDIR}/${PN}-5.0.0-dnn-restore-caffe-proto.patch"
-
-	# FFmpeg 9 removed AVCodec::pix_fmts and ::supported_framerates; backport
-	# of upstream PR #29533 (Gentoo bug 980612).
-	"${FILESDIR}/${PN}-4.12.0-ffmpeg-9.patch"
+	# Link the split libharfbuzz-raster that configure selects.
+	"${FILESDIR}/${PN}-5.1.0-harfbuzz-raster-link.patch"
 )
 
 cuda_get_host_compiler() {
@@ -519,6 +517,7 @@ src_unpack() {
 	# Remove bundled libraries in favor of system copies.
 	local files_3rdparty=(
 		ffmpeg
+		harfbuzz
 		include/{opencl,vulkan}
 		libjasper
 		libjpeg-turbo
@@ -544,10 +543,6 @@ src_unpack() {
 
 src_prepare() {
 	cmake_src_prepare
-
-	# Restore the compressed 4.13 schema; it regenerates byte-identical output.
-	xz -dc "${FILESDIR}/${P}-dnn-caffe.proto.xz" \
-		> "${S}/modules/dnn/src/caffe/opencv-caffe.proto" || die
 
 	sed \
 		-e '/find_package(OpenMP/s/)/ COMPONENTS C CXX)/g' \
@@ -809,6 +804,9 @@ multilib_src_configure() {
 		-DBUILD_PROTOBUF="no"
 		-DPROTOBUF_UPDATE_FILES="yes"
 		-DProtobuf_MODULE_COMPATIBLE="yes"
+	# System HarfBuzz for text rendering; the bundled copy is removed above.
+		-DWITH_HARFBUZZ="yes"
+		-DBUILD_HARFBUZZ="no"
 	# Fixed install policy
 		-DOPENCV_DOC_INSTALL_PATH="share/doc/${PF}"
 		-DOPENCV_SAMPLES_BIN_INSTALL_PATH="libexec/${PN}/bin/samples"
