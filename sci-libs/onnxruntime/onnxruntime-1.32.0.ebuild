@@ -239,7 +239,7 @@ python_test() {
 }
 
 src_test() {
-	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign:LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions"
+	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign"
 	cmake_src_test
 
 	if use python ; then
