@@ -26,6 +26,11 @@ RESTRICT="test"
 # is detectable.
 RDEPEND="
 	>=dev-python/larixite-2026.1.0[${PYTHON_SINGLE_USEDEP}]
+	amd64? (
+		$(python_gen_cond_dep '
+			dev-python/mkl-fft[${PYTHON_USEDEP}]
+		')
+	)
 	$(python_gen_cond_dep '
 		>=dev-python/asteval-1.0.8[${PYTHON_USEDEP}]
 		dev-python/charset-normalizer[${PYTHON_USEDEP}]
@@ -33,7 +38,7 @@ RDEPEND="
 		dev-python/dill[${PYTHON_USEDEP}]
 		dev-python/fabio[${PYTHON_USEDEP}]
 		>=dev-python/h5py-3.13[${PYTHON_USEDEP}]
-		dev-python/hdf5plugin[${PYTHON_USEDEP}]
+		>=dev-python/hdf5plugin-7.0[${PYTHON_USEDEP}]
 		dev-python/imageio[${PYTHON_USEDEP}]
 		>=dev-python/lmfit-1.3.1[${PYTHON_USEDEP}]
 		>=dev-python/matplotlib-3.10[${PYTHON_USEDEP}]
@@ -69,5 +74,6 @@ BDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+		dev-python/wheel[${PYTHON_USEDEP}]
 	')
 "
