@@ -9,9 +9,9 @@
     Sonata is a lightweight GTK+ music client for the Music Player Daemon (MPD). It aims to be efficient (no toolbar, main menu, or statusbar), user-friendly, and clean.
   </longdescription>
   <use>
-    <flag name="mpd">Support for mpd fetching</flag>
-    <flag name="dbus">Support for dbus fetching</flag>
-    <flag name="taglib">Enable support for taglib</flag>
+    <flag name="mpd">Pull in a local Music Player Daemon at build time; remote connections do not require this flag</flag>
+    <flag name="dbus">Enable D-Bus integration for multimedia keys</flag>
+    <flag name="taglib">Enable audio metadata editing with TagPy</flag>
   </use>
   <upstream>
     <remote-id type="github">multani/sonata</remote-id>
