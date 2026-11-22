@@ -33,7 +33,7 @@ RESTRICT="network-sandbox test"
 # No CRATES list; follow upstream's online edition-2024 xtask build. LLVM needs
 # CMake, Python, and C++.
 BDEPEND="
-	|| ( >=dev-lang/rust-1.85 >=dev-lang/rust-bin-1.85 )
+	|| ( >=dev-lang/rust-1.96.0 >=dev-lang/rust-bin-1.96.0 )
 	>=dev-build/cmake-3.20
 	${PYTHON_DEPS}
 	virtual/pkgconfig
