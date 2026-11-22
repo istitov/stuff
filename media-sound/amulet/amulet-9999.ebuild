@@ -16,13 +16,14 @@ IUSE="+flac +mp3"
 # Plugins are built unconditionally and execute flac/lame via QProcess; USE
 # flags select the runtime tools, not plugin builds. Default both on so
 # conversions work. verified 2026-07-27
-RDEPEND="
+DEPEND="
 	dev-qt/qtbase:6[gui,widgets]
 	media-libs/taglib
+"
+RDEPEND="${DEPEND}
 	flac? ( media-libs/flac )
 	mp3? ( media-sound/lame )
 "
-DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
