@@ -22,12 +22,11 @@ DEPEND="
 RDEPEND="${DEPEND}"
 
 src_prepare() {
-	qt_use_disable_mod widgets widgets \
-		src/src.pro \
-		src/controls/Private/private.pri \
-		tests/auto/activeFocusOnTab/activeFocusOnTab.pro \
-		tests/auto/controls/controls.pro \
-		tests/auto/testplugin/testplugin.pro
+	qt_use_disable_mod widgets widgets src/src.pro
+	if ! use widgets; then
+		# Private controls and their tests use no_desktop, not qtHaveModule.
+		echo 'CONFIG += no_desktop' >> .qmake.conf || die
+	fi
 
 	qt5-build_src_prepare
 }
