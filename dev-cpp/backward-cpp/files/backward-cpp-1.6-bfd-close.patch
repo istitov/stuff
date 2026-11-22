@@ -1,0 +1,18 @@
+Do not depend on the removed bfd_boolean typedef to discard the close result.
+
+--- a/backward.hpp
++++ b/backward.hpp
+@@ -1541,9 +1541,10 @@
+ private:
+   bool _bfd_loaded;
+ 
+-  typedef details::handle<bfd *,
+-                          details::deleter<bfd_boolean, bfd *, &bfd_close>>
+-      bfd_handle_t;
++  struct bfd_closer {
++    void operator()(bfd *file) const { bfd_close(file); }
++  };
++  typedef details::handle<bfd *, bfd_closer> bfd_handle_t;
+ 
+   typedef details::handle<asymbol **> bfd_symtab_t;
+ 

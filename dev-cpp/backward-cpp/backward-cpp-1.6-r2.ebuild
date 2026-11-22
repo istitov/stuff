@@ -20,6 +20,7 @@ DEPEND="${RDEPEND}"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-1.6-missing-dl_info.patch
+	"${FILESDIR}"/${PN}-1.6-bfd-close.patch
 )
 
 src_configure() {
