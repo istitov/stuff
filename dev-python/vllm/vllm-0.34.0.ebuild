@@ -907,8 +907,8 @@ DEPEND="
 "
 RDEPEND+=" ${DEPEND}"
 
-# Gentoo has no viable setuptools <81 slot; setup.py uses no removed APIs.
-# Recheck the upstream cap on bumps. Verified 2026-05-16.
+# Upstream caps setuptools below 81. Keep only the lower bound here to
+# avoid forcing a downgrade of the shared slot-0 build backend.
 BDEPEND="
 	>=dev-build/cmake-3.26.1
 	app-alternatives/ninja
