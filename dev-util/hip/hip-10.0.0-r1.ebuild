@@ -8,9 +8,10 @@ DOCS_DEPEND="media-gfx/graphviz"
 ROCM_SKIP_GLOBALS=1
 
 # The subslot-pinned ROCm stack must use one LLVM major.
+PYTHON_COMPAT=( python3_{12..15} )
 LLVM_COMPAT=( 23 )
 
-inherit cmake docs flag-o-matic llvm-r2 rocm
+inherit cmake docs flag-o-matic python-any-r1 llvm-r2 rocm
 
 DESCRIPTION="C++ Heterogeneous-Compute Interface for Portability"
 HOMEPAGE="https://github.com/ROCm/rocm-systems/tree/develop/projects/clr"
@@ -59,6 +60,7 @@ DEPEND="
 	numa? ( sys-process/numactl )
 "
 BDEPEND="
+	hip? ( ${PYTHON_DEPS} )
 	video_cards_amdgpu? (
 		dev-util/hipcc:${SLOT}
 	)
@@ -186,6 +188,11 @@ src_configure() {
 			-DHIPNV_DIR="${EPREFIX}/usr"
 			-DHIP_PLATFORM="nvidia"
 		)
+	fi
+
+	if use hip; then
+		python_setup
+		mycmakeargs+=( -DPython3_EXECUTABLE="${PYTHON}" )
 	fi
 
 	cmake_src_configure
