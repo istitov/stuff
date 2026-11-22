@@ -20,12 +20,14 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="doc executables test"
 
-RDEPEND="net-misc/curl:="
+RDEPEND="
+	dev-cpp/bshoshany-thread-pool
+	dev-cpp/gcem
+	net-misc/curl:=
+"
 DEPEND="
 	${RDEPEND}
-	dev-cpp/gcem
 	dev-cpp/cli11
-	dev-cpp/bshoshany-thread-pool
 	dev-libs/pocketfft
 	test? ( >=dev-cpp/catch-3:0 )
 "
