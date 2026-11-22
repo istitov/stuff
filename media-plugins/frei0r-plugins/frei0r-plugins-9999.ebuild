@@ -15,6 +15,7 @@ KEYWORDS=""
 IUSE="doc"
 
 RDEPEND="x11-libs/cairo
+	kernel_linux? ( media-libs/libglvnd )
 	>=media-libs/gavl-1.2.0"
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig
