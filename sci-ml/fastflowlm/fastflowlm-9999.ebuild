@@ -32,17 +32,17 @@ RESTRICT="network-sandbox"
 BDEPEND="
 	>=dev-build/cmake-3.22
 	dev-build/ninja
+	virtual/pkgconfig
 	|| ( dev-lang/rust dev-lang/rust-bin )
 	hrx? ( dev-util/patchelf )
 "
 # Python is for flm-custom-sync only.
 # USE=hrx swaps XRT for the HRX runtime. main names one exact HRX release
 # in hrx-integration/hrx-release.env; re-read it when a sync fails here.
-# verified 2026-10-29 against main
 RDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/xdna-driver
-	hrx? ( ~dev-libs/hrx-amdxdna-bin-0.1.0_p20261023 )
+	hrx? ( ~dev-libs/hrx-amdxdna-bin-0.1.0_p20261110 )
 	!hrx? (
 		dev-util/xrt
 		dev-libs/xrt-xdna
@@ -51,7 +51,7 @@ RDEPEND="
 	net-misc/curl:=
 	dev-libs/boost:=
 	sci-libs/fftw:3.0=
-	sys-libs/readline:=
+	dev-libs/libedit
 "
 # xrt-2.21.75-r1 is the first to install aiebu's headers.
 DEPEND="
@@ -112,7 +112,7 @@ src_configure() {
 		-DFLM_VERSION="${PV}"
 		-DNPU_VERSION="32.0.203.304"
 		-DFLM_USE_HRX=$(usex hrx)
-		-DFLM_ENABLE_RAI=OFF
+		-DFLM_ENABLE_CORE=OFF
 		-DFLM_BUILD_GEMMA4E=$(usex gemma4e-source)
 		-DFLM_ENGINE_NATIVE_ARCH=OFF
 	)
