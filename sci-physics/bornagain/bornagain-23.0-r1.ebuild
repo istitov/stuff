@@ -40,7 +40,7 @@ DEPEND="
 			dev-python/numpy[${PYTHON_USEDEP}]
 		')
 	)
-	tiff? ( media-libs/tiff:= )
+	tiff? ( >=media-libs/tiff-4.0.2:=[cxx] )
 "
 RDEPEND="${DEPEND}
 	python? (

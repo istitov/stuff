@@ -27,7 +27,7 @@ DEPEND="
 	sci-libs/gsl:=
 	sci-libs/libcerf:=
 	>=sci-libs/libformfactor-0.4 <sci-libs/libformfactor-0.5
-	>=sci-libs/libheinz-4.1 <sci-libs/libheinz-5
+	>=sci-libs/libheinz-4.0 <sci-libs/libheinz-5
 	virtual/zlib:=
 	app-arch/bzip2:=
 	python? (
@@ -36,7 +36,7 @@ DEPEND="
 			dev-python/numpy[${PYTHON_USEDEP}]
 		')
 	)
-	tiff? ( media-libs/tiff:= )
+	tiff? ( >=media-libs/tiff-4.0.2:=[cxx] )
 "
 RDEPEND="${DEPEND}
 	python? (
