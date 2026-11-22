@@ -33,6 +33,7 @@ RDEPEND="
 
 DEPEND="${RDEPEND}
 "
+BDEPEND="test? ( dev-python/pytest[${PYTHON_USEDEP}] )"
 
 PATCHES=(
 	"${FILESDIR}"/4669b3370bba0a033c5903c73c26a6b45c9ffce7.patch
