@@ -6,7 +6,7 @@ EAPI=8
 inherit cmake cuda flag-o-matic
 
 DESCRIPTION="Development platform for CAD/CAE, 3D surface/solid modeling and data exchange"
-HOMEPAGE="https://www.opencascade.com
+HOMEPAGE="https://opencascade.com/
 	https://github.com/Open-Cascade-SAS/OCCT"
 
 MY_PN="OCCT"
