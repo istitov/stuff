@@ -113,6 +113,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
 	"${FILESDIR}/${PN}-1.31.1-nhwc-binary-fixture.patch"
 	"${FILESDIR}/${PN}-1.31.1-qdq-binary-fixture.patch"
+	"${FILESDIR}/${PN}-1.31.1-libstdcxx16-sampling-test.patch"
+	"${FILESDIR}/${PN}-1.31.1-libstdcxx16-multinomial-test.patch"
 	"${FILESDIR}/${PN}-1.32.0-runtime-gidx-test-bookkeeping.patch"
 )
 
@@ -237,7 +239,7 @@ python_test() {
 }
 
 src_test() {
-	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign:LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions:SamplingTest.Gpt2Sampling_CPU:Random.MultinomialGoodCase:Random.MultinomialDefaultDType"
+	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign:LayoutTransformationPotentiallyAddedOpsTests.OpsHaveLatestVersions"
 	cmake_src_test
 
 	if use python ; then
