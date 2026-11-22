@@ -10,14 +10,22 @@ SRC_URI="https://github.com/istitov/udept/releases/download/${PV}/${P}.tar.xz"
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-IUSE="+bash-completion +zsh-completion"
+IUSE="+bash-completion test +zsh-completion"
+RESTRICT="!test? ( test )"
 
 RDEPEND="
 	>=app-shells/bash-4.2:0
 	>=sys-apps/portage-2.3.0
 	bash-completion? ( app-shells/bash-completion )
 "
-BDEPEND=">=app-shells/bash-4.2:0"
+BDEPEND="
+	>=app-shells/bash-4.2:0
+	test? (
+		dev-util/bats
+		dev-util/bats-assert
+		dev-util/bats-support
+	)
+"
 
 DOCS=( ChangeLog README.md )
 
