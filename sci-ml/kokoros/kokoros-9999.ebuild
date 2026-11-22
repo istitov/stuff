@@ -25,6 +25,7 @@ BDEPEND="
 "
 RDEPEND="
 	app-accessibility/espeak-ng
+	dev-libs/openssl:=
 	media-libs/libogg:=
 	media-libs/opus:=
 	media-libs/pcaudiolib
@@ -80,7 +81,7 @@ pkg_postinst() {
 	elog "  curl -L -o ~/.cache/kokoros/data/voices-v1.0.bin \\"
 	elog "    https://github.com/nazdridoy/kokoro-tts/releases/download/v1.0.0/voices-v1.0.bin"
 	elog ""
-	elog "Then run from that directory, or pass --model / --voices-bin paths."
+	elog "Then run from that directory, or pass --model / --data paths."
 	elog ""
 	elog "/usr/bin/koko is a wrapper that sets ESPEAK_DATA_PATH=/usr/share so"
 	elog "the phoneme tables from app-accessibility/espeak-ng are found. The"
