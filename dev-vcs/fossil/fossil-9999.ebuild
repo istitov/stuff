@@ -21,6 +21,7 @@ RESTRICT="test"
 # Trunk has required 3.54.0 since 2026-07-01 (new date/time modifiers),
 # which only sqlite-9999 provides so far. Verified 2026-10-04.
 RDEPEND="
+	fusefs? ( !static? ( sys-fs/fuse:0 ) )
 	virtual/zlib:=
 	|| (
 		sys-libs/readline:0

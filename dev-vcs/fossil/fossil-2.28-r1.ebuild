@@ -23,6 +23,7 @@ RESTRICT="test"
 
 # Recheck each release with ./configure --print-minimum-sqlite-version.
 RDEPEND="
+	fusefs? ( !static? ( sys-fs/fuse:0 ) )
 	virtual/zlib:=
 	|| (
 		sys-libs/readline:0
