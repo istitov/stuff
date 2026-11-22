@@ -25,6 +25,7 @@ RDEPEND="
 	dev-util/hip:${SLOT}
 "
 DEPEND="${RDEPEND}"
+BDEPEND="dev-build/rocm-cmake"
 
 src_configure() {
 	rocm_use_clang
