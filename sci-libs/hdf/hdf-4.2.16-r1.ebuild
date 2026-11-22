@@ -28,6 +28,7 @@ DEPEND="${RDEPEND}
 	test? ( virtual/szip )"
 
 PATCHES=(
+	"${FILESDIR}"/${PN}-4.2.16-szip-detection.patch
 	"${FILESDIR}"/${PN}-4.2.16-enable-fortran-shared.patch
 	"${FILESDIR}"/${PN}-4.2.16-order-fortran-test.patch
 	"${FILESDIR}"/${PN}-4.2.16-order-mfhdf-tests.patch
