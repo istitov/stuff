@@ -16,6 +16,7 @@ KEYWORDS="~amd64 ~arm64"
 BDEPEND="
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=()
