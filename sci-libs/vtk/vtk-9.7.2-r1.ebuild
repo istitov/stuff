@@ -94,9 +94,9 @@ RDEPEND="
 	dev-cpp/eigen:=
 	dev-cpp/nlohmann_json
 	dev-db/sqlite:3
-	dev-libs/expat
-	dev-libs/jsoncpp:=
-	>=dev-libs/libfmt-8.1.1:=
+	>=dev-libs/expat-2.2.1
+	>=dev-libs/jsoncpp-0.7.0:=
+	>=dev-libs/libfmt-11.0.0:=
 	dev-libs/libxml2:2=
 	>=dev-libs/pegtl-3
 	dev-libs/pugixml
@@ -155,7 +155,7 @@ RDEPEND="
 	)
 	rendering? (
 		virtual/opengl[X]
-		x11-libs/gl2ps
+		>=x11-libs/gl2ps-1.4.2
 		x11-libs/libXcursor
 		x11-libs/libX11
 	)
