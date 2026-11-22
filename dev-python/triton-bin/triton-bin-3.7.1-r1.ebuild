@@ -45,8 +45,8 @@ RESTRICT="bindist mirror strip"
 # Pairing verified from release tarballs 2026-09-09 (2.12 on 2026-08-29).
 # vllm 0.27.1/0.28.0 pin this 2.13 pairing; ComfyUI leaves Triton unversioned.
 # Do not bump 3.8 alone: it needs the matching virtual and a 2.14 consumer.
-# vllm's JIT kernels hard-require Triton, but this pairing lacks an end-to-end
-# CUDA run; only 3.6.0 with torch 2.11 is verified.
+# Select the Triton version required by the consuming Torch and vLLM
+# releases; standalone kernel support does not establish stack compatibility.
 
 RDEPEND="
 	!!dev-python/triton
