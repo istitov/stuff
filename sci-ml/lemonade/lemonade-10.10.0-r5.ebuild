@@ -25,7 +25,7 @@ RESTRICT="network-sandbox"
 # LEMONADE_USER instead.
 RDEPEND="
 	app-arch/brotli:=
-	app-arch/zstd:=
+	>=app-arch/zstd-1.5.5:=
 	>=dev-cpp/cli11-2.4.2
 	>=dev-cpp/cpp-httplib-0.26.0
 	>=dev-cpp/nlohmann_json-3.11.3
