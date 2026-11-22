@@ -15,16 +15,12 @@ KEYWORDS="~amd64 ~arm64"
 
 PATCHES=( "${FILESDIR}/${P}-cstdint.patch" )
 
-src_prepare() {
-	default
-	# Drop hard-coded optimization and profiling flags.
-	sed -i \
-		-e "s|^GCC=.*|GCC=$(tc-getCXX) -DCOMP='\"GNU C++ Compiler\"'|" \
-		makefile || die
-}
-
 src_compile() {
-	emake serial
+	local cxxflags="-I./hdr -I./src/qvoronoi -std=c++0x"
+	emake serial \
+		"GCC=$(tc-getCXX) -DCOMP='\"GNU C++ Compiler\"'" \
+		"GCC_CFLAGS=${cxxflags} ${CPPFLAGS} ${CXXFLAGS}" \
+		"GCC_LDFLAGS=${CXXFLAGS} ${LDFLAGS}"
 }
 
 src_install() {
