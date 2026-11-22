@@ -26,7 +26,7 @@ for X in "${LANGS_MAP[@]}" ; do
 done
 unset X
 
-RDEPEND="
+DEPEND="
 	dev-libs/glib:2[introspection]
 	x11-libs/gdk-pixbuf:2[introspection]
 	x11-libs/gtk+:3[introspection]
@@ -38,8 +38,8 @@ RDEPEND="
 		taglib? ( dev-python/tagpy[${PYTHON_USEDEP}] )
 	')
 "
-DEPEND="
-	${RDEPEND}
+RDEPEND="
+	${DEPEND}
 	mpd? ( media-sound/mpd )
 "
 BDEPEND="
