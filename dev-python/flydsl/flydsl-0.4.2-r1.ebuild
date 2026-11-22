@@ -15,7 +15,7 @@ inherit check-reqs distutils-r1 multiprocessing optfeature pypi
 # order that file lists. Built privately and linked statically into the MLIR
 # bindings. sci-libs/aotriton pins 0.3.1 and its ROCm LLVM fork instead.
 # rocdl-lld-argv0 needs fuzz 2 but lands on the only "ld.lld" argv.
-# verified 2026-11-06
+# verified 2026-11-03
 LLVM_COMMIT="941a04e69ee8fe4c7a162b2f1e215aa8df867534"
 LLVM_PATCHES=(
 	rocdl-lld-argv0
@@ -28,25 +28,27 @@ LLVM_PATCHES=(
 	schedule-bank-and-gpr
 	xnack-xcnt-replay-codegen
 )
-# Submodule gitlink at v0.5.2; FlyDSL only needs its header.
+# Submodule gitlink at v0.4.2; FlyDSL only needs its header.
 DLPACK_COMMIT="84d107bf416c6bab9ae68ad285876600d230490d"
 # MLIR at LLVM_COMMIT asks for nanobind 2.9+ with a same-major version check,
 # which the system nanobind 3 fails; build against upstream's 2.12.0.
 # verified 2026-10-28
 NANOBIND_PV="2.12.0"
+# Preserve the original release source; upstream moved the v0.4.2 tag.
+FLYDSL_COMMIT="3cc26273aac8c2737ec2a75675c6350f952cd1e2"
 
 DESCRIPTION="Python DSL and MLIR compiler for AMD GPU kernels"
 HOMEPAGE="https://github.com/ROCm/FlyDSL"
 SRC_URI="
-	https://github.com/ROCm/FlyDSL/archive/refs/tags/v${PV}.tar.gz
-		-> ${P}.gh.tar.gz
+	https://github.com/ROCm/FlyDSL/archive/${FLYDSL_COMMIT}.tar.gz
+		-> ${P}-${FLYDSL_COMMIT}.gh.tar.gz
 	https://github.com/llvm/llvm-project/archive/${LLVM_COMMIT}.tar.gz
 		-> llvm-project-${LLVM_COMMIT}.gh.tar.gz
 	https://github.com/dmlc/dlpack/archive/${DLPACK_COMMIT}.tar.gz
 		-> dlpack-${DLPACK_COMMIT}.gh.tar.gz
 	$(pypi_sdist_url nanobind "${NANOBIND_PV}")
 "
-S="${WORKDIR}/FlyDSL-${PV}"
+S="${WORKDIR}/FlyDSL-${FLYDSL_COMMIT}"
 
 # FlyDSL and dlpack are Apache-2.0, the embedded MLIR and lld are
 # Apache-2.0-with-LLVM-exceptions, nanobind is BSD and its robin_map MIT.
@@ -56,13 +58,12 @@ KEYWORDS="-* ~amd64"
 # The tests launch kernels on a ROCm GPU.
 RESTRICT="test"
 
-# FlyJitRuntime links HIP. Since 0.5.1 FlyDSL links code objects with LLD in
-# process, falling back to the bundled ld.lld; either way it reads device
-# bitcode through the toolkit tree installed below.
+# FlyJitRuntime links HIP. MLIR links code objects with the bundled ld.lld and
+# reads device bitcode through the toolkit tree installed below.
 RDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/rocm-device-libs
-	dev-util/hip:=
+	dev-util/hip:=[hip,video_cards_amdgpu]
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 	')
@@ -98,13 +99,6 @@ src_prepare() {
 		eapply "${S}/thirdparty/llvm-extensions/${patch}.patch"
 	done
 	popd >/dev/null || die
-
-	# Do not copy the system device bitcode into the package: it is found
-	# from ROCM_PATH or /opt/rocm when present, and then goes stale against
-	# dev-libs/rocm-device-libs. The toolkit tree links the system copy.
-	# verified 2026-11-23
-	grep -q '^if(NOT FLYDSL_ROCM_BITCODE_DIR)$' CMakeLists.txt || die
-	sed -i 's/^if(NOT FLYDSL_ROCM_BITCODE_DIR)$/if(FALSE)/' CMakeLists.txt || die
 
 	distutils-r1_src_prepare
 }
@@ -169,17 +163,12 @@ src_compile() {
 
 	# The steps of scripts/build.sh, which setup.py would otherwise run with
 	# -j$(nproc).
-	# Without LLD's package FlyDSL quietly spawns ld.lld instead of linking in
-	# process, so require the one the private LLVM build installs.
-	local lld_dir="${WORKDIR}/mlir-install/lib/cmake/lld"
-	[[ -f ${lld_dir}/LLDConfig.cmake ]] || die "LLD package missing from ${lld_dir}"
 	local fly_args=(
 		-G Ninja
 		-S "${S}"
 		-B "${S}/build-fly"
 		-DCMAKE_BUILD_TYPE=Release
 		-DMLIR_DIR="${WORKDIR}/mlir-install/lib/cmake/mlir"
-		-DLLD_DIR="${lld_dir}"
 		-DPython3_EXECUTABLE="${PYTHON}"
 		-DPython_EXECUTABLE="${PYTHON}"
 		-DHIP_PLATFORM=amd

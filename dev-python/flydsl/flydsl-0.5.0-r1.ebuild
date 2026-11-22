@@ -10,16 +10,29 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit check-reqs distutils-r1 multiprocessing optfeature pypi
 
-# sci-libs/aotriton 0.14.2b pins FlyDSL v0.3.1 built against this ROCm LLVM
-# fork commit (its third_party/flydsl-llvm.txt): upstream LLVM miscompiles
-# register spills, which yields wrong kernels rather than a failed build.
-# The fork is built privately and linked statically into the MLIR bindings.
-LLVM_COMMIT="78302f03ff2523524989bd010a4896101a690330"
-# Submodule gitlink at v0.3.1; FlyDSL only needs its header.
+# FlyDSL's own pin (thirdparty/llvm-build-info.json): upstream llvm-project
+# plus the required patches in thirdparty/llvm-extensions, applied in the
+# order that file lists. Built privately and linked statically into the MLIR
+# bindings. sci-libs/aotriton pins 0.3.1 and its ROCm LLVM fork instead.
+# rocdl-lld-argv0 needs fuzz 2 but lands on the only "ld.lld" argv.
+# verified 2026-11-06
+LLVM_COMMIT="941a04e69ee8fe4c7a162b2f1e215aa8df867534"
+LLVM_PATCHES=(
+	rocdl-lld-argv0
+	rocdl-waves-per-eu-range
+	xnack-any-codegen-override
+	amdgpu-initial-unclaused-vmem-sequence
+	amdgpu-improve-unclaused-vmem-sequence
+	codegen-avoid-regpressure-underflow
+	gfx1250-strict
+	schedule-bank-and-gpr
+	xnack-xcnt-replay-codegen
+)
+# Submodule gitlink at v0.5.0; FlyDSL only needs its header.
 DLPACK_COMMIT="84d107bf416c6bab9ae68ad285876600d230490d"
 # MLIR at LLVM_COMMIT asks for nanobind 2.9+ with a same-major version check,
 # which the system nanobind 3 fails; build against upstream's 2.12.0.
-# verified 2026-09-26
+# verified 2026-10-28
 NANOBIND_PV="2.12.0"
 
 DESCRIPTION="Python DSL and MLIR compiler for AMD GPU kernels"
@@ -27,8 +40,8 @@ HOMEPAGE="https://github.com/ROCm/FlyDSL"
 SRC_URI="
 	https://github.com/ROCm/FlyDSL/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
-	https://github.com/ROCm/llvm-project/archive/${LLVM_COMMIT}.tar.gz
-		-> llvm-project-rocm-${LLVM_COMMIT}.tar.gz
+	https://github.com/llvm/llvm-project/archive/${LLVM_COMMIT}.tar.gz
+		-> llvm-project-${LLVM_COMMIT}.gh.tar.gz
 	https://github.com/dmlc/dlpack/archive/${DLPACK_COMMIT}.tar.gz
 		-> dlpack-${DLPACK_COMMIT}.gh.tar.gz
 	$(pypi_sdist_url nanobind "${NANOBIND_PV}")
@@ -48,7 +61,7 @@ RESTRICT="test"
 RDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/rocm-device-libs
-	dev-util/hip:=
+	dev-util/hip:=[hip,video_cards_amdgpu]
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 	')
@@ -78,6 +91,13 @@ src_prepare() {
 	rmdir thirdparty/dlpack || die
 	mv "${WORKDIR}/dlpack-${DLPACK_COMMIT}" thirdparty/dlpack || die
 
+	pushd "${WORKDIR}/llvm-project-${LLVM_COMMIT}" >/dev/null || die
+	local patch
+	for patch in "${LLVM_PATCHES[@]}"; do
+		eapply "${S}/thirdparty/llvm-extensions/${patch}.patch"
+	done
+	popd >/dev/null || die
+
 	distutils-r1_src_prepare
 }
 
@@ -93,7 +113,7 @@ src_configure() {
 		die "nanobind configure failed"
 	cmake --install "${WORKDIR}/nanobind-build" || die
 
-	# Upstream's recipe (aotriton .ci/runc-build-llvm-tarball.sh) also builds
+	# Upstream's recipe (scripts/build_llvm.sh, full profile) also builds
 	# clang, compiler-rt and NVPTX; FlyDSL links only MLIR and needs ld.lld.
 	# Disable host-library probes so the private build has no automagic deps.
 	local llvm_args=(
@@ -127,6 +147,7 @@ src_configure() {
 		-DMLIR_ENABLE_BINDINGS_PYTHON=ON
 		-DMLIR_BINDINGS_PYTHON_NB_DOMAIN=mlir
 		-DPython3_EXECUTABLE="${PYTHON}"
+		-DPython_EXECUTABLE="${PYTHON}"
 		-Dnanobind_DIR="${WORKDIR}/nanobind-install/nanobind/cmake"
 		# Compiled-in fallback for ROCM_PATH: the toolkit tree installed below.
 		-DDEFAULT_ROCM_PATH="${EPREFIX}/usr/lib/${PN}/rocm"
@@ -147,6 +168,7 @@ src_compile() {
 		-DCMAKE_BUILD_TYPE=Release
 		-DMLIR_DIR="${WORKDIR}/mlir-install/lib/cmake/mlir"
 		-DPython3_EXECUTABLE="${PYTHON}"
+		-DPython_EXECUTABLE="${PYTHON}"
 		-DHIP_PLATFORM=amd
 		-Dnanobind_DIR="${WORKDIR}/nanobind-install/nanobind/cmake"
 	)
