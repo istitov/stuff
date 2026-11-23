@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (324) ---
+# --- pypi (325) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -705,6 +705,10 @@ pypi = "pccm"
 ["dev-python/peakutils"]
 source = "pypi"
 pypi = "peakutils"
+
+["dev-python/petl"]
+source = "pypi"
+pypi = "petl"
 
 ["dev-python/phonemizer-fork"]
 source = "pypi"
