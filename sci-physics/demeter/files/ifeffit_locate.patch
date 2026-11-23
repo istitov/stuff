@@ -5,10 +5,10 @@
      } else {
        ($pgplot_location, $compile_flags, $linker_flags) = (q{}, q{});
 -      $iffdir = `ifeffit -i 2>/dev/null`;
-+      # Do not assume ifeffit is installed; use the
-+      # empty-iffdir path that prints 'Install Larch to use Demeter'
-+      # and skips compiling src/ifeffit_wrap.c.
-+      $iffdir = '';
++      # Only the test suite needs a native Ifeffit backend.
++      # Keep the installed modules on their configured Larch backend.
++      # The test phase supplies the provider's configuration directory.
++      $iffdir = $ENV{DEMETER_TEST_IFEFFIT_DIR} // q{};
        if ($iffdir =~ m{\A\s*\z}) {
  	print STDOUT "** Ifeffit is not available.  Install Larch to use Demeter. **\n";
        } else {

@@ -73,6 +73,7 @@ DEPEND="${RDEPEND}
 	doc? ( dev-util/gtk-doc )
 "
 BDEPEND="
+	test? ( sci-physics/ifeffit )
 	dev-perl/File-Copy-Recursive
 	dev-perl/File-Slurper
 	dev-perl/File-Which
@@ -95,10 +96,16 @@ src_compile() {
 }
 
 src_test() {
+	DEMETER_TEST_IFEFFIT_DIR="${BROOT}/usr/share/ifeffit" ./Build compile_ifeffit_wrapper || die
+	./Build post_build || die
 	virtx ./Build test
 }
 
 src_install() {
+	if use test; then
+		# The tests exercise Ifeffit; the installed package uses Larch.
+		rm -f src/Ifeffit.so blib/arch/auto/Ifeffit/{Ifeffit.so,Ifeffit.bs} || die
+	fi
 	perl_set_version
 	./Build --install_path lib="${D}${VENDOR_LIB}" \
 		--install_path arch="${D}${VENDOR_ARCH}" \
