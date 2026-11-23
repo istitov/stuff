@@ -1,0 +1,12 @@
+Do not create an empty parent directory for files in the working directory.
+--- a/src/openfile.py
++++ b/src/openfile.py
+@@ -35,7 +35,7 @@
+         filename = os.path.expandvars(filename)
+     if makedirs and ("a" in mode or "w" in mode):
+         parentdir = os.path.dirname(filename)
+-        if not os.path.isdir(parentdir):
++        if parentdir and not os.path.isdir(parentdir):
+             os.makedirs(parentdir)
+     if filename.endswith(".gz"):
+         if gzip is None:
