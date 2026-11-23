@@ -24,9 +24,8 @@ KEYWORDS="~amd64 ~arm ~arm64"
 # verified 2026-06-19
 BDEPEND="dev-python/packaging[${PYTHON_USEDEP}]"
 
-# pipcl imports packaging at module scope. Although v13 also declares pip, it
-# only shells out to it in the PIPCL_PREBUILT_WHEEL_* branch, unused by this
-# overlay's source builds. # verified 2026-09-01
+# pipcl imports packaging at module scope. Optional operations such as
+# fetching a prebuilt wheel or selecting SWIG with "pip:" invoke pip.
 RDEPEND="dev-python/packaging[${PYTHON_USEDEP}]"
 
 # Tests install extra tooling over the network and build sample wheels.
