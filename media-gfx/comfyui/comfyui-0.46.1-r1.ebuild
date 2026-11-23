@@ -87,9 +87,7 @@ RDEPEND="${PYTHON_DEPS}
 "
 # Triton floats because caffe2/torchvision do not pin torch; pin the full stack
 # before Triton. verified 2026-09-09
-# nodes_glsl needs both PyOpenGL and comfy_angle; without the latter it is
-# silently skipped. The import target exists, but GL runtime remains unverified.
-# verified against 0.34.3 on 2026-09-03
+# The GLSL node uses PyOpenGL for EGL and GLES3 and comfy-angle for the renderer.
 BDEPEND="${PYTHON_DEPS}"
 
 src_install() {
