@@ -20,15 +20,11 @@ RDEPEND="
 "
 BDEPEND="
 	>=dev-python/hatchling-1.26[${PYTHON_USEDEP}]
-	test? ( >=dev-python/pytest-8.2.2[${PYTHON_USEDEP}] )
+	test? (
+		dev-python/openapi-spec-validator[${PYTHON_USEDEP}]
+		>=dev-python/pytest-8.2.2[${PYTHON_USEDEP}]
+	)
 "
 
 EPYTEST_PLUGINS=()
-# Upstream caps the test-only openapi-spec-validator at <=0.8.3, below every
-# version ::gentoo carries; skip the two modules that import it.
-# verified 2026-10-02
-EPYTEST_IGNORE=(
-	tests/util/test_validated_schema.py
-	tests/v3_0/test_validated_schema.py
-)
 distutils_enable_tests pytest
