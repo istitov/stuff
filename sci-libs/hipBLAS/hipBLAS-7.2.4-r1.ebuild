@@ -19,14 +19,12 @@ KEYWORDS="~amd64"
 IUSE="rocsolver"
 
 RDEPEND="
+	dev-util/hip:${SLOT}
+	sci-libs/hipBLAS-common:${SLOT}
 	sci-libs/rocBLAS:${SLOT}
 	rocsolver? ( sci-libs/rocSOLVER:${SLOT} )
 "
-DEPEND="
-	dev-util/hip:${SLOT}
-	sci-libs/hipBLAS-common:${SLOT}
-	${RDEPEND}
-"
+DEPEND="${RDEPEND}"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-6.3.0-no-git.patch
