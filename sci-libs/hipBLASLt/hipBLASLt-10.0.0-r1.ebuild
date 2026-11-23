@@ -6,18 +6,24 @@ EAPI=8
 ROCM_SKIP_GLOBALS=1
 PYTHON_COMPAT=( python3_{12..14} )
 
-LLVM_COMPAT=( 22 )
+# The subslot-pinned ROCm stack must use one LLVM major.
+LLVM_COMPAT=( 23 )
 
 inherit cmake flag-o-matic multiprocessing llvm-r2 python-any-r1 rocm
 DESCRIPTION="General matrix-matrix operations library for AMD Instinct accelerators"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipblaslt"
+MY_BASE="https://github.com/ROCm/rocm-libraries/releases/download/therock-$(ver_cut 1-2)"
 SRC_URI="
-	https://github.com/ROCm/rocm-libraries/releases/download/rocm-${PV}/hipblaslt.tar.gz -> hipblaslt-${PV}.tar.gz
-	https://github.com/ROCm/rocm-libraries/releases/download/rocm-${PV}/origami.tar.gz -> origami-${PV}.tar.gz
+	${MY_BASE}/hipblaslt.tar.gz -> hipblaslt-${PV}.tar.gz
+	${MY_BASE}/origami.tar.gz -> origami-${PV}.tar.gz
+	${MY_BASE}/stinkytofu.tar.gz -> stinkytofu-${PV}.tar.gz
 "
 
 S="${WORKDIR}/hipblaslt"
 ORIGAMI_S="${WORKDIR}/origami"
+# rocisa requires unpackaged stinkytofu; co-unpack its release asset and redirect
+# the monorepo sibling lookup. verified 2026-08-29
+STINKYTOFU_S="${WORKDIR}/stinkytofu"
 
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
@@ -30,6 +36,7 @@ RESTRICT="!test? ( test )"
 
 RDEPEND="
 	dev-util/hip:${SLOT}
+	sci-libs/hipBLAS-common:${SLOT}
 	dev-util/rocm-smi:${SLOT}
 	roctracer? ( dev-util/roctracer:${SLOT} )
 	benchmark? (
@@ -40,14 +47,16 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/msgpack-cxx
-	sci-libs/hipBLAS-common:${SLOT}
 	llvm-runtimes/openmp
 "
 
+# TensileLite generates gfx1150 assembly rejected by vanilla LLVM, so require
+# hipcc to select AMD LLVM. Keep this unconditional until a vanilla-LLVM CDNA
+# build is verified. verified 2026-08-30
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-build/rocm-cmake:${SLOT}
-	dev-util/hipcc:${SLOT}
+	dev-util/hipcc:${SLOT}[amd-llvm]
 	$(python_gen_any_dep "
 		dev-python/msgpack[\${PYTHON_USEDEP}]
 		dev-python/pyyaml[\${PYTHON_USEDEP}]
@@ -65,9 +74,10 @@ BDEPEND="
 # Upstream couples tests to the installed benchmark clients.
 REQUIRED_USE="test? ( benchmark )"
 
+# The embedded rocisa branch still FetchContents nanobind; use the system
+# package. The standalone branch already does so. verified 2026-08-29
 PATCHES=(
-	"${FILESDIR}"/${PN}-7.1.0-no-git.patch
-	"${FILESDIR}"/hipBLASLt-7.1.0-rocisa-nanobind.patch
+	"${FILESDIR}"/${PN}-10.0.0-rocisa-nanobind.patch
 )
 
 python_check_deps() {
@@ -97,6 +107,7 @@ src_unpack() {
 	# Release assets provide their own top-level directories.
 	unpack "hipblaslt-${PV}.tar.gz"
 	unpack "origami-${PV}.tar.gz"
+	unpack "stinkytofu-${PV}.tar.gz"
 }
 
 src_prepare() {
@@ -105,20 +116,55 @@ src_prepare() {
 
 	rocm_use_clang
 
+	grep -qF '$(ROCM_PATH)/bin/amdclang++' tensilelite/Makefile ||
+		die "amdclang++ anchor moved in tensilelite/Makefile"
 	sed -e "s:\$(ROCM_PATH)/bin/amdclang++:$(get_llvm_prefix)/bin/clang++:g" \
 		-i tensilelite/Makefile || die
 
 	# Make validation accept the selected Clang driver.
+	local f
+	for f in tensilelite/Tensile/Toolchain/Validators.py \
+		tensilelite/Tensile/Tests/unit/test_MatrixInstructionConversion.py; do
+		grep -qF 'amdclang' "${f}" || die "amdclang anchor moved in ${f}"
+	done
 	sed -e "s/amdclang/$(basename "${CC}")/g" \
 		-i tensilelite/Tensile/Toolchain/Validators.py \
 		-i tensilelite/Tensile/Tests/unit/test_MatrixInstructionConversion.py || die
 
-	# Exclude test binaries from installation.
+	# A missed rewrite silently installs test binaries, so require its anchor.
+	grep -qF 'COMPONENT tests' CMakeLists.txt ||
+		die "COMPONENT tests anchor moved; tests would be installed"
 	sed -e "s/COMPONENT tests/COMPONENT tests EXCLUDE_FROM_ALL/" -i CMakeLists.txt || die
 
+	# Redirect monorepo sibling paths to co-unpacked assets. A missed rewrite
+	# fetches origami or fails to find stinkytofu, so require both anchors.
+	# verified 2026-08-29
+	grep -q '\.\./\.\./shared/origami' CMakeLists.txt ||
+		die "origami sibling-path anchor moved"
 	sed -e 's:../../shared/origami:../origami:' -i CMakeLists.txt || die
 
+	grep -q '\.\./\.\./\.\./\.\./shared/stinkytofu' tensilelite/rocisa/CMakeLists.txt ||
+		die "stinkytofu sibling-path anchor moved"
+	sed -e 's:\.\./\.\./\.\./\.\./shared/stinkytofu:../../../stinkytofu:' \
+		-i tensilelite/rocisa/CMakeLists.txt || die
+
+	# hipBLASLt overrides stinkytofu's default and enables -Werror. With NDEBUG,
+	# an assert-only iterator becomes unused and breaks the build; restore the
+	# subproject default. verified 2026-08-30
+	grep -q 'set(STINKYTOFU_ENABLE_WERROR ON)' tensilelite/rocisa/CMakeLists.txt ||
+		die "STINKYTOFU_ENABLE_WERROR anchor moved"
+	sed -e 's:set(STINKYTOFU_ENABLE_WERROR ON):set(STINKYTOFU_ENABLE_WERROR OFF):' \
+		-i tensilelite/rocisa/CMakeLists.txt || die
+
 	cmake_src_prepare
+
+	# Outside the monorepo, stinkytofu cannot reach shared clang-tidy modules.
+	pushd "${STINKYTOFU_S}" || die
+		local PATCHES=(
+			"${FILESDIR}"/stinkytofu-10.0.0-optional-clang-tidy.patch
+		)
+		cmake_src_prepare
+	popd || die
 
 	pushd "${ORIGAMI_S}" || die
 		local PATCHES=()
@@ -128,6 +174,14 @@ src_prepare() {
 
 src_configure() {
 	rocm_use_clang
+
+	# cmake.eclass clears release flags, leaving rocisa assertions active and
+	# aborting macro expansion. Match AMD's NDEBUG Release build; this does not
+	# fix the underlying invariant, so revisit if kernels miscompile.
+	# verified 2026-08-30
+	append-cflags "-DNDEBUG"
+	append-cxxflags "-DNDEBUG"
+	CMAKE_BUILD_TYPE="Release"
 
 	append-cxxflags -Wno-explicit-specialization-storage-class
 
@@ -169,10 +223,11 @@ src_configure() {
 
 src_compile() {
 	local -x ROCM_PATH="${EPREFIX}/usr"
-	# Load the build virtualenv's Tensile, not a system copy.
+	# Load the build's Tensile, not a system copy.
 	local -x PYTHONPATH="${S}_build/virtualenv/lib/${EPYTHON}/site-packages"
-	local -x TENSILE_ROCM_ASSEMBLER_PATH="$(get_llvm_prefix)/bin/clang++"
-	# TensileCreateLibrary rereads the compiler from the environment.
+	# TensileLite ignores the old TENSILE_ROCM_ASSEMBLER_PATH and follows
+	# ROCM_PATH, but still reads CMAKE_CXX_COMPILER from the environment.
+	# verified 2026-08-30
 	local -x CMAKE_CXX_COMPILER="$(get_llvm_prefix)/bin/clang++"
 	cmake_src_compile
 }
@@ -180,14 +235,13 @@ src_compile() {
 src_install() {
 	cmake_src_install
 
-	# Preserve .strtab in HSACO files; rocclr's ELF loader crashes without it.
+	# Stripping .strtab from HSACO files crashes rocclr's ELF loader.
 	dostrip -x /usr/$(get_libdir)/hipblaslt/library/
 }
 
 src_test() {
 	check_amdgpu
 
-	# 7900 XTX: 340s full; 5s with GTEST_FILTER='*quick*'.
-	# Pin the dGPU to avoid the known dGPU+iGPU MultipleDevices failure.
+	# Avoid the known dGPU+iGPU MatrixTransformTest.MultipleDevices failure.
 	HIP_VISIBLE_DEVICES=0 cmake_src_test
 }

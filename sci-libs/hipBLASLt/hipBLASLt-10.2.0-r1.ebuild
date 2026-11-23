@@ -36,6 +36,7 @@ RESTRICT="!test? ( test )"
 
 RDEPEND="
 	dev-util/hip:${SLOT}
+	sci-libs/hipBLAS-common:${SLOT}
 	roctracer? ( dev-util/roctracer:${SLOT} )
 	benchmark? (
 		sci-libs/flexiblas
@@ -45,7 +46,6 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/msgpack-cxx
-	sci-libs/hipBLAS-common:${SLOT}
 	llvm-runtimes/openmp
 	test? ( dev-util/amdsmi:${SLOT} )
 "
