@@ -19,7 +19,14 @@ BDEPEND="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 "
 
-# Tests require optional pytest plugins.
-RESTRICT="test"
+EPYTEST_PLUGINS=( pytest-asyncio )
+: "${EPYTEST_TIMEOUT:=30}"
+distutils_enable_tests pytest
 
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
+
+python_test() {
+	# Load the plugin module, not the stdlib module of the same entry-point name.
+	local -x PYTEST_PLUGINS=pytest_asyncio.plugin
+	epytest -o addopts= --import-mode=importlib -o filterwarnings=error
+}
