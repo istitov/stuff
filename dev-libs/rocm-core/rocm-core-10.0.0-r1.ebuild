@@ -17,6 +17,8 @@ LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
 
+PATCHES=( "${FILESDIR}/rocm-core-7.2.4-install-path.patch" )
+
 src_configure() {
 	local mycmakeargs=( -DROCM_VERSION=${PV} )
 	cmake_src_configure

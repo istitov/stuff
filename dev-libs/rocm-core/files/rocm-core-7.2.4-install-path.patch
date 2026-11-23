@@ -1,0 +1,35 @@
+--- a/rocm_getpath.cpp
++++ b/rocm_getpath.cpp
+@@ -89,21 +89,18 @@
+   // install base path, then use it directly.
+   if ((envStr = getenv("ROCM_PATH"))) {
+     /* User space override, essentially just copied through as long as it is not too long */
+-    len = strlen(envStr);
+-    if (len > 0) {
+-      if (envStr[len] == '/') {
+-         /* Already has at least one terminating */
+-         len--;
+-      }
+-      if (len > RC_PATH_MAX-1 ) {
+-         return PathValuesTooLong;
+-      }
+-      strncpy(buf, envStr, len);
+-      buf[len]='/';
+-      buf[len+1]='\0';
++    const size_t pathLen = strlen(envStr);
++    if (pathLen > 0) {
++      const bool addSlash = envStr[pathLen - 1] != '/';
++      if (pathLen >= RC_PATH_MAX - static_cast<size_t>(addSlash))
++        return PathValuesTooLong;
+ 
+-      /* Length of string including trailing '/' */
+-      return len+1;
++      memcpy(buf, envStr, pathLen);
++      if (addSlash)
++        buf[pathLen] = '/';
++      const size_t resultLen = pathLen + static_cast<size_t>(addSlash);
++      buf[resultLen] = '\0';
++      return static_cast<int>(resultLen);
+     }
+   }
+ 
