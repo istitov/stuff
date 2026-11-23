@@ -1,0 +1,51 @@
+--- a/tests/utils.py
++++ b/tests/utils.py
+@@ -1,7 +1,6 @@
+ from __future__ import annotations
+ 
+-import subprocess
+-import sys
++import os
+ import zipfile
+ from contextlib import contextmanager
+ from dataclasses import asdict
+@@ -9,6 +8,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import toml
++from hatchling.build import build_wheel
+ 
+ import hatch_build_scripts
+ 
+@@ -57,23 +57,14 @@
+         self.path = path
+ 
+     def build(self) -> None:
+-        subprocess.run(
+-            [
+-                sys.executable,
+-                "-m",
+-                "pip",
+-                "cache",
+-                "remove",
+-                hatch_build_scripts.__name__,
+-            ],
+-            cwd=self.path,
+-            check=True,
+-        )
+-        subprocess.run(
+-            [sys.executable, "-m", "hatch", "build"],
+-            cwd=self.path,
+-            check=True,
+-        )
++        dist = self.path / "dist"
++        dist.mkdir(exist_ok=True)
++        previous = Path.cwd()
++        try:
++            os.chdir(self.path)
++            build_wheel(str(dist))
++        finally:
++            os.chdir(previous)
+ 
+     @contextmanager
+     def dist(self) -> Iterator[zipfile.ZipFile]:
