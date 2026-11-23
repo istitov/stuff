@@ -26,3 +26,7 @@ RDEPEND="
 	>=dev-python/numpy-1.8[${PYTHON_USEDEP}]
 	>=dev-python/scipy-0.11[${PYTHON_USEDEP}]
 "
+BDEPEND="test? ( dev-python/pandas[${PYTHON_USEDEP}] )"
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
