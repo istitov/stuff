@@ -3119,7 +3119,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (36) ---
+# --- special (37) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3293,6 +3293,11 @@ source = "regex"
 url = "https://www.profex-xrd.org/download/linux-2/"
 regex = 'profex-([0-9][0-9.]*)\.tar\.gz'
 
+["sci-visualization/gwyddion"]
+source = "regex"
+url = "https://gwyddion.net/download.php"
+regex = 'gwyddion-(2\.[0-9]+(?:\.[0-9]+)?)\.tar\.xz'
+
 ["sci-visualization/gwyddion3"]
 source = "regex"
 url = "https://gwyddion.net/download.php"
@@ -3450,7 +3455,6 @@ prefix = "v"
 # ["sci-ml/flm-q4nx-converter"] skipped: ROCm/FLM_Q4NX_Converter has no tags or releases (verified 2026-10-11: 0 tags, 0 releases; the ebuild pins MY_COMMIT, the tip of main)
 # ["sci-physics/bgmn"] skipped: custom upstream at www.profex-xrd.org; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["sci-physics/ifeffit"] skipped: custom upstream at sourceforge.net; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
-# ["sci-visualization/gwyddion"] skipped: custom upstream at gwyddion.net; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["sys-kernel/pf-sources"] skipped: branch-tip signal tracked in maintainer-local nvchecker-local.toml — pf-sources uses a GA-only curated-patch model where 'ship vs upstream tag' is not the right drift question; what matters is when codeberg pf-kernel/linux gains a new -pfN tag we want to evaluate for inclusion
 # ["sys-kernel/pf-sources-extended"] skipped: branch-tip signal tracked in maintainer-local nvchecker-local.toml — pf-sources uses a GA-only curated-patch model where 'ship vs upstream tag' is not the right drift question; what matters is when codeberg pf-kernel/linux gains a new -pfN tag we want to evaluate for inclusion
 # ["virtual/aotriton"] skipped: no recognizable upstream

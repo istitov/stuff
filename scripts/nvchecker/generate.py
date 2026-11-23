@@ -814,13 +814,13 @@ SPECIAL_SOURCES: dict[str, dict[str, object]] = {
         "source": "pypi",
         "pypi": "comfy-angle",
     },
-    # gwyddion3's SRC_URI lists gwyddion.net (the real tarball host) plus an
-    # istitov/extra-stuff gitlab bundle (the pygwy payload); the generic
-    # classifier picked the extra-stuff gitlab URL and tracked Ivan's own
-    # distfile repo (latching onto its newest, unrelated `llama-swap-*` tag).
-    # gwyddion.net is a custom host with no built-in nvchecker source, so
-    # scrape download.php. It lists the 2.x stable line too (gwyddion-2.71),
-    # so anchor the capture to `3.`. verified 2026-08-24: newest is 3.11.
+    # The upstream download page lists both release lines. Keep each
+    # package on its own major, independent of their publication order.
+    "sci-visualization/gwyddion": {
+        "source": "regex",
+        "url": "https://gwyddion.net/download.php",
+        "regex": r"gwyddion-(2\.[0-9]+(?:\.[0-9]+)?)\.tar\.xz",
+    },
     "sci-visualization/gwyddion3": {
         "source": "regex",
         "url": "https://gwyddion.net/download.php",
