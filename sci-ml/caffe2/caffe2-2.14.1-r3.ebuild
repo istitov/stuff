@@ -142,7 +142,7 @@ RDEPEND="
 
 # AsyncMM.cu instantiates a cooperative SM90 GEMM whose tile-scheduler call
 # matches cutlass 4.6 and later; 4.4.2 rejects it as too few arguments. 4.6.1
-# and 4.7.0 both compile it, so the cap stops at the first untested major
+# and 4.7.0 both compile it, so the cap stops at the first untested minor
 # rather than pinning: that call has already changed once across cutlass
 # releases. verified 2026-09-16
 DEPEND="
