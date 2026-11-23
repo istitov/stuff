@@ -3,7 +3,7 @@
 
 EAPI=9
 
-inherit git-r3
+inherit git-r3 toolchain-funcs
 
 DESCRIPTION="PulseAudio output plugin (async API) for the DeaDBeeF audio player"
 HOMEPAGE="https://github.com/saivert/ddb_output_pulse2"
@@ -19,6 +19,12 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
+
+PATCHES=( "${FILESDIR}/deadbeef-pulse2-1.3-toolchain.patch" )
+
+src_compile() {
+	emake CC="$(tc-getCC)"
+}
 
 src_install() {
 	exeinto /usr/$(get_libdir)/deadbeef
