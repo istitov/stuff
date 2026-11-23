@@ -624,6 +624,16 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # The source archive index is split by minor series; Kitware's tags
+    # expose final releases from all series in a single feed.
+    "sci-libs/vtk": {
+        "source": "gitlab",
+        "gitlab": "vtk/vtk",
+        "host": "gitlab.kitware.com",
+        "use_max_tag": True,
+        "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
+        "prefix": "v",
+    },
     # CTAN includes lettered releases that the GitHub tag ordering misses.
     "dev-tex/biblatex": {
         "source": "regex",
