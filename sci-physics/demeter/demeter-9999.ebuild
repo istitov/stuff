@@ -67,7 +67,6 @@ RDEPEND="
 "
 
 DEPEND="${RDEPEND}
-	test? ( x11-base/xorg-server[xvfb] )
 	doc? ( dev-util/gtk-doc )
 "
 BDEPEND="
