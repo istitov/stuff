@@ -24,3 +24,5 @@ RDEPEND="
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-transformers-public-import.patch" )

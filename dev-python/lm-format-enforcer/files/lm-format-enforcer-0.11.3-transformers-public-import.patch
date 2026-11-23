@@ -1,0 +1,11 @@
+--- a/lmformatenforcer/integrations/transformers.py
++++ b/lmformatenforcer/integrations/transformers.py
+@@ -3,7 +3,7 @@
+ try:
+     from transformers import AutoModelForCausalLM
+     from transformers.generation.logits_process import LogitsProcessor, PrefixConstrainedLogitsProcessor
+-    from transformers.tokenization_utils import PreTrainedTokenizerBase
++    from transformers import PreTrainedTokenizerBase
+ except ImportError:
+     raise ImportError('transformers is not installed. Please install it with "pip install transformers[torch]"')
+ 
