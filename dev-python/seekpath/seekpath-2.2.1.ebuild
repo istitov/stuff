@@ -8,13 +8,18 @@ DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=flit
 inherit distutils-r1 pypi
 
+TEST_COMMIT=7b18ca9ad1038e4380d605b2d6a94f01a2b96ce7
+SRC_URI+="
+	test? ( https://github.com/materialscloud-org/seekpath/archive/${TEST_COMMIT}.tar.gz -> ${P}-tests.gh.tar.gz )
+"
+
 DESCRIPTION="Obtain and visualize k-vector coefficients and obtain band paths"
 HOMEPAGE="https://seekpath.readthedocs.io/en/latest/"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
-RESTRICT="test mirror"
+RESTRICT="mirror"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -29,3 +34,11 @@ BDEPEND="${RDEPEND}
 		<dev-python/flit-core-4[${PYTHON_USEDEP}]
 	')
 "
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	cd "${T}" || die
+	epytest --import-mode=importlib "${WORKDIR}/seekpath-${TEST_COMMIT}/tests"
+}
