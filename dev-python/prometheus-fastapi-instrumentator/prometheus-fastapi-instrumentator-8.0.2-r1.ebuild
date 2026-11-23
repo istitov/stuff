@@ -20,7 +20,9 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/starlette-1.0.0[${PYTHON_USEDEP}]
+	<dev-python/starlette-2[${PYTHON_USEDEP}]
 	>=dev-python/prometheus-client-0.8.0[${PYTHON_USEDEP}]
+	<dev-python/prometheus-client-1[${PYTHON_USEDEP}]
 "
 
 distutils_enable_tests unittest
