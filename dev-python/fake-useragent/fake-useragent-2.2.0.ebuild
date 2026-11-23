@@ -20,5 +20,5 @@ KEYWORDS="~amd64 ~arm ~arm64"
 
 BDEPEND=">=dev-python/setuptools-77.0[${PYTHON_USEDEP}]"
 
-# Tests require an undeclared runner.
-RESTRICT="test"
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
