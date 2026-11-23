@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..14} )
 
@@ -18,14 +19,21 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Map upstream's accelerator-specific extras to the unified virtual/triton
-# package introduced in-tree on 2026-06-14.
+# The kernel wrappers import the Python Torch frontend. Use its interpreter
+# and map the accelerator-specific Triton providers through the virtual.
 RDEPEND="
-	>=dev-python/numpy-1.26.4[${PYTHON_USEDEP}]
-	virtual/triton[${PYTHON_USEDEP}]
+	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.26.4[${PYTHON_USEDEP}]
+		>=virtual/triton-3.3[${PYTHON_USEDEP}]
+	')
 "
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/setuptools-42[${PYTHON_USEDEP}]
+		dev-python/setuptools-scm[${PYTHON_USEDEP}]
+		dev-python/wheel[${PYTHON_USEDEP}]
+	')
 "
 
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
