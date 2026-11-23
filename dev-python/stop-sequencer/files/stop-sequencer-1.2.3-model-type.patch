@@ -1,0 +1,11 @@
+--- a/stop_sequencer/stopping_criteria.py
++++ b/stop_sequencer/stopping_criteria.py
+@@ -18,7 +18,7 @@
+         assert model_type.lower() in ["causal", "seq2seq"], \
+             "model type must be one of [causal, seq2seq]"
+ 
+-        self.model_type = model_type
++        self.model_type = model_type.lower()
+         self.stop_texts = stop_texts
+         self.tokenizer = tokenizer
+         self.input_length = input_length

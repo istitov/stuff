@@ -29,6 +29,8 @@ RDEPEND="
 	>=sci-ml/transformers-4.3.0[${PYTHON_SINGLE_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/stop-sequencer-1.2.3-model-type.patch" )
+
 src_prepare() {
 	# Exclude tests/ from package discovery.
 	sed -i 's|find_packages()|find_packages(exclude=["tests*"])|' setup.py || die
