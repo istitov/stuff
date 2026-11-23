@@ -4,18 +4,18 @@
 EAPI=9
 
 TEXLIVE_MODULE_CONTENTS="
-	collection-plaingeneric.r79318
+	collection-plaingeneric.r75599
 	abbr.r77161
 	abstyles.r76790
 	advice.r70688
 	apnum.r47510
-	autoaligne.r77682
+	autoaligne.r77677
 	barr.r38479
-	bitelist.r79618
+	bitelist.r25779
 	borceux.r21047
 	c-pascal.r18337
 	calcfrac.r68684
-	catcodes.r79618
+	catcodes.r38859
 	chronosys.r26700
 	collargs.r70689
 	colorsep.r13293
@@ -23,251 +23,245 @@ TEXLIVE_MODULE_CONTENTS="
 	crossrefenum.r76004
 	cweb-old.r49271
 	dinat.r76790
-	dirtree.r79618
-	docbytex.r79618
-	dowith.r79618
+	dirtree.r77677
+	docbytex.r34294
+	dowith.r38860
 	eijkhout.r15878
-	encxvlna.r79618
-	eoldef.r76050
+	encxvlna.r34087
 	epigram.r20513
-	epsf.r77682
+	epsf.r77677
 	epsf-dvipdfmx.r35575
 	etoolbox-generic.r68513
 	expex-acro.r68046
-	expkv-bundle.r79618
-	fenixpar.r79618
+	expkv-bundle.r73212
+	fenixpar.r24730
 	figflow.r21462
 	fixpdfmag.r15878
 	fltpoint.r56594
 	fntproof.r20638
 	font-change.r40403
-	fontch.r79618
+	fontch.r17859
 	fontname.r75544
 	gates.r29803
 	getoptk.r23567
 	gfnotation.r37156
-	gobble.r79618
-	graphics-pln.r79618
+	gobble.r64967
+	graphics-pln.r71575
 	gtl.r69297
-	hlist.r79121
+	hlist.r44983
 	hyplain.r15878
 	ifis-macros.r75195
-	inputnormalization.r78101
+	inputnormalization.r78116
 	insbox.r34299
 	js-misc.r16211
 	kastrup.r15878
-	lambda-lists.r79618
-	langcode.r79618
+	lambda-lists.r31402
+	langcode.r76924
 	lecturer.r23916
 	letterspacing.r54266
 	librarian.r19880
-	listofitems.r77682
+	listofitems.r77677
 	localloc.r56496
-	mathdots.r79618
-	measurebox.r75139
+	mathdots.r77677
 	metatex.r15878
 	midnight.r15878
-	mkpattern.r79618
+	mkpattern.r76924
 	mlawriter.r67558
 	modulus.r47599
-	multido.r77682
-	namedef.r77682
+	multido.r77677
+	namedef.r77677
 	navigator.r41413
 	newsletr.r15878
-	nth.r77682
-	ofs.r79618
-	olsak-misc.r79634
+	nth.r77677
+	ofs.r16991
+	olsak-misc.r74906
 	outerhbox.r54254
-	path.r77682
+	path.r77677
 	pdf-trans.r32809
 	pdfmsym.r66618
-	pdftoolbox.r74832
 	pitex.r24731
 	placeins-plain.r15878
-	plain-grid.r78986
-	plain-widow.r75230
-	plainpkg.r79618
+	plainpkg.r27765
 	plipsum.r30353
-	plnfss.r79618
+	plnfss.r15878
 	plstmary.r31088
-	poormanlog.r77682
-	present.r79618
+	poormanlog.r77677
+	present.r50048
 	pwebmac.r74648
 	random.r54723
-	randomlist.r78632
+	randomlist.r76924
 	resumemac.r15878
 	ruler.r54251
 	schemata.r76178
 	shade.r22212
-	simplekv.r77682
-	soul.r79461
-	stretchy.r75140
+	simplekv.r77677
+	soul.r77677
 	swrule.r54267
-	systeme.r77682
+	systeme.r77677
 	tabto-generic.r15878
 	termmenu.r76924
 	tex-ps.r15878
 	texapi.r54080
 	texdate.r49362
-	texdimens.r77682
-	texinfo.r79244
+	texdimens.r77677
+	texinfo.r77327
 	timetable.r15878
-	tokmap.r75599
-	tokstools.r78736
-	tracklang.r79146
+	tracklang.r77677
 	treetex.r28176
 	trigonometry.r43006
-	tuple.r78632
-	ulem.r78931
+	tuple.r78222
+	ulem.r77677
 	upca.r22511
 	varisize.r15878
-	visualtoks.r76207
 	xintsession.r60926
-	xlop.r77682
+	xlop.r77677
 	yax.r54080
-	zztex.r79618
+	zztex.r55862
+	eoldef.r76050
+	measurebox.r75139
+	pdftoolbox.r74832
+	plain-widow.r75230
+	stretchy.r75140
+	tokmap.r75599
+	visualtoks.r76207
 "
 TEXLIVE_MODULE_DOC_CONTENTS="
 	abbr.doc.r77161
 	abstyles.doc.r76790
 	advice.doc.r70688
 	apnum.doc.r47510
-	autoaligne.doc.r77682
+	autoaligne.doc.r77677
 	barr.doc.r38479
-	bitelist.doc.r79618
+	bitelist.doc.r25779
 	borceux.doc.r21047
 	c-pascal.doc.r18337
 	calcfrac.doc.r68684
-	catcodes.doc.r79618
+	catcodes.doc.r38859
 	chronosys.doc.r26700
 	collargs.doc.r70689
 	crossrefenum.doc.r76004
 	dinat.doc.r76790
-	dirtree.doc.r79618
-	docbytex.doc.r79618
-	dowith.doc.r79618
-	encxvlna.doc.r79618
-	eoldef.doc.r76050
-	epsf.doc.r77682
+	dirtree.doc.r77677
+	docbytex.doc.r34294
+	dowith.doc.r38860
+	encxvlna.doc.r34087
+	epsf.doc.r77677
 	epsf-dvipdfmx.doc.r35575
 	etoolbox-generic.doc.r68513
 	expex-acro.doc.r68046
-	expkv-bundle.doc.r79618
-	fenixpar.doc.r79618
+	expkv-bundle.doc.r73212
+	fenixpar.doc.r24730
 	figflow.doc.r21462
 	fltpoint.doc.r56594
 	fntproof.doc.r20638
 	font-change.doc.r40403
-	fontch.doc.r79618
+	fontch.doc.r17859
 	fontname.doc.r75544
 	gates.doc.r29803
 	getoptk.doc.r23567
 	gfnotation.doc.r37156
-	gobble.doc.r79618
-	graphics-pln.doc.r79618
+	gobble.doc.r64967
+	graphics-pln.doc.r71575
 	gtl.doc.r69297
-	hlist.doc.r79121
+	hlist.doc.r44983
 	hyplain.doc.r15878
 	ifis-macros.doc.r75195
-	inputnormalization.doc.r78101
+	inputnormalization.doc.r78116
 	insbox.doc.r34299
 	js-misc.doc.r16211
 	kastrup.doc.r15878
-	lambda-lists.doc.r79618
-	langcode.doc.r79618
+	lambda-lists.doc.r31402
+	langcode.doc.r76924
 	lecturer.doc.r23916
 	librarian.doc.r19880
-	listofitems.doc.r77682
+	listofitems.doc.r77677
 	localloc.doc.r56496
-	mathdots.doc.r79618
-	measurebox.doc.r75139
+	mathdots.doc.r77677
 	metatex.doc.r15878
 	midnight.doc.r15878
-	mkpattern.doc.r79618
+	mkpattern.doc.r76924
 	mlawriter.doc.r67558
 	modulus.doc.r47599
-	multido.doc.r77682
-	namedef.doc.r77682
+	multido.doc.r77677
+	namedef.doc.r77677
 	navigator.doc.r41413
 	newsletr.doc.r15878
-	ofs.doc.r79618
-	olsak-misc.doc.r79634
-	path.doc.r77682
+	ofs.doc.r16991
+	olsak-misc.doc.r74906
+	path.doc.r77677
 	pdf-trans.doc.r32809
 	pdfmsym.doc.r66618
-	pdftoolbox.doc.r74832
 	pitex.doc.r24731
-	plain-grid.doc.r78986
-	plain-widow.doc.r75230
-	plainpkg.doc.r79618
+	plainpkg.doc.r27765
 	plipsum.doc.r30353
-	plnfss.doc.r79618
+	plnfss.doc.r15878
 	plstmary.doc.r31088
-	poormanlog.doc.r77682
-	present.doc.r79618
+	poormanlog.doc.r77677
+	present.doc.r50048
 	pwebmac.doc.r74648
 	random.doc.r54723
-	randomlist.doc.r78632
+	randomlist.doc.r76924
 	resumemac.doc.r15878
 	schemata.doc.r76178
 	shade.doc.r22212
-	simplekv.doc.r77682
-	soul.doc.r79461
-	stretchy.doc.r75140
-	systeme.doc.r77682
+	simplekv.doc.r77677
+	soul.doc.r77677
+	systeme.doc.r77677
 	termmenu.doc.r76924
 	tex-ps.doc.r15878
 	texapi.doc.r54080
 	texdate.doc.r49362
-	texdimens.doc.r77682
-	tokmap.doc.r75599
-	tokstools.doc.r78736
-	tracklang.doc.r79146
+	texdimens.doc.r77677
+	tracklang.doc.r77677
 	transparent-io.doc.r64113
 	treetex.doc.r28176
 	trigonometry.doc.r43006
-	tuple.doc.r78632
-	ulem.doc.r78931
+	tuple.doc.r78222
+	ulem.doc.r77677
 	upca.doc.r22511
 	varisize.doc.r15878
-	visualtoks.doc.r76207
 	xii.doc.r45804
 	xii-lat.doc.r45805
 	xintsession.doc.r60926
-	xlop.doc.r77682
+	xlop.doc.r77677
 	yax.doc.r54080
-	zztex.doc.r79618
+	zztex.doc.r55862
+	eoldef.doc.r76050
+	measurebox.doc.r75139
+	pdftoolbox.doc.r74832
+	plain-widow.doc.r75230
+	stretchy.doc.r75140
+	tokmap.doc.r75599
+	visualtoks.doc.r76207
 "
 TEXLIVE_MODULE_SRC_CONTENTS="
 	advice.source.r70688
-	bitelist.source.r79618
-	catcodes.source.r79618
+	bitelist.source.r25779
+	catcodes.source.r38859
 	collargs.source.r70689
-	dirtree.source.r79618
-	dowith.source.r79618
+	dirtree.source.r77677
+	dowith.source.r38860
 	expex-acro.source.r68046
-	expkv-bundle.source.r79618
+	expkv-bundle.source.r73212
 	fltpoint.source.r56594
-	gobble.source.r79618
+	gobble.source.r64967
 	gtl.source.r69297
-	inputnormalization.source.r78101
+	inputnormalization.source.r78116
 	kastrup.source.r15878
-	langcode.source.r79618
+	langcode.source.r76924
 	localloc.source.r56496
-	mathdots.source.r79618
+	mathdots.source.r77677
 	modulus.source.r47599
-	multido.source.r77682
-	namedef.source.r77682
-	plainpkg.source.r79618
-	randomlist.source.r78632
+	multido.source.r77677
+	namedef.source.r77677
+	plainpkg.source.r27765
+	randomlist.source.r76924
 	schemata.source.r76178
-	soul.source.r79461
+	soul.source.r77677
 	termmenu.source.r76924
 	texdate.source.r49362
-	tracklang.source.r79146
+	tracklang.source.r77677
 "
-
-TEXLIVE_TLNET_SNAPSHOT=2026-09-11
 
 inherit texlive-module
 
@@ -277,10 +271,13 @@ LICENSE="CC0-1.0 FDL-1.1+ GPL-1+ GPL-2 GPL-3 GPL-3+ LPPL-1.0 LPPL-1.3 LPPL-1.3c 
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 COMMON_DEPEND="
-	>=dev-texlive/texlive-basic-2026
+	>=dev-texlive/texlive-basic-2025
 "
 RDEPEND="
 	${COMMON_DEPEND}
+"
+PDEPEND="
+	dev-tex/tex4ht
 "
 DEPEND="
 	${COMMON_DEPEND}
