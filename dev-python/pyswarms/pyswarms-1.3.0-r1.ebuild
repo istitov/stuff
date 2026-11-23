@@ -37,6 +37,8 @@ python_prepare_all() {
 		-e 's/\bxrange(/range(/g' \
 		pyswarms/utils/search/random_search.py || die
 
+	sed -i -e '/^future$/d' requirements.in || die
+
 	# Exclude package subtrees, not only their top-level directories.
 	sed -i -e 's/exclude=\["docs", "tests"\]/exclude=["docs", "docs.*", "tests", "tests.*"]/' setup.py || die
 	distutils-r1_python_prepare_all
