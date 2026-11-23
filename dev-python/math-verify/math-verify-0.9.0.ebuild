@@ -29,6 +29,5 @@ RDEPEND="
 	')
 "
 
-# Tests: 290/291 pass; one malformed-LLM-output case fails for non-packaging
-# reasons, and its parameter ID is too brittle to deselect. Revisit on bumps.
-# verified 2026-05-11
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
