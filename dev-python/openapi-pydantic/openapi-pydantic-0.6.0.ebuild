@@ -18,6 +18,10 @@ KEYWORDS="~amd64 ~arm ~arm64"
 RDEPEND="
 	>=dev-python/pydantic-1.8[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	>=dev-python/hatchling-1.26[${PYTHON_USEDEP}]
+	test? ( >=dev-python/pytest-8.2.2[${PYTHON_USEDEP}] )
+"
 
 EPYTEST_PLUGINS=()
 # Upstream caps the test-only openapi-spec-validator at <=0.8.3, below every

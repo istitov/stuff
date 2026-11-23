@@ -31,6 +31,7 @@ BDEPEND="
 	>=dev-python/poetry-core-1.0.0[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/openapi-spec-validator-0.7.0[${PYTHON_USEDEP}]
+		>=dev-python/pytest-8.2.2[${PYTHON_USEDEP}]
 	)
 "
 
