@@ -40,6 +40,7 @@ RDEPEND="
 	cuda? (
 		>=dev-util/nvidia-cuda-toolkit-11.8:=
 		<dev-util/nvidia-cuda-toolkit-14
+		sci-ml/caffe2[cuda,-rocm]
 	)
 	rocm? (
 		dev-util/hip:=
