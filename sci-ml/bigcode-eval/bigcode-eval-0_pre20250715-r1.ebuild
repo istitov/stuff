@@ -56,7 +56,7 @@ python_install_all() {
 
 	cat > "${T}/bigcode-eval" <<-EOF
 		#!/bin/sh
-		exec python /usr/share/bigcode-evaluation-harness/main.py "\$@"
+		exec "${EPREFIX}/usr/bin/${EPYTHON}" "${EPREFIX}/usr/share/bigcode-evaluation-harness/main.py" "\$@"
 	EOF
 	dobin "${T}/bigcode-eval"
 }
