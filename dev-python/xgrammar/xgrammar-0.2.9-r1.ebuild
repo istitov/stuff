@@ -31,6 +31,7 @@ IUSE="cuda"
 RDEPEND="
 	cuda? (
 		dev-util/nvidia-cuda-toolkit:=
+		sci-ml/caffe2[cuda,-rocm]
 		sys-devel/gcc:15
 	)
 	amd64? (

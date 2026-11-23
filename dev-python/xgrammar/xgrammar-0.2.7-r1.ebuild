@@ -8,7 +8,12 @@ DISTUTILS_USE_PEP517=scikit-build-core
 PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_SINGLE_IMPL=1
 
-inherit distutils-r1 pypi
+inherit distutils-r1
+
+# GitHub archives omit required dlpack headers, so fetch the tag's submodule
+# commit separately and recheck it on bumps. googletest/cpptrace stay disabled;
+# picojson is included in the archive. # verified 2026-07-24
+DLPACK_COMMIT="bbd2f4d32427e548797929af08cfe2a9cbb3cf12"
 
 DESCRIPTION="Efficient, flexible structured generation engine for LLMs"
 HOMEPAGE="
@@ -16,6 +21,12 @@ HOMEPAGE="
 	https://github.com/mlc-ai/xgrammar
 	https://pypi.org/project/xgrammar/
 "
+SRC_URI="
+	https://github.com/mlc-ai/xgrammar/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/dmlc/dlpack/archive/${DLPACK_COMMIT}.tar.gz
+		-> ${PN}-dlpack-${DLPACK_COMMIT}.tar.gz
+"
+S="${WORKDIR}/${PN}-${PV}"
 
 LICENSE="Apache-2.0 BSD-2"
 SLOT="0"
@@ -31,6 +42,7 @@ IUSE="cuda"
 RDEPEND="
 	cuda? (
 		dev-util/nvidia-cuda-toolkit:=
+		sci-ml/caffe2[cuda,-rocm]
 		sys-devel/gcc:15
 	)
 	amd64? (
@@ -52,18 +64,24 @@ BDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/apache-tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 		>=dev-python/scikit-build-core-0.10[${PYTHON_USEDEP}]
-		>=dev-python/setuptools-scm-8.1[${PYTHON_USEDEP}]
 	')
 "
 
 PATCHES=(
 	"${FILESDIR}/${PN}-respect-toolchain-flags.patch"
+	"${FILESDIR}/${PN}-0.2.3-load-binding-from-package.patch"
 	"${FILESDIR}/${PN}-0.2.2-cuda-host-compiler.patch"
+	"${FILESDIR}/${PN}-0.2.8-cuda-cxx-standard.patch"
 )
 
-EPYTEST_PLUGINS=()
-PATCHES+=( "${FILESDIR}/${P}-cuda-cxx-standard.patch" )
+src_unpack() {
+	default
+	# Replace the empty submodule placeholder with the pinned dlpack tree.
+	rmdir "${S}/3rdparty/dlpack" || die
+	mv "${WORKDIR}/dlpack-${DLPACK_COMMIT}" "${S}/3rdparty/dlpack" || die
+}
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
 src_configure() {
