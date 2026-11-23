@@ -23,13 +23,16 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# Preserve upstream's antlr4-python3-runtime range through 4.13.2.
+# The import-time selector can load only these generated parser families.
 RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/sympy[${PYTHON_USEDEP}]
-		>=dev-python/antlr4-python3-runtime-4.9.3[${PYTHON_USEDEP}]
-		<dev-python/antlr4-python3-runtime-4.13.3[${PYTHON_USEDEP}]
+		|| (
+			~dev-python/antlr4-python3-runtime-4.13.2[${PYTHON_USEDEP}]
+			=dev-python/antlr4-python3-runtime-4.11*[${PYTHON_USEDEP}]
+			~dev-python/antlr4-python3-runtime-4.9.3[${PYTHON_USEDEP}]
+		)
 	')
 "
 
-# The sdist omits its configured tests directory. verified 2026-05-11
+# The 1.11.0 sdist omits the tests/ directory configured in pyproject.toml.
