@@ -37,7 +37,7 @@ RDEPEND="
 
 src_prepare() {
 	# pyext is only dynamically used by ds1000 and fails on Python 3.11+.
-	# Upstream CI uses mosestokenizer 1.2 with a compatible API.
+	# Relax upstream's mosestokenizer 1.0.0 pin to match RDEPEND.
 	sed -i \
 		-e '/^pyext\b/d' \
 		-e 's/^mosestokenizer==.*/mosestokenizer/' \
