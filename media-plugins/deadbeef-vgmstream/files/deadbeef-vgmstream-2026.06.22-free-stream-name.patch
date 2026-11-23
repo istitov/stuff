@@ -1,0 +1,12 @@
+--- a/vgm.c
++++ b/vgm.c
+@@ -118,6 +118,9 @@
+     priv->file = NULL;
+   }
+ 
++  if (priv) {
++    free(priv->name);
++  }
+   free(priv);
+   free(libsf);
+ }

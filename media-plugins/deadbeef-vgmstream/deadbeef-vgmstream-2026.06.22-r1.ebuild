@@ -33,6 +33,8 @@ RDEPEND="${DEPEND_COMMON}"
 DEPEND="${DEPEND_COMMON}"
 BDEPEND="virtual/pkgconfig"
 
+PATCHES=( "${FILESDIR}/deadbeef-vgmstream-2026.06.22-free-stream-name.patch" )
+
 src_unpack() {
 	default
 	rm -rf "${S}/vgmstream" || die

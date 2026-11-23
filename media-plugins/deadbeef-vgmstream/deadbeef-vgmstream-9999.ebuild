@@ -23,6 +23,8 @@ RDEPEND="${DEPEND_COMMON}"
 DEPEND="${DEPEND_COMMON}"
 BDEPEND="virtual/pkgconfig"
 
+PATCHES=( "${FILESDIR}/deadbeef-vgmstream-2026.06.22-free-stream-name.patch" )
+
 src_prepare() {
 	sed \
 		-e "s|-I\$(DEADBEEF_ROOT)/include|-I/usr/include/deadbeef|" \
