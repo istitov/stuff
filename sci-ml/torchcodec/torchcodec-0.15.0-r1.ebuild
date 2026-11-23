@@ -31,6 +31,7 @@ RDEPEND="
 	media-video/ffmpeg:=
 	cuda? (
 		dev-util/nvidia-cuda-toolkit:=
+		sci-ml/caffe2[cuda,-rocm]
 	)
 "
 DEPEND="${RDEPEND}"
