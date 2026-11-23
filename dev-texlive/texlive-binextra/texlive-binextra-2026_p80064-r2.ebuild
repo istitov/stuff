@@ -231,6 +231,9 @@ RDEPEND="
 	>=dev-tex/latexdiff-1.3.4
 	>=dev-tex/latexmk-4.85
 "
+PDEPEND="
+	media-gfx/asymptote
+"
 DEPEND="
 	${COMMON_DEPEND}
 "
