@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
-DESCRIPTION="Runtime utilities for inspecting Python callables"
+DESCRIPTION="Analyze Python APIs and detect breaking changes"
 HOMEPAGE="https://pypi.org/project/griffelib/"
 
 LICENSE="ISC"
@@ -26,5 +26,5 @@ PATCHES=( "${FILESDIR}/${PN}-static-version.patch" )
 
 export UV_DYNAMIC_VERSIONING_BYPASS=${PV}
 
-# Tests require the separately published CLI and documentation tools.
+# The shipped suite uses pytest-gitconfig for its Git fixtures.
 RESTRICT="test"
