@@ -31,4 +31,5 @@ RDEPEND="
 PATCHES=(
 	"${FILESDIR}/${P}-python314-async.patch"
 	"${FILESDIR}/${P}-coroutine-detection.patch"
+	"${FILESDIR}/${P}-fuzz-ellipsis.patch"
 )

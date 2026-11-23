@@ -1,0 +1,20 @@
+--- a/fire/parser_fuzz_test.py
++++ b/fire/parser_fuzz_test.py
+@@ -28,6 +28,7 @@
+   @settings(max_examples=10000)
+   @given(st.text(min_size=1))
+   @example('True')
++  @example('...')
+   @example(r'"test\t\t\a\\a"')
+   @example(r' "test\t\t\a\\a"   ')
+   @example('"(1, 2)"')
+@@ -65,7 +66,8 @@
+ 
+     try:
+       uvalue = str(value)
+-      uresult = str(result)
++      # Compare the singleton using its Python literal, not its display name.
++      uresult = '...' if result is Ellipsis else str(result)
+     except UnicodeDecodeError:
+       # This is not what we're testing.
+       return
