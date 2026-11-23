@@ -14,6 +14,13 @@ HOMEPAGE="
 	https://pypi.org/project/beangulp/
 "
 
+TEST_COMMIT=c312969913e1db16498725f84e3fe4ae71a35a21
+TEST_URI="https://raw.githubusercontent.com/beancount/beangulp/${TEST_COMMIT}/beangulp/file_type_testdata"
+SRC_URI+=" test? (
+	${TEST_URI}/example.gz -> ${P}-example.gz
+	${TEST_URI}/example.bz2 -> ${P}-example.bz2
+)"
+
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -27,6 +34,8 @@ RDEPEND="
 	>=dev-python/python-magic-0.4.12[${PYTHON_USEDEP}]
 "
 
+BDEPEND="test? ( dev-python/petl[${PYTHON_USEDEP}] )"
+
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest
@@ -39,4 +48,18 @@ python_prepare_all() {
 		-e 's/^find = {}$/include = ["beangulp*"]/' \
 		pyproject.toml || die
 	distutils-r1_python_prepare_all
+}
+
+src_unpack() {
+	# Preserve the compressed bytes for MIME detection.
+	unpack "${P}.tar.gz"
+}
+
+python_test() {
+	local ext
+	for ext in gz bz2; do
+		cp "${DISTDIR}/${P}-example.${ext}" "beangulp/file_type_testdata/example.${ext}" || die
+	done
+	epytest
+	rm beangulp/file_type_testdata/example.{gz,bz2} || die
 }
