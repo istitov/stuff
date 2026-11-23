@@ -1,0 +1,35 @@
+Isolate file event fixtures so concurrent tests cannot delete or observe
+one another's files.
+
+--- a/t/02behavior.t
++++ b/t/02behavior.t
+@@ -4,7 +4,12 @@
+ use File::Spec::Functions ':ALL';
+ use lib 'lib';
+ 
+-unlink glob '*.test';
++use Cwd qw(getcwd);
++use File::Temp qw(tempdir);
++my $original_dir = getcwd();
++my $workdir = tempdir(CLEANUP => 1);
++chdir $workdir or die "chdir $workdir: $!";
++END { chdir $original_dir if defined $original_dir; }
+ my $m = File::Monitor::Lite->new( name => ['*.test'], in => '.',);
+ 
+ note 'create t.test';
+--- a/t/03multiple_files.t
++++ b/t/03multiple_files.t
+@@ -4,7 +4,12 @@
+ use File::Spec::Functions ':ALL';
+ use lib 'lib';
+ 
+-unlink glob '*.test';
++use Cwd qw(getcwd);
++use File::Temp qw(tempdir);
++my $original_dir = getcwd();
++my $workdir = tempdir(CLEANUP => 1);
++chdir $workdir or die "chdir $workdir: $!";
++END { chdir $original_dir if defined $original_dir; }
+ my $m = File::Monitor::Lite->new( name => ['*.test'], in => '.',);
+ 
+ note 'create t1.test';
