@@ -30,8 +30,8 @@ BDEPEND="
 	)
 "
 
-# scipy is absent from pyproject but imported at module load by utils.
-# Verified 2026-05-16.
+# Upstream lists SciPy only in its test extra, but the installed clustering
+# and distance utilities import it at module load.
 RDEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	>=dev-python/pandas-2.2.3[${PYTHON_USEDEP}]
