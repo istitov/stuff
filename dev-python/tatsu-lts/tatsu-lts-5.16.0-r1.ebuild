@@ -20,6 +20,10 @@ KEYWORDS="~amd64 ~arm ~arm64"
 
 # The core parser has no runtime dependencies; colorama and rich are extras.
 
+BDEPEND="test? ( dev-python/pygraphviz[${PYTHON_USEDEP}] )"
+
+PATCHES=( "${FILESDIR}/${P}-graphviz-eof.patch" )
+
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest

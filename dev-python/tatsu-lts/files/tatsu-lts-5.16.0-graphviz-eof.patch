@@ -1,0 +1,29 @@
+--- a/tatsu/diagrams.py
++++ b/tatsu/diagrams.py
+@@ -280,3 +280,5 @@
+         # n = self.node('$')
+         # return (n, n)
+         return None
++
++    walk_EOF = walk__eof
+--- a/tests/diagram_test.py
++++ b/tests/diagram_test.py
+@@ -1,4 +1,6 @@
+ import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
+ 
+ from tatsu.tool import compile
+ 
+@@ -14,7 +16,10 @@
+             return
+ 
+         m = compile(grammar, 'Diagram')
+-        draw('tmp/diagram.png', m)
++        with TemporaryDirectory() as directory:
++            output = Path(directory) / 'diagram.png'
++            draw(str(output), m)
++            self.assertEqual(output.read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+ 
+ 
+ def suite():
