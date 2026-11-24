@@ -1,0 +1,22 @@
+--- a/pms5003/__init__.py
++++ b/pms5003/__init__.py
+@@ -39,7 +39,7 @@
+                 return self.data[3]
+             if size == 2.5:
+                 return self.data[4]
+-            if size is None:
++            if size == 10 or size is None:
+                 return self.data[5]
+ 
+         else:
+--- /dev/null
++++ b/tests/test_atmospheric_pm10.py
+@@ -0,0 +1,8 @@
++import struct
++
++
++def test_atmospheric_pm10(gpiod, gpiodevice, serial, pms5003):
++    frame = pms5003.PMS5003Data(struct.pack(">14H", *range(1, 15)))
++    assert frame.pm_ug_per_m3(10) == 3
++    assert frame.pm_ug_per_m3(10, atmospheric_environment=True) == 6
++    assert frame.pm_ug_per_m3(None, atmospheric_environment=True) == 6

@@ -32,6 +32,7 @@ BDEPEND="
 "
 
 DOCS=( CHANGELOG.md README.md )
+PATCHES=( "${FILESDIR}/${P}-atmospheric-pm10.patch" )
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
