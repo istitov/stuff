@@ -17,6 +17,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 PATCHES=(
+	"${FILESDIR}/${P}-empty-frames.patch"
 	"${FILESDIR}/${P}-python314-test-discovery.patch"
 	"${FILESDIR}/${P}-python313-zstd-levels.patch"
 )

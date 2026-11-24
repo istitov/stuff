@@ -1,0 +1,40 @@
+--- a/numcodecs/zstd.pyx
++++ b/numcodecs/zstd.pyx
+@@ -180,7 +180,7 @@
+ 
+         # determine uncompressed size
+         dest_size = ZSTD_getFrameContentSize(source_ptr, source_size)
+-        if dest_size == 0 or dest_size == ZSTD_CONTENTSIZE_UNKNOWN or dest_size == ZSTD_CONTENTSIZE_ERROR:
++        if source_size == 0 or dest_size == ZSTD_CONTENTSIZE_UNKNOWN or dest_size == ZSTD_CONTENTSIZE_ERROR:
+             raise RuntimeError('Zstd decompression error: invalid input data')
+ 
+         # setup destination buffer
+--- a/numcodecs/blosc.pyx
++++ b/numcodecs/blosc.pyx
+@@ -51,6 +51,7 @@
+                            int numinternalthreads) nogil
+     int blosc_decompress_ctx(const void* src, void* dest, size_t destsize,
+                              int numinternalthreads) nogil
++    int blosc_cbuffer_validate(const void* cbuffer, size_t cbytes, size_t* nbytes) nogil
+     void blosc_cbuffer_sizes(const void* cbuffer, size_t* nbytes, size_t* cbytes,
+                              size_t* blocksize)
+     char* blosc_cbuffer_complib(const void* cbuffer)
+@@ -352,7 +353,8 @@
+     source_ptr = source_buffer.ptr
+ 
+     # determine buffer size
+-    blosc_cbuffer_sizes(source_ptr, &nbytes, &cbytes, &blocksize)
++    if blosc_cbuffer_validate(source_ptr, source_buffer.nbytes, &nbytes) != 0:
++        raise RuntimeError("invalid compressed buffer")
+ 
+     # setup destination buffer
+     if dest is None:
+@@ -390,7 +392,7 @@
+             dest_buffer.release()
+ 
+     # handle errors
+-    if ret <= 0:
++    if ret < 0 or <size_t>ret != nbytes:
+         raise RuntimeError('error during blosc decompression: %d' % ret)
+ 
+     return dest

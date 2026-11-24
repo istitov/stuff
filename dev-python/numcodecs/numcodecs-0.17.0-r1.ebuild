@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_EXT=1
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=meson-python
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
@@ -14,19 +14,21 @@ HOMEPAGE="https://github.com/zarr-developers/numcodecs"
 
 LICENSE="MIT BSD BSD-2 ZLIB"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
-
-PATCHES=( "${FILESDIR}/${P}-pytest-parametrize.patch" )
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="
-	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
+	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 "
 
+# meson-python since 0.17.0; the eclass supplies it and meson. py-cpuinfo
+# is gone: meson probes SIMD itself. # verified 2026-09-18
 BDEPEND="
-	dev-python/cython[${PYTHON_USEDEP}]
-	dev-python/py-cpuinfo[${PYTHON_USEDEP}]
-	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
+	>=dev-build/meson-1.6.0
+	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
+	>=dev-python/meson-python-0.17[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
-	>=dev-python/numpy-2.0.1[${PYTHON_USEDEP}]
+	>=dev-python/numpy-2[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-empty-frames.patch" )

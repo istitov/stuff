@@ -30,3 +30,5 @@ BDEPEND="
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 	>=dev-python/numpy-2[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-empty-frames.patch" )
