@@ -10,9 +10,14 @@ inherit distutils-r1 pypi
 
 DESCRIPTION="Model and dataset hub client core for ModelScope"
 HOMEPAGE="
-	https://github.com/modelscope/modelscope
+	https://github.com/modelscope/modelscope_hub
 	https://pypi.org/project/modelscope-hub/
 "
+
+TEST_COMMIT="a7a7652142665e3d49037b3b1df343139a8c1c3f"
+SRC_URI+=" test? (
+	https://github.com/modelscope/modelscope_hub/archive/${TEST_COMMIT}.tar.gz -> ${P}-tests.gh.tar.gz
+) "
 
 LICENSE="Apache-2.0"
 SLOT="0"
@@ -31,6 +36,7 @@ RDEPEND="
 # The suite uses responses as a library, not a pytest plugin, and does not use
 # the pytest-mock fixture listed in upstream's dev extra.
 BDEPEND="
+	>=dev-python/setuptools-68[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/responses-0.20[${PYTHON_USEDEP}]
 	)
@@ -39,15 +45,19 @@ BDEPEND="
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
+python_prepare_all() {
+	if use test; then
+		local fixtures="${WORKDIR}/modelscope_hub-${TEST_COMMIT}/tests"
+		mkdir -p tests/data || die
+		cp "${fixtures}/data/openapi.json" tests/data/ || die
+		cp "${fixtures}"/{__init__,download_corruption_harness}.py tests/ || die
+	fi
+	distutils-r1_python_prepare_all
+}
+
 python_test() {
-	# `remote` tests require ModelScope credentials. The OpenAPI coverage tests
-	# need tests/data/openapi.json, which is absent from the sdist.
-	# test_kernels.py pip-installs the unpackaged kernels stack on demand;
-	# test_download_corruption.py imports a tests/ harness the sdist omits.
-	local EPYTEST_DESELECT=( tests/test_openapi_coverage.py )
-	local EPYTEST_IGNORE=(
-		tests/test_kernels.py
-		tests/test_download_corruption.py
-	)
+	# The optional kernel integration installs dependencies with pip on demand.
+	local EPYTEST_IGNORE=( tests/test_kernels.py )
+	# Remote tests require ModelScope credentials.
 	epytest -m "not remote"
 }
