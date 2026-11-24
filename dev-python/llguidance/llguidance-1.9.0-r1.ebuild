@@ -382,6 +382,8 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 QA_FLAGS_IGNORED="usr/lib/python3.*/site-packages/llguidance/_lib*.so"
 
 PATCHES=(
