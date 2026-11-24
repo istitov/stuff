@@ -46,6 +46,8 @@ BDEPEND="test? (
 	sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 )"
 
+PATCHES=( "${FILESDIR}/${P}-initialized-cpu-backend.patch" )
+
 EPYTEST_PLUGINS=( pytest-order pytest-xdist )
 distutils_enable_tests pytest
 

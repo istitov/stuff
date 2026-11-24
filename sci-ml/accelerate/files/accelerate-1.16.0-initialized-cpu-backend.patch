@@ -1,0 +1,13 @@
+--- a/src/accelerate/state.py
++++ b/src/accelerate/state.py
+@@ -768,7 +768,9 @@
+         ):
+             distributed_type = DistributedType.MULTI_CPU
+ 
+-            if backend in (None, "mpi") and torch.distributed.is_mpi_available():
++            if torch.distributed.is_initialized():
++                backend = torch.distributed.get_backend()
++            elif backend in (None, "mpi") and torch.distributed.is_mpi_available():
+                 backend = "mpi"
+             else:
+                 backend = "gloo"
