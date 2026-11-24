@@ -24,6 +24,12 @@ SRC_URI+="
 		https://gitlab.com/scikit-image/data/-/archive/${TEST_DATA_COMMIT}/scikit-image-data-${TEST_DATA_COMMIT}.tar.bz2
 	)
 "
+# PyPI reserialized this attestation; keep the bytes pinned in the Manifest.
+SRC_URI+="
+	verify-provenance? (
+		https://distfiles.gentoo.org/distfiles/2b/${PN//-/_}-${PV}.tar.gz.provenance
+	)
+"
 
 LICENSE="BSD"
 SLOT="0"
