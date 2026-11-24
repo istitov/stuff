@@ -1,0 +1,22 @@
+--- a/test/conftest.py
++++ b/test/conftest.py
+@@ -18,6 +18,19 @@
+ 
+ 
+ def pytest_configure(config):
++    # The external CUDA backend defines its own performance warning category.
++    try:
++        from numba.cuda.core.errors import NumbaPerformanceWarning
++    except ModuleNotFoundError as error:
++        if error.name not in ("numba.cuda.core", "numba.cuda.core.errors"):
++            raise
++    else:
++        config.addinivalue_line(
++            "filterwarnings",
++            "ignore:.*Grid size.*will likely result in GPU under-utilization:"
++            f"{NumbaPerformanceWarning.__module__}.NumbaPerformanceWarning",
++        )
++
+     # Ignore specific warnings globally
+     warnings.filterwarnings(
+         "ignore",

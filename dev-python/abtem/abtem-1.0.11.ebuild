@@ -65,6 +65,7 @@ python_prepare_all() {
 	# The sdist omits test fixtures and helper modules present in the release.
 	if use test; then
 		cp -a "${WORKDIR}/abTEM-${ABTEM_COMMIT}/test/." test/ || die
+		eapply "${FILESDIR}/abtem-1.0.10-numba-cuda-test-warning.patch"
 	fi
 	distutils-r1_python_prepare_all
 }
