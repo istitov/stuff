@@ -441,6 +441,8 @@ RDEPEND="
 	~dev-python/zensical-ui-0.0.43[${PYTHON_USEDEP}]
 "
 
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
 QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/zensical/zensical.*.so"
 
 PATCHES=(
