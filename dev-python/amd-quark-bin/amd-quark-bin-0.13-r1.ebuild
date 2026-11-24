@@ -70,5 +70,6 @@ src_unpack() {
 
 src_install() {
 	python_setup
-	${EPYTHON} -m installer --destdir="${D}" "${S}/wheel/${MY_WHEEL}" || die
+	"${EPYTHON}" -m installer --compile-bytecode 0 --compile-bytecode 1 \
+		--compile-bytecode 2 --destdir="${D}" "${S}/wheel/${MY_WHEEL}" || die
 }
