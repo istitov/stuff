@@ -64,7 +64,7 @@ REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
 
 # portaudio is vendored and static; its flag only controls microphone demo CLIs.
 # ALSA demos always link libasound. Block -bin because both install sherpa_onnx.
-RDEPEND="
+DEPEND="
 	!sci-ml/sherpa-onnx-bin
 	sci-libs/onnxruntime:=[cuda?]
 	media-libs/alsa-lib
@@ -73,7 +73,13 @@ RDEPEND="
 		${PYTHON_DEPS}
 	)
 "
-DEPEND="${RDEPEND}"
+RDEPEND="${DEPEND}
+	python? (
+		$(python_gen_cond_dep '
+			dev-python/click[${PYTHON_USEDEP}]
+		')
+	)
+"
 BDEPEND="
 	app-arch/unzip
 	python? (
@@ -153,6 +159,10 @@ src_install() {
 
 		python_moduleinto sherpa_onnx
 		python_domodule "${S}/sherpa-onnx/python/sherpa_onnx"/*.py
+
+		python_setup
+		printf '#!%s\nfrom sherpa_onnx.cli import cli\ncli()\n' "${PYTHON}" > "${T}/sherpa-onnx-cli" || die
+		dobin "${T}/sherpa-onnx-cli"
 	fi
 }
 
