@@ -18,8 +18,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# 3.0 unvendors cloudpickle, ruamel.yaml and ujson and is pure Python;
-# spaCy and Thinc still cap srsly below 3.
+# 3.0 unvendors cloudpickle, ruamel.yaml and ujson and is pure Python.
 # Upstream caps ujson <6 (explosion/srsly#120, March 2026). The PR sets
 # "sane but reasonable version pins" before ujson 6 existed, not a known
 # break, and ::gentoo has only ujson 6. srsly calls only ujson.dumps
