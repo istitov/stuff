@@ -1,0 +1,44 @@
+--- a/portalocker/__main__.py
++++ b/portalocker/__main__.py
+@@ -28,8 +28,9 @@
+ 
+ base_path = pathlib.Path(__file__).parent.parent
+ src_path = base_path / 'portalocker'
++resource_path = src_path
+ dist_path = base_path / 'dist'
+-_default_output_path = base_path / 'dist' / 'portalocker.py'
++_default_output_path = pathlib.Path('dist') / 'portalocker.py'
+ 
+ _NAMES_RE = re.compile(r'(?P<names>[^()]+)$')
+ _RELATIVE_IMPORT_RE = re.compile(
+@@ -368,8 +369,8 @@
+         # We're handling this separately because it has to be the first
+         # import.
+         'from __future__ import annotations\n',
+-        _TEXT_TEMPLATE.format(_read_text_ascii(base_path / 'README.md')),
+-        _TEXT_TEMPLATE.format(_read_text_ascii(base_path / 'LICENSE')),
++        _TEXT_TEMPLATE.format(_read_text_ascii(resource_path / 'README.md')),
++        _TEXT_TEMPLATE.format(_read_text_ascii(resource_path / 'LICENSE')),
+     ]
+     seen_files: set[pathlib.Path] = set()
+     parts.extend(_read_file(src_path / '__init__.py', seen_files))
+--- a/portalocker_tests/test_combined.py
++++ b/portalocker_tests/test_combined.py
+@@ -126,7 +126,7 @@
+     sentinel = '# the previous, perfectly good build\n'
+     output_file.write_text(sentinel, encoding='ascii')
+ 
+-    monkeypatch.setattr(__main__, 'base_path', tmp_path)
++    monkeypatch.setattr(__main__, 'resource_path', tmp_path)
+ 
+     with (
+         caplog.at_level(logging.ERROR, logger='portalocker.__main__'),
+@@ -156,7 +156,7 @@
+     sentinel = '# the previous, perfectly good build\n'
+     output_file.write_text(sentinel, encoding='ascii')
+ 
+-    monkeypatch.setattr(__main__, 'base_path', tmp_path)
++    monkeypatch.setattr(__main__, 'resource_path', tmp_path)
+ 
+     with (
+         caplog.at_level(logging.ERROR, logger='portalocker.__main__'),

@@ -39,8 +39,12 @@ BDEPEND="
 EPYTEST_PLUGINS=( pytest-{rerunfailures,timeout} )
 distutils_enable_tests pytest
 
+PATCHES=( "${FILESDIR}/${P}-combine-layout.patch" )
+
 src_prepare() {
 	default
+
+	cp README.md LICENSE portalocker/ || die
 
 	sed -i '/--cov/d' pyproject.toml || die
 }

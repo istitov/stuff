@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=uv-build
 PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1 optfeature
@@ -21,24 +21,30 @@ SRC_URI="
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64"
 
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/uv-build-0.11[${PYTHON_USEDEP}]
+	<dev-python/uv-build-0.13[${PYTHON_USEDEP}]
 	test? (
-		>=dev-python/pytest-8.3[${PYTHON_USEDEP}]
-		dev-python/redis[${PYTHON_USEDEP}]
-		>=dev-python/pytest-rerunfailures-15.0[${PYTHON_USEDEP}]
+		>=dev-python/fakeredis-2.31.0[${PYTHON_USEDEP}]
+		>=dev-python/redis-5.0[${PYTHON_USEDEP}]
+		>=dev-python/pytest-rerunfailures-15.1[${PYTHON_USEDEP}]
 		>=dev-python/pytest-timeout-2.1.0[${PYTHON_USEDEP}]
 		>=dev-python/sphinx-6.0.0[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.4[${PYTHON_USEDEP}]
 	)
 "
 
 EPYTEST_PLUGINS=( pytest-{rerunfailures,timeout} )
 distutils_enable_tests pytest
 
+PATCHES=( "${FILESDIR}/${P}-combine-layout.patch" )
+
 src_prepare() {
 	default
+
+	cp README.md LICENSE portalocker/ || die
 
 	sed -i '/--cov/d' pyproject.toml || die
 }
