@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=scikit-build-core
 PYTHON_COMPAT=( python3_{12..14} )
 
@@ -24,5 +25,6 @@ RDEPEND="
 "
 # CMake finds system nanobind; MeshFix remains bundled.
 BDEPEND="
-	dev-python/nanobind[${PYTHON_USEDEP}]
+	>=dev-python/nanobind-1.3.2[${PYTHON_USEDEP}]
+	>=dev-python/scikit-build-core-0.4.3[${PYTHON_USEDEP}]
 "
