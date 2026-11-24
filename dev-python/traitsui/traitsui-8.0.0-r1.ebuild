@@ -23,7 +23,7 @@ BDEPEND="
 RDEPEND="
 	>=dev-python/traits-6.2[${PYTHON_USEDEP}]
 	>=dev-python/pyface-8.0[${PYTHON_USEDEP},wx=,pyqt6=,pyside=]
-	wx? ( >=dev-python/wxpython-2.8.10:*[${PYTHON_USEDEP}] dev-python/numpy[${PYTHON_USEDEP}] )
+	wx? ( >=dev-python/wxpython-4:*[${PYTHON_USEDEP}] dev-python/numpy[${PYTHON_USEDEP}] )
 	pyqt6? ( dev-python/pyqt6[${PYTHON_USEDEP}] dev-python/pygments[${PYTHON_USEDEP}] )
 	pyside? ( dev-python/pyside[${PYTHON_USEDEP}] dev-python/pygments[${PYTHON_USEDEP}] )
 	demo? ( dev-python/configobj[${PYTHON_USEDEP}] )
