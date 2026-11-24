@@ -16,8 +16,8 @@ HOMEPAGE="
 	https://github.com/pypdfium2-team/pypdfium2
 	https://pypi.org/project/pypdfium2/
 "
-# ::gentoo has no PDFium, and building it needs Chromium's gn/gclient tree, so
-# use the pdfium-binaries build that upstream's own wheels bundle.
+# Use the linux-x64 archive for the PDFium revision pinned in the release
+# record, rather than rebuilding Chromium's PDFium source tree.
 SRC_URI+="
 	amd64? (
 		https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F${PDFIUM_BUILD}/pdfium-linux-x64.tgz
