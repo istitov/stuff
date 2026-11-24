@@ -1,0 +1,14 @@
+These sources are release archives regardless of Meson's optimization mode.
+Keep debug detection and compiler flags independent of the version label.
+
+--- a/meson.build
++++ b/meson.build
+@@ -30,7 +30,7 @@
+ # Possible options from meson:
+ # debug, debugoptimized, release, plain
+ # Build type configuration
+-is_release = get_option('buildtype') == 'release'
++is_release = true
+ is_debug = get_option('buildtype') in ['debug', 'debugoptimized']
+ 
+ conf_data.set_quoted('PACKAGE_STATUS', is_release ? 'release' : 'development')

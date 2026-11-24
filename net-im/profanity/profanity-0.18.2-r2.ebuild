@@ -56,6 +56,8 @@ DEPEND="
 	)
 "
 
+PATCHES=( "${FILESDIR}/profanity-0.18.2-release-label.patch" )
+
 pkg_setup() {
 	use python && python-single-r1_pkg_setup
 }
