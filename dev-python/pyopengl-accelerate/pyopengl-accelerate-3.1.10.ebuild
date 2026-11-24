@@ -16,6 +16,12 @@ HOMEPAGE="
 	https://github.com/mcfletch/pyopengl/
 	https://pypi.org/project/PyOpenGL-accelerate/
 "
+# PyPI reserialized this attestation; keep the bytes pinned in the Manifest.
+SRC_URI+="
+	verify-provenance? (
+		https://distfiles.gentoo.org/distfiles/fc/${PN//-/_}-${PV}.tar.gz.provenance
+	)
+"
 
 LICENSE="BSD"
 SLOT="0"
