@@ -34,6 +34,8 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=( "${FILESDIR}/${P}-serial-tests.patch" )
+
 src_prepare() {
 	default
 	eautoreconf
