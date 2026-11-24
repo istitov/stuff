@@ -45,6 +45,20 @@ src_configure() {
 	cmake_src_configure
 }
 
+src_test() {
+	# Other upstream cases need device access or provisioned system keys.
+	local cases=(
+		cuidtstUnprivileged.VersionRead
+		cuidtstUnprivileged.StatusString
+		cuidtstUnprivileged.IdString
+		cuidtstUnprivileged.Utilities
+		cuidtstUnprivileged.GimParseAsicSerial
+		cuidtstUnprivileged.GimFormatBdf
+	)
+	local IFS=:
+	"${BUILD_DIR}"/tests/amdcuid_test "--gtest_filter=${cases[*]}" || die
+}
+
 src_install() {
 	cmake_src_install
 
