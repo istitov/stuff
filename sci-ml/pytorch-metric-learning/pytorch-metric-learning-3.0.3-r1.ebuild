@@ -15,7 +15,7 @@ HOMEPAGE="
 	https://pypi.org/project/pytorch-metric-learning/
 "
 
-LICENSE="MIT"
+LICENSE="MIT Apache-2.0 BSD-2 BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
@@ -23,6 +23,12 @@ RDEPEND="
 	>=sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-2.5.3[${PYTHON_USEDEP}]
+	')
+"
+
+BDEPEND="
+	$(python_gen_cond_dep '
+		~dev-python/setuptools-84.0.0[${PYTHON_USEDEP}]
 	')
 "
 
