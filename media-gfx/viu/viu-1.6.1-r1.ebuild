@@ -191,6 +191,7 @@ REQUIRED_USE="?? ( sixel icy-sixel )"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-1.6.1-cargo-lock-rustsec.patch"
+	"${FILESDIR}/${PN}-1.6.1-noninteractive-test.patch"
 )
 
 src_configure() {

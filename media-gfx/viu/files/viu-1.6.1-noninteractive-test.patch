@@ -1,0 +1,11 @@
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -83,6 +83,8 @@
+             viuer_config: ViuerConfig {
+                 absolute_offset: false,
+                 use_kitty: false,
++                #[cfg(any(feature = "sixel", feature = "icy_sixel"))]
++                use_sixel: false,
+                 ..Default::default()
+             },
+             frame_duration: None,
