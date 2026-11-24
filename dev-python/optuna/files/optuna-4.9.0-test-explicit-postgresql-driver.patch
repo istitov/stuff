@@ -1,0 +1,11 @@
+--- a/tests/storages_tests/rdb_tests/test_storage.py
++++ b/tests/storages_tests/rdb_tests/test_storage.py
+@@ -113,7 +113,7 @@
+ 
+     with patch.dict(sys.modules, {"psycopg2": None}):
+         with pytest.raises(ImportError, match=expected_msg):
+-            with create_test_storage("postgresql://user:password@host/database"):
++            with create_test_storage("postgresql+psycopg2://user:password@host/database"):
+                 pass
+ 
+ 

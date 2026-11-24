@@ -40,6 +40,8 @@ BDEPEND="
 	)
 "
 
+PATCHES=( "${FILESDIR}/optuna-4.9.0-test-explicit-postgresql-driver.patch" )
+
 # Skip optional integrations; cmaes and fakeredis[lua]'s lupa are unpackaged.
 # Verified 2026-08-05.
 EPYTEST_IGNORE=(

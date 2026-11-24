@@ -18,6 +18,8 @@ HOMEPAGE="
 	https://pypi.org/project/optuna/
 "
 
+PATCHES=( "${FILESDIR}/optuna-4.9.0-test-explicit-postgresql-driver.patch" )
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -64,9 +66,6 @@ EPYTEST_DESELECT=(
 	# pytest injects handlers into the logger under test.
 	tests/test_logging.py::test_default_handler
 	tests/test_logging.py::test_propagation
-	# psycopg3 escapes upstream's psycopg2-only mask, causing a real DB lookup.
-	# verified 2026-09-07
-	tests/storages_tests/rdb_tests/test_storage.py::test_init_db_module_import_error
 )
 
 python_test() {
