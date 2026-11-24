@@ -1,0 +1,21 @@
+--- a/texmf-dist/metapost/bpolynomial/bpolynomial.mp
++++ b/texmf-dist/metapost/bpolynomial/bpolynomial.mp
+@@ -106,7 +106,8 @@
+ %%% a function a*x^3 + b*x^2 + c*x + d in the range [xl, xr].
+ %%% Arguments are the coefficients of the polynomial and the
+ %%% range boundaries of the graph/path.
+-vardef getBezierFromCubRoot(expr u, v, w, xl, xl)=
++% Modified for Gentoo: use the upper bound and keep its clamp numeric.
++vardef getBezierFromCubRoot(expr u, v, w, xl, xr)=
+ save yl, yr;
+ numeric yl,yr;
+     if (xl >= -v):
+@@ -119,7 +120,7 @@
+       yr := xr;
+     else:
+       message "Package bpolynomial warning:  Replacing upper range boundary " & decimal xr & " by " & decimal -v & "!";
+-      yr := -v & "!";
++      yr := -v;
+     fi
+   bpolynomial__getBezierFromPolynomial(1/u/u/u, -3w/u/u/u, 3(w/u)*(w/u)/u, (w/u)*(w/u)*(w/u)-v,
+     (u*((yl+v)**(1/3))+w, yl),
