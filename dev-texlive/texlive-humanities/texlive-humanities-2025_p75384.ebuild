@@ -189,7 +189,7 @@ src_prepare() {
 	default
 
 	if use doc; then
-		pushd texmf-dist/doc/luatex/opbible &> /dev/null || die
+		pushd texmf-dist/doc/optex/opbible &> /dev/null || die
 
 		# Rebuild the patched generator; https://github.com/olsak/OpBible/pull/1
 		eapply "${FILESDIR}"/${PN}-2023-opbible-improve-Makefile-respect-user-flags.patch
@@ -201,7 +201,7 @@ src_prepare() {
 
 src_compile() {
 	if use doc; then
-		emake -C texmf-dist/doc/luatex/opbible/txs-gen
+		emake -C texmf-dist/doc/optex/opbible/txs-gen
 	fi
 
 	texlive-module_src_compile
