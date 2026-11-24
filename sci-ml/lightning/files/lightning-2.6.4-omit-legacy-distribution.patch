@@ -1,0 +1,14 @@
+Do not require a second distribution for the separately packaged lightning
+namespace. The pytorch_lightning namespace is not provided by this package.
+
+--- a/src/lightning/__setup__.py
++++ b/src/lightning/__setup__.py
+@@ -75,8 +75,6 @@
+     install_requires = _ASSISTANT.load_requirements(
+         _PATH_REQUIREMENTS, unfreeze="none" if _FREEZE_REQUIREMENTS else "major"
+     )
+-    # toto: remove when we realize that this is making confusion as cross pkg import is not fully compatible
+-    install_requires += ["pytorch-lightning"]
+ 
+     return {
+         "name": "lightning",

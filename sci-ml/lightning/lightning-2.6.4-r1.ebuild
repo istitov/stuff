@@ -48,6 +48,8 @@ RDEPEND="
 # Tests require a large optional dependency stack.
 RESTRICT="test"
 
+PATCHES=( "${FILESDIR}/lightning-2.6.4-omit-legacy-distribution.patch" )
+
 src_prepare() {
 	# Select the umbrella artifact explicitly.
 	export PACKAGE_NAME="lightning"
