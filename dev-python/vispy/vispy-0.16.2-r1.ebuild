@@ -27,7 +27,9 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="
 	>=dev-python/cython-3.0[${PYTHON_USEDEP}]
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-69.4.0[${PYTHON_USEDEP}]
+	>=dev-python/setuptools-scm-8.1[${PYTHON_USEDEP}]
 "
 
 # Pin the version without Git metadata; upstream also misspells its
