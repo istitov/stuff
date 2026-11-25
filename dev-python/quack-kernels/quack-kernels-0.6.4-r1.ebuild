@@ -9,7 +9,11 @@ DISTUTILS_SINGLE_IMPL=1
 
 inherit distutils-r1 pypi
 
-PATCHES=( "${FILESDIR}/${PN}-0.6.5-small-async-copy.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-0.6.5-small-async-copy.patch"
+	"${FILESDIR}/${PN}-0.6.5-sm86-softmax.patch"
+	"${FILESDIR}/${PN}-0.6.5-softmax-vector-width.patch"
+)
 
 DESCRIPTION="Collection of CuTe-based CUDA kernels"
 HOMEPAGE="

@@ -37,4 +37,8 @@ RDEPEND="
 	')
 "
 
-PATCHES+=( "${FILESDIR}/${P}-small-async-copy.patch" )
+PATCHES+=(
+	"${FILESDIR}/${P}-small-async-copy.patch"
+	"${FILESDIR}/${PN}-0.6.5-sm86-softmax.patch"
+	"${FILESDIR}/${PN}-0.6.5-softmax-vector-width.patch"
+)

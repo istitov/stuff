@@ -1,0 +1,29 @@
+--- a/quack/softmax.py
++++ b/quack/softmax.py
+@@ -74,7 +74,7 @@
+         self._set_cluster_n()
+         largest_dtype_width = const_expr(max(t.element_type.width for t in [mX, mO]))
+         tiled_copy, tiler_mn, threads_per_row = self._get_tiled_copy(
+-            vecsize=128 // largest_dtype_width
++            vecsize=math.gcd(self.N, 128 // largest_dtype_width)
+         )
+         num_threads = tiled_copy.size
+         self.kernel(mX, mO, tiler_mn, tiled_copy, threads_per_row).launch(
+@@ -209,7 +209,7 @@
+     dtype = torch2cute_dtype_map[tensor.dtype]
+     kernel = (Softmax if buffers == 1 else SoftmaxBackward)(dtype, n)
+     threads, lanes = kernel._num_threads(), kernel._threads_per_row()
+-    vec = 16 // tensor.element_size()
++    vec = math.gcd(n, 16 // tensor.element_size())
+     span = lanes * vec
+     padded = ((n + span - 1) // span) * span
+     data_bytes = (threads // lanes) * padded * tensor.element_size() * buffers
+@@ -292,7 +292,7 @@
+         self._set_cluster_n()
+         largest_dtype_width = const_expr(max(t.element_type.width for t in [mdY, mY, mdX]))
+         tiled_copy, tiler_mn, threads_per_row = self._get_tiled_copy(
+-            vecsize=128 // largest_dtype_width
++            vecsize=math.gcd(self.N, 128 // largest_dtype_width)
+         )
+         num_threads = tiled_copy.size
+         self.kernel(mdY, mY, mdX, tiler_mn, tiled_copy, threads_per_row).launch(
