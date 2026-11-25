@@ -34,6 +34,7 @@ DEPEND="
 	dev-util/hip:${SLOT}
 	test? ( dev-cpp/gtest )
 "
+BDEPEND="dev-build/rocm-cmake"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-7.2.0-no-tests-install.patch
