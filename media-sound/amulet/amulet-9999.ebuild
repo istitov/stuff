@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake git-r3
 
-DESCRIPTION="Elegant audio converter based on ffmpeg"
+DESCRIPTION="Qt audio converter with FLAC and MP3 plugins"
 HOMEPAGE="https://github.com/aka-mccloud/amulet"
 EGIT_REPO_URI="https://github.com/aka-mccloud/${PN}.git"
 
