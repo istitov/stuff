@@ -29,13 +29,12 @@ KEYWORDS="~amd64"
 RESTRICT="test"
 
 # Pure Python with kernels JIT-compiled through apache-tvm-ffi and CUTLASS DSL.
-# Pin CUTLASS 4.6: generated kernels remain ABI-bound below 4.7.
-# verified 2026-08-06
 RDEPEND="
 	dev-python/torch-c-dlpack-ext[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		~dev-python/nvidia-cutlass-dsl-4.6.1[${PYTHON_USEDEP}]
+		>=dev-python/nvidia-cutlass-dsl-4.6.0[${PYTHON_USEDEP}]
+		<dev-python/nvidia-cutlass-dsl-4.7[${PYTHON_USEDEP}]
 		>=dev-python/apache-tvm-ffi-0.1.6[${PYTHON_USEDEP}]
 		<dev-python/apache-tvm-ffi-0.2[${PYTHON_USEDEP}]
 		dev-python/cuda-bindings[${PYTHON_USEDEP}]
