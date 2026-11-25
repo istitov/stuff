@@ -90,6 +90,9 @@ MULTILIB_CHOST_TOOLS=(
 )
 
 PATCHES=(
+	"${FILESDIR}"/gtk+-2.24.33-testmenubars.patch
+	"${FILESDIR}"/gtk+-2.24.33-testentrycompletion.patch
+	"${FILESDIR}"/gtk+-2.24.33-c89-5.patch
 	# Fix tests running when building out of sources, bug #510596, upstream bug #730319
 	"${FILESDIR}"/${PN}-2.24.24-out-of-source.patch
 	# Rely on split gtk-update-icon-cache package, bug #528810
