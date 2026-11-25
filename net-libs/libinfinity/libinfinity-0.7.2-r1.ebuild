@@ -45,6 +45,7 @@ PATCHES=(
 	# Upstream 4161a01 (2023): GCC 14 fails the O_NOFOLLOW probe without
 	# <stdio.h>, so directory walks followed symlinks.
 	"${FILESDIR}"/${P}-o-nofollow-probe.patch
+	"${FILESDIR}"/${P}-test-ca-expiry.patch
 )
 
 src_prepare() {
