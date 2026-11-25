@@ -67,6 +67,7 @@ BDEPEND="
 "
 RDEPEND="${DEPEND}
 	~dev-libs/rocm-core-${PV}
+	hip? ( video_cards_nvidia? ( dev-util/hipcc:${SLOT} ) )
 	opencl? (
 		!dev-libs/opencl-icd-loader
 		!dev-libs/rocm-opencl-runtime
