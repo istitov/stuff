@@ -29,6 +29,11 @@ RDEPEND="
 	>=sci-ml/julius-0.2.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torch-pitch-shift-1.2.2[${PYTHON_SINGLE_USEDEP}]
 "
+BDEPEND="
+	$(python_gen_cond_dep '
+		dev-python/wheel[${PYTHON_USEDEP}]
+	')
+"
 
 RESTRICT="test"
 
