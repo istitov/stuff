@@ -879,11 +879,11 @@ RDEPEND="
 		>=dev-python/runai-model-streamer-bin-0.17.1[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tensorizer-2.10.1[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tilelang-0.1.10[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
+		~dev-python/conch-triton-kernels-1.2.1[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			~dev-python/apache-tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 			>=dev-python/numba-0.65.0[${PYTHON_USEDEP}]
 			<dev-python/numba-0.66[${PYTHON_USEDEP}]
-			~dev-python/conch-triton-kernels-1.2.1[${PYTHON_USEDEP}]
 			~virtual/triton-3.8.0[${PYTHON_USEDEP}]
 			>=dev-util/amdsmi-7.0.2[${PYTHON_USEDEP}]
 			>=dev-python/fastsafetensors-0.3.3[${PYTHON_SINGLE_USEDEP}]

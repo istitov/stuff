@@ -52,7 +52,6 @@ CRATES="
 	base64@0.13.1
 	base64@0.22.1
 	base64@0.23.1
-	base64ct@1.8.3
 	beef@0.5.2
 	bit-set@0.5.3
 	bit-set@0.8.0
@@ -92,8 +91,6 @@ CRATES="
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	constant_time_eq@0.4.2
-	cookie@0.18.1
-	cookie_store@0.22.1
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	core-foundation@0.9.4
@@ -116,7 +113,6 @@ CRATES="
 	darling_macro@0.20.11
 	darling_macro@0.23.0
 	dary_heap@0.3.8
-	der@0.8.1
 	deranged@0.5.8
 	derive_builder@0.20.2
 	derive_builder_core@0.20.2
@@ -314,7 +310,6 @@ CRATES="
 	paste@1.0.15
 	pcre2-sys@0.2.10
 	pcre2@0.2.11
-	pem-rfc7468@1.0.0
 	percent-encoding@2.3.2
 	petgraph@0.8.3
 	phf@0.11.3
@@ -370,7 +365,6 @@ CRATES="
 	rayon-cond@0.4.0
 	rayon-core@1.13.0
 	rayon@1.12.0
-	realfft@3.5.0
 	redox_syscall@0.5.18
 	redox_users@0.5.2
 	ref-cast-impl@1.0.25
@@ -447,7 +441,6 @@ CRATES="
 	smartstring@1.0.1
 	snap@1.1.2
 	socket2@0.6.3
-	socks@0.3.4
 	spm_precompiled@0.1.4
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
@@ -551,12 +544,9 @@ CRATES="
 	unicode_names2_generator@1.3.0
 	unit-prefix@0.5.2
 	untrusted@0.9.0
-	ureq-proto@0.6.0
-	ureq@3.3.0
 	url@2.5.8
 	utf-8@0.7.6
 	utf16_iter@1.0.5
-	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.22.0
@@ -582,8 +572,6 @@ CRATES="
 	wasmparser@0.244.0
 	web-sys@0.3.91
 	web-time@1.1.0
-	webpki-root-certs@1.0.12
-	webpki-roots@1.0.12
 	weezl@0.1.12
 	win_uds@0.2.2
 	winapi-i686-pc-windows-gnu@0.4.0
@@ -632,11 +620,11 @@ CRATES="
 	zstd-safe@7.4.1
 	zstd-sys@2.1.3+zstd.1.5.7
 	zstd@0.13.5
-	zune-core@0.5.1
+	zune-core@0.5.3
 	zune-jpeg@0.5.15
 "
 declare -A GIT_CRATES=(
-	[llm-multimodal]='https://github.com/smg-project/llm-multimodal;f0985ef65967615db2c79279aa07818499301bfd;llm-multimodal-%commit%'
+	[llm-multimodal]='https://github.com/smg-project/llm-multimodal;1b6197354e498b1dfb6e2647b2c68e4d11eaf5b5;llm-multimodal-%commit%'
 	[oss-harmony]='https://github.com/oss-harmony/harmony;76e849426cc092f84509e31a17027755f67d662a;harmony-%commit%'
 	[zeromq]='https://github.com/zeromq/zmq.rs;67dcba97559ebe8e8206dab753710d8b9cb07591;zmq.rs-%commit%'
 )
@@ -648,15 +636,15 @@ inherit cargo cuda distutils-r1 flag-o-matic pypi rocm toolchain-funcs
 
 # Match upstream's CMake revisions and pre-stage every dependency for offline builds.
 VLLM_CUTLASS_TAG="4.7.1"
-VLLM_DEEPGEMM_COMMIT="1e1842a833699298f7afc02eefb2ed168fff6938"
+VLLM_DEEPGEMM_COMMIT="0820030756945b2daec208e8e8255268360f337d"
 VLLM_DEEPGEMM_CUTLASS_COMMIT="f3fde58372d33e9a5650ba7b80fc48b3b49d40c8"
 VLLM_DEEPGEMM_DEEPJIT_COMMIT="3732a3b9a0a2e5126396908a362ba5abdf043b2f"
 VLLM_DEEPSELECT_COMMIT="d96d33afe1fab0d6066da49cdc91e64c2bee65ea"
 VLLM_DEEPSELECT_CUTLASS_COMMIT="ae6bccf341fb4410241f696ba06873023d5ce4ed"
-VLLM_FA_COMMIT="9cd61de38763d712bb6ce56e2a02cc2bf718c89f"
+VLLM_FA_COMMIT="b273a02621d3c94bc747df67204f591b67f38fae"
 VLLM_FA_CUTLASS_COMMIT="62750a2b75c802660e4894434dc55e839f322277"
-VLLM_FLASHMLA_COMMIT="0eee43b12f034b657133cf2afca6a72ebb6efccf"
-VLLM_FLASHMLA_CUTLASS_COMMIT="147f5673d0c1c3dcf66f78d677fd647e4a020219"
+VLLM_FLASHMLA_COMMIT="e2afa5fd8c220fbd05fe03fc24c9d5e64c24641b"
+VLLM_FLASHMLA_CUTLASS_COMMIT="4faf1a1568cf1e4ad8ff71846a13e16f2a6a6f6b"
 VLLM_FMHA_SM100_COMMIT="968061ab16cb14991a5c7d4c0e8eabf531be0dcf"
 VLLM_FMHA_SM100_CUTLASS_COMMIT="098de2a652cf8f00fd70b2df54051c7eccbb855a"
 VLLM_ONEDNN_TAG="3.13"
@@ -724,8 +712,8 @@ SRC_URI+="
 LICENSE="Apache-2.0"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD CC0-1.0 CDLA-Permissive-2.0 ISC LGPL-3 MIT
-	MPL-2.0 MPL-2.0 Unicode-3.0 Unicode-DFS-2016 Unlicense ZLIB
+	Apache-2.0 BSD-2 BSD CC0-1.0 ISC LGPL-3 MIT MPL-2.0 Unicode-3.0
+	Unicode-DFS-2016 Unlicense ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -745,28 +733,29 @@ REQUIRED_USE="
 # humming is optional and lazy; verified without humming-kernels 2026-07-05.
 # Single-GPU mode still needs caffe2[distributed,gloo] for CPU coordination and
 # NCCL fallback. Verified 2026-06-14.
-# PyTorch 2.13 kernels require Triton 3.7.1, not any provider (bug #283).
+# PyTorch 2.14 kernels require Triton 3.8.0, not any provider (bug #283).
 # xgrammar needs apache-tvm-ffi-0.1.11's extra_lib_paths; upstream's ROCm
 # pin to broken 0.1.10 is corrected here. Import verified 2026-08-12.
 # pkgcore cannot validate the protobuf any-of; preserve its 5.29.6-or-6.33.5+
 # gap and review dependency edits manually. Verified 2026-09-02.
 #
-# 0.32.0 keeps torch 2.13. It caps transformers below 5.20 and pins xgrammar to
-# 0.2.8. CUDA takes cutlass-dsl 4.8.0, tokenspeed-mla 0.2.15 and humming-kernels
-# 0.1.17; flashinfer-cubin left cuda.txt but was never a dependency here.
-# cpu.txt's triton-cpu wheel stays omitted: vllm probes for triton at runtime.
-# ROCm's mooncake-transfer-engine-rocm stays omitted: every import is guarded
-# and serves only the Mooncake KV connectors. DeepGEMM now builds one abi3
-# extension from vllm's fork through its own setup.py, which needs the
-# deep_jit gitlink (replacing fmt) and wheel; MSA moves with a new cutlass
-# gitlink. ROCm builds triton_kernels from ROCm's triton fork at upstream's
-# pin; CUDA keeps the v3.5.1 tag.
-# verified 2026-10-18
+# 0.33.0 moves to torch 2.14.0 (and so Triton 3.8.0) and caps transformers
+# below 5.21; xgrammar stays at 0.2.8. CUDA takes flashinfer 0.7.2.post1,
+# humming-kernels 0.1.19, and the exact pins tokenspeed-mla 2.0.3 and
+# torchvision 0.29.0; flashinfer-cubin left cuda.txt but was never a
+# dependency here. cpu.txt's triton-cpu wheel stays omitted: vllm probes for
+# triton at runtime. ROCm's mooncake-transfer-engine-rocm stays omitted: every
+# import is guarded and serves only the Mooncake KV connectors. DeepGEMM keeps
+# its one abi3 extension built through its own setup.py (deep_jit gitlink,
+# wheel at build); FlashMLA's cutlass gitlink moved to csrc/3rdparty. ROCm
+# builds triton_kernels from ROCm's triton fork at upstream's pin; CUDA keeps
+# the v3.5.1 tag.
+# verified 2026-11-04
 RDEPEND="
-	~sci-ml/pytorch-2.13.0[${PYTHON_SINGLE_USEDEP}]
+	~sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/caffe2[distributed,gloo]
 	>=sci-ml/transformers-5.16.1[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/transformers-5.20.0[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/transformers-5.21[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-1.31.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/tokenizers-0.23.2[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/xgrammar-0.2.8[${PYTHON_SINGLE_USEDEP}]
@@ -790,11 +779,14 @@ RDEPEND="
 		>=dev-python/fastapi-0.133.0[${PYTHON_USEDEP}]
 		<dev-python/fastapi-0.137.0[${PYTHON_USEDEP}]
 		>=dev-python/starlette-1.0.1[${PYTHON_USEDEP}]
-		>=dev-python/aiohttp-3.14.3[${PYTHON_USEDEP}]
+		>=dev-python/aiohttp-3.14.4[${PYTHON_USEDEP}]
+		>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
+		>=dev-python/multidict-6.9.1[${PYTHON_USEDEP}]
+		>=dev-python/orjson-3.11.6[${PYTHON_USEDEP}]
 		>=dev-python/openai-2.25.0[${PYTHON_USEDEP}]
 		>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
 		>=dev-python/prometheus-client-0.18.0[${PYTHON_USEDEP}]
-		>=dev-python/pillow-12.3.0[${PYTHON_USEDEP}]
+		>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
 		>=dev-python/prometheus-fastapi-instrumentator-8.0.0[${PYTHON_USEDEP}]
 		>=dev-python/tiktoken-0.6.0[${PYTHON_USEDEP}]
 		~dev-python/lm-format-enforcer-0.11.3[${PYTHON_USEDEP}]
@@ -832,7 +824,7 @@ RDEPEND="
 		>=dev-python/anthropic-0.71.0[${PYTHON_USEDEP}]
 		>=dev-python/model-hosting-container-standards-0.1.14[${PYTHON_USEDEP}]
 		<dev-python/model-hosting-container-standards-1.0.0[${PYTHON_USEDEP}]
-		>=dev-python/mcp-2.0.0[${PYTHON_USEDEP}]
+		>=dev-python/mcp-2.2.0[${PYTHON_USEDEP}]
 		<dev-python/mcp-3[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-sdk-1.27.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-api-1.27.0[${PYTHON_USEDEP}]
@@ -842,7 +834,7 @@ RDEPEND="
 	cpu? (
 		>=sci-ml/caffe2-2.13.0-r90[-cuda,-rocm]
 		~sci-ml/torchaudio-2.11.0
-		~sci-ml/torchvision-0.28.0[-cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
+		~sci-ml/torchvision-0.29.0[-cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
 		>=sci-ml/torchcodec-0.14[-cuda,${PYTHON_SINGLE_USEDEP}]
 		dev-util/google-perftools
 		$(python_gen_cond_dep '
@@ -853,41 +845,41 @@ RDEPEND="
 	cuda? (
 		>=sci-ml/caffe2-2.13.0-r90[cuda,-rocm]
 		~dev-python/pynvvideocodec-bin-2.0.4[${PYTHON_SINGLE_USEDEP}]
-		~dev-python/tokenspeed-mla-bin-0.2.15[${PYTHON_SINGLE_USEDEP}]
+		~dev-python/tokenspeed-mla-bin-2.0.3[${PYTHON_SINGLE_USEDEP}]
 		~sci-ml/torchaudio-2.11.0
-		~sci-ml/torchvision-0.28.0[cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
+		~sci-ml/torchvision-0.29.0[cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/xgrammar-0.2.8[cuda,${PYTHON_SINGLE_USEDEP}]
-		~dev-python/flashinfer-python-0.7.0_p1[${PYTHON_SINGLE_USEDEP}]
+		~dev-python/flashinfer-python-0.7.2_p1[${PYTHON_SINGLE_USEDEP}]
 		>=dev-python/instanttensor-bin-0.2.2[${PYTHON_SINGLE_USEDEP}]
 		>=sci-ml/torchcodec-0.14[cuda,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tilelang-0.1.12[cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/quack-kernels-0.6.5[${PYTHON_SINGLE_USEDEP}]
-		humming? ( ~dev-python/humming-kernels-0.1.17[${PYTHON_SINGLE_USEDEP}] )
+		humming? ( ~dev-python/humming-kernels-0.1.19[${PYTHON_SINGLE_USEDEP}] )
 		$(python_gen_cond_dep '
 			~dev-python/nvtx-0.2.15[${PYTHON_USEDEP}]
 			~dev-python/apache-tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 			>=dev-python/numba-0.65.0[${PYTHON_USEDEP}]
 			<dev-python/numba-0.66[${PYTHON_USEDEP}]
 			>=dev-python/fastsafetensors-0.3.3[${PYTHON_SINGLE_USEDEP}]
-			>=dev-python/nvidia-cudnn-frontend-1.19.1[${PYTHON_USEDEP}]
+			>=dev-python/nvidia-cudnn-frontend-1.31.0[${PYTHON_USEDEP}]
 			~dev-python/nvidia-cutlass-dsl-4.8.0[${PYTHON_USEDEP}]
-			~virtual/triton-3.7.1[${PYTHON_USEDEP}]
+			~virtual/triton-3.8.0[${PYTHON_USEDEP}]
 		')
 		dev-util/nvidia-cuda-toolkit:=
 	)
 	rocm? (
 		>=sci-ml/caffe2-2.13.0-r90[-cuda,rocm,${ROCM_USEDEP}]
 		~sci-ml/torchaudio-2.11.0
-		~sci-ml/torchvision-0.28.0[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
+		~sci-ml/torchvision-0.29.0[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
 		>=dev-python/runai-model-streamer-bin-0.15.7[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tensorizer-2.10.1[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tilelang-0.1.10[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
+		~dev-python/conch-triton-kernels-1.2.1[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			~dev-python/apache-tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 			>=dev-python/numba-0.65.0[${PYTHON_USEDEP}]
 			<dev-python/numba-0.66[${PYTHON_USEDEP}]
-			~dev-python/conch-triton-kernels-1.2.1[${PYTHON_USEDEP}]
-			~virtual/triton-3.7.1[${PYTHON_USEDEP}]
+			~virtual/triton-3.8.0[${PYTHON_USEDEP}]
 			>=dev-util/amdsmi-7.0.2[${PYTHON_USEDEP}]
 			>=dev-python/fastsafetensors-0.3.3[${PYTHON_SINGLE_USEDEP}]
 		')
@@ -915,7 +907,7 @@ RDEPEND+=" ${DEPEND}"
 BDEPEND="
 	>=dev-build/cmake-3.26.1
 	app-alternatives/ninja
-	~sci-ml/pytorch-2.13.0[${PYTHON_SINGLE_USEDEP}]
+	~sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/setuptools-78.1.1[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-scm-8.0[${PYTHON_USEDEP}]
@@ -946,7 +938,7 @@ RESTRICT="test"
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 
 PATCHES=(
-	"${FILESDIR}/${PN}-0.32.0-cargo-lock-rustsec.patch"
+	"${FILESDIR}/${PN}-0.33.0-cargo-lock-rustsec.patch"
 	"${FILESDIR}/${PN}-0.32.0-rocm-f16-asm-true16.patch"
 )
 
@@ -1004,9 +996,9 @@ src_prepare() {
 		rmdir "${flashkda_dir}/cutlass" || die
 		mv "${WORKDIR}/cutlass-${VLLM_FLASHKDA_CUTLASS_COMMIT}" \
 			"${flashkda_dir}/cutlass" || die
-		rmdir "${flashmla_dir}/csrc/cutlass" || die
+		rmdir "${flashmla_dir}/csrc/3rdparty/cutlass" || die
 		mv "${WORKDIR}/cutlass-${VLLM_FLASHMLA_CUTLASS_COMMIT}" \
-			"${flashmla_dir}/csrc/cutlass" || die
+			"${flashmla_dir}/csrc/3rdparty/cutlass" || die
 		rmdir "${fmha_dir}/python/fmha_sm100/cutlass" || die
 		mv "${WORKDIR}/cutlass-${VLLM_FMHA_SM100_CUTLASS_COMMIT}" \
 			"${fmha_dir}/python/fmha_sm100/cutlass" || die
