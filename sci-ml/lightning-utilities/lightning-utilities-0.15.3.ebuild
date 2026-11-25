@@ -22,3 +22,7 @@ RDEPEND="
 	>=dev-python/packaging-22[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/wheel[${PYTHON_USEDEP}]
+"
