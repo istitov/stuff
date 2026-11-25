@@ -188,6 +188,7 @@ BDEPEND="
 # Rebase against the post-sed source tree and keep shared patch names while
 # their context remains exact. All patches apply without fuzz. verified 2026-10-29
 PATCHES=(
+	"${FILESDIR}"/${PN}-2.13.0-cuda-extension-arch.patch.xz
 	"${FILESDIR}"/${PN}-2.14.0-unbundle_fmt.patch.xz
 	"${FILESDIR}"/${PN}-2.15.0-unbundle_kineto.patch.xz
 	# Rebased for the Torch_SOURCE_DIR rename.
