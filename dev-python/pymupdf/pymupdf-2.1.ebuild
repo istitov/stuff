@@ -66,6 +66,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/pymupdf-layout-4llm-no-git.patch
 	"${FILESDIR}"/pymupdf-no-transition-requires.patch
+	"${FILESDIR}"/${P}-isolated-pytest.patch
 )
 
 # Deselect tests that need the network (pip installs), codespell or Tesseract,

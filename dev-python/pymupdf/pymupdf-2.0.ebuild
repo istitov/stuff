@@ -66,6 +66,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/pymupdf-layout-4llm-no-git.patch
 	"${FILESDIR}"/pymupdf-no-transition-requires.patch
+	"${FILESDIR}"/${P}-isolated-pytest.patch
 )
 
 # Deselect tests that need the network (pip installs), codespell or Tesseract,
@@ -83,6 +84,11 @@ EPYTEST_DESELECT=(
 	tests/test_pixmap.py::test_4445
 	tests/test_pixmap.py::test_5082
 	tests/test_tesseract.py
+	# Real 2.0 bugs fixed in 2.1, which passes them against the same MuPDF:
+	# rewrite_images writes JPEGs whose component count disagrees with
+	# /ColorSpace, and a Story emits a stray drawing. verified 2026-11-27
+	tests/test_rewrite_images.py::test_5164
+	tests/test_story.py::test_5110
 )
 
 EPYTEST_PLUGINS=()

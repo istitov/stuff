@@ -1,0 +1,51 @@
+Use the selected interpreter for child pytest and mypy checks.
+Keep the optional asyncio setting only when external plugins are enabled.
+
+--- a/tests/test_general.py
++++ b/tests/test_general.py
+@@ -2049,16 +2049,19 @@
+     with open(path, 'w') as f:
+         f.write('import pymupdf\n')
+     
+-    command = f'pytest {path}'
++    command = [sys.executable, '-m', 'pytest', path]
+     print(f'Running: {command}', flush=1)
+-    e1 = subprocess.run(command, shell=1, check=0).returncode
++    e1 = subprocess.run(command, check=0).returncode
+     print(f'{e1=}')
+     
+     # We need `-o asyncio_default_fixture_loop_scope=function` to avoid
+     # unrelated errors from pytest-asyncio with pytest-9.2.0.
+-    command = f'pytest -Werror -o asyncio_default_fixture_loop_scope=function {path}'
++    command = [sys.executable, '-m', 'pytest', '-Werror']
++    if os.environ.get('PYTEST_DISABLE_PLUGIN_AUTOLOAD') != '1':
++        command.extend(['-o', 'asyncio_default_fixture_loop_scope=function'])
++    command.append(path)
+     print(f'Running: {command}', flush=1)
+-    e2 = subprocess.run(command, shell=1, check=0).returncode
++    e2 = subprocess.run(command, check=0).returncode
+     print(f'{e2=}')
+     
+     command = f'{sys.executable} -Werror -c "import pymupdf"'
+--- a/tests/test_typing.py
++++ b/tests/test_typing.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ import os
+ import subprocess
++import sys
+ 
+ import pymupdf
+ 
+@@ -39,7 +40,10 @@
+     # We run in sub-directory to avoid spurious mypy errors
+     # if there is a local mupdf/ directory.
+     #
+-    run(f'cd {root}/tests && mypy --no-incremental {os.path.abspath(__file__)}')
++    subprocess.run(
++        [sys.executable, '-m', 'mypy', '--no-incremental', os.path.abspath(__file__)],
++        cwd=os.path.join(root, 'tests'), check=True,
++    )
+ 
+ def _test_4903(page: pymupdf.Page) -> float:  # In 1.27.1, error: Variable "pymupdf.Page" is not valid as a type
+     return page.rect.width  # In 1.27.1, error: pymupdf.Page? has no attribute "rect"
