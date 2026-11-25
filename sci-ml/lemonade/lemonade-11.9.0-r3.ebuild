@@ -108,6 +108,8 @@ src_compile() {
 
 	# This standalone target is not part of all.
 	if use tauri; then
+		# Leave stripping of the desktop executable to Portage.
+		local -x CARGO_PROFILE_RELEASE_STRIP=false
 		cmake_src_compile tauri-app
 	fi
 }
