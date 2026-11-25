@@ -1050,7 +1050,7 @@ DEPEND="
 	media-libs/libwebp
 	x11-libs/cairo
 	x11-libs/gtk+:3
-	heif? ( media-libs/libheif:= )
+	heif? ( >=media-libs/libheif-1.19:= )
 "
 RDEPEND="${DEPEND}"
 # nasm: vendored turbojpeg/aom assembly. cmake: vendored -sys C builds.

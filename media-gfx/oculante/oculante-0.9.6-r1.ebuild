@@ -1050,7 +1050,7 @@ DEPEND="
 	media-libs/libwebp
 	x11-libs/cairo
 	x11-libs/gtk+:3
-	heif? ( media-libs/libheif:= )
+	heif? ( >=media-libs/libheif-1.19:= )
 "
 RDEPEND="${DEPEND}"
 # nasm: vendored turbojpeg/aom assembly. cmake: vendored -sys C builds.
@@ -1060,9 +1060,11 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+# 0.9.6 changes only the version string over 0.9.5, so its patches
+# apply unchanged. verified 2026-10-28
 PATCHES=(
-	"${FILESDIR}/${P}-cargo-lock-rustsec.patch"
-	"${FILESDIR}/${P}-system-lcms2.patch"
+	"${FILESDIR}/${PN}-0.9.5-cargo-lock-rustsec.patch"
+	"${FILESDIR}/${PN}-0.9.5-system-lcms2.patch"
 )
 
 src_configure() {
