@@ -1,0 +1,28 @@
+--- a/torch_audiomentations/utils/io.py
++++ b/torch_audiomentations/utils/io.py
+@@ -89,6 +89,25 @@
+     @staticmethod
+     def get_audio_metadata(file_path: Union[str, Path]) -> tuple:
+         """Return (num_samples, sample_rate)."""
++        if not hasattr(torchaudio, "info"):
++            try:
++                import soundfile
++            except (ImportError, OSError):
++                pass
++            else:
++                try:
++                    meta = soundfile.info(file_path)
++                except RuntimeError:
++                    pass
++                else:
++                    if meta.frames >= 0 and meta.samplerate > 0:
++                        return meta.frames, meta.samplerate
++
++            # For formats not understood by libsndfile, use the same decoder as
++            # the subsequent read so frame offsets refer to that decoded stream.
++            samples, sample_rate = torchaudio.load(str(file_path))
++            return samples.shape[-1], sample_rate
++
+         info = torchaudio.info(str(file_path))
+         # Deal with backwards-incompatible signature change.
+         # See https://github.com/pytorch/audio/issues/903 for more information.

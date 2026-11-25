@@ -9,6 +9,8 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
+PATCHES=( "${FILESDIR}/${P}-audio-metadata.patch" )
+
 DESCRIPTION="Fast, differentiable, GPU-friendly audio augmentations for PyTorch"
 HOMEPAGE="
 	https://github.com/iver56/torch-audiomentations
@@ -29,3 +31,11 @@ RDEPEND="
 "
 
 RESTRICT="test"
+
+python_prepare_all() {
+	# The release archive uses CRLF in this file; the upstream tag uses LF.
+	local src=torch_audiomentations/utils/io.py
+	sed 's/\r$//' "${src}" > "${T}/io.py" || die
+	cat "${T}/io.py" > "${src}" || die
+	distutils-r1_python_prepare_all
+}
