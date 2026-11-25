@@ -31,6 +31,7 @@ RDEPEND="
 	dev-util/hip:${SLOT}
 	sys-apps/util-linux
 "
+BDEPEND="dev-build/rocm-cmake"
 DEPEND="
 	${RDEPEND}
 	dev-libs/rocr-runtime:${SLOT}
