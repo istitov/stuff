@@ -1,0 +1,17 @@
+--- a/crates/rnote-ui/data/meson.build
++++ b/crates/rnote-ui/data/meson.build
+@@ -45,12 +45,12 @@
+     install_dir: datadir / 'glib-2.0' / 'schemas',
+ )
+ 
+-# Validate installed GSchema
++# Validate the schema generated in this build
+ if glib_compile_schemas.found()
+     test(
+         'validate-gschema',
+         glib_compile_schemas,
+-        args: ['--dry-run', datadir / 'glib-2.0' / 'schemas'],
++        args: ['--strict', '--dry-run', meson.current_build_dir()],
+     )
+ endif
+ 

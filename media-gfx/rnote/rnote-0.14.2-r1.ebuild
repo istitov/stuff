@@ -671,6 +671,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${P}-test-built-schema.patch"
 	"${FILESDIR}/${PN}-0.14.2-cargo-lock-rustsec.patch"
 )
 
