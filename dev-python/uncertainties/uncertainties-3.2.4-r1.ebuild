@@ -18,10 +18,10 @@ HOMEPAGE="
 
 LICENSE="BSD"
 SLOT="0"
-# Same-version copy of ::gentoo's 3.2.4, carried only for ~arm64,
-# which ::gentoo lacks; bumps, pymatgen-core and lmfit need it there.
-# Drop it once ::gentoo keywords arm64. verified 2026-11-09
+# Retain arm64 support and the fix for spurious standard-deviation warnings.
 KEYWORDS="~amd64 ~arm64 ~x86"
+
+PATCHES=( "${FILESDIR}/${P}-std-dev-warnings.patch" )
 
 BDEPEND="
 	>=dev-python/setuptools-64[${PYTHON_USEDEP}]

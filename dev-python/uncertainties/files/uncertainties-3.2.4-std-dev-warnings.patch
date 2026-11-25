@@ -1,0 +1,93 @@
+Do not emit public API deprecation warnings from standard deviation propagation.
+
+--- a/uncertainties/core.py
++++ b/uncertainties/core.py
+@@ -452,6 +452,9 @@
+             stacklevel=2,
+         )
+ 
++        return self._get_derivatives()
++
++    def _get_derivatives(self):
+         if not self._linear_part.expanded():
+             self._linear_part.expand()
+             # Attempts to get the contribution of a variable that the
+@@ -485,10 +488,19 @@
+             stacklevel=2,
+         )
+ 
++        return self._get_error_components()
++
++    def _get_error_components(self):
+         # Calculation of the variance:
+         error_components = {}
+ 
+-        for variable, derivative in self.derivatives.items():
++        # Use the implementation directly unless a subclass overrides the API.
++        derivatives = (
++            self._get_derivatives()
++            if type(self).derivatives is AffineScalarFunc.derivatives
++            else self.derivatives
++        )
++        for variable, derivative in derivatives.items():
+             # print "TYPE", type(variable), type(derivative)
+ 
+             # Individual standard error due to variable:
+@@ -523,7 +535,12 @@
+         # std_dev value (in fact, many intermediate AffineScalarFunc do
+         # not need to have their std_dev calculated: only the final
+         # AffineScalarFunc returned to the user does).
+-        return float(sqrt(sum(delta**2 for delta in self.error_components().values())))
++        components = (
++            self._get_error_components()
++            if type(self).error_components is AffineScalarFunc.error_components
++            else self.error_components()
++        )
++        return float(sqrt(sum(delta**2 for delta in components.values())))
+ 
+     # Abbreviation (for formulas, etc.):
+     s = std_dev
+--- /dev/null
++++ b/tests/test_std_dev_warnings.py
+@@ -0,0 +1,41 @@
++import math
++import warnings
++
++import pytest
++
++from uncertainties import ufloat
++from uncertainties.core import AffineScalarFunc
++
++
++def test_propagated_standard_deviation_does_not_warn():
++    x, y = ufloat(2, 0.3), ufloat(4, 0.4)
++    total = x + y
++    with warnings.catch_warnings():
++        warnings.simplefilter("error", FutureWarning)
++        assert total.nominal_value == 6
++        assert total.std_dev == pytest.approx(0.5)
++        assert (x - x).std_dev == 0
++        x.std_dev = 0.6
++        assert total.s == pytest.approx(math.hypot(0.6, 0.4))
++    with pytest.warns(FutureWarning, match="error_components"):
++        assert total.error_components() == {x: 0.6, y: 0.4}
++    with pytest.warns(FutureWarning, match="derivatives"):
++        assert total.derivatives == {x: 1, y: 1}
++
++
++def test_standard_deviation_respects_subclass_overrides():
++    x = ufloat(0, 0.25)
++
++    class CustomDerivatives(AffineScalarFunc):
++        @property
++        def derivatives(self):
++            return {x: 3}
++
++    class CustomComponents(AffineScalarFunc):
++        def error_components(self):
++            return {x: 7}
++
++    with warnings.catch_warnings():
++        warnings.simplefilter("error", FutureWarning)
++        assert CustomDerivatives(0, {}).std_dev == 0.75
++        assert CustomComponents(0, {}).std_dev == 7
