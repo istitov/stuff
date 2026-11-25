@@ -88,7 +88,7 @@ src_install() {
 src_test() {
 	check_amdgpu
 	cd "${BUILD_DIR}"/tests/ocltst || die
-	export OCL_ICD_FILENAMES="${BUILD_DIR}"/amdocl/libamdocl64.so
+	export OCL_ICD_FILENAMES="${BUILD_DIR}"/opencl/amdocl/libamdocl64.so
 	local instruction1="Please start an X server using amdgpu driver (not Xvfb!),"
 	local instruction2="and export OCLGL_DISPLAY=\${DISPLAY} OCLGL_XAUTHORITY=\${XAUTHORITY} before reruning the test."
 	if [[ -n ${OCLGL_DISPLAY+x} ]]; then
