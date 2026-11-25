@@ -44,6 +44,7 @@ RESTRICT="!test? ( test )"
 CMAKE_BUILD_TYPE=Release
 
 PATCHES=(
+	"${FILESDIR}/kfdtest-10.0.0-llvm23-mc-api.patch"
 	"${FILESDIR}/${PN}-10.0.0-functions.patch"
 	"${FILESDIR}/${PN}-10.0.0-extsem-visibility.patch"
 	"${FILESDIR}/kfdtest-6.1.0-skipIPCtest.patch"
