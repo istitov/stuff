@@ -155,9 +155,7 @@ src_configure() {
 		-Donnxruntime_ENABLE_PYTHON=$(usex python)
 		-Donnxruntime_USE_CUDA=$(usex cuda)
 
-		# Gentoo's Eigen 3.4.0 lacks required fixes, while 5.x is unsupported.
-		# Use upstream's pinned 3.4 commit until a newer tagged 3.4.x lands or
-		# onnxruntime gains Eigen 5 support. # verified 2026-05-16
+		# Match this release's Eigen revision in cmake/deps.txt.
 		-DFETCHCONTENT_SOURCE_DIR_EIGEN3="${WORKDIR}/eigen-${EIGEN_COMMIT}"
 
 		# Expose installed onnx-ml.proto to find_path.
