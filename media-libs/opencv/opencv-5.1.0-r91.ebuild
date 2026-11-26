@@ -1261,6 +1261,10 @@ multilib_src_test() {
 			'Objdetect_face_recognition.regression'
 			'Objdetect_QRCode_Encode_Decode_Structured_Append.regression'
 		)
+		local -x OPENCV_SKIP_TESTS_dnn_superres=(
+			# needs dnn/onnx/models/LapSRN_x4.onnx, fetched by download_models.py
+			'CV_DnnSuperResMultiOutputTest.accuracy'
+		)
 		:
 	else
 		# dnn/onnx/models/yunet-202303.onnx
