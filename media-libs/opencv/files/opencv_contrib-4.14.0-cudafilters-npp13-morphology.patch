@@ -1,0 +1,103 @@
+From: pctablet505 <55033230+pctablet505@users.noreply.github.com>
+Subject: [PATCH] cudafilters: work around NPP 13 erode/dilate with a centred square mask
+
+With CUDA 13, nppiErode/nppiDilate use a shifted window for 8-bit images
+when the mask is a centred square of 5x5 or more (3x3 with 2-3 iterations
+folds into one). Pad the mask with two empty rows; the result is
+unchanged. Net diff of opencv/opencv_contrib#4258 (open, 2026-11-26),
+with its regression tests; the same 84 CUDA_Filters tests failed here.
+
+diff --git a/modules/cudafilters/src/filtering.cpp b/modules/cudafilters/src/filtering.cpp
+index ff2315ee70d..2709d3469d6 100644
+--- a/modules/cudafilters/src/filtering.cpp
++++ b/modules/cudafilters/src/filtering.cpp
+@@ -668,6 +668,19 @@ namespace
+             iters_ = 1;
+         }
+ 
++#if (NPP_VERSION >= 13000)
++        // NPP 13 erodes and dilates 8-bit images over a wrong window when a square mask of 5x5 or more
++        // is anchored at its centre. Two empty mask rows make the mask non-square and keep the result.
++        if (CV_MAT_DEPTH(srcType) == CV_8U && kernel.rows == kernel.cols && kernel.rows >= 5 &&
++            anchor_ == Point(kernel.cols / 2, kernel.rows / 2))
++        {
++            Mat padded = Mat::zeros(kernel.rows + 2, kernel.cols, kernel.type());
++            kernel.copyTo(padded(Rect(0, 1, kernel.cols, kernel.rows)));
++            kernel = padded;
++            anchor_.y += 1;
++        }
++#endif
++
+         CV_Assert( kernel.channels() == 1 );
+ 
+         Mat kernel8U;
+diff --git a/modules/cudafilters/test/test_filters.cpp b/modules/cudafilters/test/test_filters.cpp
+index b70ea298ea0..6ebbcd4a758 100644
+--- a/modules/cudafilters/test/test_filters.cpp
++++ b/modules/cudafilters/test/test_filters.cpp
+@@ -668,6 +668,65 @@ INSTANTIATE_TEST_CASE_P(CUDA_Filters, Dilate, testing::Combine(
+     testing::Values(Iterations(1), Iterations(2), Iterations(3)),
+     WHOLE_SUBMAT));
+ 
++/////////////////////////////////////////////////////////////////////////////////////////////////
++// Erode and Dilate with a large square kernel
++
++PARAM_TEST_CASE(MorphSquareKernel, cv::cuda::DeviceInfo, MatType, KSize)
++{
++    cv::cuda::DeviceInfo devInfo;
++    int type;
++    cv::Size ksize;
++
++    virtual void SetUp()
++    {
++        devInfo = GET_PARAM(0);
++        type = GET_PARAM(1);
++        ksize = GET_PARAM(2);
++
++        cv::cuda::setDevice(devInfo.deviceID());
++    }
++};
++
++CUDA_TEST_P(MorphSquareKernel, Accuracy)
++{
++    cv::Mat src = randomMat(cv::Size(128, 128), type);
++
++    cv::Mat rectKernel = cv::Mat::ones(ksize, CV_8U);
++    cv::Mat cornerlessKernel = rectKernel.clone();
++    cornerlessKernel.at<uchar>(0, 0) = 0; // not rectangular, so each iteration is a separate NPP call
++
++    for (int op = cv::MORPH_ERODE; op <= cv::MORPH_DILATE; ++op)
++    {
++        for (int iterations = 1; iterations <= 2; ++iterations)
++        {
++            const cv::Mat& kernel = iterations == 1 ? rectKernel : cornerlessKernel;
++            cv::Ptr<cv::cuda::Filter> filter = cv::cuda::createMorphologyFilter(op, src.type(), kernel, cv::Point(-1, -1), iterations);
++
++            cv::cuda::GpuMat dst;
++            filter->apply(loadMat(src), dst);
++
++            cv::Mat dst_gold;
++            cv::morphologyEx(src, dst_gold, op, kernel, cv::Point(-1, -1), iterations);
++
++            if (iterations == 1)
++            {
++                // whole image: the padded mask must also read the border that apply() prepares
++                EXPECT_MAT_NEAR(dst_gold, dst, 0.0);
++            }
++            else
++            {
++                // the border of later iterations is a separate issue (#3035): compare the interior
++                EXPECT_MAT_NEAR(getInnerROI(dst_gold, ksize * iterations), getInnerROI(dst, ksize * iterations), 0.0);
++            }
++        }
++    }
++}
++
++INSTANTIATE_TEST_CASE_P(CUDA_Filters, MorphSquareKernel, testing::Combine(
++    ALL_DEVICES,
++    testing::Values(MatType(CV_8UC1), MatType(CV_8UC4), MatType(CV_32FC1)),
++    testing::Values(KSize(cv::Size(5, 5)), KSize(cv::Size(7, 7)), KSize(cv::Size(9, 9)))));
++
+ /////////////////////////////////////////////////////////////////////////////////////////////////
+ // MorphEx
+ 

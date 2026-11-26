@@ -563,6 +563,8 @@ src_prepare() {
 		pushd "${WORKDIR}/${PN}_contrib-${PV}" >/dev/null || die
 		eapply "${FILESDIR}/${PN}_contrib-4.8.1-rgbd.patch"
 		eapply "${FILESDIR}/${PN}_contrib-4.8.1-NVIDIAOpticalFlowSDK-2.0.tar.gz.patch"
+		# NPP 13 erode/dilate shift with centred square masks, opencv_contrib#4258
+		eapply "${FILESDIR}/${PN}_contrib-4.14.0-cudafilters-npp13-morphology.patch"
 		# Redirect contrib's ADE download to the mirrored tarball.
 		eapply "${FILESDIR}/${PN}-4.11.0-ade-0.1.2e.tar.gz.patch"
 		# gapi's render tests also live in contrib now; use the system font.
