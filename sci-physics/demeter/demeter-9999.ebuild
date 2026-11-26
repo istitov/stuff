@@ -15,6 +15,8 @@ LICENSE="Artistic GPL-1+"
 SLOT="0"
 IUSE="doc test"
 
+# Demeter::Data::Process loads PDL::Filter::Linear, which PDL 2.096 split
+# out into PDL-Filter.
 RDEPEND="
 	sci-physics/xraylarch
 	>=dev-perl/Archive-Zip-1.31
@@ -47,6 +49,7 @@ RDEPEND="
 	dev-perl/MooseX-Types-LaxNum
 	>=dev-perl/MooseX-Types-0.31
 	>=dev-perl/PDL-2.4.9
+	dev-perl/PDL-Filter
 	>=dev-perl/PDL-Stats-0.5.5
 	dev-perl/Pod-POM
 	dev-perl/RPC-XML
