@@ -309,7 +309,11 @@ DEPEND="
 	eigen? ( >=dev-cpp/eigen-3.3.8-r1:3 )
 	java? ( >=virtual/jdk-1.8:* )
 	test? (
-		wayland? ( gui-wm/tinywl )
+		opengl? (
+			gtk3? ( x11-libs/gtk+:3[X] )
+			qt6? ( dev-qt/qtbase:6[X] )
+		)
+		!opengl? ( wayland? ( gui-wm/tinywl ) )
 		gstreamer? (
 			amd64? ( ${GST_TEST_DEPEND} )
 			arm64? ( ${GST_TEST_DEPEND} )
@@ -1375,7 +1379,13 @@ multilib_src_test() {
 
 	xdg_environment_reset
 
-	if use wayland; then
+	if use opengl; then
+		# OpenCV resolves GL entry points through GLX (gl_core_3_1.cpp), so the
+		# ogl:: tests need an X server: under Wayland, Qt and GTK hand out EGL
+		# contexts and those tests read back zeros. verified 2026-11-26
+		virtx_cmd=virtx
+		use qt6 && local -x QT_QPA_PLATFORM=xcb
+	elif use wayland; then
 		virtx_cmd=virtwl
 		# Point Qt at the virtwl compositor rather than probing for X.
 		use qt6 && local -x QT_QPA_PLATFORM=wayland
