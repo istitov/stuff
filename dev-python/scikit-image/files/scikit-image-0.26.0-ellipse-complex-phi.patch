@@ -1,0 +1,17 @@
+np.linalg.eig() can return complex eigenvectors, which makes the ellipse
+rotation angle complex, and "phi %= np.pi" then raises a TypeError on
+NumPy 2.5. The parameters are taken as real just below; take the real part
+of phi before reducing it.
+
+--- a/src/skimage/measure/fit.py
++++ b/src/skimage/measure/fit.py
+@@ -949,7 +949,8 @@
+             width, height = height, width
+             phi += np.pi / 2
+ 
+-        phi %= np.pi
++        # np.linalg.eig may return complex values; the parameters are real.
++        phi = np.real(phi) % np.pi
+ 
+         # Revert normalization and set parameters.
+         params = np.nan_to_num([x0, y0, width, height, phi]).real

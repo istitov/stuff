@@ -34,7 +34,11 @@ SRC_URI+="
 LICENSE="BSD"
 SLOT="0"
 
-PATCHES=( "${FILESDIR}/${PN}-${PV}-numpy25-luts.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-${PV}-numpy25-luts.patch"
+	"${FILESDIR}/${PN}-${PV}-circle-minkowski.patch"
+	"${FILESDIR}/${PN}-${PV}-ellipse-complex-phi.patch"
+)
 if [[ ${PV} != *_rc* ]]; then
 	KEYWORDS="~amd64 ~arm64"
 fi

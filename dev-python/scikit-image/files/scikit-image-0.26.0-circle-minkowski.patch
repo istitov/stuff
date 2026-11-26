@@ -1,0 +1,16 @@
+SciPy 1.18 deprecates scipy.spatial.minkowski_distance. Its warning is raised
+inside CircleModel, which breaks the measure tests that check the stack level
+of scikit-image's own deprecation warnings. Compute the same Euclidean
+distances with NumPy.
+
+--- a/src/skimage/measure/fit.py
++++ b/src/skimage/measure/fit.py
+@@ -621,7 +621,7 @@
+             )
+ 
+         center = C[0:2]
+-        distances = spatial.minkowski_distance(center, data)
++        distances = np.linalg.norm(data - center, axis=1)
+         r = np.sqrt(np.mean(distances**2))
+ 
+         # Revert normalization and set init params.
