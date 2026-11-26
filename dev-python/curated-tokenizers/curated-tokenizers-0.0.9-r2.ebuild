@@ -28,9 +28,13 @@ RDEPEND="
 	>=dev-python/regex-2022.0.0[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
+# Cython 3.3.0 enforces the List[Tuple] merges annotation despite
+# annotation_typing=False, so ByteBPEProcessor.load_from_files raises
+# TypeError; 3.3.1 fixed it. verified 2026-11-26
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-python/cython[${PYTHON_USEDEP}]
+	!!~dev-python/cython-3.3.0
 "
 
 PATCHES=(
