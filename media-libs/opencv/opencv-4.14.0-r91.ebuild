@@ -1342,10 +1342,10 @@ multilib_src_test() {
 
 	if use contribdnn; then
 		local -x OPENCV_SKIP_TESTS_dnn=(
-			'Test_ONNX_layers.LSTM_cell_forward/0'
-			'Test_ONNX_layers.LSTM_cell_bidirectional/0'
-			'Test_TensorFlow_layers.Convolution3D/1'
-			'Test_TensorFlow_layers.concat_3d/1'
+			# cuDNN offers no FP16 algorithm for these 3D convolutions.
+			# verified 2026-11-26
+			'Test_TensorFlow_layers.Convolution3D@CUDA/CUDA_FP16'
+			'Test_TensorFlow_layers.concat_3d@CUDA/CUDA_FP16'
 		)
 		local -x OPENCV_SKIP_TESTS_objdetect=(
 			# dnn/onnx/models/face_recognizer_fast.onnx
@@ -1454,11 +1454,31 @@ multilib_src_test() {
 				--gtest_output="json:${BUILD_DIR}/test-reports/$(basename "${test}").json"
 			)
 
-			local testname
-			testname="OPENCV_SKIP_TESTS_$(basename "${test//opencv_test_/}")[*]"
-			if [[ -n "${!testname}" ]]; then
+			local testname skip skips=()
+			testname="OPENCV_SKIP_TESTS_$(basename "${test//opencv_test_/}")[@]"
+			for skip in "${!testname}"; do
+				[[ -n ${skip} ]] || continue
+				if [[ ${skip} != *@* ]]; then
+					skips+=( "${skip}" )
+					continue
+				fi
+				# Suite.test@BACKEND/TARGET skips one parameter instance. gtest
+				# numbers the instances by the backends this host provides, so
+				# look the number up in the test list.
+				readarray -t -O "${#skips[@]}" skips < <(
+					"${test}" --gtest_list_tests | awk \
+						-v want="${skip%@*}" -v param="${skip#*@}" '
+						/^[^ ]/ { suite = $1; next }
+						{
+							base = suite $1; sub(/\/[0-9]+$/, "", base)
+							p = $0; sub(/.*# GetParam\(\) = /, "", p)
+							if (base == want && p == param) print suite $1
+						}'
+				)
+			done
+			if [[ -n "${skips[*]}" ]]; then
 				test_opts+=(
-					--gtest_filter="-$(IFS=':'; echo "${!testname}")"
+					--gtest_filter="-$(IFS=':'; echo "${skips[*]}")"
 				)
 			fi
 

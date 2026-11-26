@@ -1249,12 +1249,6 @@ multilib_src_test() {
 	fi
 
 	if use contribdnn; then
-		local -x OPENCV_SKIP_TESTS_dnn=(
-			'Test_ONNX_layers.LSTM_cell_forward/0'
-			'Test_ONNX_layers.LSTM_cell_bidirectional/0'
-			'Test_TensorFlow_layers.Convolution3D/1'
-			'Test_TensorFlow_layers.concat_3d/1'
-		)
 		local -x OPENCV_SKIP_TESTS_objdetect=(
 			# dnn/onnx/models/face_recognizer_fast.onnx
 			'Objdetect_face_recognition.regression'
