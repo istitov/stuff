@@ -13,6 +13,14 @@ HOMEPAGE="
 	https://github.com/materialyzeai/monty/
 	https://pypi.org/project/monty/
 "
+# The sdist ships no tests; take them from the tagged commit.
+MY_TEST_COMMIT=6c3f12bee7386203ae2a8dc28023613ee0a6fdae
+SRC_URI+="
+	test? (
+		https://github.com/materialyzeai/monty/archive/${MY_TEST_COMMIT}.tar.gz
+			-> ${P}-tests.gh.tar.gz
+	)
+"
 
 LICENSE="MIT"
 SLOT="0"
@@ -29,3 +37,13 @@ BDEPEND="
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+# Needs pytest-benchmark, which only times the helpers.
+EPYTEST_IGNORE=( tests/test_benchmarks.py )
+
+src_prepare() {
+	distutils-r1_src_prepare
+	if use test; then
+		cp -r "${WORKDIR}/${PN}-${MY_TEST_COMMIT}/tests" . || die
+	fi
+}
