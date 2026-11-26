@@ -26,6 +26,10 @@ RDEPEND="
 	parallel? ( sys-process/parallel )
 "
 
+# Without it, EFI stub kernels below /boot go unseen and --run removes the
+# running kernel's modules. verified 2026-11-26
+PATCHES=( "${FILESDIR}/${PN}-2.6.4-efi-stub-kernels.patch" )
+
 src_prepare() {
 	default
 	use parallel || eapply "${S}/no_parallel.patch"
