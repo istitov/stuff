@@ -14,7 +14,7 @@ S="${WORKDIR}/deadbeef-fb-${COMMIT}"
 
 LICENSE="GPL-2+"
 SLOT="0"
-KEYWORDS="~arm64"
+KEYWORDS="~amd64 ~arm64"
 
 DEPEND="
 	media-sound/deadbeef
