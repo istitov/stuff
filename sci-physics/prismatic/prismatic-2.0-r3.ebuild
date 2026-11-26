@@ -45,13 +45,25 @@ src_prepare() {
 	cmake_src_prepare
 	use qt6 && eapply "${FILESDIR}/${P}-qt6-port.patch"
 
-	# CUDA 13 dropped sm_60; retain it for older toolkits and use sm_75 with 13+.
+	# Build SASS for CUDAARCHS (e.g. CUDAARCHS=86) when set: with a toolkit
+	# newer than the driver, PTX-only sm_75 code cannot be JIT-compiled and
+	# the GPU path returns zeros (cudaErrorUnsupportedPtxVersion). Otherwise
+	# keep sm_75, as CUDA 13 dropped upstream's sm_60. verified 2026-11-27
 	if use gpu; then
 		local cuda_ver=$(awk '/^#define CUDA_VERSION/ {print $3; exit}' \
 			"${ESYSROOT}"/opt/cuda/include/cuda.h 2>/dev/null)
-		if [[ -n ${cuda_ver} && ${cuda_ver} -ge 13000 ]]; then
-			sed -i -e 's/-arch=sm_60 /-arch=sm_75 /' \
-				CMakeLists.txt || die
+		local a archflags=
+		if [[ -n ${CUDAARCHS} ]]; then
+			for a in ${CUDAARCHS//[;,]/ }; do
+				a=${a#sm_}
+				archflags+="-gencode=arch=compute_${a//./},code=sm_${a//./} "
+			done
+		elif [[ -n ${cuda_ver} && ${cuda_ver} -ge 13000 ]]; then
+			archflags="-arch=sm_75 "
+		fi
+		if [[ -n ${archflags} ]]; then
+			grep -q -- '-arch=sm_60 ' CMakeLists.txt || die "CUDA arch anchor moved"
+			sed -i -e "s|-arch=sm_60 |${archflags}|" CMakeLists.txt || die
 		fi
 	fi
 
@@ -84,4 +96,14 @@ src_configure() {
 	fi
 
 	cmake_src_configure
+}
+
+pkg_postinst() {
+	if use gpu; then
+		einfo "Without CUDAARCHS, USE=gpu builds code for one old architecture, and"
+		einfo "newer cards run it through the driver's PTX JIT. A driver older than"
+		einfo "the CUDA toolkit cannot JIT that PTX, and GPU simulations then return"
+		einfo "all-zero output. Set CUDAARCHS to the card's compute capability, e.g."
+		einfo "CUDAARCHS=86, and rebuild."
+	fi
 }
