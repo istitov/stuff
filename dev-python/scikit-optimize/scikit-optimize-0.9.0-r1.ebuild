@@ -34,3 +34,9 @@ PATCHES=(
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
+
+EPYTEST_DESELECT=(
+	# The expected output is the pre-3.12 OrderedDict repr. verified 2026-11-26
+	skopt/utils.py::skopt.utils.point_asdict
+	skopt/utils.py::skopt.utils.use_named_args
+)
