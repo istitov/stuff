@@ -21,8 +21,12 @@ RDEPEND="
 BDEPEND="
 	~dev-python/py-cpuinfo-9.0.0[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-77.0.0[${PYTHON_USEDEP}]
+	>=dev-python/wheel-0.34.0[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
+
+# Backported from 7.1.0: report the real Blosc2 frame size to HDF5 >= 2.2.
+PATCHES=( "${FILESDIR}/${PN}-6.0.0-blosc2-outbuf-size.patch" )
 
 src_prepare() {
 	# setup.py forces -O3 for Blosc1, where GCC 16 miscompiles blosclz_compress

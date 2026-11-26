@@ -24,3 +24,6 @@ BDEPEND="
 	>=dev-python/setuptools-62.4.0[${PYTHON_USEDEP}]
 	>=dev-python/wheel-0.34.0[${PYTHON_USEDEP}]
 "
+
+# Backported from 7.1.0: report the real Blosc2 frame size to HDF5 >= 2.2.
+PATCHES=( "${FILESDIR}/${PN}-5.1.0-blosc2-outbuf-size.patch" )
