@@ -23,13 +23,13 @@ QA_PREBUILT="opt/bgmn/*"
 src_install() {
 	# Binaries require EFLECH to locate their data; install under /opt and wrap.
 	insinto /opt/${PN}
-	doins *.dat *.lam *.mdr *.ano *.cfg err.msg \
-		spacegrp index output plot1 weight.mol \
-		gertest lamtest verzerr
+	doins *.dat *.lam *.mdr *.ano *.cfg err.msg weight.mol
 
 	exeinto /opt/${PN}
 	local bins=( bgmn makegeq geomet teil eflech )
 	doexe "${bins[@]}"
+	# ELF helpers; their names are too generic to wrap in /usr/bin.
+	doexe spacegrp index output plot1 gertest lamtest verzerr
 
 	local b
 	for b in "${bins[@]}"; do
