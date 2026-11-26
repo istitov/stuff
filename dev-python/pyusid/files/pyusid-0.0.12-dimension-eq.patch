@@ -1,0 +1,15 @@
+Compare plain arrays in Dimension.__eq__. Dimension subclasses sidpy's
+ndarray-based Dimension, and np.allclose() on the subclasses fails on
+NumPy 2.5 ("ufunc 'bitwise_and' not supported for the input types").
+
+--- a/pyUSID/io/dimension.py
++++ b/pyUSID/io/dimension.py
+@@ -119,7 +119,7 @@
+             return False
+         if len(self) != len(other):
+             return False
+-        return np.allclose(self, other)
++        return np.allclose(np.asarray(self), np.asarray(other))
+ 
+ 
+ def validate_dimensions(dimensions, dim_type='Position'):
