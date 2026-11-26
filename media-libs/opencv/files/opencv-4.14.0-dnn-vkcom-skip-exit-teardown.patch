@@ -1,0 +1,47 @@
+From: Ivan S. Titov <iohann.s.titov@gmail.com>
+Subject: [PATCH] dnn: vkcom: do not tear the Vulkan context down at exit
+
+The context, command pool and pipeline factory are namespace-scope Ptrs
+destroyed from __cxa_finalize, after the Vulkan loader has unloaded the
+ICD: any process that used the Vulkan backend segfaulted on exit.
+~Context already skips teardown on Windows for this reason. Never
+destroy them. No upstream report found (2026-11-26).
+
+--- a/modules/dnn/src/vkcom/src/context.cpp
++++ b/modules/dnn/src/vkcom/src/context.cpp
+@@ -36,8 +36,11 @@
+ VkDevice kDevice = VK_NULL_HANDLE; // It was used almost everywhere.
+ VkPhysicalDeviceMemoryProperties physicalDeviceMemoryProperties;
+ cv::Mutex kContextMtx;
+-Ptr<CommandPool> cmdPoolPtr;
+-Ptr<PipelineFactory> pipelineFactoryPtr;
++// Never destroyed. At exit the Vulkan loader unloads the ICD before this
++// library's static destructors run, so releasing the command pool, the
++// pipeline cache or the device then calls into unmapped driver code.
++Ptr<CommandPool>& cmdPoolPtr = *new Ptr<CommandPool>();
++Ptr<PipelineFactory>& pipelineFactoryPtr = *new Ptr<PipelineFactory>();
+ 
+ int support_VK_KHR_external_memory_capabilities = 0;
+ int support_VK_KHR_get_physical_device_properties2 = 0;
+@@ -851,7 +854,7 @@
+ #endif
+ }
+ 
+-static Ptr<Context> contextInstance = nullptr;
++static Ptr<Context>& contextInstance = *new Ptr<Context>();  // never destroyed, see cmdPoolPtr
+ static bool callOnce = false;
+ 
+ Ptr<Context> Context::create()
+--- a/modules/dnn/src/vkcom/src/internal.hpp
++++ b/modules/dnn/src/vkcom/src/internal.hpp
+@@ -36,8 +36,8 @@
+ extern VkQueue kQueue;
+ extern VkDevice kDevice;
+ extern cv::Mutex kContextMtx;
+-extern Ptr<CommandPool> cmdPoolPtr;
+-extern Ptr<PipelineFactory> pipelineFactoryPtr;
++extern Ptr<CommandPool>& cmdPoolPtr;
++extern Ptr<PipelineFactory>& pipelineFactoryPtr;
+ extern VkPhysicalDeviceMemoryProperties physicalDeviceMemoryProperties;
+ 
+ 

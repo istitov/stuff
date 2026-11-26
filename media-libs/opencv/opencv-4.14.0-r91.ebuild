@@ -391,6 +391,9 @@ PATCHES=(
 	# of upstream PR #29533 (Gentoo bug 980612), merged for 4.15.0.
 	"${FILESDIR}/${PN}-4.12.0-ffmpeg-9.patch"
 
+	# Vulkan backend users segfaulted at exit tearing down the context.
+	"${FILESDIR}/${PN}-4.14.0-dnn-vkcom-skip-exit-teardown.patch"
+
 	# TODO applied in src_prepare
 	# "${FILESDIR}/${PN}_contrib-4.8.1-rgbd.patch"
 

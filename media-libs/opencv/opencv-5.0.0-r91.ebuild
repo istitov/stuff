@@ -379,6 +379,9 @@ PATCHES=(
 	# FFmpeg 9 removed AVCodec::pix_fmts and ::supported_framerates; backport
 	# of upstream PR #29533 (Gentoo bug 980612).
 	"${FILESDIR}/${PN}-4.12.0-ffmpeg-9.patch"
+
+	# Vulkan backend users segfaulted at exit tearing down the context.
+	"${FILESDIR}/${PN}-4.14.0-dnn-vkcom-skip-exit-teardown.patch"
 )
 
 cuda_get_host_compiler() {

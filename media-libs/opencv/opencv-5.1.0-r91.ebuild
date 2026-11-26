@@ -384,6 +384,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-5.1.0-core-muldiv-64f-work-depth.patch"
 	# DNN_TARGET_OPENCL_FP16 rejected half blobs in the default getTypes().
 	"${FILESDIR}/${PN}-5.1.0-dnn-ocl-fp16-default-types.patch"
+	# Vulkan backend users segfaulted at exit tearing down the context.
+	"${FILESDIR}/${PN}-4.14.0-dnn-vkcom-skip-exit-teardown.patch"
 )
 
 cuda_get_host_compiler() {
