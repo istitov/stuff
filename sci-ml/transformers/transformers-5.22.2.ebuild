@@ -79,7 +79,11 @@ python_test() {
 			tests/models/roberta/test_tokenization_roberta.py
 		)
 	fi
+	# The padding-free comparisons (eager and sdpa variants) are not
+	# deterministic on CPU: identical runs pass or fail, and bert and roberta
+	# have each failed. verified 2026-11-26
 	epytest -n auto --maxprocesses=8 --dist loadfile \
+		-k 'not padding_matches_padding_free_with_position_ids' \
 		tests/models/bert \
 		tests/models/gpt2 \
 		tests/models/roberta \
