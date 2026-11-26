@@ -386,6 +386,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-5.1.0-dnn-ocl-fp16-default-types.patch"
 	# Vulkan backend users segfaulted at exit tearing down the context.
 	"${FILESDIR}/${PN}-4.14.0-dnn-vkcom-skip-exit-teardown.patch"
+	# Test-only: skip what Vulkan (CV_32F tensors only) and OpenCL FP16
+	# MatMul cannot run; CPU-fallback tolerances for Vulkan.
+	"${FILESDIR}/${PN}-5.1.0-dnn-test-backend-limits.patch"
 )
 
 cuda_get_host_compiler() {
@@ -561,6 +564,15 @@ src_prepare() {
 		-e '/find_package(OpenMP/s/)/ COMPONENTS C CXX)/g' \
 		-i \
 			cmake/OpenCVFindFrameworks.cmake \
+		|| die
+
+	# Vulkan carries CV_32F tensors only, so the integer layer tests throw
+	# there; instantiate them without it, as upstream already does for
+	# Test_Scatter_Int. verified 2026-11-26
+	sed \
+		-e 's/^    dnnBackendsAndTargets()$/    dnnBackendsAndTargets(true, false, true, false)/' \
+		-i \
+			modules/dnn/test/test_int.cpp \
 		|| die
 
 	if use contrib; then

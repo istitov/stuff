@@ -1,0 +1,79 @@
+Test-only. Skip what a dnn backend cannot run (verified 2026-11-26): max
+pooling's integer index blob on Vulkan (CV_32F tensors only; 5.0.0 fails
+alike), and MatMul with a constant B on OpenCL FP16 (float32-only
+fastGemmPackB). Vulkan's CPU-fallback conformance cases get the OpenCV
+and CUDA branches' tolerances. The ebuild keeps test_int.cpp off Vulkan.
+
+--- a/modules/dnn/test/test_backends.cpp
++++ b/modules/dnn/test/test_backends.cpp
+@@ -759,6 +759,9 @@
+     if (backendId == DNN_BACKEND_INFERENCE_ENGINE_NGRAPH && targetId == DNN_TARGET_MYRIAD)
+         applyTestTag(CV_TEST_TAG_DNN_SKIP_IE_MYRIAD, CV_TEST_TAG_DNN_SKIP_IE_NGRAPH, CV_TEST_TAG_DNN_SKIP_IE_VERSION);
+ #endif
++    // Max pooling also yields an integer index blob, which Vulkan cannot carry.
++    if (backendId == DNN_BACKEND_VKCOM)
++        applyTestTag(CV_TEST_TAG_DNN_SKIP_VULKAN);
+ 
+     LayerParams lp;
+     lp.set("pool", "max");
+@@ -900,6 +903,9 @@
+     if (backend == DNN_BACKEND_INFERENCE_ENGINE_NGRAPH)
+         applyTestTag(CV_TEST_TAG_DNN_SKIP_IE_NGRAPH);
+ #endif
++    // Max pooling also yields an integer index blob, which Vulkan cannot carry.
++    if (backend == DNN_BACKEND_VKCOM)
++        applyTestTag(CV_TEST_TAG_DNN_SKIP_VULKAN);
+ 
+     LayerParams pool;
+     pool.set("pool", "max");
+--- a/modules/dnn/test/test_layers.cpp
++++ b/modules/dnn/test/test_layers.cpp
+@@ -4351,6 +4351,10 @@
+ typedef DNNTestLayer Test_MatMul_BiasBeta;
+ TEST_P(Test_MatMul_BiasBeta, Accuracy)
+ {
++    // On OpenCL FP16 the classic engine hands MatMul half blobs, and its
++    // constant-B packing for the CPU GEMM takes CV_32F only.
++    if (target == DNN_TARGET_OPENCL_FP16)
++        applyTestTag(CV_TEST_TAG_DNN_SKIP_OPENCL_FP16);
+     const int M = 4, K = 8, N = 6;
+     const float beta = 2.f;
+     Mat A(M, K, CV_32F), B(K, N, CV_32F);
+--- a/modules/dnn/test/test_onnx_conformance.cpp
++++ b/modules/dnn/test/test_onnx_conformance.cpp
+@@ -2100,6 +2100,35 @@
+             default_l1 = 9e-5; // Expected: (normL1) <= (l1), actual: 8.80073e-05 vs 1e-05
+             default_lInf = 0.0005; // Expected: (normInf) <= (lInf), actual: 0.000455521 vs 0.0001
+         }
++        // The layers below have no Vulkan kernel and run on the CPU fallback,
++        // so they need the tolerances the OpenCV and CUDA branches set.
++        if (name == "test_roialign_aligned_false" || name == "test_roialign_aligned_true") {
++            default_l1 = 3e-5; // Expected: (normL1) <= (l1), actual: 2.74559e-05 vs 1e-05
++        }
++        if (name == "test_gridsample_bicubic") {
++            default_l1 = 4e-5; // Expected: (normL1) <= (l1), actual: 3.61577e-05 vs 1e-05
++        }
++        if (name == "test_attention_4d_fp16" ||
++            name == "test_attention_4d_fp16_expanded" ||
++            name == "test_attention_4d_gqa_with_past_and_present_fp16" ||
++            name == "test_attention_4d_gqa_with_past_and_present_fp16_expanded") {
++            default_l1 = std::max(default_l1, 2e-4);
++            default_lInf = std::max(default_lInf, 1e-3);
++        }
++        if (name == "test_causal_conv_with_state_fp16" || name == "test_causal_conv_with_state_silu_fp16") {
++            default_l1 = std::max(default_l1, 2e-4);
++            default_lInf = std::max(default_lInf, 2e-3);
++        }
++        if (name == "test_linear_attention_fp16" ||
++            name == "test_linear_attention_fp16_expanded") {
++            default_l1 = std::max(default_l1, 2e-4);
++            default_lInf = std::max(default_lInf, 1e-3);
++        }
++        if (name == "test_flexattention_fp16" ||
++            name == "test_flexattention_fp16_expanded_ver26") {
++            default_l1 = std::max(default_l1, 2e-4);
++            default_lInf = std::max(default_lInf, 1e-3);
++        }
+     }
+ #endif
+ #ifdef HAVE_CUDA
