@@ -3,14 +3,14 @@
 
 EAPI=8
 
-PYPI_PN=dans_diffraction
+PYPI_PN=Dans_Diffraction
+PYPI_NO_NORMALIZE=1
 PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 
 DESCRIPTION="Generate diffracted intensities from crystals"
 HOMEPAGE="https://danporter.github.io/Dans_Diffraction/"
-
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -21,12 +21,4 @@ RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 "
 
-src_prepare() {
-	default
-
-	# Drop the duplicate GUI entry; installer will not overwrite the console script.
-	grep -qF '[project.gui-scripts]' pyproject.toml ||
-		die "project.gui-scripts anchor moved"
-	sed -i -e '/^\[project.gui-scripts\]/,/^$/s/^dansdiffraction = .*//' \
-		pyproject.toml || die
-}
+PATCHES=( "${FILESDIR}/${PN}-3.0.0-print-intensity.patch" )

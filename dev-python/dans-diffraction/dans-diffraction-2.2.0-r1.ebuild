@@ -21,6 +21,8 @@ RDEPEND="
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/${PN}-2.2.0-print-intensity.patch" )
+
 src_prepare() {
 	# NumPy 1.24 removed these aliases for the Python builtin types.
 	sed -i -E 's/\bnp\.(float|int|complex)\b/\1/g' \

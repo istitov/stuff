@@ -1,0 +1,19 @@
+Scattering.print_intensity formats one row per reflection, but
+xray_resonant() returns one column per azimuth, so each resonant value is
+a one-element array. NumPy 2.5 no longer converts those to scalars and the
+%-format raises "only 0-dimensional arrays can be converted to Python
+scalars". Print the single default-azimuth column.
+
+--- a/Dans_Diffraction/classes_scattering.py
++++ b/Dans_Diffraction/classes_scattering.py
+@@ -1695,6 +1695,10 @@
+         IXRsp=self.xray_resonant(HKL, None, 'sp')
+         IXRps=self.xray_resonant(HKL, None, 'ps')
+         IXRpp=self.xray_resonant(HKL, None, 'pp')
++        # xray_resonant returns one column per azimuth (PSI=[0] here); a one-element
++        # row cannot be %-formatted on NumPy >= 2.5, so print that single column.
++        IXRss, IXRsp, IXRps, IXRpp = (np.reshape(i, (len(HKL), -1))[:, 0]
++                                      for i in (IXRss, IXRsp, IXRps, IXRpp))
+         
+         fmt = '(%2.0f,%2.0f,%2.0f)  %8.1f  %8.1f  %8.2f  %8.2f  ss=%8.2f  sp=%8.2f  ps=%8.2f  pp=%8.2f\n'
+         outstr = '( h, k, l)   Neutron      xray   Magn. N  Magn. XR   sig-sig    sig-pi    pi-sig     pi-pi\n'
