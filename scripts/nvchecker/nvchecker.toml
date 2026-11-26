@@ -3053,7 +3053,7 @@ bitbucket = "Lithopsian/deadbeef-opus"
 use_max_tag = true
 prefix = "v"
 
-# --- cpan (17) ---
+# --- cpan (18) ---
 
 ["dev-perl/Chemistry-Elements"]
 source = "cpan"
@@ -3098,6 +3098,10 @@ cpan = "Math-Combinatorics"
 ["dev-perl/MooseX-Types-LaxNum"]
 source = "cpan"
 cpan = "MooseX-Types-LaxNum"
+
+["dev-perl/PDL-Filter"]
+source = "cpan"
+cpan = "PDL-Filter"
 
 ["dev-perl/PDL-Stats"]
 source = "cpan"
