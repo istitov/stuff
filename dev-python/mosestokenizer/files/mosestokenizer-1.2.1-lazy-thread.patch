@@ -1,0 +1,40 @@
+Load Thread only for -threads N>1. A compile-time 'use Thread' aborts the
+script on a Perl built without ithreads (Gentoo's default), so the default
+single-threaded tokenizer the Python wrapper runs returned nothing.
+
+--- a/src/mosestokenizer/tokenizer-v1.1.perl
++++ b/src/mosestokenizer/tokenizer-v1.1.perl
+@@ -17,7 +17,6 @@
+ use FindBin qw($RealBin);
+ use strict;
+ use Time::HiRes;
+-use Thread;
+ 
+ my $mydir = "$RealBin/nonbreaking_prefixes";
+ 
+@@ -105,6 +104,7 @@
+ 
+ if ($NUM_THREADS > 1)
+ {# multi-threading tokenization
++    require Thread;
+     while(<STDIN>)
+     {
+         $count_sentences = $count_sentences + 1;
+@@ -117,7 +117,7 @@
+                 my $start_index = $i*$NUM_SENTENCES_PER_THREAD;
+                 my $end_index = $start_index+$NUM_SENTENCES_PER_THREAD-1;
+                 my @subbatch_sentences = @batch_sentences[$start_index..$end_index];
+-                my $new_thread = new Thread \&tokenize_batch, @subbatch_sentences;
++                my $new_thread = Thread->new(\&tokenize_batch, @subbatch_sentences);
+                 push(@thread_list, $new_thread);
+             }
+             foreach (@thread_list)
+@@ -150,7 +150,7 @@
+                 $end_index = scalar(@batch_sentences)-1;
+             }
+             my @subbatch_sentences = @batch_sentences[$start_index..$end_index];
+-            my $new_thread = new Thread \&tokenize_batch, @subbatch_sentences;
++            my $new_thread = Thread->new(\&tokenize_batch, @subbatch_sentences);
+             push(@thread_list, $new_thread);
+         }
+         foreach (@thread_list)

@@ -25,3 +25,5 @@ RDEPEND="
 	dev-python/uctools[${PYTHON_USEDEP}]
 	dev-python/toolwrapper[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-lazy-thread.patch" )
