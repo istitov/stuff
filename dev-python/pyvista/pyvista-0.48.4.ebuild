@@ -44,3 +44,8 @@ BDEPEND="
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest
+
+# The sdist lacks the tests' helper modules, and the suite needs the
+# unpackaged pytest-cases and pytest-pyvista plugins, so collection
+# aborts. verified 2026-11-26
+RESTRICT="test"
