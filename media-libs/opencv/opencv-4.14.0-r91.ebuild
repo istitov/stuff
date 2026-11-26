@@ -179,7 +179,7 @@ REQUIRED_USE="
 	jasper? ( !abi_x86_32 )
 	java? ( python )
 	mkl? ( lapack )
-	opengl? ( || ( gtk3 qt6 wayland ) )
+	opengl? ( || ( gtk3 qt6 ) )
 	python? ( ${PYTHON_REQUIRED_USE} )
 	tesseract? ( contrib )
 	testprograms? ( test )
@@ -793,7 +793,10 @@ multilib_src_configure() {
 		-DWITH_AVIF="$(usex avif)"
 		-DWITH_FREETYPE="$(usex truetype)"
 		-DWITH_VULKAN="$(usex vulkan)"
-		-DWITH_WAYLAND="$(usex wayland)"
+		# HighGUI builds one backend, picked FB > Wayland > Qt > GTK, and the
+		# Wayland backend's OpenGL hooks are stubs. Qt and GTK run natively on
+		# Wayland, so build it only when no toolkit is. verified 2026-11-26
+		-DWITH_WAYLAND="$(usex wayland "$(usex gtk3 no "$(multilib_native_usex qt6 no yes)")" no)"
 	# ===================================================
 	# CUDA build components: nvidia-cuda-toolkit
 	# ===================================================
@@ -1136,7 +1139,7 @@ multilib_src_configure() {
 		fi
 	fi
 
-	if use gtk3 || use qt6 || use wayland; then
+	if use gtk3 || use qt6; then
 		if use opengl; then
 			mycmakeargs+=(
 				-DWITH_OPENGL="yes"
@@ -1492,6 +1495,8 @@ multilib_src_test() {
 
 	if use wayland; then
 		virtx_cmd=virtwl
+		# Point Qt at the virtwl compositor rather than probing for X.
+		use qt6 && local -x QT_QPA_PLATFORM=wayland
 	else
 		virtx_cmd=virtx
 	fi
