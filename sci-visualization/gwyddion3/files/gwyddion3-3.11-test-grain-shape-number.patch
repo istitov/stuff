@@ -1,0 +1,16 @@
+Backport the 3.12 tolerance of the rectangular shape-number test. 3.11
+derives the size-dependent tolerance from physical lengths, so a random
+pixel size above 1 tightens it below the pixel discretization error and
+some seeds fail; 3.12 uses the grain size in pixels.
+
+--- a/tests/nield.c
++++ b/tests/nield.c
+@@ -3746,7 +3746,7 @@
+             gdouble *shapeno = gwy_nield_grain_quantity(nield, field, GWY_GRAIN_SHAPE_NUMBER, &ngrains);
+             g_assert_cmpint(ngrains, ==, 1);
+             gdouble m = MIN(dx*sizea, dy*sizeb), M = MAX(dx*sizea, dy*sizeb);
+-            gdouble h = 2*m*M/(m + M);
++            gdouble h = 2.0*sizea*sizeb/(sizea + sizeb);
+             gdouble expected_edist = 0.25*m - m*m/(12.0*M);
+             gdouble expected_shapeno = dx*dy*sizea*sizeb/(expected_edist*expected_edist*9*G_PI);
+             gdouble rtol = 0.01 + 2.0/(3 + h);
