@@ -382,6 +382,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-5.1.0-ogl-buffer-create-null-impl.patch"
 	# multiply/divide with a CV_64F result computed in CV_32F; upstream PR #30665.
 	"${FILESDIR}/${PN}-5.1.0-core-muldiv-64f-work-depth.patch"
+	# DNN_TARGET_OPENCL_FP16 rejected half blobs in the default getTypes().
+	"${FILESDIR}/${PN}-5.1.0-dnn-ocl-fp16-default-types.patch"
 )
 
 cuda_get_host_compiler() {

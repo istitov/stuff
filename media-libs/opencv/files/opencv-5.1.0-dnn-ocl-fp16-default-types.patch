@@ -1,0 +1,44 @@
+From: Ivan S. Titov <iohann.s.titov@gmail.com>
+Subject: [PATCH] dnn: accept half inputs on OpenCL FP16 in getTypes()
+
+Upstream 72ffdfc170 moved the default getTypes() to LayerInfo, which has
+no preferableTarget, and lost its OpenCL FP16 branch; Resize2's new
+override has the same gap. The classic engine still hands half blobs to
+every layer on that target, so nearly every net threw. Restore the 5.0.0
+check. MatMul's override is left: its constant-B packing is float32-only
+too. No upstream report found (2026-11-26).
+
+--- a/modules/dnn/src/layer.cpp
++++ b/modules/dnn/src/layer.cpp
+@@ -306,8 +306,18 @@
+                      std::vector<MatType>&internals) const
+ {
+     CV_Assert(inputs.size());
++    // On the OpenCL FP16 target the classic engine hands every layer half
++    // blobs; forward_fallback() converts them for layers without a half path.
++    // preferableTarget lives in Layer, so read it through the derived class.
++    const Layer* layer = dynamic_cast<const Layer*>(this);
++    const bool oclFp16 = layer && layer->preferableTarget == DNN_TARGET_OPENCL_FP16;
+     for (auto input : inputs)
+-        CV_CheckType(input, input == CV_32F || input == CV_64F || input == CV_8S || input == CV_8U || input == CV_64S, "");
++    {
++        if (oclFp16)
++            CV_CheckType(input, input == CV_16F || input == CV_8S || input == CV_8U || input == CV_64F || input == CV_64S, "");
++        else
++            CV_CheckType(input, input == CV_32F || input == CV_64F || input == CV_8S || input == CV_8U || input == CV_64S, "");
++    }
+ 
+     outputs.assign(requiredOutputs, inputs[0]);
+     internals.assign(requiredInternals, inputs[0]);
+--- a/modules/dnn/src/layers/resize2_layer.cpp
++++ b/modules/dnn/src/layers/resize2_layer.cpp
+@@ -1099,7 +1099,8 @@
+         CV_Assert(inputs.size());
+         for (auto input : inputs)
+             CV_CheckType(input, input == CV_32F || input == CV_64F || input == CV_8S || input == CV_8U ||
+-                                input == CV_64S || input == CV_32S, "");
++                                input == CV_64S || input == CV_32S ||
++                                (input == CV_16F && preferableTarget == DNN_TARGET_OPENCL_FP16), "");
+ 
+         outputs.assign(requiredOutputs, inputs[0]);
+         internals.assign(requiredInternals, inputs[0]);
