@@ -1,0 +1,16 @@
+cum_loss is a one-element array (xp.full(1, ...)), and NumPy 2.5 no longer
+converts arrays with ndim > 0 to Python scalars, so float(cum_loss) raises
+"only 0-dimensional arrays can be converted to Python scalars" whenever a
+listener accumulates its loss. Take the element instead.
+
+--- a/spacy_curated_transformers/pipeline/transformer.py
++++ b/spacy_curated_transformers/pipeline/transformer.py
+@@ -426,7 +426,7 @@
+             for i in range(len(d_outputs)):
+                 for j in range(len(d_outputs[i])):
+                     cum_loss += (d_outputs[i][j].data ** 2).sum()
+-            losses[self.name] = float(cum_loss)
++            losses[self.name] = float(cum_loss[0])
+ 
+         def backprop(
+             one_d_outputs: List[List[Ragged]], outputs_to_backprop: Tuple[int, ...]

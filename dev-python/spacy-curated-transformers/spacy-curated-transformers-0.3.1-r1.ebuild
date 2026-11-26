@@ -35,3 +35,5 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
+
+PATCHES=( "${FILESDIR}/${P}-numpy-2.5-loss.patch" )
