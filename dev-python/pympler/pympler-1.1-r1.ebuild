@@ -17,3 +17,7 @@ HOMEPAGE="
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+
+# pympler.web prefers a system bottle; the bundled copy imports cgi,
+# which Python 3.13 removed.
+RDEPEND="dev-python/bottle[${PYTHON_USEDEP}]"
