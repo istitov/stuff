@@ -20,7 +20,7 @@ S="${WORKDIR}/deadbeef-vgmstream-${MY_PV}"
 
 LICENSE="ISC"
 SLOT="0"
-KEYWORDS="~arm64"
+KEYWORDS="~amd64 ~arm64"
 
 DEPEND_COMMON="
 	media-sound/deadbeef
