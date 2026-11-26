@@ -27,6 +27,10 @@ BDEPEND="
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
+# Ignore test_providers.py: unpackaged mercantile aborts collection, and 9
+# of its 10 tests require live tile servers. verified 2026-11-26
+EPYTEST_IGNORE=( xyzservices/tests/test_providers.py )
+
 src_prepare() {
 	# Supply the version because the sdist lacks SCM metadata.
 	export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
