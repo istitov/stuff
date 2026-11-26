@@ -383,6 +383,14 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.2.1-cargo-lock-rustsec.patch"
 )
 
+# Portage's sandbox puts LD_PRELOAD and SANDBOX_* into every child, which
+# these isolation checks report as leaked. verified 2026-11-26
+CARGO_SKIP_TESTS=(
+	a_compared_git_inherits_nothing_isolation_drops
+	a_native_tool_inherits_nothing_isolation_drops
+	an_isolated_child_inherits_nothing_isolation_drops
+)
+
 src_configure() {
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	local myfeatures=( $(usev engine) )
