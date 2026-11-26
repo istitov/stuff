@@ -1,0 +1,25 @@
+PyQt6 has no QMenu.addAction(text, slot, shortcut) overload, so building a
+menu item fails with "arguments did not match any overloaded call". Add the
+action without the shortcut and set it afterwards; PySide6 accepts both forms.
+
+--- a/pyface/ui/qt/action/action_item.py
++++ b/pyface/ui/qt/action/action_item.py
+@@ -80,15 +80,16 @@
+             menu.addAction(self.control)
+         elif action.image is None:
+             self.control = menu.addAction(
+-                action.name, self._qt4_on_triggered, action.accelerator
++                action.name, self._qt4_on_triggered
+             )
+         else:
+             self.control = menu.addAction(
+                 action.image.create_icon(),
+                 action.name,
+                 self._qt4_on_triggered,
+-                action.accelerator,
+             )
++        if action.style != "widget":
++            self.control.setShortcut(action.accelerator)
+         menu.menu_items.append(self)
+ 
+         self.control.setToolTip(action.tooltip)

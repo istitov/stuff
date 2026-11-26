@@ -29,3 +29,5 @@ RDEPEND="
 	wx? ( >=dev-python/wxpython-4:*[${PYTHON_USEDEP}] )
 	pyside? ( dev-python/pyside[${PYTHON_USEDEP}] dev-python/pygments[${PYTHON_USEDEP}] )
 "
+
+PATCHES=( "${FILESDIR}/${P}-qt6-menu-shortcut.patch" )
