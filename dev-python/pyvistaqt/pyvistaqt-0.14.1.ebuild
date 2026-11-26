@@ -41,6 +41,9 @@ EPYTEST_PLUGINS=( pytest-cov pytest-qt )
 EPYTEST_DESELECT=(
 	# VTK exits without a DRM renderer, even under Xvfb and software Mesa.
 	tests/test_plotting.py::test_depth_peeling
+	# pyvista 0.49 moved export_vtkjs to trame-pyvista, which is not packaged.
+	# verified 2026-11-26
+	tests/test_plotting.py::test_background_plotter_export_vtkjs
 )
 
 distutils_enable_tests pytest
