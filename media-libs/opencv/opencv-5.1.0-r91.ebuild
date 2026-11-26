@@ -380,6 +380,8 @@ PATCHES=(
 
 	# Sized ogl::Buffer constructors dereference a null Impl.
 	"${FILESDIR}/${PN}-5.1.0-ogl-buffer-create-null-impl.patch"
+	# multiply/divide with a CV_64F result computed in CV_32F; upstream PR #30665.
+	"${FILESDIR}/${PN}-5.1.0-core-muldiv-64f-work-depth.patch"
 )
 
 cuda_get_host_compiler() {

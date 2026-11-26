@@ -1,0 +1,95 @@
+From: Ivan S. Titov <iohann.s.titov@gmail.com>
+Subject: [PATCH] core: compute multiply and divide in CV_64F when the result is CV_64F
+
+Backport of opencv/opencv#30665 (open, 2026-11-26) for #30664: 5.1.0's
+element-wise engine runs mul/div with dtype=CV_64F in CV_32F and widens
+the result; 4.x and 5.0.0 compute in max(inputs, CV_32F, dtype). Caught
+by CUDA_Arithm/Multiply_Scalar_First.WithScale. The test hunk is
+re-anchored on 5.1.0's test_new_arithm.cpp.
+
+--- a/modules/core/src/arithm.cpp
++++ b/modules/core/src/arithm.cpp
+@@ -781,7 +781,9 @@
+         sMask = p.addInput(pmask->depth());
+     }
+     const int sOut = p.addOutput(rdepth);               // output BEFORE emit -> moveToOutput drops the
+-    const int r = p.emitBinary(op, a0, a1, rdepth, params);   // result temp (mask-free => none); scale
++    // cv::multiply/divide with a CV_64F dtype mean double(a) op b, so the result depth is the work depth
++    const bool computeInResult = (op == ew::OP_MUL || op == ew::OP_DIV) && rdepth == CV_64F;
++    const int r = p.emitBinary(op, a0, a1, rdepth, params, computeInResult);   // result temp (mask-free => none); scale
+                                                         // rides params[0] (mul/div), {a,b,g} for addW
+     if (haveMask)
+         p.addInsn(ew::OP_SELECT, sMask, r, sOut, sOut);
+--- a/modules/core/src/arithm_expr.cpp
++++ b/modules/core/src/arithm_expr.cpp
+@@ -368,7 +368,7 @@
+ // wide fallback per op family, then cast both operands and emit (direct, else wide+narrow). Operands
+ // may be typed (INPUT/TEMP) or a flexible CONST (materialized at the compute depth here).
+ // ---------------------------------------------------------------------------
+-int TExpr::emitBinary(TOp op, int a, int b, int rdepth, const Scalar& params)
++int TExpr::emitBinary(TOp op, int a, int b, int rdepth, const Scalar& params, bool computeInResult)
+ {
+     // addWeighted a*alpha + b*beta + gamma (params = {alpha, beta, gamma}): ONE fused kernel (two v_fma).
+     // Inputs are the same type T (cast to a common type if not). The kernel outputs T/f32 (small ints,
+@@ -596,7 +596,7 @@
+         depth = base; wide = CV_64F; break;
+     case OP_MUL: case OP_DIV:
+     {
+-        depth = base;
++        depth = computeInResult ? result : base;
+         const bool w = (depth==CV_32U || depth==CV_32S || depth==CV_64U ||
+                         depth==CV_64S || depth==CV_64F);
+         wide = w ? CV_64F : CV_32F;
+--- a/modules/core/src/arithm_expr.hpp
++++ b/modules/core/src/arithm_expr.hpp
+@@ -303,7 +303,8 @@
+     // compute depth, then emits `op` (direct when a kernel exists, else compute wide and cast down).
+     // Returns the slot holding the result. `rdepth` EW_DEPTH_NONE = auto.
+     int  emitUnary(TOp op, int a, int rdepth = EW_DEPTH_NONE, const Scalar& params = Scalar(1));
+-    int  emitBinary(TOp op, int a, int b, int rdepth = EW_DEPTH_NONE, const Scalar& params = Scalar(1));
++    int  emitBinary(TOp op, int a, int b, int rdepth = EW_DEPTH_NONE, const Scalar& params = Scalar(1),
++                    bool computeInResult = false);
+     int  emitTernary(TOp op, int a, int b, int c, int rdepth = EW_DEPTH_NONE);
+ 
+     // Land `temp` in the existing slot `out`: redirect temp's single producer to write `out` directly
+--- a/modules/core/test/test_new_arithm.cpp
++++ b/modules/core/test/test_new_arithm.cpp
+@@ -432,4 +432,38 @@
+     }
+ }
+ 
++TEST(Core_EW_MulDiv, result_64f_is_computed_in_64f)
++{
++    const int W = 37;   // odd width: SIMD body + scalar tail both covered
++    Mat dst;
++
++    // 65535*65535 needs more digits than CV_32F has
++    Mat a(1, W, CV_16U, Scalar(65535));
++    cv::multiply(a, a, dst, 1, CV_64F);
++    EXPECT_EQ(CV_64F, dst.type());
++    EXPECT_EQ(0, cv::norm(dst, Mat(1, W, CV_64F, Scalar(65535.0 * 65535.0)), NORM_INF));
++
++    // 1/3 has no exact value, so a CV_32F calculation gives different digits
++    for (int depth : {CV_8U, CV_16U, CV_32F})
++    {
++        Mat one(1, W, depth, Scalar(1)), three(1, W, depth, Scalar(3));
++        cv::divide(one, three, dst, 1, CV_64F);
++        EXPECT_EQ(CV_64F, dst.type());
++        EXPECT_EQ(0, cv::norm(dst, Mat(1, W, CV_64F, Scalar(1.0 / 3.0)), NORM_INF)) << "depth=" << depth;
++    }
++
++    // dividing by zero gives 0 for integer inputs, even though the calculation runs in CV_64F
++    for (int depth : {CV_8U, CV_16U})
++    {
++        Mat five(1, W, depth, Scalar(5)), zero(1, W, depth, Scalar(0));
++        cv::divide(five, zero, dst, 1, CV_64F);
++        EXPECT_EQ(0, cv::countNonZero(dst)) << "depth=" << depth;
++    }
++
++    // and it gives infinity for float inputs
++    Mat five32f(1, W, CV_32F, Scalar(5)), zero32f(1, W, CV_32F, Scalar(0));
++    cv::divide(five32f, zero32f, dst, 1, CV_64F);
++    EXPECT_EQ(W, cv::countNonZero(dst == std::numeric_limits<double>::infinity()));
++}
++
+ }} // namespace
