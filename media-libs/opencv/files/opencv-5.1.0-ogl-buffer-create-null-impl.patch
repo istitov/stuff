@@ -1,0 +1,19 @@
+From: Ivan S. Titov <iohann.s.titov@gmail.com>
+Subject: [PATCH] core: ogl::Buffer::create: handle a buffer without Impl
+
+The sized Buffer constructors call create() before impl_ is set, and
+5.1.0's in-place resize path reads impl_->bufId() first: every sized
+constructor segfaults (opencv_test_cudaarithm OpenGL/Buffer). 4.14.0 and
+5.0.0 are not affected. No upstream report found (2026-11-26).
+
+--- a/modules/core/src/opengl.cpp
++++ b/modules/core/src/opengl.cpp
+@@ -564,7 +564,7 @@
+     {
+         const GLsizeiptr asize = (GLsizeiptr)arows * acols * CV_ELEM_SIZE(atype);
+         // resize in place when sole owner (keeps the GL id); else allocate fresh (copy-on-write)
+-        if (impl_->bufId() != 0 && impl_.use_count() == 1)
++        if (impl_ && impl_->bufId() != 0 && impl_.use_count() == 1)
+         {
+             impl_->resize(asize, target);
+             impl_->setAutoRelease(autoRelease);

@@ -377,6 +377,9 @@ PATCHES=(
 
 	# Link the split libharfbuzz-raster that configure selects.
 	"${FILESDIR}/${PN}-5.1.0-harfbuzz-raster-link.patch"
+
+	# Sized ogl::Buffer constructors dereference a null Impl.
+	"${FILESDIR}/${PN}-5.1.0-ogl-buffer-create-null-impl.patch"
 )
 
 cuda_get_host_compiler() {
