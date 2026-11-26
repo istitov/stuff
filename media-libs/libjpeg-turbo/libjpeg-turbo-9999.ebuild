@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake-multilib git-r3 java-pkg-opt-2
+inherit cmake-multilib git-r3 java-pkg-opt-2 toolchain-funcs
 
 DESCRIPTION="MMX, SSE, and SSE2 SIMD accelerated JPEG library"
 HOMEPAGE="https://libjpeg-turbo.org/ https://github.com/libjpeg-turbo/libjpeg-turbo"
@@ -73,6 +73,15 @@ multilib_src_configure() {
 	if use loong; then
 		mycmakeargs+=(
 			-DFLOATTEST=fp-contract
+		)
+	fi
+	# The x86_64 default expects no FMA for the 12-bit C float path, but
+	# CFLAGS such as -march=alderlake let the compiler contract into FMA.
+	# verified 2026-11-27
+	if [[ ${ABI} == amd64 && " ${CFLAGS} " != *" -ffp-contract=off "* ]] &&
+		$(tc-getCC) ${CFLAGS} -E -dM - </dev/null | grep -q '__FMA__'; then
+		mycmakeargs+=(
+			-DFLOATTEST12=fp-contract
 		)
 	fi
 
