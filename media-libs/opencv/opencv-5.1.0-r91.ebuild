@@ -1182,6 +1182,15 @@ multilib_src_test() {
 	# testprograms requests installation, not execution.
 	use testprograms && return
 
+	# Calib_CalibrateCamera.deterministic_across_threads requires bit-identical
+	# results at 1 and 8 OpenCV threads. MKL's own reductions are not repeatable
+	# without CNR, and nested in OpenCV's OpenMP region MKL drops to one thread,
+	# so the same products run N-wide or 1-wide. Pin MKL for the tests only.
+	# verified 2026-11-25
+	if use mkl; then
+		local -x MKL_CBWR=COMPATIBLE MKL_NUM_THREADS=1
+	fi
+
 	declare -xA OPENCV_SKIP_TESTS
 
 	local -x OPENCV_SKIP_TESTS_core=(
