@@ -32,6 +32,8 @@ RESTRICT="bindist mirror"
 # now probes the CUDA Toolkit for nvdisasm itself (root from nvcc on PATH,
 # CUDA_HOME/CUDA_PATH, or /usr/local/cuda*), so the lookup patch the 4.6 and
 # 4.7 ebuilds carried is obsolete here. verified 2026-09-21
+# cuda-bindings, which 4.8 requires in place of cuda-python, comes in through
+# dev-python/cuda-python. verified 2026-11-27
 RDEPEND="
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
