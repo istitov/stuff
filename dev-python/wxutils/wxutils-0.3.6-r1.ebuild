@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 pypi
+inherit distutils-r1 pypi virtualx
 
 DESCRIPTION="A library of convenience functions for wxPython"
 HOMEPAGE="https://github.com/seescience/wxutils"
@@ -23,3 +23,14 @@ BDEPEND="
 RDEPEND="
 	>=dev-python/wxpython-4.1.0:*[${PYTHON_USEDEP}]
 "
+
+# Lose-focus actions ran while the frame was being destroyed and could segfault.
+PATCHES=( "${FILESDIR}"/${PN}-0.3.6-teardown-actions.patch )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	# The demo test closes itself after 30 idle seconds.
+	virtx epytest
+}
