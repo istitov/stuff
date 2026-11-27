@@ -105,11 +105,13 @@ TEXLIVE_MODULE_CONTENTS="
 	beamertheme-trigon.r65985
 	beamertheme-upenn-bc.r29937
 	beamerthemeamurmaple.r69742
+	beamerthemecelestia.r78058
 	beamerthemeconcrete.r69528
 	beamerthemejltree.r21977
 	beamerthemelalic.r58777
 	beamerthemenirma.r20765
 	beamerthemenord.r56180
+	beamertools.r76639
 	bearwear.r54826
 	beaulivre.r76924
 	beautybook.r76924
@@ -202,6 +204,7 @@ TEXLIVE_MODULE_CONTENTS="
 	chletter.r20060
 	chngcntr.r77677
 	chronology.r67973
+	chronos.r76924
 	circ.r62977
 	circledsteps.r77677
 	circledtext.r77677
@@ -312,6 +315,8 @@ TEXLIVE_MODULE_CONTENTS="
 	dashundergaps.r77677
 	dataref.r62942
 	datatool.r77021
+	datatool-english.r74590
+	datatool-regions.r75712
 	datax.r61772
 	dateiliste.r27974
 	datenumber.r78116
@@ -539,6 +544,7 @@ TEXLIVE_MODULE_CONTENTS="
 	filedate.r29529
 	fileinfo.r28421
 	filemod.r77677
+	fillpages.r73550
 	fillwith.r76924
 	fink.r24329
 	finstrut.r21719
@@ -659,6 +665,7 @@ TEXLIVE_MODULE_CONTENTS="
 	graphicx-psmin.r56931
 	graphicxbox.r32630
 	graphpaper.r63116
+	gratzer-color-scheme.r73199
 	grayhints.r49052
 	grfpaste.r17354
 	grid.r61719
@@ -733,6 +740,7 @@ TEXLIVE_MODULE_CONTENTS="
 	import.r77677
 	incgraph.r76924
 	indextools.r68555
+	indextra.r76924
 	inline-images.r61719
 	inlinedef.r15878
 	inlinegraphicx.r78043
@@ -836,6 +844,7 @@ TEXLIVE_MODULE_CONTENTS="
 	listlbls.r77677
 	listliketab.r77677
 	listofsymbols.r16134
+	listparskip.r73155
 	litetable.r77677
 	lkproof.r20021
 	lmake.r25552
@@ -982,6 +991,7 @@ TEXLIVE_MODULE_CONTENTS="
 	ncclatex.r15878
 	ncctools.r51810
 	needspace.r77677
+	neoschool.r78059
 	nestquot.r27323
 	newenviron.r29331
 	newfile.r15878
@@ -1042,6 +1052,7 @@ TEXLIVE_MODULE_CONTENTS="
 	outlining.r45601
 	overlays.r57866
 	overpic.r77677
+	packdoc.r73661
 	padcount.r47621
 	pagecolor.r77677
 	pagecont.r15878
@@ -1093,6 +1104,7 @@ TEXLIVE_MODULE_CONTENTS="
 	pdfwin.r68667
 	pdfx.r77677
 	pecha.r15878
+	pegmatch.r76924
 	perltex.r73044
 	permute.r15878
 	petiteannonce.r25915
@@ -1142,6 +1154,7 @@ TEXLIVE_MODULE_CONTENTS="
 	progress.r19519
 	progressbar.r33822
 	projlib.r76924
+	pronunciation.r73701
 	proofread.r61719
 	properties.r15878
 	prosper.r77677
@@ -1735,10 +1748,12 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	beamertheme-trigon.doc.r65985
 	beamertheme-upenn-bc.doc.r29937
 	beamerthemeamurmaple.doc.r69742
+	beamerthemecelestia.doc.r78058
 	beamerthemeconcrete.doc.r69528
 	beamerthemelalic.doc.r58777
 	beamerthemenirma.doc.r20765
 	beamerthemenord.doc.r56180
+	beamertools.doc.r76639
 	bearwear.doc.r54826
 	beaulivre.doc.r76924
 	beautybook.doc.r76924
@@ -1831,6 +1846,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	chletter.doc.r20060
 	chngcntr.doc.r77677
 	chronology.doc.r67973
+	chronos.doc.r76924
 	circ.doc.r62977
 	circledsteps.doc.r77677
 	circledtext.doc.r77677
@@ -1941,6 +1957,8 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	dashundergaps.doc.r77677
 	dataref.doc.r62942
 	datatool.doc.r77021
+	datatool-english.doc.r74590
+	datatool-regions.doc.r75712
 	datax.doc.r61772
 	dateiliste.doc.r27974
 	datenumber.doc.r78116
@@ -2167,6 +2185,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	filedate.doc.r29529
 	fileinfo.doc.r28421
 	filemod.doc.r77677
+	fillpages.doc.r73550
 	fillwith.doc.r76924
 	fink.doc.r24329
 	finstrut.doc.r21719
@@ -2286,6 +2305,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	graphicx-psmin.doc.r56931
 	graphicxbox.doc.r32630
 	graphpaper.doc.r63116
+	gratzer-color-scheme.doc.r73199
 	grayhints.doc.r49052
 	grfpaste.doc.r17354
 	grid.doc.r61719
@@ -2360,6 +2380,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	import.doc.r77677
 	incgraph.doc.r76924
 	indextools.doc.r68555
+	indextra.doc.r76924
 	inline-images.doc.r61719
 	inlinedef.doc.r15878
 	inlinegraphicx.doc.r78043
@@ -2463,6 +2484,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	listlbls.doc.r77677
 	listliketab.doc.r77677
 	listofsymbols.doc.r16134
+	listparskip.doc.r73155
 	litetable.doc.r77677
 	lkproof.doc.r20021
 	lmake.doc.r25552
@@ -2610,6 +2632,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	ncclatex.doc.r15878
 	ncctools.doc.r51810
 	needspace.doc.r77677
+	neoschool.doc.r78059
 	newcommand.doc.r18704
 	newenviron.doc.r29331
 	newfile.doc.r15878
@@ -2669,6 +2692,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	outlining.doc.r45601
 	overlays.doc.r57866
 	overpic.doc.r77677
+	packdoc.doc.r73661
 	padcount.doc.r47621
 	pagecolor.doc.r77677
 	pagecont.doc.r15878
@@ -2720,6 +2744,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pdfwin.doc.r68667
 	pdfx.doc.r77677
 	pecha.doc.r15878
+	pegmatch.doc.r76924
 	perltex.doc.r73044
 	permute.doc.r15878
 	petiteannonce.doc.r25915
@@ -2769,6 +2794,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	progress.doc.r19519
 	progressbar.doc.r33822
 	projlib.doc.r76924
+	pronunciation.doc.r73701
 	proofread.doc.r61719
 	properties.doc.r15878
 	prosper.doc.r77677
@@ -3304,6 +3330,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	beamertheme-metropolis.source.r43031
 	beamertheme-saintpetersburg.source.r45877
 	beamertheme-trigon.source.r65985
+	beamertools.source.r76639
 	bearwear.source.r54826
 	beton.source.r77677
 	bewerbung.source.r61632
@@ -3351,6 +3378,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	chextras.source.r27118
 	childdoc.source.r74758
 	chletter.source.r20060
+	chronos.source.r76924
 	circ.source.r62977
 	classpack.source.r55218
 	clefval.source.r55985
@@ -3409,6 +3437,8 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	dashrule.source.r77677
 	dashundergaps.source.r77677
 	datatool.source.r77021
+	datatool-english.source.r74590
+	datatool-regions.source.r75712
 	datax.source.r61772
 	dateiliste.source.r27974
 	datenumber.source.r78116
@@ -3693,6 +3723,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	iitem.source.r29613
 	imakeidx.source.r77677
 	indextools.source.r68555
+	indextra.source.r76924
 	inlinedef.source.r15878
 	inputenx.source.r77677
 	inputtrc.source.r28019
@@ -3759,6 +3790,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	listlbls.source.r77677
 	listliketab.source.r77677
 	listofsymbols.source.r16134
+	listparskip.source.r73155
 	lmake.source.r25552
 	locality.source.r20422
 	logbox.source.r24499
