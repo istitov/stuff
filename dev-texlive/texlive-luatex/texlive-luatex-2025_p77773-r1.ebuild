@@ -69,14 +69,17 @@ TEXLIVE_MODULE_CONTENTS="
 	luaquotes.r65652
 	luarandom.r78116
 	luaset.r76924
+	luatbls.r73999
 	luatex85.r77677
 	luatexbase.r77677
 	luatexko.r78013
 	luatextra.r77677
+	luatikz.r73087
 	luatruthtable.r76924
 	luavlna.r77677
 	luaxml.r78116
 	lutabulartools.r73345
+	marginalia.r77235
 	minim.r73816
 	minim-math.r73816
 	minim-mp.r73816
@@ -108,6 +111,7 @@ TEXLIVE_MODULE_CONTENTS="
 	truthtable.r68300
 	tsvtemplate.r65333
 	typewriter.r73877
+	unibidi-lua.r77352
 	uninormalize.r78116
 	yamlvars.r73922
 	char2path.r76924
@@ -187,14 +191,17 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	luaquotes.doc.r65652
 	luarandom.doc.r78116
 	luaset.doc.r76924
+	luatbls.doc.r73999
 	luatex85.doc.r77677
 	luatexbase.doc.r77677
 	luatexko.doc.r78013
 	luatextra.doc.r77677
+	luatikz.doc.r73087
 	luatruthtable.doc.r76924
 	luavlna.doc.r77677
 	luaxml.doc.r78116
 	lutabulartools.doc.r73345
+	marginalia.doc.r77235
 	minim.doc.r73816
 	minim-math.doc.r73816
 	minim-mp.doc.r73816
@@ -226,6 +233,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	truthtable.doc.r68300
 	tsvtemplate.doc.r65333
 	typewriter.doc.r73877
+	unibidi-lua.doc.r77352
 	uninormalize.doc.r78116
 	yamlvars.doc.r73922
 	char2path.doc.r76924
@@ -265,6 +273,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	luatex85.source.r77677
 	luatexbase.source.r77677
 	luatextra.source.r77677
+	marginalia.source.r77235
 	newpax.source.r76924
 	nodetree.source.r76924
 	piton.source.r77677
