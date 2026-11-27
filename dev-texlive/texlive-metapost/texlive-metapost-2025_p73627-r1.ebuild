@@ -36,6 +36,7 @@ TEXLIVE_MODULE_CONTENTS="
 	mfpic4ode.r75712
 	minim-hatching.r70885
 	mp-geom2d.r77019
+	mp-neuralnetwork.r73627
 	mp3d.r29349
 	mparrows.r39729
 	mpattern.r15878
@@ -88,6 +89,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	mfpic4ode.doc.r75712
 	minim-hatching.doc.r70885
 	mp-geom2d.doc.r77019
+	mp-neuralnetwork.doc.r73627
 	mp3d.doc.r29349
 	mparrows.doc.r39729
 	mpattern.doc.r15878
