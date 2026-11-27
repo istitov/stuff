@@ -1,0 +1,16 @@
+When detect() finds no root, append() calls sys.path.index(None),
+catches the ValueError and appends None to sys.path. Return without
+touching sys.path instead. Upstream master still has the bug.
+
+--- a/rootpath/append.py
++++ b/rootpath/append.py
+@@ -44,6 +44,9 @@
+     """
+     project_root_path = rootpath.detect(current_path, pattern)
+ 
++    if project_root_path is None:
++        return False, None
++
+     try:
+         if project_root_path != current_path:
+             try:

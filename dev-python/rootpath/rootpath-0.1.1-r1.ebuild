@@ -18,5 +18,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
-# Runtime only needs six; upstream metadata includes test tools. Verified 2026-06-16.
+# Runtime only needs six. Upstream install_requires also lists coloredlogs,
+# termcolor, colour-runner, deepdiff, pygments, tox, coverage and codecov;
+# only the bundled tests and upstream's tooling use them. verified 2026-11-27
 RDEPEND="dev-python/six[${PYTHON_USEDEP}]"
+
+PATCHES=(
+	"${FILESDIR}/${P}-detect-empty-directory.patch"
+	"${FILESDIR}/${P}-append-without-root.patch"
+)

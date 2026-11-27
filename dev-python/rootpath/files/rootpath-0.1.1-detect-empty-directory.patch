@@ -1,0 +1,20 @@
+detect() stops and returns None as soon as it meets an empty directory,
+so a project root above an empty subdirectory is never found. An empty
+directory just has no marker file; keep ascending. Upstream master still
+has the bug.
+
+--- a/rootpath/detect.py
++++ b/rootpath/detect.py
+@@ -54,12 +54,6 @@
+ 
+         while (detecting):
+             file_names = listdir(current_path)
+-            no_more_files = len(file_names) <= 0
+-
+-            if no_more_files:
+-                detecting = False
+-
+-                return None
+ 
+             project_root_files = filter(pattern.match, file_names)
+             project_root_files = list(project_root_files)
