@@ -4,17 +4,17 @@
 EAPI=9
 
 TEXLIVE_MODULE_CONTENTS="
-	collection-langitalian.r79075
+	collection-langitalian.r72943
 	antanilipsum.r77161
 	babel-italian.r77371
+	biblatex-accursius.r72942
 	codicefiscaleitaliano.r29803
 	fixltxhyph.r73227
-	frontespizio.r79618
-	hyphen-italian.r78069
-	itnumpar.r79618
+	frontespizio.r24054
+	hyphen-italian.r73410
+	itnumpar.r15878
 	layaureo.r19087
 	verifica.r75682
-	attinormativi.r79199
 "
 TEXLIVE_MODULE_DOC_CONTENTS="
 	amsldoc-it.doc.r45662
@@ -22,33 +22,31 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	amsthdoc-it.doc.r45662
 	antanilipsum.doc.r77161
 	babel-italian.doc.r77371
+	biblatex-accursius.doc.r72942
 	codicefiscaleitaliano.doc.r29803
 	fancyhdr-it.doc.r21912
 	fixltxhyph.doc.r73227
-	frontespizio.doc.r79618
-	itnumpar.doc.r79618
+	frontespizio.doc.r24054
+	itnumpar.doc.r15878
 	l2tabu-italian.doc.r25218
 	latex4wp-it.doc.r36000
 	layaureo.doc.r19087
-	lshort-italian.doc.r79461
+	lshort-italian.doc.r57038
 	psfrag-italian.doc.r15878
 	texlive-it.doc.r58653
 	verifica.doc.r75682
-	attinormativi.doc.r79199
 "
 TEXLIVE_MODULE_SRC_CONTENTS="
 	antanilipsum.source.r77161
 	babel-italian.source.r77371
+	biblatex-accursius.source.r72942
 	codicefiscaleitaliano.source.r29803
 	fixltxhyph.source.r73227
-	frontespizio.source.r79618
-	itnumpar.source.r79618
+	frontespizio.source.r24054
+	itnumpar.source.r15878
 	layaureo.source.r19087
 	verifica.source.r75682
-	attinormativi.source.r79199
 "
-
-TEXLIVE_TLNET_SNAPSHOT=2026-09-11
 
 inherit texlive-module
 
@@ -58,7 +56,7 @@ LICENSE="FDL-1.1+ GPL-1+ LGPL-2+ LPPL-1.3 LPPL-1.3c TeX-other-free"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 COMMON_DEPEND="
-	>=dev-texlive/texlive-basic-2026
+	>=dev-texlive/texlive-basic-2025
 "
 RDEPEND="
 	${COMMON_DEPEND}
