@@ -100,10 +100,13 @@ src_compile() {
 src_test() {
 	# These download residue definitions from files.rcsb.org and pass with
 	# the network sandbox off. verified 2026-10-17
+	# The CCD definitions test, new in 1.3.7, downloads its ligand files the
+	# same way. verified 2026-11-27
 	# cmake.eclass word-splits the patterns, so "." stands in for spaces.
 	local CMAKE_SKIP_TESTS=()
 	if has network-sandbox ${FEATURES}; then
 		CMAKE_SKIP_TESTS+=(
+			"^ResidueParser:.CCD.definitions$"
 			"^CIFReader:.file.residues.agrees.with.PDB$"
 			"^ResidueParser:.cif_reader_all$"
 			"^ResidueParser:.cif_reader_single$"
