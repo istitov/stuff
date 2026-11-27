@@ -18,6 +18,8 @@ TEXLIVE_MODULE_CONTENTS="
 	dad.r54191
 	ghab.r29803
 	hvarabic.r76924
+	hyphen-arabic.r74115
+	hyphen-farsi.r74115
 	imsproc.r29803
 	iran-bibtex.r76790
 	khatalmaqala.r68280
