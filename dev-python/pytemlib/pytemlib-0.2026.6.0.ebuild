@@ -44,7 +44,8 @@ RDEPEND="
 	>=dev-python/scifireaders-0.12.4[${PYTHON_USEDEP}]
 	dev-python/xraylib[${PYTHON_USEDEP}]
 "
-# Omit unimported Jupyter/MCP/Ollama dependencies and PyPI nodejs/npm/pip shims
-# for an unshipped assistant workflow. verified 2026-06-20
+# Omit the unimported jupyter, jupyterlab, fastmcp and ollama dependencies and
+# the PyPI nodejs/npm/pip shims for an unshipped assistant workflow.
+# verified 2026-11-27
 
 # The sdist omits both configured test directories.
