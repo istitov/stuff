@@ -1,0 +1,33 @@
+ps2pk copies the output name into an 80-byte pkname buffer, so an output
+path of 80 characters or more overflows it and FORTIFY_SOURCE aborts the
+conversion with "buffer overflow detected". Use the argument directly,
+and size the generated name to fit. TeX Live trunk still has the buffer.
+
+--- a/ps2pk.c
++++ b/ps2pk.c
+@@ -241,7 +241,7 @@
+    int done, i;
+    const char *myname = "ps2pk";
+    char *psname, *psbasename, *afmname = NULL,
+-	*encname = NULL, *psfile = NULL, *psfilebn, pkname[80],
++	*encname = NULL, *psfile = NULL, *psfilebn, *pkname,
+ 	*AFM_fontname = NULL,
+ 	*encodingscheme = NULL;
+ 
+@@ -487,10 +487,14 @@
+       }
+    if (verbose) msg(" done\n");
+    
+-   if (argc == 1) strcpy(pkname,  argv[0]);
+-   else 
++   if (argc == 1) pkname = argv[0];
++   else {
++      /* room for two ints, ".pk" and the terminator */
++      pkname = malloc(strlen(psbasename) + 32);
++      if (pkname == NULL) fatal("%s: out of memory\n", myname);
+       sprintf(pkname, "%s%d.%dpk", psbasename,
+          (int) (pointsize + 0.5), x_resolution);
++   }
+     
+    /* next values are needed! */
+    vals.x =     x_resolution;
