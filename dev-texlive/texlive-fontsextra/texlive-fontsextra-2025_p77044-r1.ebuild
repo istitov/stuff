@@ -171,6 +171,8 @@ TEXLIVE_MODULE_CONTENTS="
 	gelasio.r77677
 	gelasiomath.r77677
 	genealogy.r25112
+	gentium-otf.r77677
+	gentium-sil.r75783
 	gfsartemisia.r77677
 	gfsbodoni.r77677
 	gfscomplutum.r77677
@@ -209,6 +211,7 @@ TEXLIVE_MODULE_CONTENTS="
 	iwona.r77677
 	jablantile.r16364
 	jamtimes.r20408
+	jetbrainsmono-otf.r77677
 	josefin.r77677
 	junicode.r77677
 	junicodevf.r77677
@@ -544,6 +547,8 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	gelasio.doc.r77677
 	gelasiomath.doc.r77677
 	genealogy.doc.r25112
+	gentium-otf.doc.r77677
+	gentium-sil.doc.r75783
 	gfsartemisia.doc.r77677
 	gfsbodoni.doc.r77677
 	gfscomplutum.doc.r77677
@@ -581,6 +586,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	iwona.doc.r77677
 	jablantile.doc.r16364
 	jamtimes.doc.r20408
+	jetbrainsmono-otf.doc.r77677
 	josefin.doc.r77677
 	junicode.doc.r77677
 	junicodevf.doc.r77677
