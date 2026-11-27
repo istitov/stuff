@@ -24,6 +24,8 @@ BDEPEND="
 	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
 "
+# moderngl is left out: only utils3d.numpy.rasterization imports it, and that
+# module loads lazily on first use. verified 2026-11-27
 RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/plyfile[${PYTHON_USEDEP}]
