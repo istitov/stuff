@@ -1,0 +1,16 @@
+Skip GdkTest.testDisplay. Releasing a second GdkDisplay finalizes its
+GtkSettings, whose teardown freezes property notifications; GLib reports
+that as a critical, and the test run aborts. A C program releasing a
+second display reports the same critical, so the bug is in GTK 2, not in
+the binding.
+
+--- a/tests/test_gdk.py
++++ b/tests/test_gdk.py
+@@ -56,6 +56,7 @@
+                 break
+         return cnt
+
++    @unittest.skip('GTK 2 trips a GLib critical when a second display is released')
+     def testDisplay(self):
+         while gc.collect():
+             pass

@@ -47,6 +47,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-2.24.0-fix-leaks.patch"
 	"${FILESDIR}/${PN}-2.24.0-test-fail.patch"
 	"${FILESDIR}/${P}-test_dialog.patch"
+	# GTK 2 trips a GLib critical when a second GdkDisplay is released.
+	"${FILESDIR}/${PN}-2.24.0-test-display.patch"
 	"${FILESDIR}/${PN}-2.24.0-quartz-objc.patch"
 	"${FILESDIR}/${PN}-2.24.0-pango-1.44.patch"
 	# Drop bindings removed by Pango 1.50 so generated code still links.
