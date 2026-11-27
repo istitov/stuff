@@ -31,6 +31,8 @@ RESTRICT="bindist mirror strip"
 
 # CUDA 13 kernel wheel selected by the parent package; base/core carry shared
 # dependencies. Verified 2026-09-10.
+# nvidia-cuda-nvdisasm is left out: libs-core points CUTLASS at the CUDA
+# toolkit's nvdisasm. protobuf comes in through libs-base. verified 2026-11-27
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-base-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]
