@@ -71,7 +71,7 @@ src_prepare() {
 
 	# kernel-2_src_prepare does not apply these genpatches.
 	eapply "${WORKDIR}"/*.patch
-	eapply "${FILESDIR}/pf-sources-6.19_p4-ima_validate_range.patch"
+	eapply "${FILESDIR}/${P}-ima_validate_range.patch"
 
 	# CVE-2026-31431: algif_aead local privilege escalation. GA-based -pf never
 	# receives the 6.19.12 stable fix, so carry upstream revert a664bf3d603d.
