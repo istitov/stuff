@@ -28,9 +28,12 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/xraydb[${PYTHON_USEDEP}]
 		>=dev-python/sqlalchemy-2[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
 	')
 "
 
 BDEPEND="
 	$(python_gen_cond_dep 'dev-python/setuptools-scm[${PYTHON_USEDEP}]')
 "
+
+PATCHES=( "${FILESDIR}/${PN}-2025.5.1-bundled-db-read-only.patch" )

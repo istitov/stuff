@@ -1,0 +1,21 @@
+Without a cached full AMCSD database and without network access,
+get_amcsd() falls back to the trimmed database installed inside the
+package, and AMCSD() then tries to add the url and hkls columns to it
+with ALTER TABLE. For a user that file is read-only, so the fallback
+fails with "attempt to write a readonly database" and offline FEFF input
+generation from bundled structures stops. Open it read-only; get_cif()
+already reads the optional columns with defaults.
+
+--- a/larixite/amcsd.py
++++ b/larixite/amcsd.py
+@@ -1337,7 +1337,9 @@
+             _CIFDB = AMCSD(dbfull)
+             return _CIFDB
+     # download of full db must have failed, fallback to trimmed
+-    return AMCSD()
++    # The trimmed database ships inside the package and is not writable
++    # by users, so do not try to migrate its schema.
++    return AMCSD(read_only=True)
+ 
+ def get_cif(ams_id):
+     """
