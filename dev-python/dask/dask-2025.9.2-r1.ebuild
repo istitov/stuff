@@ -4,7 +4,9 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+# Upstream classifiers stop at 3.13; on 3.14 the suite shows pickling
+# and NumPy/pandas breakage that 2026.x fixes. verified 2026-11-27
+PYTHON_COMPAT=( python3_{12..13} )
 
 inherit distutils-r1
 
