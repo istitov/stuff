@@ -19,7 +19,9 @@ TEXLIVE_MODULE_CONTENTS="
 	bxjscls.r75447
 	bxorigcapt.r64072
 	bxwareki.r67594
+	chuushaku.r73263
 	convbkmk.r49252
+	convert-jpfonts.r73551
 	endnotesj.r77677
 	gckanbun.r77307
 	gentombow.r77677
@@ -41,6 +43,7 @@ TEXLIVE_MODULE_CONTENTS="
 	luatexja.r78116
 	mendex-doc.r75172
 	morisawa.r77677
+	outoruby.r74638
 	pbibtex-base.r66085
 	platex.r77677
 	platex-tools.r72097
@@ -81,7 +84,9 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	bxjscls.doc.r75447
 	bxorigcapt.doc.r64072
 	bxwareki.doc.r67594
+	chuushaku.doc.r73263
 	convbkmk.doc.r49252
+	convert-jpfonts.doc.r73551
 	endnotesj.doc.r77677
 	gckanbun.doc.r77307
 	gentombow.doc.r77677
@@ -104,6 +109,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	luatexja.doc.r78116
 	mendex-doc.doc.r75172
 	morisawa.doc.r77677
+	outoruby.doc.r74638
 	pbibtex-base.doc.r66085
 	pbibtex-manual.doc.r66181
 	platex.doc.r77677
@@ -143,6 +149,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	luatexja.source.r78116
 	mendex-doc.source.r75172
 	morisawa.source.r77677
+	outoruby.source.r74638
 	platex.source.r77677
 	ptex-fontmaps.source.r65953
 	pxrubrica.source.r66298
