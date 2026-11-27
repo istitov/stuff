@@ -7,36 +7,34 @@ TEXLIVE_MODULE_CONTENTS="
 	collection-fontutils.r61207
 	accfonts.r18835
 	afm2pl.r71515
-	albatross.r79618
+	albatross.r73436
 	dosepsbin.r29752
 	dvipsconfig.r13293
 	epstopdf.r71782
-	fontinst.r79618
-	fontools.r79613
-	fontware.r77830
+	fontinst.r74240
+	fontools.r77724
+	fontware.r77677
 	luafindfont.r75679
 	mf2pt1.r71883
 "
 TEXLIVE_MODULE_DOC_CONTENTS="
 	accfonts.doc.r18835
 	afm2pl.doc.r71515
-	albatross.doc.r79618
+	albatross.doc.r73436
 	dosepsbin.doc.r29752
 	epstopdf.doc.r71782
-	fontinst.doc.r79618
-	fontools.doc.r79613
-	fontware.doc.r77830
+	fontinst.doc.r74240
+	fontools.doc.r77724
+	fontware.doc.r77677
 	luafindfont.doc.r75679
 	mf2pt1.doc.r71883
 "
 TEXLIVE_MODULE_SRC_CONTENTS="
-	albatross.source.r79618
+	albatross.source.r73436
 	dosepsbin.source.r29752
-	fontinst.source.r79618
+	fontinst.source.r74240
 	metatype1.source.r37105
 "
-
-TEXLIVE_TLNET_SNAPSHOT=2026-09-11
 
 inherit texlive-module
 
@@ -46,12 +44,17 @@ LICENSE="Artistic BSD GPL-1+ GPL-2 LPPL-1.3c TeX TeX-other-free public-domain"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 COMMON_DEPEND="
-	>=dev-texlive/texlive-basic-2026
+	>=dev-texlive/texlive-basic-2025
 "
 RDEPEND="
 	${COMMON_DEPEND}
 	>=app-text/ps2pkm-1.8_p20240311
 	>=app-text/ttf2pk2-2.0_p20240311
+"
+PDEPEND="
+	app-text/ps2eps
+	app-text/psutils
+	app-text/t1utils
 "
 DEPEND="
 	${COMMON_DEPEND}
