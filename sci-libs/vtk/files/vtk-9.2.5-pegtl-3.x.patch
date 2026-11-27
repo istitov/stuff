@@ -6,7 +6,7 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
 
 --- a/IO/MotionFX/vtkMotionFXCFGGrammar.h
 +++ b/IO/MotionFX/vtkMotionFXCFGGrammar.h
-@@ -23,7 +23,7 @@
+@@ -11,7 +11,7 @@
  
  // for debugging
  // clang-format off
@@ -17,7 +17,7 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
  namespace MotionFX
 --- a/IO/MotionFX/vtkMotionFXCFGReader.cxx
 +++ b/IO/MotionFX/vtkMotionFXCFGReader.cxx
-@@ -1213,7 +1213,7 @@ bool PositionFileMotion::read_position_file(const std::string& rootDir) const
+@@ -1231,7 +1231,7 @@
      }
      return true;
    }
@@ -26,7 +26,7 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
    {
      vtkGenericWarningMacro("PositionFileMotion::read_position_file failed: " << e.what());
    }
-@@ -1232,7 +1232,7 @@ bool UniversalTransformMotion::read_universaltransform_file(const std::string& r
+@@ -1250,7 +1250,7 @@
        in, numbers, this->transforms);
      return true;
    }
@@ -35,7 +35,7 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
    {
      vtkGenericWarningMacro(
        "UniversalTransformMotion::read_universaltransform_file failed: " << e.what());
-@@ -1267,7 +1267,7 @@ public:
+@@ -1287,7 +1287,7 @@
        if (getenv("MOTIONFX_DEBUG_GRAMMAR") != nullptr)
        {
          tao::pegtl::read_input<> in2(filename);
@@ -46,8 +46,8 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
      }
 --- a/ThirdParty/pegtl/CMakeLists.txt
 +++ b/ThirdParty/pegtl/CMakeLists.txt
-@@ -5,7 +5,6 @@ vtk_module_third_party(
-     VERSION       "2.8.3"
+@@ -21,7 +21,6 @@
+       "${pegtl_version}"
    EXTERNAL
      PACKAGE PEGTL
 -    VERSION 2.0.0
@@ -56,9 +56,9 @@ Subject: [PATCH 1/3] [vtk] update pegtl to version 3
  
 --- a/CMake/FindPEGTL.cmake
 +++ b/CMake/FindPEGTL.cmake
-@@ -19,31 +19,43 @@
- # Copyright (c) 2009 Benoit Jacob <jacob.benoit.1@gmail.com>
- # Redistribution and use is allowed according to the terms of the 2-clause BSD license.
+@@ -20,31 +20,43 @@
+ #
+ #  PEGTL::PEGTL
  
 -find_path(PEGTL_INCLUDE_DIR
 -  NAMES pegtl/version.hpp
