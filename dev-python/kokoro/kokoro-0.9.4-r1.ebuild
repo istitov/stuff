@@ -35,6 +35,8 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
 
+PATCHES=( "${FILESDIR}/${P}-custom-stft-inverse.patch" )
+
 src_prepare() {
 	# Upstream dfb907a0 raised this cap to 3.14 without touching code, but never
 	# tagged a release carrying it, and has not moved it since. 3.14 goes one

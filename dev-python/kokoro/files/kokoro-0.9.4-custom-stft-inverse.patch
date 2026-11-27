@@ -1,0 +1,60 @@
+Make CustomSTFT.inverse() match torch.istft, which its own tests expect
+(test_custom_stft.py compares it with TorchSTFT and fails as shipped):
+
+- double the non-DC, non-Nyquist bins of the onesided spectrum;
+- divide by the overlap-added squared window;
+- take `length` samples after the leading center pad, instead of trimming
+  the pad from both ends and then clamping, which returns short output when
+  the input length is not a multiple of the hop.
+
+The scaling is applied at call time, so the registered weights and any
+saved state dicts are unchanged. Upstream main still has the old code.
+
+--- a/kokoro/custom_stft.py
++++ b/kokoro/custom_stft.py
+@@ -148,6 +148,14 @@
+         real_part = magnitude * torch.cos(phase)
+         imag_part = magnitude * torch.sin(phase)
+ 
++        # A onesided spectrum holds each bin other than DC and Nyquist once
++        # for both signs of frequency, so those bins count twice.
++        bins = torch.arange(magnitude.shape[1], device=magnitude.device)
++        onesided = torch.where((bins > 0) & (2 * bins != self.n_fft), 2, 1)
++        onesided = onesided.to(magnitude.dtype)[None, :, None]
++        real_part = real_part * onesided
++        imag_part = imag_part * onesided
++
+         # conv_transpose wants shape (B, freq_bins, frames). We'll treat "frames" as time dimension
+         # so we do (B, freq_bins, frames) => (B, freq_bins, frames)
+         # But PyTorch conv_transpose1d expects (B, in_channels, input_length)
+@@ -174,16 +182,22 @@
+         # sum => (B, 1, time)
+         waveform = real_rec - imag_rec  # typical real iFFT has minus for imaginary part
+ 
+-        # If we used "center=True" in forward, we should remove pad
+-        if self.center:
+-            pad_len = self.n_fft // 2
+-            # Because of transposed convolution, total length might have extra samples
+-            # We remove `pad_len` from start & end if possible
+-            waveform = waveform[..., pad_len:-pad_len]
++        # Overlap-add applied the window twice; divide by the summed squared
++        # window, as torch.istft does.
++        envelope = F.conv_transpose1d(
++            torch.ones_like(magnitude[:, :1]),
++            self.window.square()[None, None, :],
++            stride=self.hop_length,
++        )
++        waveform = waveform / envelope.clamp_min(torch.finfo(envelope.dtype).tiny)
+ 
+-        # If a specific length is desired, clamp
++        # Drop the center pad from the start only, then take `length` samples;
++        # trimming the pad from both ends first can leave fewer than `length`.
++        start = self.n_fft // 2 if self.center else 0
+         if length is not None:
+-            waveform = waveform[..., :length]
++            waveform = waveform[..., start:start + length]
++        elif self.center:
++            waveform = waveform[..., start:-start]
+ 
+         # shape => (B, T)
+         return waveform
