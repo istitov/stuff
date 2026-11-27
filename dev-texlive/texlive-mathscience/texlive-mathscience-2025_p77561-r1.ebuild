@@ -20,6 +20,7 @@ TEXLIVE_MODULE_CONTENTS="
 	amstex.r73848
 	annotate-equations.r67044
 	apxproof.r76507
+	atableau.r76924
 	autobreak.r77677
 	backnaur.r54080
 	begriff.r15878
@@ -62,6 +63,7 @@ TEXLIVE_MODULE_CONTENTS="
 	commath.r15878
 	commutative-diagrams.r71053
 	complexity.r45322
+	complexpolylongdiv.r76639
 	computational-complexity.r44847
 	concmath.r17219
 	concrete.r77677
@@ -95,7 +97,9 @@ TEXLIVE_MODULE_CONTENTS="
 	eolang.r77164
 	eqexpl.r63629
 	eqnarray.r77677
+	eqnlines.r77888
 	eqnnumwarn.r75878
+	euclidean-lattice.r72985
 	euclideangeometry.r67608
 	extarrows.r77677
 	extpfeil.r77677
@@ -147,6 +151,7 @@ TEXLIVE_MODULE_CONTENTS="
 	lplfitch.r75712
 	lstbayes.r48160
 	luanumint.r68918
+	math-operator.r76273
 	mathcommand.r76924
 	mathcomp.r15878
 	mathfixs.r74752
@@ -192,6 +197,7 @@ TEXLIVE_MODULE_CONTENTS="
 	pfdicons.r77778
 	physconst.r58727
 	physics.r74247
+	physics-patch.r76924
 	physics2.r69369
 	physunits.r58728
 	pinoutikz.r55966
@@ -315,6 +321,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	amstex.doc.r73848
 	annotate-equations.doc.r67044
 	apxproof.doc.r76507
+	atableau.doc.r76924
 	autobreak.doc.r77677
 	backnaur.doc.r54080
 	begriff.doc.r15878
@@ -357,6 +364,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	commath.doc.r15878
 	commutative-diagrams.doc.r71053
 	complexity.doc.r45322
+	complexpolylongdiv.doc.r76639
 	computational-complexity.doc.r44847
 	concmath.doc.r17219
 	concrete.doc.r77677
@@ -390,7 +398,9 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	eolang.doc.r77164
 	eqexpl.doc.r63629
 	eqnarray.doc.r77677
+	eqnlines.doc.r77888
 	eqnnumwarn.doc.r75878
+	euclidean-lattice.doc.r72985
 	euclideangeometry.doc.r67608
 	extarrows.doc.r77677
 	extpfeil.doc.r77677
@@ -442,6 +452,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	lplfitch.doc.r75712
 	lstbayes.doc.r48160
 	luanumint.doc.r68918
+	math-operator.doc.r76273
 	mathcommand.doc.r76924
 	mathcomp.doc.r15878
 	mathfixs.doc.r74752
@@ -486,6 +497,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pfdicons.doc.r77778
 	physconst.doc.r58727
 	physics.doc.r74247
+	physics-patch.doc.r76924
 	physics2.doc.r69369
 	physunits.doc.r58728
 	pinoutikz.doc.r55966
@@ -623,6 +635,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	chemsec.source.r76924
 	chemstyle.source.r31096
 	codeanatomy.source.r76924
+	complexpolylongdiv.source.r76639
 	computational-complexity.source.r44847
 	concmath.source.r17219
 	conteq.source.r37868
@@ -640,6 +653,8 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	ebproof.source.r77677
 	eolang.source.r77164
 	eqnarray.source.r77677
+	eqnlines.source.r77888
+	euclidean-lattice.source.r72985
 	euclideangeometry.source.r67608
 	extpfeil.source.r77677
 	faktor.source.r77677
@@ -666,6 +681,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	logicproof.source.r33254
 	lplfitch.source.r75712
 	lstbayes.source.r48160
+	math-operator.source.r76273
 	mathcommand.source.r76924
 	mathcomp.source.r15878
 	mathfixs.source.r74752
