@@ -26,7 +26,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="bindist mirror"
 
-# Select the packaged cu13 backend in place of upstream's default cu12 backend.
+# Select the packaged cu13 backend in place of upstream's default cu12 backend,
+# nvidia-cutlass-dsl-libs-cu12, which is not packaged.
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-base-${PV}[${PYTHON_USEDEP}]
 	~dev-python/nvidia-cutlass-dsl-libs-cu13-${PV}[${PYTHON_USEDEP}]
