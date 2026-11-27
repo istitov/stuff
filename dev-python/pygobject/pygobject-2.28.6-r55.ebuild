@@ -7,7 +7,7 @@ GNOME2_LA_PUNT="yes"
 _PYTHON_ALLOW_PY27=1
 PYTHON_COMPAT=( python2_7 )
 
-inherit autotools gnome2 python-r1_py2
+inherit autotools gnome2 python-r1_py2 virtualx
 DESCRIPTION="GLib's GObject library bindings for Python"
 HOMEPAGE="https://pygobject.gnome.org"
 
@@ -44,6 +44,8 @@ src_prepare() {
 	eapply "${FILESDIR}/${PN}-2.28.3-support_multiple_python_versions.patch"
 
 	eapply "${FILESDIR}/${P}-disable-failing-tests.patch"
+	# Current GLib lists -symbolic icon names; the resolver tests need DNS.
+	eapply "${FILESDIR}/${P}-test-skips.patch"
 
 	# Skip introspection tests when the feature is disabled.
 	eapply "${FILESDIR}/${P}-tests-no-introspection.patch"
@@ -92,7 +94,6 @@ src_compile() {
 	python_foreach_impl run_in_build_dir gnome2_src_compile
 }
 
-# Multi-ABI tests return 1 even when successful.
 src_test() {
 	unset DBUS_SESSION_BUS_ADDRESS
 	# Avoid gvfs cleanup failures.
@@ -100,7 +101,7 @@ src_test() {
 
 	testing() {
 		export XDG_CACHE_HOME="${T}/${EPYTHON}"
-		run_in_build_dir Xemake -j1 check
+		run_in_build_dir virtx emake -j1 check || die "tests failed with ${EPYTHON}"
 		unset XDG_CACHE_HOME
 	}
 	python_foreach_impl testing
@@ -129,6 +130,8 @@ src_install() {
 
 run_in_build_dir() {
 	pushd "${BUILD_DIR}" > /dev/null || die
-	"$@"
-	popd > /dev/null
+	local ret=0
+	"$@" || ret=$?
+	popd > /dev/null || die
+	return "${ret}"
 }

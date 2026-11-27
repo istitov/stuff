@@ -1,0 +1,43 @@
+Skip tests that cannot pass on a current system: GLib's ThemedIcon now also
+lists the -symbolic variants of each name, and the synchronous resolver tests
+look up pygtk.org and 8.8.8.8 over the network.
+
+diff -ru a/tests/test_gicon.py b/tests/test_gicon.py
+--- a/tests/test_gicon.py
++++ b/tests/test_gicon.py
+@@ -74,6 +74,7 @@
+     def setUp(self):
+         self.icon = gio.ThemedIcon("open")
+ 
++    @unittest.skip('GLib now also lists the -symbolic names')
+     def test_constructor(self):
+         have_use_default_fallbacks = ('use_default_fallbacks'
+                                       in gio.ThemedIcon.props.__members__)
+@@ -96,9 +97,11 @@
+         self.assertRaises(TypeError, lambda: gio.ThemedIcon(42))
+         self.assertRaises(TypeError, lambda: gio.ThemedIcon(['foo', 42, 'bar']))
+ 
++    @unittest.skip('GLib now also lists the -symbolic names')
+     def test_get_names(self):
+         self.assertEquals(self.icon.get_names(), ['open'])
+ 
++    @unittest.skip('GLib now also lists the -symbolic names')
+     def test_append_name(self):
+         self.assertEquals(self.icon.get_names(), ['open'])
+         self.icon.append_name('close')
+diff -ru a/tests/test_gresolver.py b/tests/test_gresolver.py
+--- a/tests/test_gresolver.py
++++ b/tests/test_gresolver.py
+@@ -10,10 +10,12 @@
+     def setUp(self):
+         self.resolver = gio.resolver_get_default()
+ 
++    @unittest.skip('needs network access for DNS')
+     def test_resolver_lookup_by_name(self):
+         addresses = self.resolver.lookup_by_name("pygtk.org", cancellable=None)
+         self.failUnless(isinstance(addresses[0], gio.InetAddress))
+ 
++    @unittest.skip('needs network access for DNS')
+     def test_resolver_lookup_by_address(self):
+         address = gio.inet_address_new_from_string("8.8.8.8")
+         dns = self.resolver.lookup_by_address(address, cancellable=None)
