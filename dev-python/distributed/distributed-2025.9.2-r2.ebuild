@@ -4,7 +4,9 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+# Upstream classifiers stop at 3.13, and the exact dask pin below needs
+# dask 2025.9.2, which has no 3.14 target. verified 2026-11-27
+PYTHON_COMPAT=( python3_{12..13} )
 
 inherit distutils-r1
 
