@@ -21,6 +21,7 @@ TEXLIVE_MODULE_CONTENTS="
 	pst-am.r19591
 	pst-antiprism.r46643
 	pst-arrow.r61069
+	pst-art.r79501
 	pst-asr.r22138
 	pst-bar.r64331
 	pst-barcode.r79051
@@ -29,6 +30,7 @@ TEXLIVE_MODULE_CONTENTS="
 	pst-bspline.r40685
 	pst-calculate.r77682
 	pst-calendar.r60480
+	pst-chladni.r79362
 	pst-cie.r60959
 	pst-circ.r72519
 	pst-coil.r77682
@@ -38,6 +40,8 @@ TEXLIVE_MODULE_CONTENTS="
 	pst-dbicons.r17556
 	pst-diffraction.r71819
 	pst-electricfield.r29803
+	pst-electrolysis.r79338
+	pst-ellipsoid.r79354
 	pst-eps.r77682
 	pst-eqhz.r79121
 	pst-eucl.r79618
@@ -58,7 +62,10 @@ TEXLIVE_MODULE_CONTENTS="
 	pst-gr3d.r15878
 	pst-grad.r77682
 	pst-graphicx.r21717
+	pst-hertz.r79205
 	pst-hsb.r66739
+	pst-hyperboloid.r79329
+	pst-hypertiling.r79461
 	pst-infixplot.r79618
 	pst-intersect.r79618
 	pst-jtree.r20946
@@ -142,6 +149,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pst-am.doc.r19591
 	pst-antiprism.doc.r46643
 	pst-arrow.doc.r61069
+	pst-art.doc.r79501
 	pst-asr.doc.r22138
 	pst-bar.doc.r64331
 	pst-barcode.doc.r79051
@@ -150,6 +158,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pst-bspline.doc.r40685
 	pst-calculate.doc.r77682
 	pst-calendar.doc.r60480
+	pst-chladni.doc.r79362
 	pst-cie.doc.r60959
 	pst-circ.doc.r72519
 	pst-coil.doc.r77682
@@ -159,6 +168,8 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pst-dbicons.doc.r17556
 	pst-diffraction.doc.r71819
 	pst-electricfield.doc.r29803
+	pst-electrolysis.doc.r79338
+	pst-ellipsoid.doc.r79354
 	pst-eps.doc.r77682
 	pst-eqhz.doc.r79121
 	pst-eucl.doc.r79618
@@ -179,7 +190,10 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	pst-gr3d.doc.r15878
 	pst-grad.doc.r77682
 	pst-graphicx.doc.r21717
+	pst-hertz.doc.r79205
 	pst-hsb.doc.r66739
+	pst-hyperboloid.doc.r79329
+	pst-hypertiling.doc.r79461
 	pst-infixplot.doc.r79618
 	pst-intersect.doc.r79618
 	pst-jtree.doc.r20946
@@ -255,6 +269,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	pst-3d.source.r79618
 	pst-abspos.source.r15878
 	pst-am.source.r19591
+	pst-art.source.r79501
 	pst-blur.source.r15878
 	pst-dbicons.source.r17556
 	pst-electricfield.source.r29803
