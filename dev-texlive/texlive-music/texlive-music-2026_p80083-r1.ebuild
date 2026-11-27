@@ -4,39 +4,41 @@
 EAPI=9
 
 TEXLIVE_MODULE_CONTENTS="
-	collection-music.r76267
+	collection-music.r80083
 	abc.r41157
 	bagpipe.r34393
 	chordbars.r70392
 	chordbox.r51000
 	ddphonism.r75201
 	figbas.r28943
-	gchords.r29803
-	gregoriotex.r74348
+	fretplot.r78741
+	gchords.r79618
+	gregoriotex.r79618
 	gtrcrd.r32484
 	guitar.r32258
 	guitarchordschemes.r54512
 	guitartabs.r48102
 	harmony.r72045
 	leadsheets.r61504
+	liederbuch.r76924
 	lilyglyphs.r56473
-	lyluatex.r66880
+	lyluatex.r79159
+	mousik.r80083
 	musical.r54758
-	musicography.r77677
+	musicography.r77682
 	musixguit.r21649
-	musixtex.r77677
+	musixtex.r79618
 	musixtex-fonts.r65517
 	musixtnt.r69742
 	octave.r76790
-	piano.r77677
+	piano.r79662
 	pmxchords.r73868
 	recorder-fingering.r76924
-	songbook.r18136
+	songbook.r79618
 	songproj.r76924
-	songs.r51494
+	songs.r79618
 	undar-digitacion.r69742
-	xpiano.r77677
-	fretplot.r76337
+	xpiano.r77682
 "
 TEXLIVE_MODULE_DOC_CONTENTS="
 	abc.doc.r41157
@@ -45,8 +47,9 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	chordbox.doc.r51000
 	ddphonism.doc.r75201
 	figbas.doc.r28943
-	gchords.doc.r29803
-	gregoriotex.doc.r74348
+	fretplot.doc.r78741
+	gchords.doc.r79618
+	gregoriotex.doc.r79618
 	gtrcrd.doc.r32484
 	guitar.doc.r32258
 	guitarchordschemes.doc.r54512
@@ -54,37 +57,40 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	harmony.doc.r72045
 	latex4musicians.doc.r49759
 	leadsheets.doc.r61504
+	liederbuch.doc.r76924
 	lilyglyphs.doc.r56473
-	lyluatex.doc.r66880
+	lyluatex.doc.r79159
+	mousik.doc.r80083
 	musical.doc.r54758
-	musicography.doc.r77677
+	musicography.doc.r77682
 	musixguit.doc.r21649
-	musixtex.doc.r77677
+	musixtex.doc.r79618
 	musixtex-fonts.doc.r65517
 	musixtnt.doc.r69742
 	octave.doc.r76790
-	piano.doc.r77677
+	piano.doc.r79662
 	pmxchords.doc.r73868
 	recorder-fingering.doc.r76924
-	songbook.doc.r18136
+	songbook.doc.r79618
 	songproj.doc.r76924
-	songs.doc.r51494
+	songs.doc.r79618
 	undar-digitacion.doc.r69742
-	xpiano.doc.r77677
-	fretplot.doc.r76337
+	xpiano.doc.r77682
 "
 TEXLIVE_MODULE_SRC_CONTENTS="
 	abc.source.r41157
-	gregoriotex.source.r74348
+	gregoriotex.source.r79618
 	guitar.source.r32258
 	lilyglyphs.source.r56473
-	musixtex.source.r77677
-	songbook.source.r18136
+	musixtex.source.r79618
+	songbook.source.r79618
 	songproj.source.r76924
-	songs.source.r51494
+	songs.source.r79618
 	undar-digitacion.source.r69742
-	xpiano.source.r77677
+	xpiano.source.r77682
 "
+
+TEXLIVE_TLNET_SNAPSHOT=2026-09-11
 
 inherit texlive-module
 
@@ -94,7 +100,7 @@ LICENSE="BSD CC-BY-SA-4.0 FDL-1.1+ GPL-1+ GPL-2 GPL-2+ GPL-3 LGPL-2.1 LPPL-1.2 L
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 COMMON_DEPEND="
-	>=dev-texlive/texlive-latex-2025
+	>=dev-texlive/texlive-latex-2026
 "
 RDEPEND="
 	${COMMON_DEPEND}
