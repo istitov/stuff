@@ -26,6 +26,7 @@ TEXLIVE_MODULE_CONTENTS="
 	byrne.r77031
 	cachepic.r26313
 	callouts.r44899
+	callouts-box.r74635
 	celtic.r39797
 	chemfig.r77677
 	circuit-macros.r76218
@@ -94,6 +95,7 @@ TEXLIVE_MODULE_CONTENTS="
 	luasseq.r65511
 	maker.r76924
 	makeshape.r28973
+	maritime.r74037
 	mathspic.r31957
 	memoize.r73025
 	mercatormap.r77984
@@ -140,6 +142,7 @@ TEXLIVE_MODULE_CONTENTS="
 	postage.r55920
 	postit.r75925
 	prerex.r54512
+	prisma-flow-diagram.r74874
 	productbox.r20886
 	ptolemaicastronomy.r50810
 	puyotikz.r57254
@@ -178,6 +181,7 @@ TEXLIVE_MODULE_CONTENTS="
 	tikz-bagua.r64103
 	tikz-bayesnet.r38295
 	tikz-bbox.r57444
+	tikz-bpmn.r73368
 	tikz-cd.r77677
 	tikz-decofonts.r77388
 	tikz-dependency.r54512
@@ -212,6 +216,7 @@ TEXLIVE_MODULE_CONTENTS="
 	tikz2d-fr.r73069
 	tikz3d-fr.r75291
 	tikzbricks.r73140
+	tikzcalendarnotes.r77050
 	tikzcodeblocks.r54758
 	tikzdotncross.r77050
 	tikzducks.r77677
@@ -235,6 +240,7 @@ TEXLIVE_MODULE_CONTENTS="
 	tikzviolinplots.r76451
 	tile-graphic.r55325
 	tilings.r76924
+	timechart.r76924
 	timing-diagrams.r31491
 	tipfr.r38646
 	tkz-base.r69460
@@ -301,6 +307,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	byrne.doc.r77031
 	cachepic.doc.r26313
 	callouts.doc.r44899
+	callouts-box.doc.r74635
 	celtic.doc.r39797
 	chemfig.doc.r77677
 	circuit-macros.doc.r76218
@@ -370,6 +377,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	luasseq.doc.r65511
 	maker.doc.r76924
 	makeshape.doc.r28973
+	maritime.doc.r74037
 	mathspic.doc.r31957
 	memoize.doc.r73025
 	mercatormap.doc.r77984
@@ -415,6 +423,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	postage.doc.r55920
 	postit.doc.r75925
 	prerex.doc.r54512
+	prisma-flow-diagram.doc.r74874
 	productbox.doc.r20886
 	ptolemaicastronomy.doc.r50810
 	puyotikz.doc.r57254
@@ -453,6 +462,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	tikz-bagua.doc.r64103
 	tikz-bayesnet.doc.r38295
 	tikz-bbox.doc.r57444
+	tikz-bpmn.doc.r73368
 	tikz-cd.doc.r77677
 	tikz-decofonts.doc.r77388
 	tikz-dependency.doc.r54512
@@ -487,6 +497,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	tikz2d-fr.doc.r73069
 	tikz3d-fr.doc.r75291
 	tikzbricks.doc.r73140
+	tikzcalendarnotes.doc.r77050
 	tikzcodeblocks.doc.r54758
 	tikzdotncross.doc.r77050
 	tikzducks.doc.r77677
@@ -510,6 +521,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	tikzviolinplots.doc.r76451
 	tile-graphic.doc.r55325
 	tilings.doc.r76924
+	timechart.doc.r76924
 	timing-diagrams.doc.r31491
 	tipfr.doc.r38646
 	tkz-base.doc.r69460
@@ -565,6 +577,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	bondgraphs.source.r36605
 	braids.source.r76924
 	byo-twemojis.source.r58917
+	callouts-box.source.r74635
 	celtic.source.r39797
 	combinedgraphics.source.r27198
 	curve.source.r20745
@@ -626,6 +639,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	tikzsymbols.source.r61300
 	tile-graphic.source.r55325
 	tilings.source.r76924
+	timechart.source.r76924
 	tqft.source.r71401
 	twemojis.source.r77677
 	venndiagram.source.r47952
