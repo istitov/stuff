@@ -28,6 +28,7 @@ TEXLIVE_MODULE_CONTENTS="
 	dviinfox.r59216
 	dviout-util.r66186
 	easydtx.r72952
+	expltools.r77605
 	findhyph.r47444
 	fragmaster.r26313
 	git-latexdiff.r75878
@@ -120,6 +121,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	dviinfox.doc.r59216
 	dviout-util.doc.r66186
 	easydtx.doc.r72952
+	expltools.doc.r77605
 	findhyph.doc.r47444
 	fragmaster.doc.r26313
 	git-latexdiff.doc.r75878
@@ -245,6 +247,7 @@ TEXLIVE_MODULE_BINSCRIPTS="
 	texmf-dist/scripts/dviasm/dviasm.py
 	texmf-dist/scripts/dviinfox/dviinfox.pl
 	texmf-dist/scripts/easydtx/edtx2dtx.pl
+	texmf-dist/scripts/expltools/explcheck.lua
 	texmf-dist/scripts/findhyph/findhyph
 	texmf-dist/scripts/fragmaster/fragmaster.pl
 	texmf-dist/scripts/git-latexdiff/git-latexdiff
