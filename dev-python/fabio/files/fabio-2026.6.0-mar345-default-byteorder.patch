@@ -1,0 +1,19 @@
+uncompress_pck() and decPCK() default byteorder to None, but the overflow
+records are then read with numpy.dtype("int32").newbyteorder(None), which
+NumPy 2 rejects with "byteorder must be str, not NoneType". Fall back to
+native order, which is what the earlier swap_needed=None default did.
+Upstream main still has it.
+
+--- a/src/fabio/ext/mar345_IO.pyx
++++ b/src/fabio/ext/mar345_IO.pyx
+@@ -222,7 +222,9 @@
+         ################################################################################
+         records = (chigh + PACK_SIZE_HIGH - 1) // PACK_SIZE_HIGH
+         stop = normal_offset - lenkey - 14
+-        stype = numpy.dtype("int32").newbyteorder(byteorder)
++        # Without a byte order, read the records natively, as releases
++        # before the byteorder argument did.
++        stype = numpy.dtype("int32").newbyteorder(byteorder or "=")
+         odata = numpy.frombuffer(raw[stop - 64 * records: stop],
+                                  dtype=stype).astype(numpy.int32)
+         overflow_data = odata.reshape((-1, 2))

@@ -1,0 +1,23 @@
+When uncompress_pck() is called without overflowPix, it reads the
+overflow count from the header, but searches the bytes buffer with str
+arguments and raises "argument should be integer or bytes-like object,
+not 'str'". Use bytes literals; int() accepts the resulting bytes word.
+The image reader passes overflowPix, so only direct callers such as
+fabio.compression.decPCK() hit this. Upstream main still has it.
+
+--- a/src/fabio/ext/mar345_IO.pyx
++++ b/src/fabio/ext/mar345_IO.pyx
+@@ -177,10 +177,10 @@
+     if cversion not in [1, 2]:
+         raise RuntimeError("Cannot determine the compression scheme for PCK compression (either version 1 or 2)")
+     if (overflowPix is None) and (overflowPix is not False):
+-        end = raw.find("END OF HEADER")
+-        start = raw[:end].find("HIGH")
++        end = raw.find(b"END OF HEADER")
++        start = raw[:end].find(b"HIGH")
+         hiLine = raw[start:end]
+-        hiLine = hiLine.split("\n")[0]
++        hiLine = hiLine.split(b"\n")[0]
+         word = hiLine.split()
+         if len(word) > 1:
+             chigh = int(word[1])

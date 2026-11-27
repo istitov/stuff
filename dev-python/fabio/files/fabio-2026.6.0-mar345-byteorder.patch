@@ -1,0 +1,28 @@
+Mar345Image starts with byteorder "|", which ENDIANNESS does not accept,
+so writing an image that was not read from a file fails with "'|' is
+not a valid ENDIANNESS". Default to little-endian, the order write()
+produces. The big-endian branch of read() also assigns a misspelled
+byte_order attribute, so big-endian files keep the default and their
+overflow records are decoded with the wrong byte order. Upstream main
+still has both.
+
+--- a/src/fabio/mar345image.py
++++ b/src/fabio/mar345image.py
+@@ -84,7 +84,7 @@
+         FabioImage.__init__(self, *args, **kwargs)
+         self.numhigh = None
+         self.numpixels = None
+-        self.byteorder = "|"
++        self.byteorder = ENDIANNESS.LITTLE
+ 
+     def read(self, fname, frame=None):
+         """Read a mar345 image"""
+@@ -125,7 +125,7 @@
+             fs = "<i"
+             self.byteorder = ENDIANNESS.LITTLE
+         else:
+-            self.byte_order = ENDIANNESS.BIG
++            self.byteorder = ENDIANNESS.BIG
+             fs = ">i"
+ 
+         # image dimensions

@@ -12,7 +12,8 @@ DESCRIPTION="FabIO is an I/O library for images produced by 2D X-ray detectors"
 HOMEPAGE="https://github.com/silx-kit/fabio"
 SRC_URI="$(pypi_sdist_url "${PN^}" "${PV}")"
 
-LICENSE="MIT"
+# The mar345_IO extension compiles the bundled CCP4 pack code (LGPL-3+).
+LICENSE="MIT LGPL-3+"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="gui"
@@ -39,6 +40,12 @@ BDEPEND="
 	>=dev-python/pyproject-metadata-0.5.0[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
 "
+
+PATCHES=(
+	"${FILESDIR}/${PN}-2024.9.0-mar345-overflow-bytes.patch"
+	"${FILESDIR}/${P}-mar345-byteorder.patch"
+	"${FILESDIR}/${P}-mar345-default-byteorder.patch"
+)
 
 # Tests download their image corpus from edna-site.org.
 # Verified 2026-06-19.
