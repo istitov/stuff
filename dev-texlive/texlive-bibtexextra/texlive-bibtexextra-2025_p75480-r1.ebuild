@@ -40,6 +40,7 @@ TEXLIVE_MODULE_CONTENTS="
 	biblatex-chem.r76236
 	biblatex-chicago.r77677
 	biblatex-claves.r76924
+	biblatex-cse.r76777
 	biblatex-cv.r59433
 	biblatex-dw.r77677
 	biblatex-enc.r73019
@@ -201,6 +202,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	biblatex-chem.doc.r76236
 	biblatex-chicago.doc.r77677
 	biblatex-claves.doc.r76924
+	biblatex-cse.doc.r76777
 	biblatex-cv.doc.r59433
 	biblatex-dw.doc.r77677
 	biblatex-enc.doc.r73019
