@@ -25,4 +25,7 @@ RDEPEND="
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 "
 
-PATCHES=( "${FILESDIR}/${P}-transformers-public-import.patch" )
+PATCHES=(
+	"${FILESDIR}/${P}-transformers-public-import.patch"
+	"${FILESDIR}/${P}-boolean-additional-properties.patch"
+)

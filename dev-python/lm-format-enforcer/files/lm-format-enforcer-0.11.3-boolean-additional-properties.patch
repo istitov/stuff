@@ -1,0 +1,18 @@
+Backport upstream commit 7fa94d76d4 ("fix: handle boolean
+additionalProperties in JSON schema parsing", issue #69), which is not
+in a release yet. A dictionary-style object schema with
+"additionalProperties": true passed the boolean to get_parser() as if it
+were a schema and raised "'bool' object has no attribute 'anyOf'"; this
+is what pydantic emits for an unconstrained dict.
+
+--- a/lmformatenforcer/jsonschemaparser.py
++++ b/lmformatenforcer/jsonschemaparser.py
+@@ -342,7 +342,7 @@
+                 self.current_key = self.root.context.active_parser.last_parsed_string
+                 self.existing_keys.append(self.current_key)
+                 if self.is_dictionary:
+-                    if self.schema_object.additionalProperties:
++                    if isinstance(self.schema_object.additionalProperties, JsonSchemaObject):
+                         value_schema = self.schema_object.additionalProperties
+                     else:
+                         value_schema = JsonSchemaParser.ANY_JSON_OBJECT_SCHEMA
