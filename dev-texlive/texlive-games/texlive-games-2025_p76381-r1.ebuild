@@ -54,6 +54,7 @@ TEXLIVE_MODULE_CONTENTS="
 	sudokubundle.r78116
 	tangramtikz.r75123
 	thematicpuzzle.r75984
+	tikz-triminos.r73533
 	trivialpursuit.r76152
 	twoxtwogame.r70423
 	wargame.r72903
@@ -116,6 +117,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	sudokubundle.doc.r78116
 	tangramtikz.doc.r75123
 	thematicpuzzle.doc.r75984
+	tikz-triminos.doc.r73533
 	trivialpursuit.doc.r76152
 	twoxtwogame.doc.r70423
 	wargame.doc.r72903
