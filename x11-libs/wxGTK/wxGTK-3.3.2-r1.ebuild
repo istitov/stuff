@@ -78,6 +78,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-3.2.1-prefer-lib64-in-tests.patch"
 	"${FILESDIR}/${PN}-3.2.5-dont-break-flags.patch"
+	"${FILESDIR}/${PN}-3.3.3-lzma-eof.patch"
 )
 
 multilib_src_configure() {
