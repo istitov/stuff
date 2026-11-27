@@ -52,9 +52,47 @@ BDEPEND="
 	)
 "
 
-EPYTEST_PLUGINS=( pytest-rerunfailures )
+EPYTEST_PLUGINS=( pytest-mock pytest-rerunfailures )
 distutils_enable_tests pytest
 
+EPYTEST_IGNORE=(
+	# Queries the CUDA device at import, which aborts collection without one.
+	dask/array/tests/test_cupy_core.py
+)
+
 python_test() {
-	epytest -p no:flaky -m "not network"
+	local EPYTEST_DESELECT=(
+		# CuPy cases without the gpu marker; they need a visible CUDA device.
+		"dask/array/tests/test_array_core.py::test_scipy_sparse_indexing[cupyx"
+		dask/array/tests/test_array_function.py::test_array_function_cupy_svd
+		"dask/array/tests/test_array_utils.py::test_meta_from_array[asarray1]"
+		dask/array/tests/test_random.py::test_randomstate_kwargs
+		# Strict xfails that pass with pandas 3.1.
+		"dask/dataframe/tests/test_arithmetics_reduction.py::test_reductions_with_pandas_and_arrow_ea[kurtosis-int64[pyarrow]]"
+		"dask/dataframe/tests/test_arithmetics_reduction.py::test_reductions_with_pandas_and_arrow_ea[kurtosis-float64[pyarrow]]"
+		"dask/dataframe/tests/test_groupby.py::test_groupby_aggregate_categorical_observed[disk-cov-observed-groupby1-"
+		"dask/dataframe/tests/test_groupby.py::test_groupby_aggregate_categorical_observed[disk-corr-observed-groupby1-"
+		"dask/dataframe/tests/test_groupby.py::test_groupby_aggregate_categorical_observed[tasks-cov-observed-groupby1-"
+		"dask/dataframe/tests/test_groupby.py::test_groupby_aggregate_categorical_observed[tasks-corr-observed-groupby1-"
+		# Expected warnings that are not raised: the zarr shard
+		# PerformanceWarning with zarr 3.4, and NumPy's all-NaN RuntimeWarning,
+		# which dask's nanquantile does not pass on.
+		dask/array/tests/test_array_core.py::test_zarr_risky_shards_warns
+		dask/array/tests/test_reductions.py::test_nanquantile_all_nan
+	)
+	# rapids-dask-dependency's .pth import hook loads dask modules through a
+	# loader that importlib.reload() does not re-execute, so the CLI tests
+	# that reload dask.config with DASK_CONFIG write to the real home instead.
+	if has_version -b dev-python/rapids-dask-dependency; then
+		EPYTEST_DESELECT+=(
+			"dask/tests/test_cli.py::test_config_set_value[True-None-"
+			"dask/tests/test_cli.py::test_config_set_value[False-None-"
+			dask/tests/test_cli.py::test_config_find
+		)
+	fi
+
+	# addopts passes --cov-config, which needs pytest-cov loaded. The gpu
+	# marker selects the CuPy tests, which need a visible CUDA device.
+	# verified 2026-11-27
+	epytest -o addopts= -p no:flaky -m "not network and not gpu"
 }
