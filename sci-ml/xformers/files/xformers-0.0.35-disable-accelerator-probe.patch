@@ -1,14 +1,17 @@
 --- a/setup.py
 +++ b/setup.py
-@@ -209,4 +209,5 @@ def get_extensions():
+@@ -207,7 +207,8 @@
+ 
+     if (
          (
 -            torch.cuda.is_available()
 +            os.getenv("XFORMERS_DISABLE_ACCELERATOR", "0") != "1"
 +            and torch.cuda.is_available()
              and (CUDA_HOME is not None)
              and (torch.version.cuda is not None)
-@@ -275,6 +276,7 @@ def get_extensions():
          )
+@@ -274,6 +275,7 @@
+             ]
      elif (
          torch.version.hip
 +        and os.getenv("XFORMERS_DISABLE_ACCELERATOR", "0") != "1"
