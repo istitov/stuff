@@ -17,6 +17,8 @@ KEYWORDS="~amd64 ~arm64"
 # upstream issues letter-suffixed patch releases (3.22a) inside one minor and
 # replaces the previous tarball with them. The control file format, which is
 # what couples the two, stays at 3.11 across those. verified 2026-10-05
+# Encode::Locale, which Build.PL requires, is not used by biber's own code.
+# verified 2026-11-27
 RDEPEND="
 	>=dev-lang/perl-5.32
 	dev-perl/autovivification
