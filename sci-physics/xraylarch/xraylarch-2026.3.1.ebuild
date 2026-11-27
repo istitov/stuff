@@ -30,6 +30,8 @@ src_prepare() {
 	fi
 }
 
+# tomli is left out: larch imports it only when tomllib is missing, which it
+# never is on Python 3.11 and later. verified 2026-11-27
 # Always include the wx stack: plot imports become unguarded whenever wxpython
 # is detectable.
 RDEPEND="
