@@ -17,9 +17,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="bzip2 doc fits hdf5 json openexr openmp webp X xml"
 
+# configure enables OpenGL views whenever it finds libepoxy, with no switch
+# to turn them off. verified 2026-11-27
 RDEPEND="
 	>=dev-libs/glib-2.68:2
 	dev-libs/libzip
+	>=media-libs/libepoxy-1.5.9
 	media-libs/libpng:0=
 	>=sci-libs/fftw-3.3:3.0=[openmp?]
 	virtual/libiconv
