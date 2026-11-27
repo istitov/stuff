@@ -11,6 +11,7 @@ TEXLIVE_MODULE_CONTENTS="
 	numberpt.r76924
 	ordinalpt.r79618
 	ptlatexcommands.r67125
+	tabularray-abnt.r76924
 "
 TEXLIVE_MODULE_DOC_CONTENTS="
 	babel-portuges.doc.r77682
@@ -23,6 +24,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	numberpt.doc.r76924
 	ordinalpt.doc.r79618
 	ptlatexcommands.doc.r67125
+	tabularray-abnt.doc.r76924
 	xypic-tut-pt.doc.r15878
 "
 TEXLIVE_MODULE_SRC_CONTENTS="
