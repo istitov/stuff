@@ -1,0 +1,16 @@
+binio::setFlag(f, false) does my_flags &= !f, a logical not, so clearing
+one flag clears all of them. Clearing BigEndian therefore also clears
+FloatIEEE, and little-endian IEEE float reads and writes then fail as
+Unsupported. Use a bitwise not. Upstream master still has the bug.
+
+--- a/src/binio.cpp
++++ b/src/binio.cpp
+@@ -89,7 +89,7 @@
+   if(set)
+     my_flags |= f;
+   else
+-    my_flags &= !f;
++    my_flags &= ~f;
+ }
+ 
+ bool binio::getFlag(Flag f)

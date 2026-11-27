@@ -16,6 +16,10 @@ BDEPEND="sys-apps/texinfo"
 
 PATCHES=(
 	"${FILESDIR}"/${P}-cstdio.patch
+	# IEEE float writes read through a pointer to out-of-scope locals.
+	"${FILESDIR}"/${P}-writefloat-lifetime.patch
+	# Clearing one stream flag clears all of them.
+	"${FILESDIR}"/${P}-setflag-clear.patch
 )
 
 src_configure() {

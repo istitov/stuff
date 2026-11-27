@@ -7,3 +7,4 @@
 +#include <cstdio>
  
  #if BINIO_ENABLE_IOSTREAM
+ 

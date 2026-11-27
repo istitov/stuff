@@ -1,0 +1,36 @@
+binostream::writeFloat() sets out to the address of outf, outd or buf,
+which are declared inside the branch that fills them, and reads through
+out after that branch has ended, so IEEE float writes emit whatever the
+stack holds by then. Declare the three at function scope. Upstream
+master still has the bug.
+
+--- a/src/binio.cpp
++++ b/src/binio.cpp
+@@ -396,11 +396,17 @@
+     unsigned int	i, size;
+     Byte		*out;
+     bool		swap;
++    // out points into these, so they must outlive both branches below
++    float		outf;
++    double		outd;
++#if BINIO_WITH_MATH
++    Byte		buf[8];
++#endif
+ 
+     if(system_flags & FloatIEEE) {
+       // compatible system, let the hardware do the conversion
+-      float	outf = f;
+-      double	outd = f;
++      outf = f;
++      outd = f;
+ 
+       // Hardware could be big or little endian, convert appropriately
+       swap = getFlag(BigEndian) ^ (system_flags & BigEndian);
+@@ -413,7 +419,6 @@
+     } else {
+ #if BINIO_WITH_MATH
+       // incompatible system, do the conversion manually
+-      Byte	buf[8];
+ 
+       // Our own value is always big endian, just check whether we have to
+       // convert for a different stream format.
