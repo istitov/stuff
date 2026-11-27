@@ -37,6 +37,8 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-libpng15.patch
 	"${FILESDIR}"/${PN}-tk86.patch
 	"${FILESDIR}"/${PN}-C99.patch
+	# Output file names were cut to 80-90 characters; allow 255, refuse longer.
+	"${FILESDIR}"/${PN}-filename-length.patch
 )
 
 src_prepare() {

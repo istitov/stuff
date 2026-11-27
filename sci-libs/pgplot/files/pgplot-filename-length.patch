@@ -1,0 +1,108 @@
+PGPLOT keeps the file name of each open device in CHARACTER*90, after
+gropen has copied it through a 128-character buffer, and the GIF, PPM and
+XWD drivers copy it again into 80-character buffers. A longer output path
+is silently cut short and the plot lands under the truncated name.
+
+Accept device specifications of up to 255 characters, which the
+256-character buffer in grpars and the PostScript driver's CHARACTER*255
+already hold, and refuse a longer one with a warning instead of truncating
+it.
+
+--- a/src/grpckg1.inc
++++ b/src/grpckg1.inc
+@@ -27,7 +27,7 @@
+       INTEGER   GRIMAX, GRFNMX
+       REAL      GRCXSZ, GRCYSZ
+       PARAMETER (GRIMAX = 8)
+-      PARAMETER (GRFNMX = 90)
++      PARAMETER (GRFNMX = 255)
+       PARAMETER (GRCXSZ =  7.0, GRCYSZ =  9.0)
+ C
+ C Common blocks:
+--- a/src/gropen.f
++++ b/src/gropen.f
+@@ -48,7 +48,7 @@
+       INTEGER   GRPARS, GRTRIM
+       REAL      RBUF(6)
+       LOGICAL   APPEND
+-      CHARACTER*128 FFILE,CHR
++      CHARACTER*255 FFILE,CHR
+ C
+ C Initialize GRPCKG; read font file (if necessary).
+ C
+@@ -68,8 +68,14 @@
+       GOTO 10
+       END IF
+ C
+-C Validate the device specification.
++C Validate the device specification. A longer one would be cut short
++C and the plot written under a truncated name.
+ C
++      IF (GRTRIM(FILE).GT.LEN(FFILE)) THEN
++          CALL GRWARN('Device specification too long.')
++          GROPEN = -1
++          RETURN
++      END IF
+       IER = GRPARS(FILE,FFILE,FTYPE,APPEND)
+       IF (IER.NE.1) THEN
+           CHR = 'Invalid device specification: '
+--- a/drivers/gidriv.f
++++ b/drivers/gidriv.f
+@@ -73,7 +73,7 @@
+       INTEGER CTABLE(3,0:255), CDEFLT(3,0:15)
+       INTEGER IER, I, L, LL, IX0, IY0, IX1, IY1, USERW, USERH, JUNK
+       INTEGER GRGMEM, GRFMEM, GROFIL, GRCFIL, GRCTOI
+-      CHARACTER*80 MSG, INSTR, FILENM
++      CHARACTER*255 MSG, INSTR, FILENM
+ C
+ C Note: for 64-bit operating systems, change the following 
+ C declaration to INTEGER*8:
+@@ -697,7 +697,7 @@
+       SUBROUTINE GRGI10 (NAME1, NP, NAME2)
+       CHARACTER*(*) NAME1
+       CHARACTER*(*) NAME2
+-      CHARACTER*80  TMP
++      CHARACTER*255 TMP
+       INTEGER GRTRIM
+       INTEGER NP, IDX, L, LN
+ 
+--- a/drivers/ppdriv.f
++++ b/drivers/ppdriv.f
+@@ -63,7 +63,7 @@
+       INTEGER BX, BY, IX0, IY0, IX1, IY1, R, G, B, STATE, USERH, USERW
+       INTEGER CDEFLT(3,0:15), JUNK
+       INTEGER GRGMEM, GRFMEM, GROFIL, GRCFIL, GRCTOI
+-      CHARACTER*80 MSG, INSTR, FILENM
++      CHARACTER*255 MSG, INSTR, FILENM
+ C
+ C Note: for 64-bit operating systems, change the following 
+ C declaration to INTEGER*8:
+@@ -543,7 +543,7 @@
+       SUBROUTINE GRPP10 (NAME1, NP, NAME2)
+       CHARACTER*(*) NAME1
+       CHARACTER*(*) NAME2
+-      CHARACTER*80  TMP
++      CHARACTER*255 TMP
+       INTEGER GRTRIM
+       INTEGER NP, IDX, L, LN
+ 
+--- a/drivers/wddriv.f
++++ b/drivers/wddriv.f
+@@ -56,7 +56,7 @@
+       INTEGER CTABLE(3,0:255), CDEFLT(3,0:15)
+       INTEGER IER, I, L, LL, IX0, IY0, IX1, IY1, USERH, USERW, JUNK
+       INTEGER GRGMEM, GRFMEM, GROFIL, GRCFIL, GRCTOI
+-      CHARACTER*80 MSG, INSTR, FILENM
++      CHARACTER*255 MSG, INSTR, FILENM
+ C
+ C Note: for 64-bit operating systems, change the following 
+ C declaration to INTEGER*8:
+@@ -495,7 +495,7 @@
+       SUBROUTINE GRWD05 (NAME1, NP, NAME2)
+       CHARACTER*(*) NAME1
+       CHARACTER*(*) NAME2
+-      CHARACTER*80  TMP
++      CHARACTER*255 TMP
+       INTEGER GRTRIM
+       INTEGER NP, IDX, L, LN
+ 
