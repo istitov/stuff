@@ -44,6 +44,11 @@ BDEPEND="
 	vulkan? ( media-libs/shaderc )
 "
 
+PATCHES=(
+	# Exiting after Vulkan use segfaulted on the NVIDIA driver.
+	"${FILESDIR}"/${PN}-1.124.1-vk-instance-exit.patch
+)
+
 pkg_setup() {
 	python-single-r1_pkg_setup
 }

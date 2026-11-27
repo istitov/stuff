@@ -1,0 +1,32 @@
+ggml-vulkan keeps its instance, devices and host allocations in a global
+vk_instance_t, so its destructor runs among the exit handlers. On the NVIDIA
+driver that segfaults: a one-shot --prompt run with --usevulkan prints its
+text and then exits with SIGSEGV inside ~vk_instance_t, calling code outside
+any mapped library. The Intel driver exits cleanly. Allocate the instance
+once and never destroy it; the process is exiting anyway. Upstream llama.cpp
+master still has the global.
+
+--- a/ggml/src/ggml-vulkan/ggml-vulkan-common.h
++++ b/ggml/src/ggml-vulkan/ggml-vulkan-common.h
+@@ -14,7 +14,7 @@
+ extern uint32_t vk_perf_logger_frequency;
+ extern std::string vk_pipeline_stats_filter;
+ extern void * const vk_ptr_base;
+-extern vk_instance_t vk_instance;
++extern vk_instance_t & vk_instance;
+ extern ggml_backend_buffer_i ggml_backend_vk_buffer_interface;
+ 
+ // instance
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -345,7 +345,9 @@
+ }
+ static bool vk_instance_initialized = false;
+ 
+-vk_instance_t vk_instance;
++// Never destroyed. Destroying it among the exit handlers frees the devices
++// and buffers it still holds, which segfaults on the NVIDIA driver.
++vk_instance_t & vk_instance = *new vk_instance_t;
+ 
+ static VkDeviceSize ggml_vk_get_max_buffer_range(const ggml_backend_vk_context * ctx, const vk_buffer &buf, const VkDeviceSize offset) {
+     const VkDeviceSize range = std::min(VkDeviceSize{buf->size - offset},
