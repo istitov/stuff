@@ -56,6 +56,9 @@ PATCHES=(
 	# and a renamed fine-tune for nothing. Try basename-size first and
 	# architecture-size last. Not upstream. verified 2026-10-11
 	"${FILESDIR}/${P}-detect-size-label.patch"
+	# tokenizer.json got GGUF part indices instead of SentencePiece scores.
+	# Not upstream. verified 2026-11-27
+	"${FILESDIR}/${P}-tokenizer-scores.patch"
 )
 
 src_prepare() {

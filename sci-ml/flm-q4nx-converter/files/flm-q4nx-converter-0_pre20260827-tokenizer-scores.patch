@@ -1,0 +1,17 @@
+For an array field, GGUFReader keeps the indices of its value parts in
+field.data, not the values, so tokenizer.json receives 5, 6, 7, ... in
+place of the SentencePiece scores. Read the values with field.contents(),
+as the converter already does for the scalar fields. (token_types is read
+the same way but never used.) Upstream main still has the bug.
+
+--- a/q4nx/model_converter.py
++++ b/q4nx/model_converter.py
+@@ -923,7 +923,7 @@
+             
+             # Token scores (for SentencePiece)
+             elif field.name == "tokenizer.ggml.scores":
+-                scores = field.data.tolist() if hasattr(field.data, 'tolist') else list(field.data)
++                scores = list(field.contents())
+             
+             # Token types
+             elif field.name == "tokenizer.ggml.token_type":
