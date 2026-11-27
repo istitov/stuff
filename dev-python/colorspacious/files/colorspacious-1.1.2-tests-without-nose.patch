@@ -1,0 +1,110 @@
+The in-module tests import assert_raises from nose, which ::gentoo no
+longer packages. pytest.raises takes the same (exception, callable, *args)
+call form. Upstream master still has it.
+
+--- a/colorspacious/illuminants.py
++++ b/colorspacious/illuminants.py
+@@ -89,7 +89,7 @@
+         standard_illuminant_XYZ100("D65", observer="CIE 1964 10 deg"),
+         [ 94.811, 100, 107.304])
+ 
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     assert_raises(ValueError, standard_illuminant_XYZ100, "D65",
+                   observer="something else")
+ 
+@@ -120,6 +120,6 @@
+     assert np.allclose(as_XYZ100_w([1, 2, 3]), [1, 2, 3])
+     assert as_XYZ100_w([1, 2, 3]).dtype == float
+ 
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     assert_raises(KeyError, as_XYZ100_w, "D666")
+     assert_raises(ValueError, as_XYZ100_w, [1, 2, 3, 4])
+--- a/colorspacious/conversion.py
++++ b/colorspacious/conversion.py
+@@ -370,7 +370,7 @@
+     )
+ 
+ def test_CIECAM02_subset_error_checking():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     assert_raises(ValueError,
+                   cspace_convert, np.ones((5, 4)), "JCh", "XYZ100")
+ 
+@@ -399,7 +399,7 @@
+                         "ciecam02_space": weird_space,
+                         "luoetal2006_space": CAM02UCS}))
+ 
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     assert_raises(ValueError,
+                   cspace_convert, [1, 2, 3], "sRGB255", object())
+     assert_raises(ValueError,
+--- a/colorspacious/transform_graph.py
++++ b/colorspacious/transform_graph.py
+@@ -46,7 +46,7 @@
+             assert_(v in allowed_placeholders)
+ 
+ def test_check_node():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     assert_raises(AssertionError, check_node, {}, [])
+     check_node({"name": "asdf"}, [])
+     assert_raises(AssertionError, check_node, {"name": 1}, [])
+@@ -92,7 +92,7 @@
+             assert_(set([start_v, end_v]) == set([ANY, NOTHING]))
+ 
+ def test_check_edge():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+ 
+     check_edge(Edge({"name": "foo"}, {"name": "bar"}, "fake transform"))
+     check_edge(Edge({"name": "foo", "start_any": ANY, "match": MATCH},
+@@ -129,7 +129,7 @@
+     assert_(len(path.nodes) == len(path.transforms) + 1)
+ 
+ def test_check_path():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+ 
+     check_path(Path(({"name": "foo"}, {"name": "bar"}), ("t1",)))
+     check_path(Path(({"name": "foo"},
+@@ -509,7 +509,7 @@
+     return kwargs
+ 
+ def test_transform_kwargs():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+ 
+     assert_(transform_kwargs({"name": "start"}, {"name": "end"}) == {})
+     assert_(transform_kwargs(
+--- a/colorspacious/ciecam02.py
++++ b/colorspacious/ciecam02.py
+@@ -472,7 +472,7 @@
+                         check_roundtrip(vc, XYZ100)
+ 
+ def test_misc():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     # Only one whitepoint can be specified
+     assert_raises(ValueError, CIECAM02Space,
+                   [[20, 100, 80], [80, 100, 20]], 20, 30)
+@@ -493,7 +493,7 @@
+                   on_negative_A="asdfasdf")
+ 
+ def test_exactly_one():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+     vc = CIECAM02Space.sRGB
+ 
+     # Redundant specifications not allowed
+@@ -521,7 +521,7 @@
+     check_roundtrip(vc, XYZ100s)
+ 
+ def test_on_negative_A():
+-    from nose.tools import assert_raises
++    from pytest import raises as assert_raises
+ 
+     vc = CIECAM02Space("D65", 20, 30)
+     bad_XYZ100 = [8.71292997, 2.02183974, 83.26198455]

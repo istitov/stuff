@@ -33,7 +33,14 @@ BDEPEND="${RDEPEND}
 	)
 "
 
-PATCHES=( "${FILESDIR}"/${P}-fix-deprecated-confpy.patch )
+PATCHES=(
+	"${FILESDIR}"/${P}-fix-deprecated-confpy.patch
+	"${FILESDIR}"/${P}-tests-without-nose.patch
+	"${FILESDIR}"/${P}-tests-numpy-2.patch
+)
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
 
 python_check_deps() {
 	use doc || return 0
@@ -52,4 +59,9 @@ python_compile_all() {
 			emake -C doc html
 		HTML_DOCS=( doc/_build/html/. )
 	fi
+}
+
+python_test() {
+	# The tests live in the modules themselves, not in test_*.py files.
+	epytest colorspacious/*.py
 }

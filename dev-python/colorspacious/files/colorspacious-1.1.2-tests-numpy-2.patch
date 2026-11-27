@@ -1,0 +1,14 @@
+test_XYZ100_to_CIELab calls np.row_stack, which NumPy 2.5 removed; np.vstack
+is the same function. Upstream master still has it.
+
+--- a/colorspacious/basics.py
++++ b/colorspacious/basics.py
+@@ -197,7 +197,7 @@
+     CIELab_mixed = np.concatenate((CIELab_1[np.newaxis, :],
+                                    CIELab_2[np.newaxis, :]))
+ 
+-    XYZ100_w_mixed = np.row_stack((as_XYZ100_w("D65"), as_XYZ100_w("D50")))
++    XYZ100_w_mixed = np.vstack((as_XYZ100_w("D65"), as_XYZ100_w("D50")))
+ 
+     assert np.allclose(XYZ100_to_CIELab(XYZ100_mixed, XYZ100_w=XYZ100_w_mixed),
+                        CIELab_mixed, rtol=0.001)
