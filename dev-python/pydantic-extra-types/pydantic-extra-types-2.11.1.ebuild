@@ -23,8 +23,40 @@ RDEPEND="
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 "
 
-# Tests require ::guru-only uuid-utils and many runtime-irrelevant dependencies.
-RESTRICT="test"
+BDEPEND="
+	test? (
+		dev-python/dirty-equals[${PYTHON_USEDEP}]
+		dev-python/phonenumbers[${PYTHON_USEDEP}]
+		dev-python/pycountry[${PYTHON_USEDEP}]
+		dev-python/pymongo[${PYTHON_USEDEP}]
+		dev-python/pytz[${PYTHON_USEDEP}]
+		dev-python/semver[${PYTHON_USEDEP}]
+	)
+"
+
+PATCHES=(
+	"${FILESDIR}"/${P}-pydantic-2.13-tests.patch
+	"${FILESDIR}"/${P}-parametrize-collections.patch
+)
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
+python_test() {
+	# cron-converter, pendulum and python-ulid are not packaged; test_json_schema
+	# imports all three. verified 2026-11-27
+	local EPYTEST_IGNORE=(
+		tests/test_cron.py
+		tests/test_json_schema.py
+		tests/test_pendulum_dt.py
+		tests/test_ulid.py
+	)
+	# Before Python 3.14, uuid7 comes from uuid-utils, packaged only in ::guru.
+	if [[ ${EPYTHON} == python3.1[23] ]]; then
+		EPYTEST_IGNORE+=( tests/test_uuid_types.py )
+	fi
+	epytest
+}
 
 pkg_postinst() {
 	optfeature_header "Optional type support"

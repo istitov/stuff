@@ -1,0 +1,77 @@
+Backport of upstream 1df1432c30 (#397), which landed after 2.11.1. pytest 9
+deprecates parametrizing over a map (pytest 10 drops it), and upstream's
+filterwarnings = error turns the warning into three collection errors.
+
+From 1df1432c30471bcb1f7fc38002ba3d1d772a0823 Mon Sep 17 00:00:00 2001
+From: Colin Watson <cjwatson@debian.org>
+Date: Mon, 29 Jun 2026 13:01:13 +0100
+Subject: [PATCH] Don't parameterize tests using non-Collection iterables
+ (#397)
+
+This is deprecated as of pytest 9.1; see
+https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method.
+---
+ tests/test_currency_code.py  | 7 ++-----
+ tests/test_language_codes.py | 4 ++--
+ tests/test_scripts.py        | 2 +-
+ 3 files changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/tests/test_currency_code.py b/tests/test_currency_code.py
+index c3ca4d0..0982fc4 100644
+--- a/tests/test_currency_code.py
++++ b/tests/test_currency_code.py
+@@ -18,7 +18,7 @@ class CurrencyCheckingModel(BaseModel):
+ forbidden_currencies = sorted(currency_code._CODES_FOR_BONDS_METAL_TESTING)
+ 
+ 
+-@pytest.mark.parametrize('currency', map(lambda code: code.alpha_3, pycountry.currencies))
++@pytest.mark.parametrize('currency', [code.alpha_3 for code in pycountry.currencies])
+ def test_ISO4217_code_ok(currency: str):
+     model = ISO4217CheckingModel(currency=currency)
+     assert model.currency == currency
+@@ -33,10 +33,7 @@ def test_ISO4217_code_ok_lower_case(currency: str):
+ 
+ @pytest.mark.parametrize(
+     'currency',
+-    filter(
+-        lambda code: code not in currency_code._CODES_FOR_BONDS_METAL_TESTING,
+-        map(lambda code: code.alpha_3, pycountry.currencies),
+-    ),
++    [code.alpha_3 for code in pycountry.currencies if code.alpha_3 not in currency_code._CODES_FOR_BONDS_METAL_TESTING],
+ )
+ def test_everyday_code_ok(currency: str):
+     model = CurrencyCheckingModel(currency=currency)
+diff --git a/tests/test_language_codes.py b/tests/test_language_codes.py
+index d32cda9..890c060 100644
+--- a/tests/test_language_codes.py
++++ b/tests/test_language_codes.py
+@@ -70,14 +70,14 @@ def test_invalid_name(name: str, MovieName):
+         MovieName(audio_lang=name)
+ 
+ 
+-@pytest.mark.parametrize('lang', map(lambda lang: lang.alpha_3, pycountry.languages))
++@pytest.mark.parametrize('lang', [lang.alpha_3 for lang in pycountry.languages])
+ def test_iso_ISO639_3_code_ok(lang: str):
+     model = ISO3CheckingModel(lang=lang)
+     assert model.lang == lang
+     assert model.model_dump() == {'lang': lang}  # test serialization
+ 
+ 
+-@pytest.mark.parametrize('lang', map(lambda lang: lang.alpha_3, pycountry.language_families))
++@pytest.mark.parametrize('lang', [lang.alpha_3 for lang in pycountry.language_families])
+ def test_iso_639_5_code_ok(lang: str):
+     model = ISO5CheckingModel(lang=lang)
+     assert model.lang == lang
+diff --git a/tests/test_scripts.py b/tests/test_scripts.py
+index 6bf099f..a38870b 100644
+--- a/tests/test_scripts.py
++++ b/tests/test_scripts.py
+@@ -11,7 +11,7 @@ class ScriptCheck(BaseModel):
+     script: ISO_15924
+ 
+ 
+-@pytest.mark.parametrize('script', map(lambda lang: lang.alpha_4, pycountry.scripts))
++@pytest.mark.parametrize('script', [lang.alpha_4 for lang in pycountry.scripts])
+ def test_ISO_15924_code_ok(script: str):
+     model = ScriptCheck(script=script)
+     assert model.script == script
