@@ -4246,6 +4246,7 @@ RDEPEND="
 "
 PDEPEND="
 	>=dev-tex/glossaries-4.55
+	dev-tex/latex2pydata
 	>=dev-tex/minted-3.4.0
 "
 DEPEND="
