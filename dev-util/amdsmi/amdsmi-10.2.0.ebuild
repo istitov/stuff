@@ -43,6 +43,7 @@ DEPEND="
 	dev-libs/rocm-core:${SLOT}
 	test? ( dev-cpp/gtest )
 "
+BDEPEND="virtual/pkgconfig"
 
 CONFIG_CHECK="~HSA_AMD ~DRM_AMDGPU"
 

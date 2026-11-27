@@ -47,6 +47,7 @@ DEPEND="
 RDEPEND="
 	${PYTHON_DEPS}
 "
+BDEPEND="virtual/pkgconfig"
 
 CONFIG_CHECK="~HSA_AMD ~DRM_AMDGPU"
 
