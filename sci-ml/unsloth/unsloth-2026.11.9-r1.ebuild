@@ -53,6 +53,10 @@ RESTRICT="test studio? ( network-sandbox )"
 # test typer breaks is the import-cost check, because typer 0.29 imports
 # pydantic while parsing options, so the cap is left out. verified 2026-11-12
 
+# certifi is not listed: only Studio imports it, inside a try, to hand managed
+# engines a CA bundle, and Studio's httpx dependency pulls it in. Gentoo's
+# certifi serves the system store, so upstream's >=2026.10.19 floor, meant to
+# drop revoked roots, does not apply. verified 2026-11-27
 RDEPEND="
 	>=dev-python/unsloth-zoo-2026.11.8[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/accelerate-0.34.1[${PYTHON_SINGLE_USEDEP}]
