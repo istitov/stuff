@@ -16,10 +16,14 @@ IUSE="bzip2 doc fits jansson hdf5 nls openexr openmp perl python ruby sourceview
 
 # pygwy is Python 2-only and its bundled pygtk-embed lacks runtime bindings;
 # require system pygtk:2. Its GTK 2 console cannot use GtkSourceView 3.
+# configure links libwebp and libzstd whenever it finds them, with no switch to turn
+# them off. verified 2026-11-27
 RDEPEND="
+	app-arch/zstd:=
 	>=dev-libs/glib-2.32
 	dev-libs/libzip
 	media-libs/libpng:0=
+	media-libs/libwebp:=
 	>=sci-libs/fftw-3.1:3.0=[openmp?]
 	virtual/libiconv
 	virtual/libintl
