@@ -172,6 +172,7 @@ TEXLIVE_MODULE_CONTENTS="
 	nwafuthesis.r76924
 	nwejm.r77985
 	nxuthesis.r74831
+	omgtudoc-asoiu.r74183
 	onrannual.r17474
 	opteng.r27331
 	oststud.r67217
@@ -250,6 +251,7 @@ TEXLIVE_MODULE_CONTENTS="
 	turabian.r36298
 	uaclasses.r15878
 	uafthesis.r57349
+	ualberta.r78222
 	uantwerpendocs.r76924
 	ucalgmthesis.r66602
 	ucbthesis.r51690
@@ -490,6 +492,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	nwafuthesis.doc.r76924
 	nwejm.doc.r77985
 	nxuthesis.doc.r74831
+	omgtudoc-asoiu.doc.r74183
 	onrannual.doc.r17474
 	opteng.doc.r27331
 	oststud.doc.r67217
@@ -566,6 +569,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	turabian.doc.r36298
 	uaclasses.doc.r15878
 	uafthesis.doc.r57349
+	ualberta.doc.r78222
 	uantwerpendocs.doc.r76924
 	ucalgmthesis.doc.r66602
 	ucbthesis.doc.r51690
@@ -725,6 +729,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	nstc-proposal.source.r72795
 	nwafuthesis.source.r76924
 	nwejm.source.r77985
+	omgtudoc-asoiu.source.r74183
 	oststud.source.r67217
 	philosophersimprint.source.r56954
 	pittetd.source.r15878
