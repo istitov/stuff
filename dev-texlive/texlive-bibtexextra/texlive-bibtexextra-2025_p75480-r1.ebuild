@@ -387,6 +387,7 @@ RDEPEND="
 	${COMMON_DEPEND}
 "
 PDEPEND="
+	dev-tex/biber
 	>=dev-tex/biblatex-3.20
 "
 DEPEND="
