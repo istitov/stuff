@@ -98,3 +98,4 @@ Signed-off-by: Pavel Sobolev <contact@paveloom.dev>
 -
  // manual edit to set include path for this
  #include "core/flatbuffers/schema/ort.fbs.h"
+ 
