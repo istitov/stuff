@@ -38,6 +38,7 @@ TEXLIVE_MODULE_CONTENTS="
 	hrlatex.r18020
 	huaz.r77576
 	hulipsum.r77317
+	hyphen-albanian.r73410
 	hyphen-croatian.r73410
 	hyphen-danish.r73410
 	hyphen-dutch.r73410
