@@ -232,6 +232,7 @@ RDEPEND="
 	>=dev-tex/latexmk-4.85
 "
 PDEPEND="
+	app-text/dvipng
 	media-gfx/asymptote
 "
 DEPEND="
