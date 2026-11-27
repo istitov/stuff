@@ -31,6 +31,8 @@ KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
 # Binary-only split wheel; libs-core supplies the system CUDA toolkit dependency.
+# nvidia-cuda-nvdisasm is left out: libs-core points CUTLASS at the CUDA
+# toolkit's nvdisasm. verified 2026-11-27
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-core-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]

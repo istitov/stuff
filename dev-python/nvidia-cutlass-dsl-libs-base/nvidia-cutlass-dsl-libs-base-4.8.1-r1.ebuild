@@ -31,6 +31,8 @@ KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
 # Binary-only split wheel; libs-core supplies the system CUDA toolkit dependency.
+# cuda-bindings, which 4.8 requires in place of cuda-python, comes in through
+# dev-python/cuda-python. verified 2026-11-27
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-core-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]

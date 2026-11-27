@@ -32,6 +32,8 @@ RESTRICT="bindist mirror strip"
 
 # Binary-only split wheel. iket is its sole protobuf consumer and works with
 # 7.35.1, so omit upstream's <7 cap. verified 2026-08-04
+# nvidia-cuda-nvdisasm is left out: libs-core points CUTLASS at the CUDA
+# toolkit's nvdisasm. verified 2026-11-27
 RDEPEND="
 	~dev-python/nvidia-cutlass-dsl-libs-core-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/cuda-python-12.8[${PYTHON_USEDEP}]
