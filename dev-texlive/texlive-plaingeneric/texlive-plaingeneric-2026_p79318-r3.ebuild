@@ -19,6 +19,7 @@ TEXLIVE_MODULE_CONTENTS="
 	chronosys.r26700
 	collargs.r70689
 	colorsep.r13293
+	comment2tex.r79755
 	compare.r54265
 	crossrefenum.r76004
 	cweb-old.r49271
@@ -141,6 +142,7 @@ TEXLIVE_MODULE_DOC_CONTENTS="
 	catcodes.doc.r79618
 	chronosys.doc.r26700
 	collargs.doc.r70689
+	comment2tex.doc.r79755
 	crossrefenum.doc.r76004
 	dinat.doc.r76790
 	dirtree.doc.r79618
@@ -243,6 +245,7 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 	bitelist.source.r79618
 	catcodes.source.r79618
 	collargs.source.r70689
+	comment2tex.source.r79755
 	dirtree.source.r79618
 	dowith.source.r79618
 	expex-acro.source.r68046
