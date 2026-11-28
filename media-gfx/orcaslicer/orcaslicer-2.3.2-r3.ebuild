@@ -45,8 +45,12 @@ PATCHES=(
 	# Link Wayland only when GTK provides its backend.
 	"${FILESDIR}/${PN}-2.4.1-optional-wayland.patch"
 	"${FILESDIR}/${PN}-2.4.0-clipper2-static.patch"
+	# Without libspnav[static-libs], 3D-mouse support was silently left out.
+	"${FILESDIR}/${PN}-2.4.2-spnav-shared.patch"
 )
 
+# 3D-mouse support links libspnav, the shared library unless
+# libspnav[static-libs] is set. verified 2026-11-28
 # CGAL patches need >=6.0 for the AABB_traits_3 rename. verified 2026-09-17
 # 2.4.2 needed a patch for headers and typedefs OCCT 8 removed; this
 # version is assumed to share that code; it was not built against 8.
