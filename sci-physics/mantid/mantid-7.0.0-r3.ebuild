@@ -142,6 +142,10 @@ src_prepare() {
 
 src_configure() {
 	python_setup
+	# src_prepare leaves the git checkout modified, so versioningit would
+	# report ${PV}+uncommitted; upstream's VersionNumber.cmake takes
+	# PKG_VERSION as given. verified 2026-11-28
+	export PKG_VERSION=${PV/_/}
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${MY_PREFIX}"
 		# mantid_sphinx_theme is unpackaged, so docs cannot build.
