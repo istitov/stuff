@@ -11,7 +11,4 @@
   <maintainer type="person">
     <email>heroxbd@gentoo.org</email>
   </maintainer>
-  <use>
-    <flag name="cuda">Enable support for nVidia CUDA</flag>
-  </use>
 </pkgmetadata>

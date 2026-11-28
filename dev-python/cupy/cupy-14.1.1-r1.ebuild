@@ -17,16 +17,15 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-IUSE="+cuda"
-# Match the upstream NumPy and CUDA-pathfinder runtime bounds.
+# Match the upstream NumPy and CUDA-pathfinder runtime bounds. CUDA is not
+# optional: the build includes cublas_v2.h and the other CUDA headers, and the
+# HIP backend is not wired up. verified 2026-11-28
 DEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	<dev-python/numpy-2.6[${PYTHON_USEDEP}]
-	cuda? (
-		>=dev-util/nvidia-cuda-toolkit-12.0[profiler]
-		>=dev-python/cuda-pathfinder-1.3.4[${PYTHON_USEDEP}]
-		<dev-python/cuda-pathfinder-2[${PYTHON_USEDEP}]
-	)
+	>=dev-util/nvidia-cuda-toolkit-12.0[profiler]
+	>=dev-python/cuda-pathfinder-1.3.4[${PYTHON_USEDEP}]
+	<dev-python/cuda-pathfinder-2[${PYTHON_USEDEP}]
 "
 RDEPEND="${DEPEND}"
 BDEPEND="
@@ -63,49 +62,47 @@ src_prepare() {
 	default
 	eapply "${FILESDIR}/cupy-14-numpy25-cross-reference.patch"
 	eprefixify cupy/cuda/compiler.py
-	use cuda && cuda_src_prepare
+	cuda_src_prepare
 }
 
 src_compile() {
-	if use cuda; then
-		local targets=() a
-		if [[ -n ${NVPTX_TARGETS} ]]; then
-			targets=( ${NVPTX_TARGETS} )
-		elif [[ -n ${CUDAARCHS} ]]; then
-			for a in ${CUDAARCHS//[;,]/ }; do
-				targets+=( "sm_${a}" )
-			done
-		fi
-
-		if [[ ${#targets[@]} -gt 0 ]]; then
-			local supported=() codegen=()
-			local s target ok
-
-			while IFS= read -r s; do
-				supported+=( "${s}" )
-			done < <(nvcc --list-gpu-code) || die
-
-			for target in "${targets[@]}"; do
-				ok=
-				for s in "${supported[@]}"; do
-					[[ ${s} == "${target}" ]] && ok=1 && break
-				done
-
-				if [[ -n ${ok} ]]; then
-					codegen+=( "arch=${target/sm_/compute_},code=${target}" )
-				else
-					ewarn "Skipping unsupported CUDA target ${target} for toolkit $(cuda_toolkit_version)"
-				fi
-			done
-
-			[[ ${#codegen[@]} -gt 0 ]] \
-				|| die "No supported CUDA targets (from NVPTX_TARGETS/CUDAARCHS)"
-
-			local IFS=';'
-			export CUPY_NVCC_GENERATE_CODE="${codegen[*]}"
-		fi
-
-		export NVCC="nvcc ${NVCCFLAGS}"
+	local targets=() a
+	if [[ -n ${NVPTX_TARGETS} ]]; then
+		targets=( ${NVPTX_TARGETS} )
+	elif [[ -n ${CUDAARCHS} ]]; then
+		for a in ${CUDAARCHS//[;,]/ }; do
+			targets+=( "sm_${a}" )
+		done
 	fi
+
+	if [[ ${#targets[@]} -gt 0 ]]; then
+		local supported=() codegen=()
+		local s target ok
+
+		while IFS= read -r s; do
+			supported+=( "${s}" )
+		done < <(nvcc --list-gpu-code) || die
+
+		for target in "${targets[@]}"; do
+			ok=
+			for s in "${supported[@]}"; do
+				[[ ${s} == "${target}" ]] && ok=1 && break
+			done
+
+			if [[ -n ${ok} ]]; then
+				codegen+=( "arch=${target/sm_/compute_},code=${target}" )
+			else
+				ewarn "Skipping unsupported CUDA target ${target} for toolkit $(cuda_toolkit_version)"
+			fi
+		done
+
+		[[ ${#codegen[@]} -gt 0 ]] \
+			|| die "No supported CUDA targets (from NVPTX_TARGETS/CUDAARCHS)"
+
+		local IFS=';'
+		export CUPY_NVCC_GENERATE_CODE="${codegen[*]}"
+	fi
+
+	export NVCC="nvcc ${NVCCFLAGS}"
 	distutils-r1_src_compile
 }
