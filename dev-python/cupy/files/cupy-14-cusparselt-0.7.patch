@@ -1,0 +1,56 @@
+cuSPARSELt 0.7 removed cusparseLtMatmulAlgSelectionDestroy, which the
+cusparselt binding still calls. The selection type is a plain 1 KiB struct
+in 0.7, so the shim has nothing to free.
+
+cuSPARSELt 0.7.1's shared library also lacks cusparseLtGetErrorName and
+cusparseLtGetErrorString, which its header declares and the binding calls
+(only the static archive defines them). Link-test them at configure time,
+so the module is left out, as without cuSPARSELt, instead of being
+installed unable to load.
+
+--- a/cupy_backends/cupy_cusparselt.h
++++ b/cupy_backends/cupy_cusparselt.h
+@@ -9,6 +9,16 @@
+ 
+ #include <cusparseLt.h>
+ 
++// cuSPARSELt 0.7 removed cusparseLtMatmulAlgSelectionDestroy: the selection
++// is a fixed-size struct there and holds nothing to release.
++#if defined(CUSPARSELT_VERSION) && CUSPARSELT_VERSION >= 700
++static inline cusparseStatus_t cusparseLtMatmulAlgSelectionDestroy(
++        const cusparseLtMatmulAlgSelection_t* algSelection) {
++    (void)algSelection;
++    return CUSPARSE_STATUS_SUCCESS;
++}
++#endif
++
+ #else
+ 
+ #include "stub/cupy_cusparselt.h"
+--- a/install/cupy_builder/install_build.py
++++ b/install/cupy_builder/install_build.py
+@@ -675,6 +675,24 @@
+         return False
+ 
+     _cusparselt_version = int(out)
++
++    # cuSPARSELt 0.7.1's shared library does not export the error-string
++    # functions its header declares, so the binding would fail to load.
++    try:
++        build_and_run(compiler, '''
++        #include <cusparseLt.h>
++        int main(int argc, char* argv[]) {
++          return !cusparseLtGetErrorName(CUSPARSE_STATUS_SUCCESS) ||
++                 !cusparseLtGetErrorString(CUSPARSE_STATUS_SUCCESS);
++        }
++        ''', libraries=('cusparseLt',),
++                      include_dirs=settings['include_dirs'],
++                      library_dirs=settings['library_dirs'],
++                      extra_compile_args=settings['extra_compile_args'])
++    except Exception as e:
++        utils.print_warning(
++            'cuSPARSELt lacks cusparseLtGetErrorName/String\n{}'.format(e))
++        return False
+     return True
+ 
+ 

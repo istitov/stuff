@@ -21,6 +21,9 @@ PATCHES=(
 	"${FILESDIR}/${P}-scipy118-sparse-reference.patch"
 	"${FILESDIR}/cupy-14-numpy25-cross-reference.patch"
 	"${FILESDIR}/${P}-linearoperator-constructor.patch"
+	# cuSPARSELt 0.7 removed cusparseLtMatmulAlgSelectionDestroy, and 0.7.1's
+	# library lacks two functions its header declares. verified 2026-11-28
+	"${FILESDIR}/cupy-14-cusparselt-0.7.patch"
 )
 
 # Match the upstream NumPy and CUDA-pathfinder runtime bounds. CUDA is not

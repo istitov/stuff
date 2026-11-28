@@ -61,6 +61,9 @@ src_prepare() {
 
 	default
 	eapply "${FILESDIR}/cupy-14-numpy25-cross-reference.patch"
+	# cuSPARSELt 0.7 removed cusparseLtMatmulAlgSelectionDestroy, and 0.7.1's
+	# library lacks two functions its header declares. verified 2026-11-28
+	eapply "${FILESDIR}/cupy-14-cusparselt-0.7.patch"
 	eprefixify cupy/cuda/compiler.py
 	cuda_src_prepare
 }
