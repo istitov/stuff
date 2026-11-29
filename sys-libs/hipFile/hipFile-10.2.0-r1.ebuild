@@ -61,9 +61,16 @@ src_configure() {
 		-DROCM_VERSION="${PV}"
 		-DCMAKE_INSTALL_LIBDIR="$(get_libdir)"
 		-DHIPFILE_ROCPROFILER_REGISTER=ON
-		-DAIS_INSTALL_EXAMPLES=$(usex examples)
-		-DAIS_INSTALL_TOOLS=$(usex tools)
-		-DAIS_INSTALL_TESTS=OFF
+		# include(CTest) turns BUILD_TESTING on, which also compiles the
+		# installed library with AIS_TESTING (test-override hooks in its
+		# Context singleton), and the tests download googletest when no
+		# system copy is found. verified 2026-11-29
+		-DBUILD_TESTING=OFF
+		# 10.2 renamed the AIS_INSTALL_* options; the old names are ignored and
+		# examples and tools default to ON. verified 2026-11-28
+		-DHIPFILE_INSTALL_EXAMPLES=$(usex examples)
+		-DHIPFILE_INSTALL_TOOLS=$(usex tools)
+		-DHIPFILE_INSTALL_TESTS=OFF
 		-Wno-dev
 	)
 

@@ -61,6 +61,11 @@ src_configure() {
 		-DROCM_VERSION="${PV}"
 		-DCMAKE_INSTALL_LIBDIR="$(get_libdir)"
 		-DHIPFILE_ROCPROFILER_REGISTER=ON
+		# include(CTest) turns BUILD_TESTING on, which also compiles the
+		# installed library with AIS_TESTING (test-override hooks in its
+		# Context singleton), and the tests download googletest when no
+		# system copy is found. verified 2026-11-29
+		-DBUILD_TESTING=OFF
 		-DAIS_INSTALL_EXAMPLES=$(usex examples)
 		-DAIS_INSTALL_TOOLS=$(usex tools)
 		-DAIS_INSTALL_TESTS=OFF
