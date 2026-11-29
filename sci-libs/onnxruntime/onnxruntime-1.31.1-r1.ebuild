@@ -105,7 +105,7 @@ BDEPEND="
 	cuda? ( <sys-devel/gcc-17_pre[cxx] )
 	python? (
 		>=dev-python/gpep517-16[${PYTHON_USEDEP}]
-		>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-70.1[${PYTHON_USEDEP}]
 		dev-python/wheel[${PYTHON_USEDEP}]
 	)
 
@@ -125,6 +125,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.31.1-hybrid-attention-test-tasks.patch"
 	"${FILESDIR}/${PN}-1.31.1-nhwc-binary-fixture.patch"
 	"${FILESDIR}/${PN}-1.31.1-qdq-binary-fixture.patch"
+	"${FILESDIR}/${PN}-1.31.0-setuptools-bdist-wheel.patch"
 )
 
 CMAKE_USE_DIR="${S}/cmake"

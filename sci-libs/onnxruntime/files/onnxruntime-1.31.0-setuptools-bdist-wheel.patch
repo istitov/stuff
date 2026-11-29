@@ -1,0 +1,16 @@
+Take bdist_wheel from setuptools, which has shipped the command since 70.1.
+wheel's bdist_wheel module only re-exports it with a FutureWarning and is due
+to be removed; without it the ImportError fallback would drop the platform-
+wheel subclass and build a pure wheel.
+
+--- a/setup.py
++++ b/setup.py
+@@ -130,7 +130,7 @@
+ 
+ 
+ try:
+-    from wheel.bdist_wheel import bdist_wheel as _bdist_wheel
++    from setuptools.command.bdist_wheel import bdist_wheel as _bdist_wheel
+ 
+     class bdist_wheel(_bdist_wheel):  # noqa: N801
+         """Helper functions to create wheel package"""
