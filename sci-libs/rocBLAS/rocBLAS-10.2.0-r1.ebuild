@@ -111,6 +111,10 @@ src_configure() {
 			-DBLA_PREFER_PKGCONFIG=ON
 			-DBLA_PKGCONFIG_BLAS=flexiblas
 			-DBLA_VENDOR=FlexiBLAS
+			# Default ON with clients: it compiles them for 64-bit-integer
+			# OpenBLAS but they link the LP64 FlexiBLAS found above.
+			# verified 2026-11-28
+			-DROCBLAS_CLIENTS_REFERENCE_ILP64=OFF
 		)
 	fi
 
