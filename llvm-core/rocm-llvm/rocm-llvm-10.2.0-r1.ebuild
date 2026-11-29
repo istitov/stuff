@@ -136,6 +136,11 @@ src_configure() {
 		# Avoid an automagic libedit DT_NEEDED; this compiler is non-interactive.
 		# verified 2026-08-30 with readelf
 		-DLLVM_ENABLE_LIBEDIT=OFF
+		# LLVM_ENABLE_LIBPFM defaults ON: configure links libpfm whenever it
+		# is installed, an undeclared dependency. llvm-exegesis perf counters
+		# are of no use to this compiler.
+		# verified 2026-11-28
+		-DLLVM_ENABLE_LIBPFM=OFF
 
 		-DLLVM_BUILD_TESTS=OFF
 		-DLLVM_INCLUDE_TESTS=OFF
