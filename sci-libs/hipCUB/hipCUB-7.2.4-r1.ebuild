@@ -22,16 +22,17 @@ REQUIRED_USE="
 "
 RESTRICT="!test? ( test )"
 
+# Header-only, but the installed headers include HIP directly.
+# verified 2026-11-28
 RDEPEND="
+	dev-util/hip:${SLOT}
 	sci-libs/rocPRIM:${SLOT}
 	benchmark? (
-		dev-util/hip:${SLOT}
 		dev-cpp/benchmark:=
 	)
 "
 DEPEND="
 	${RDEPEND}
-	dev-util/hip:${SLOT}
 	test? ( dev-cpp/gtest )
 "
 BDEPEND="dev-build/rocm-cmake"
