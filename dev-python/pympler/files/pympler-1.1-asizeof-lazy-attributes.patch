@@ -1,0 +1,52 @@
+asizeof(all=True) walks every live object, and hasattr() lets anything but
+AttributeError through. six's MovedModule for tkinter.tix, removed in
+Python 3.13, raises ModuleNotFoundError, so sizing everything crashed as
+soon as six was imported. Treat any error as a missing attribute.
+
+--- a/pympler/asizeof.py
++++ b/pympler/asizeof.py
+@@ -335,6 +335,17 @@
+     return v[0] if len(v) == 1 else None
+ 
+ 
++def _hasattr(obj, name):
++    '''Like hasattr(), but any error means the attribute is missing.
++       Lazy proxies raise others, e.g. six's MovedModule for tkinter.tix
++       (removed in Python 3.13) raises ModuleNotFoundError.
++    '''
++    try:
++        return hasattr(obj, name)
++    except Exception:
++        return False
++
++
+ def _dir2(obj, pref=_NN, excl=(), slots=None, itor=_NN):
+     '''Return an attribute name, object 2-tuple for certain
+        attributes or for the ``__slots__`` attributes of the
+@@ -343,7 +354,7 @@
+        latter is non-empty.
+     '''
+     if slots:  # __slots__ attrs
+-        if hasattr(obj, slots):
++        if _hasattr(obj, slots):
+             # collect all inherited __slots__ attrs
+             # from list, tuple, or dict __slots__,
+             # while removing any duplicate attrs
+@@ -353,7 +364,7 @@
+                 for a in getattr(c, slots, ()):
+                     if a.startswith('__'):
+                         a = '_' + n + a
+-                    if hasattr(obj, a):
++                    if _hasattr(obj, a):
+                         s.setdefault(a, getattr(obj, a))
+             # assume __slots__ tuple-like is holding the values
+             # yield slots, _Slots(s)  # _keys(s) ... REMOVED,
+@@ -365,7 +376,7 @@
+             yield itor, o
+     else:  # regular attrs
+         for a in dir(obj):
+-            if a.startswith(pref) and hasattr(obj, a) and a not in excl:
++            if a.startswith(pref) and _hasattr(obj, a) and a not in excl:
+                 yield a, getattr(obj, a)
+ 
+ 

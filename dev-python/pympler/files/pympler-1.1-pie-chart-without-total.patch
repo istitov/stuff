@@ -1,0 +1,25 @@
+create_pie_chart puts everything below 3% into "Other", computed as
+asizeof_total minus the class sums. Without compute_total that total is 0,
+so "Other" is zero or negative, and current Matplotlib raises on both
+("All wedge sizes are zero"). Draw "Other" only when positive and skip
+the chart when no wedge is left.
+
+--- a/pympler/classtracker_stats.py
++++ b/pympler/classtracker_stats.py
+@@ -728,8 +728,14 @@
+             if v['pct'] > 3.0:
+                 classlist.append(k)
+                 sizelist.append(v['sum'])
+-        sizelist.insert(0, snapshot.asizeof_total - pylab_sum(sizelist))
+-        classlist.insert(0, 'Other')
++        # Without compute_total, asizeof_total is 0 and "Other" would be zero
++        # or negative; current Matplotlib rejects both.
++        other = snapshot.asizeof_total - pylab_sum(sizelist)
++        if other > 0:
++            sizelist.insert(0, other)
++            classlist.insert(0, 'Other')
++        if not sizelist:
++            return ''
+ 
+         title("Snapshot (%s) Memory Distribution" % (snapshot.desc))
+         figure(figsize=(8, 8))

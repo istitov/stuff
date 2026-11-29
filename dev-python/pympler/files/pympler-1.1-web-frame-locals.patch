@@ -1,0 +1,19 @@
+Python 3.13 turned frame.f_locals into a write-through proxy (PEP 667).
+The web GUI's objects view lists names only for dicts, so a frame's
+"Show locals" page no longer named its variables. Snapshot non-dict
+locals into a dict; older Pythons keep the original object.
+
+--- a/pympler/web.py
++++ b/pympler/web.py
+@@ -175,7 +175,10 @@
+         frame = frames[threadid]
+         stack = getouterframes(frame, 5)
+         stack.reverse()
+-        stack = [(get_ref(f[0].f_locals),) + f[1:] for f in stack]
++        # Python 3.13 made f_locals a write-through proxy (PEP 667); the
++        # objects view names the entries of a dict only, so snapshot it.
++        stack = [(get_ref(f[0].f_locals if isinstance(f[0].f_locals, dict)
++                          else dict(f[0].f_locals)),) + f[1:] for f in stack]
+     else:
+         stack = []
+     return dict(stack=stack, threadid=threadid)
