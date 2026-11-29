@@ -29,6 +29,12 @@ src_prepare() {
 	sed -e "/CPACK_RESOURCE_FILE_LICENSE/d" -e "/-Werror)/d" -i CMakeLists.txt || die
 	sed -e "/num_change_since_prev_pkg(/cset(NUM_COMMITS 0)" \
 		-i cmake_modules/utils.cmake || die # Fix QA issue on "git not found"
+	# rocm_agent_enumerator runs rocminfo from its own directory, but it is
+	# installed under python-exec, which has none, so "-name" printed nothing
+	# and FlyDSL fell back to compiling for gfx942. verified 2026-11-29
+	sed -e "s:os.path.join(CWD, \"rocminfo\"):\"${EPREFIX}/usr/bin/rocminfo\":" \
+		-i rocm_agent_enumerator || die
+	grep -q "\"${EPREFIX}/usr/bin/rocminfo\"" rocm_agent_enumerator || die
 	cmake_src_prepare
 }
 
