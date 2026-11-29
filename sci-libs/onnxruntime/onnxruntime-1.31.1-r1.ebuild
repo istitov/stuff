@@ -45,7 +45,13 @@ LICENSE="Apache-2.0 BSD MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64"
 IUSE="cuda python test"
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+# CMake builds the Python extension once, for the interpreter python_setup
+# picks, and it imports only there: under any other target it fails with
+# "Python version mismatch". verified 2026-11-29
+REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
+	python? ( ^^ ( $(python_gen_useflags '*') ) )
+"
 RESTRICT="!test? ( test )"
 
 # CUDA 13.4's nvcc accepts the installed Abseil headers. 13.3 did not, so CUDA
