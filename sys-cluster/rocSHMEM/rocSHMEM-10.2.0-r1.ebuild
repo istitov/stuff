@@ -22,17 +22,13 @@ KEYWORDS="~amd64"
 IUSE="+ipc mpi +single-node sdma"
 REQUIRED_USE="${ROCM_REQUIRED_USE}"
 
-# Upstream gates the SDMA implementation but not its factory caller, breaking
-# USE=-sdma at link time. Gate the factory with its backend. verified 2026-08-31
-PATCHES=(
-	"${FILESDIR}"/${PN}-10.0.0-gate-sdma-factory.patch
-)
-
-# librocshmem NEEDED entries include only HSA and HIP. SDMA alone adds hsakmt and
-# numa; amd_smi is a configure probe and rocprofiler-register leaves no runtime
-# dependency. verified 2026-08-31
+# The static librocshmem.a passes its link dependencies to consumers: HSA,
+# HIP, rocprofiler-register (also a find_dependency of the installed
+# config), and with SDMA hsakmt and numa. amd_smi is only a configure probe.
+# verified 2026-11-28
 RDEPEND="
 	dev-libs/rocr-runtime:${SLOT}
+	dev-libs/rocprofiler-register:${SLOT}
 	dev-util/hip:${SLOT}
 	mpi? ( virtual/mpi )
 	sdma? (
@@ -42,7 +38,6 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
-	dev-libs/rocprofiler-register:${SLOT}
 	dev-util/amdsmi:${SLOT}
 "
 BDEPEND="
@@ -73,6 +68,11 @@ src_configure() {
 		# The rocshmem_info tool is otherwise installed with a RUNPATH into
 		# the build directory. verified 2026-10-09
 		-DCMAKE_SKIP_RPATH=ON
+		# The device API is relocatable device code: consumers link
+		# librocshmem.a with -fgpu-rdc, which a shared library cannot serve.
+		# Upstream leaves the library type to CMake's static default, which
+		# cmake.eclass overrides. verified 2026-11-28
+		-DBUILD_SHARED_LIBS=OFF
 		-Wno-dev
 	)
 
