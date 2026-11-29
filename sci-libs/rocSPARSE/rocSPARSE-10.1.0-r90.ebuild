@@ -60,10 +60,12 @@ DEPEND="
 	${RDEPEND}
 	test? ( dev-cpp/gtest )
 "
-BDEPEND="test? (
-	>=dev-build/cmake-3.22
-	$(python_gen_any_dep "dev-python/pyyaml[\${PYTHON_USEDEP}]")
-)
+BDEPEND="
+	dev-build/rocm-cmake
+	test? (
+		>=dev-build/cmake-3.22
+		$(python_gen_any_dep "dev-python/pyyaml[\${PYTHON_USEDEP}]")
+	)
 "
 
 RESTRICT="!test? ( test )"
@@ -113,6 +115,9 @@ src_configure() {
 		-DCMAKE_SKIP_RPATH=ON
 		-DGPU_TARGETS="$(get_amdgpu_flags)"
 		-DBUILD_CLIENTS_SAMPLES=OFF
+		# Only the samples use the Fortran API; the tests would still enable
+		# Fortran and compile the module. verified 2026-11-28
+		-DBUILD_FORTRAN_CLIENTS=OFF
 		-DBUILD_CLIENTS_TESTS=$(usex test ON OFF)
 		-DBUILD_CLIENTS_BENCHMARKS=$(usex benchmark ON OFF)
 		-DBUILD_WITH_ROCBLAS=ON
