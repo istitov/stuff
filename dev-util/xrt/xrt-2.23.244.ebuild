@@ -162,7 +162,12 @@ src_configure() {
 
 src_test() {
 	DESTDIR=. cmake_build install
-	cmake_src_test
+	# The xrt-smi test runs the build-tree binary, which dlopens the shim as
+	# ${XILINX_XRT:-/usr}/lib64/libxrt_core.so.2; point both that and the linked
+	# libraries at the temporary install, or it loads the host's XRT and fails
+	# on any other installed version. verified 2026-11-29
+	local -x XILINX_XRT="${BUILD_DIR}${EPREFIX}/usr"
+	LD_LIBRARY_PATH="${BUILD_DIR}${EPREFIX}/usr/$(get_libdir)${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" cmake_src_test
 }
 
 src_install() {
