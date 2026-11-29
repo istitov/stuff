@@ -4,8 +4,12 @@
 EAPI=8
 
 ROCM_VERSION=${PV}
+# The clients call enable_language(Fortran) on UNIX although they carry no
+# Fortran sources, so configuring them needs a Fortran compiler.
+# verified 2026-11-28
+FORTRAN_NEEDED="benchmark test"
 
-inherit cmake edo flag-o-matic rocm
+inherit cmake edo flag-o-matic fortran-2 rocm
 
 DESCRIPTION="Implementation of a subset of LAPACK functionality on the ROCm platform"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocsolver"
