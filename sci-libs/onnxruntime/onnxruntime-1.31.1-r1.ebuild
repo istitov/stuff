@@ -97,7 +97,11 @@ DEPEND="
 BDEPEND="
 	${PYTHON_DEPS}
 	cuda? ( <sys-devel/gcc-17_pre[cxx] )
-	python? ( >=dev-python/setuptools-61[${PYTHON_USEDEP}] )
+	python? (
+		>=dev-python/gpep517-16[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-61[${PYTHON_USEDEP}]
+		dev-python/wheel[${PYTHON_USEDEP}]
+	)
 
 	test? (
 		python? ( dev-python/pytest[${PYTHON_USEDEP}] )
@@ -226,9 +230,18 @@ src_test() {
 
 python_install() {
 	cd "${S}/cmake_build" || die
-	edo "${EPYTHON}" ../setup.py install \
+	# Install a wheel, as distutils-r1 does, so onnxruntime has a dist-info.
+	# setup.py install writes a deprecated egg-info instead, and without any
+	# metadata importlib.metadata finds no onnxruntime: the onnxruntime_test
+	# script fails and diffusers treats it as missing. verified 2026-11-29
+	local wheel_dir="${T}/wheel-${EPYTHON}"
+	edo "${EPYTHON}" ../setup.py bdist_wheel --dist-dir="${wheel_dir}"
+	edo "${EPYTHON}" -m gpep517 install-wheel \
+		--destdir="${D}" \
+		--interpreter="${PYTHON}" \
 		--prefix="${EPREFIX}/usr" \
-		--root="${D}"
+		--optimize=all \
+		"${wheel_dir}"/*.whl
 
 	local libs=(
 		"libonnxruntime.so.${PV}"
@@ -238,9 +251,6 @@ python_install() {
 	for lib in "${libs[@]}"; do
 		ln -fsr "${ED}/usr/$(get_libdir)/${lib}" "${D}/$(python_get_sitedir)/onnxruntime/capi/${lib}" || die
 	done
-
-	rm -rf "${D}/$(python_get_sitedir)"/*.egg-info || die
-	python_optimize
 }
 
 src_install() {
