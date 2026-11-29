@@ -5,7 +5,7 @@ EAPI=8
 
 ROCM_VERSION=${PV}
 
-inherit cmake rocm
+inherit cmake fortran-2 rocm
 
 DESCRIPTION="CU / ROCM agnostic marshalling library for LAPACK routines on the GPU"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipsolver"
@@ -63,6 +63,10 @@ src_configure() {
 		-DBUILD_FILE_REORG_BACKWARD_COMPATIBILITY=OFF
 		-DROCM_SYMLINK_LIBS=OFF
 		-DBUILD_WITH_SPARSE=$(usex sparse ON OFF)
+		# Upstream builds the Fortran bindings by default on UNIX and installs
+		# libhipsolver_fortran.so; fortran-2 provides the compiler and runtime.
+		# verified 2026-11-28
+		-DBUILD_FORTRAN_BINDINGS=ON
 		# geev uses CPU LAPACK; don't download and build OpenBLAS
 		-DHIPSOLVER_INTERNAL_LAPACK_BUILD=OFF
 		-DHIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG=OFF
