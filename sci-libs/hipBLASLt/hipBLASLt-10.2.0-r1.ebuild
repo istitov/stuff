@@ -37,6 +37,7 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	dev-util/hip:${SLOT}
 	sci-libs/hipBLAS-common:${SLOT}
+	virtual/zlib:=
 	roctracer? ( dev-util/roctracer:${SLOT} )
 	benchmark? (
 		sci-libs/flexiblas
@@ -47,25 +48,27 @@ DEPEND="
 	${RDEPEND}
 	dev-cpp/msgpack-cxx
 	llvm-runtimes/openmp
-	test? ( dev-util/amdsmi:${SLOT} )
+	test? (
+		dev-cpp/gtest
+		dev-util/amdsmi:${SLOT}
+	)
 "
 
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-build/rocm-cmake:${SLOT}
 	dev-util/hipcc:${SLOT}
+	dev-vcs/git
 	$(python_gen_any_dep "
 		dev-python/msgpack[\${PYTHON_USEDEP}]
 		dev-python/pyyaml[\${PYTHON_USEDEP}]
 		dev-python/joblib[\${PYTHON_USEDEP}]
 		dev-python/nanobind[\${PYTHON_USEDEP}]
+		dev-python/packaging[\${PYTHON_USEDEP}]
 		dev-python/setuptools[\${PYTHON_USEDEP}]
 	")
 	$(llvm_gen_dep "llvm-core/clang:\${LLVM_SLOT}")
-	test? (
-		dev-cpp/gtest
-		sci-libs/flexiblas
-	)
+	test? ( sci-libs/flexiblas )
 "
 
 # Since 7.1.0 to build tests one needs to build benchmarks (which will be installed)
@@ -81,6 +84,7 @@ python_check_deps() {
 	python_has_version "dev-python/pyyaml[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/joblib[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/nanobind[${PYTHON_USEDEP}]" &&
+	python_has_version "dev-python/packaging[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/setuptools[${PYTHON_USEDEP}]"
 }
 

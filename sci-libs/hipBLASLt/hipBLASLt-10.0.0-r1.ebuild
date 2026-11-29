@@ -37,6 +37,7 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	dev-util/hip:${SLOT}
 	sci-libs/hipBLAS-common:${SLOT}
+	virtual/zlib:=
 	dev-util/rocm-smi:${SLOT}
 	roctracer? ( dev-util/roctracer:${SLOT} )
 	benchmark? (
@@ -48,6 +49,7 @@ DEPEND="
 	${RDEPEND}
 	dev-cpp/msgpack-cxx
 	llvm-runtimes/openmp
+	test? ( dev-cpp/gtest )
 "
 
 # TensileLite generates gfx1150 assembly rejected by vanilla LLVM, so require
@@ -57,18 +59,17 @@ BDEPEND="
 	${PYTHON_DEPS}
 	dev-build/rocm-cmake:${SLOT}
 	dev-util/hipcc:${SLOT}[amd-llvm]
+	dev-vcs/git
 	$(python_gen_any_dep "
 		dev-python/msgpack[\${PYTHON_USEDEP}]
 		dev-python/pyyaml[\${PYTHON_USEDEP}]
 		dev-python/joblib[\${PYTHON_USEDEP}]
 		dev-python/nanobind[\${PYTHON_USEDEP}]
+		dev-python/packaging[\${PYTHON_USEDEP}]
 		dev-python/setuptools[\${PYTHON_USEDEP}]
 	")
 	$(llvm_gen_dep "llvm-core/clang:\${LLVM_SLOT}")
-	test? (
-		dev-cpp/gtest
-		sci-libs/flexiblas
-	)
+	test? ( sci-libs/flexiblas )
 "
 
 # Upstream couples tests to the installed benchmark clients.
@@ -85,6 +86,7 @@ python_check_deps() {
 	python_has_version "dev-python/pyyaml[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/joblib[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/nanobind[${PYTHON_USEDEP}]" &&
+	python_has_version "dev-python/packaging[${PYTHON_USEDEP}]" &&
 	python_has_version "dev-python/setuptools[${PYTHON_USEDEP}]"
 }
 
