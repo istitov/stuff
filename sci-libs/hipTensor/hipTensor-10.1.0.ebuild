@@ -58,6 +58,17 @@ BDEPEND="
 # Keep RDNA flags to mirror SUPPORTED_ARCHITECTURES; retest when WMMA appears.
 # verified 2026-08-31
 
+src_prepare() {
+	# The tests link the static LLVMObjectYAML and LLVMSupport, which the
+	# system LLVM does not install (configure: LLVMObjectYAML NOTFOUND).
+	# Link its shared libLLVM instead; comgr loads that same library.
+	# verified 2026-11-30
+	sed -e '/^\s\+LLVMObjectYAML$/d' -e 's/^\(\s\+\)LLVMSupport$/\1LLVM/' \
+		-i test/llvm/CMakeLists.txt || die
+	grep -q '^\s\+LLVM$' test/llvm/CMakeLists.txt || die "LLVM link list moved"
+	cmake_src_prepare
+}
+
 src_configure() {
 	rocm_use_clang
 
@@ -75,4 +86,12 @@ src_configure() {
 	use test && mycmakeargs+=( -DHIPTENSOR_USE_SYSTEM_GOOGLETEST=ON )
 
 	cmake_src_configure
+}
+
+src_test() {
+	# The tests run on the GPU. Without check_amdgpu the sandbox denies
+	# /dev/kfd and every test fails with "no ROCm-capable device is
+	# detected". verified 2026-11-29
+	check_amdgpu
+	cmake_src_test
 }

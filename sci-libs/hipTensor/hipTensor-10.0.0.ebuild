@@ -47,7 +47,10 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	sci-libs/composable-kernel:${SLOT}[hiptensor(-)]
-	test? ( dev-cpp/gtest )
+	test? (
+		dev-cpp/gtest
+		llvm-core/rocm-llvm:${SLOT}
+	)
 "
 BDEPEND="
 	dev-build/rocm-cmake:${SLOT}
@@ -57,6 +60,17 @@ BDEPEND="
 # all contraction instances are CDNA XDL kernels, with no WMMA/DL alternatives.
 # Keep RDNA flags to mirror SUPPORTED_ARCHITECTURES; retest when WMMA appears.
 # verified 2026-08-31
+
+src_prepare() {
+	# The tests link the static LLVMObjectYAML and LLVMSupport, but comgr
+	# loads rocm-llvm's libLLVM.so, so a test process held two LLVM option
+	# registries and every kernel compile failed with "Unknown command line
+	# argument". Link the shared libLLVM instead. verified 2026-11-29
+	sed -e '/^\s\+LLVMObjectYAML$/d' -e 's/^\(\s\+\)LLVMSupport$/\1LLVM/' \
+		-i test/llvm/CMakeLists.txt || die
+	grep -q '^\s\+LLVM$' test/llvm/CMakeLists.txt || die "LLVM link list moved"
+	cmake_src_prepare
+}
 
 src_configure() {
 	rocm_use_clang
@@ -69,7 +83,13 @@ src_configure() {
 	)
 
 	# Defined only by the test subdirectory; when enabled, avoid its FetchContent.
-	use test && mycmakeargs+=( -DHIPTENSOR_USE_SYSTEM_GOOGLETEST=ON )
+	# The tests link libLLVM (see src_prepare) and must use rocm-llvm's, the
+	# one comgr loads; find_package(LLVM) otherwise settles on the system
+	# LLVM. verified 2026-11-29
+	use test && mycmakeargs+=(
+		-DHIPTENSOR_USE_SYSTEM_GOOGLETEST=ON
+		-DLLVM_DIR="${EPREFIX}/usr/lib/rocm-llvm/lib/cmake/llvm"
+	)
 
 	cmake_src_configure
 }
@@ -81,4 +101,12 @@ src_install() {
 		die "hipTensor fell back to its stub library -- no device backend was built"
 
 	cmake_src_install
+}
+
+src_test() {
+	# The tests run on the GPU. Without check_amdgpu the sandbox denies
+	# /dev/kfd and every test fails with "no ROCm-capable device is
+	# detected". verified 2026-11-29
+	check_amdgpu
+	cmake_src_test
 }
