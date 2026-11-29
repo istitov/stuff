@@ -36,12 +36,16 @@ RDEPEND="dev-util/hip:${SLOT}
 		>=dev-db/sqlite-3.51.3:3
 	)
 	benchmark? (
+		>=dev-cpp/benchmark-1.9.5:=
 		dev-util/amdsmi:${SLOT}
 		sci-libs/rocRAND:${SLOT}
 	)
 "
 DEPEND="${RDEPEND}"
-BDEPEND=">=dev-build/cmake-3.22"
+BDEPEND="
+	>=dev-build/cmake-3.22
+	dev-build/rocm-cmake
+"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-6.4.1-fix-libcxx.patch"
