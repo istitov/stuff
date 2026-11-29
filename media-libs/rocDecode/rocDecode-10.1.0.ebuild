@@ -20,6 +20,10 @@ SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
 
 IUSE="+ffmpeg"
+# CMake always registers a ctest suite that builds the samples from
+# ${ROCM_PATH}/share/rocdecode; upstream: "CTests requires rocdecode installed
+# before running CTests". It cannot run before src_install. verified 2026-11-29
+RESTRICT="test"
 
 RDEPEND="
 	>=media-libs/libva-1.22
