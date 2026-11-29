@@ -60,10 +60,14 @@ RESTRICT="test"
 
 # FlyJitRuntime links HIP. MLIR links code objects with the bundled ld.lld and
 # reads device bitcode through the toolkit tree installed below.
+# export_to_c partially links the AOT host object with ld.lld, else GNU ld
+# -r, whose output flyc.load_module then rejects in JITLink ("Block ...
+# overlaps"); the AOT tests pass with lld. verified 2026-11-29
 RDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/rocm-device-libs
 	dev-util/hip:=[hip,video_cards_amdgpu]
+	llvm-core/lld
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 	')
