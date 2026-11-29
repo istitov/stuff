@@ -26,15 +26,16 @@ REQUIRED_USE="
 	test? ( ${ROCM_REQUIRED_USE} )
 "
 
+# Header-only, but the installed CMake config and headers require HIP.
+# verified 2026-11-28
 RDEPEND="
+	dev-util/hip:${SLOT}
 	benchmark? (
 		dev-util/amdsmi:${SLOT}
-		dev-util/hip:${SLOT}
 	)
 "
 DEPEND="
 	${RDEPEND}
-	dev-util/hip:${SLOT}
 	test? ( dev-cpp/gtest )
 "
 BDEPEND="dev-build/rocm-cmake"
