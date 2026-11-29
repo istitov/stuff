@@ -30,9 +30,12 @@ IUSE_TARGETS=(
 IUSE_TARGETS=( "${IUSE_TARGETS[@]/#/amdgpu_targets_}" )
 ROCM_REQUIRED_USE=" || ( ${IUSE_TARGETS[*]} )"
 
-IUSE="${IUSE_TARGETS[*]/#/+} test"
+IUSE="${IUSE_TARGETS[*]/#/+}"
 REQUIRED_USE="${ROCM_REQUIRED_USE}"
-RESTRICT="!test? ( test )"
+# The ctest suite builds the samples from ${ROCM_PATH}/share/rocjpeg and reads
+# its images there; upstream: "CTests requires rocjpeg installed before
+# running CTests". It cannot run before src_install. verified 2026-11-29
+RESTRICT="test"
 
 RDEPEND="
 	>=media-libs/libva-1.22
