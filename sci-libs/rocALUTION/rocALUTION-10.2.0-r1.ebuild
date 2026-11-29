@@ -5,7 +5,7 @@ EAPI=8
 
 ROCM_VERSION=${PV}
 
-inherit cmake rocm toolchain-funcs
+inherit cmake edo rocm toolchain-funcs
 
 DESCRIPTION="Sparse iterative solvers and preconditioners on the ROCm platform"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/rocalution"
@@ -33,6 +33,7 @@ RDEPEND="
 	sci-libs/rocRAND:${SLOT}
 	sci-libs/rocSPARSE:${SLOT}
 	mpi? ( virtual/mpi )
+	openmp? ( llvm-runtimes/openmp )
 "
 DEPEND="
 	${RDEPEND}
@@ -80,4 +81,14 @@ src_install() {
 		die "librocalution_hip.so was not built -- SUPPORT_HIP silently degraded to a CPU-only build"
 
 	cmake_src_install
+}
+
+src_test() {
+	check_amdgpu
+	# Upstream registers the test with the old add_test(name command) form,
+	# which does not resolve the target, so ctest cannot find the binary in
+	# clients/staging. verified 2026-11-28
+	local -x LD_LIBRARY_PATH="${BUILD_DIR}/src"
+	cd "${BUILD_DIR}/clients/staging" || die
+	edob ./rocalution-test
 }
