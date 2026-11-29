@@ -19,14 +19,13 @@ KEYWORDS="~amd64"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
+# The installed roctracer_hip.h includes the HIP headers. verified 2026-11-28
 RDEPEND="
 	dev-libs/rocr-runtime:${SLOT}
 	dev-libs/rocm-comgr:${SLOT}
-"
-DEPEND="
-	${RDEPEND}
 	dev-util/hip:${SLOT}
 "
+DEPEND="${RDEPEND}"
 BDEPEND="
 	$(python_gen_any_dep "
 		dev-python/cppheaderparser[\${PYTHON_USEDEP}]
