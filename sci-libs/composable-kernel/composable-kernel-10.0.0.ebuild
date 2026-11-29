@@ -8,24 +8,22 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit check-reqs cmake flag-o-matic multiprocessing python-r1 rocm
 
-GTEST_COMMIT="b85864c64758dec007208e56af933fc3f52044ee"
-GTEST_FILE="gtest-1.14.0_p20220421.tar.gz"
-
 DESCRIPTION="High Performance Composable Kernel for AMD GPUs"
 HOMEPAGE="https://github.com/ROCm/composable_kernel"
 # ROCm assets now use therock-<major.minor>; this asset has no name separator.
 MY_BASE="https://github.com/ROCm/rocm-libraries/releases/download/therock-$(ver_cut 1-2)"
-SRC_URI="${MY_BASE}/composablekernel.tar.gz -> ${P}.tar.gz
-	test? ( https://github.com/google/googletest/archive/${GTEST_COMMIT}.tar.gz -> ${GTEST_FILE} )"
+SRC_URI="${MY_BASE}/composablekernel.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/composablekernel"
 
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
 
-IUSE="debug hiptensor profiler test"
+IUSE="debug hiptensor profiler"
 REQUIRED_USE="${ROCM_REQUIRED_USE} ${PYTHON_REQUIRED_USE}"
-RESTRICT="!test? ( test )"
+# MIOPEN_REQ_LIBS_ONLY=ON (below) keeps upstream from adding test/ at all, so
+# BUILD_TESTING built no tests and ctest found none. verified 2026-11-29
+RESTRICT="test"
 
 RDEPEND="
 	dev-util/hip:${SLOT}
@@ -137,7 +135,7 @@ src_configure() {
 		-DBUILD_DEV=OFF
 		-DGPU_TARGETS="$(get_amdgpu_flags)"
 		-DCMAKE_INSTALL_PREFIX="${EPREFIX}/usr"
-		-DBUILD_TESTING=$(usex test ON OFF)
+		-DBUILD_TESTING=OFF
 		# Upstream now provides this profiler switch.
 		-DBUILD_CK_PROFILER=$(usex profiler ON OFF)
 
@@ -154,12 +152,6 @@ src_configure() {
 	if use amdgpu_targets_gfx1010 || use amdgpu_targets_gfx1011 || use amdgpu_targets_gfx1012 \
 	|| use amdgpu_targets_gfx1030 || use amdgpu_targets_gfx1031 ; then
 		mycmakeargs+=(-DDL_KERNELS=ON)
-	fi
-
-	if use test; then
-		mycmakeargs+=(
-			-DFETCHCONTENT_SOURCE_DIR_GTEST="${WORKDIR}/googletest-${GTEST_COMMIT}"
-		)
 	fi
 
 	# Configuration calls rocminfo. ROCm/composable_kernel#2994
@@ -192,9 +184,4 @@ src_install() {
 		done
 	}
 	python_foreach_impl installation
-}
-
-src_test() {
-	check_amdgpu
-	LD_LIBRARY_PATH="${BUILD_DIR}"/lib cmake_src_test -j1
 }
