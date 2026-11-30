@@ -248,14 +248,9 @@ src_configure() {
 
 src_test() {
 	# Known failures outside upstream's CI conditions. verified 2026-11-07
-	local CMAKE_SKIP_TESTS=(
+	local skip=(
 		# Needs a display.
 		"JPEG texture decoding coexists with thumbnails and video frames"
-		# Upstream CI skips these (RequiresApp). Here one gets profile values
-		# other than it expects, and --export-3mf segfaults on a missing
-		# config option in get_min_flush_volumes.
-		cli_project_missing_keys
-		cli_malformed_input
 		# Expects the static build's OpenSSL CA override.
 		"The bundled Python trusts the system CA certificates"
 		# Python 3.13+ raises pathlib's glob event before the lazy listing
@@ -263,6 +258,16 @@ src_test() {
 		"A saved directory walk covers each directory it lists"
 		"A freshly approved operation covers its nested events"
 		"A finalizer run when a root frame is let go is judged as the plugin without a prompt"
+	)
+	local myctestargs=(
+		# As scripts/run_unit_tests.sh does: NotWorking marks the HTTP tests,
+		# which need the network; RequiresApp marks the CLI tests (here one
+		# gets other profile values, and --export-3mf segfaults on a missing
+		# config option in get_min_flush_volumes).
+		-LE "NotWorking|RequiresApp"
+		# cmake.eclass word-splits CMAKE_SKIP_TESTS, so names with spaces never
+		# matched; pass one quoted regex instead. verified 2026-11-30
+		-E "($(IFS='|'; echo "${skip[*]}"))"
 	)
 	cmake_src_test
 }
