@@ -68,7 +68,14 @@ src_prepare() {
 		-e "s:DOCDIR}/\${CPACK_PACKAGE_NAME}:DOCDIR}/${PF}:" \
 		-i CMakeLists.txt || die
 
-	sed -e "s:/usr/local/lib:${EPREFIX}/usr/$(get_libdir):" \
+	# library_load() dlopen()s every *.so in each plugin lookup directory, so
+	# a system library directory there loads all of it and aborts in
+	# libtcmalloc (once /usr/local/lib was rewritten to /usr/lib64). Drop the
+	# /usr/local/lib entry; the plugins live in $(get_libdir)/${PN}/plugins.
+	# verified 2026-11-30
+	grep -q '^ *"/usr/local/lib"$' cmake/build_utils.cmake ||
+		die "plugin lookup list moved"
+	sed -e '/^ *"\/usr\/local\/lib"$/d' \
 		-e "s:lib/\${AMD_TARGET_NAME}:$(get_libdir)/\${AMD_TARGET_NAME}:g" \
 		-i cmake/build_utils.cmake || die
 
