@@ -1,0 +1,45 @@
+Push the new module with git instead of huggingface_hub.Repository
+
+huggingface_hub 1.0 removed the git-based Repository class, so evaluate-cli
+fails on import. The CLI already clones the Space with git; add, commit and
+push the rendered template with git in that checkout, as the next-step
+instructions it prints do.
+
+--- a/src/evaluate/commands/evaluate_cli.py
++++ b/src/evaluate/commands/evaluate_cli.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ 
+ from cookiecutter.main import cookiecutter
+-from huggingface_hub import HfApi, Repository, create_repo
++from huggingface_hub import HfApi, create_repo
+ 
+ from evaluate.utils.logging import get_logger
+ 
+@@ -104,9 +104,7 @@
+         env=os.environ.copy(),
+     )
+ 
+-    repo = Repository(
+-        local_dir=output_dir / module_slug,
+-    )
++    repo_dir = output_dir / module_slug
+ 
+     cookiecutter(
+         "https://github.com/huggingface/evaluate/",
+@@ -117,9 +115,12 @@
+         overwrite_if_exists=True,
+     )
+ 
+-    repo.git_add()
+-    repo.git_commit("add module default template")
+-    repo.git_push()
++    for command in (
++        ["git", "add", "."],
++        ["git", "commit", "-m", "add module default template"],
++        ["git", "push"],
++    ):
++        subprocess.run(command, check=True, cwd=repo_dir, env=os.environ.copy())
+ 
+     print(
+         INSTRUCTIONS.format(

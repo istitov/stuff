@@ -64,6 +64,7 @@ BDEPEND="test? (
 PATCHES=(
 	"${FILESDIR}"/${PN}-0.4.0-tests.patch
 	"${FILESDIR}"/${P}-pandas3.patch
+	"${FILESDIR}"/${P}-cli-git.patch
 )
 
 EPYTEST_PLUGINS=()
