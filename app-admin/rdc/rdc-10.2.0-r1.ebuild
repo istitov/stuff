@@ -38,6 +38,10 @@ BDEPEND="
 	>=net-libs/grpc-1.78.1
 "
 
+PATCHES=(
+	"${FILESDIR}/${PN}-10.0.0-empty-unsupported-fields.patch"
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_LIBDIR="$(get_libdir)"

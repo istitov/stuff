@@ -40,7 +40,10 @@ BDEPEND="
 "
 
 # The cache-manager sources are identical in the 10.0 and 10.1 releases.
-PATCHES=( "${FILESDIR}/${PN}-10.1.0-job-statistics-finalization.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-10.1.0-job-statistics-finalization.patch"
+	"${FILESDIR}/${PN}-10.0.0-empty-unsupported-fields.patch"
+)
 
 src_configure() {
 	local mycmakeargs=(

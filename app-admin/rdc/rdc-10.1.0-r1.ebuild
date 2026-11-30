@@ -19,7 +19,10 @@ KEYWORDS="~amd64"
 
 IUSE="+rocr"
 
-PATCHES=( "${FILESDIR}/${PN}-${PV}-job-statistics-finalization.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-${PV}-job-statistics-finalization.patch"
+	"${FILESDIR}/${PN}-10.0.0-empty-unsupported-fields.patch"
+)
 
 # rocr installs upstream-built HSACO images, so exclude them from host stripping
 # and declare them prebuilt. They cover gfx700 through gfx942 only: gfx11/12 lack
