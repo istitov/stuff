@@ -15,6 +15,8 @@ S="${WORKDIR}/HIPIFY-therock-${PV%.0}"
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
+IUSE="test"
+RESTRICT="!test? ( test )"
 
 DEPEND="
 	$(llvm_gen_dep "
@@ -23,6 +25,13 @@ DEPEND="
 	")
 "
 RDEPEND="${DEPEND}"
+# The lit suite translates CUDA sources, so it needs the toolkit's headers.
+BDEPEND="
+	test? (
+		dev-python/lit
+		dev-util/nvidia-cuda-toolkit
+	)
+"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-7.0.1-fix-clang-libs.patch"
@@ -33,6 +42,9 @@ src_prepare() {
 
 	# Set clang resource prefix to /usr/lib/clang/...
 	sed -i 's:/lib/llvm/lib/clang/:/lib/clang/:' src/main.cpp || die
+	# The lit tests pass --clang-resource-directory from the same assumption.
+	sed -i 's:set (HIPIFY_CLANG_RES "${LLVM_LIBRARY_DIRS}/clang/:set (HIPIFY_CLANG_RES "'"${EPREFIX}"'/usr/lib/clang/:' \
+		CMakeLists.txt || die
 
 	# do not dereference an empty OptionalFileEntryRef for headers that are not found
 	sed -e 's/auto f = &file->getFileEntry();/auto f = file ? \&file->getFileEntry() : nullptr;/' \
@@ -49,7 +61,23 @@ src_configure() {
 
 	local mycmakeargs=(
 		-DCMAKE_PREFIX_PATH="$(get_llvm_prefix)/$(get_libdir)/cmake/llvm"
+		-DHIPIFY_CLANG_TESTS=$(usex test)
+	)
+	# AddLLVM's default lit command is llvm-lit beside a tools dir this
+	# standalone build leaves empty, so point it at the installed lit.
+	use test && mycmakeargs+=(
+		-DCUDAToolkit_ROOT="${EPREFIX}/opt/cuda"
+		-DLLVM_EXTERNAL_LIT="$(type -P lit)"
 	)
 
 	cmake_src_configure
+}
+
+src_test() {
+	# tests/lit.cfg leaves out the CUB, cuDNN, cuTensor, cuFile and cuSPARSELt
+	# tests unless their root paths are given, and the CUB tests on CUDA 13.
+	# The synthetic driver/runtime API tests fail with CUDA 13.5, newer than
+	# the 13.2 clang 23 supports. verified 2026-11-30
+	local -x LIT_FILTER_OUT='synthetic/(driver_functions|runtime_defines|runtime_functions)\.cu'
+	cmake_build test-hipify
 }
