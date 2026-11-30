@@ -128,7 +128,10 @@ src_configure() {
 
 src_compile() {
 	local modlist=( amdxdna )
-	local modargs=( KERNEL_VER="${KV_FULL}" )
+	# The Makefile defaults KERNEL_SRC to /lib/modules/$(KERNEL_VER)/build, which
+	# exists only for an installed kernel; pass the tree linux-mod-r1 chose
+	# (KERNEL_DIR/KV_OUT_DIR). verified 2026-11-30
+	local modargs=( KERNEL_VER="${KV_FULL}" KERNEL_SRC="${KV_OUT_DIR}" )
 
 	linux-mod-r1_src_compile
 }
