@@ -15,11 +15,11 @@ SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="fastflowlm openrc system-kokoro system-llamacpp system-sdcpp system-whispercpp systemd tauri webui"
+IUSE="fastflowlm openrc system-kokoro system-llamacpp system-sdcpp system-whispercpp systemd tauri test webui"
 
 # Missing cpp-httplib pkg-config metadata and optional libwebsockets cause
 # upstream FetchContent downloads at configure time.
-RESTRICT="network-sandbox"
+RESTRICT="network-sandbox !test? ( test )"
 
 # Keep the systemd account and state directory across USE changes; OpenRC uses
 # LEMONADE_USER instead.
@@ -78,6 +78,7 @@ src_configure() {
 		-DCMAKE_INSTALL_PREFIX="/usr"
 		-DBUILD_WEB_APP=$(usex webui ON OFF)
 		-DBUILD_TAURI_APP=OFF
+		-DBUILD_TESTING=$(usex test)
 	)
 	cmake_src_configure
 }

@@ -20,7 +20,7 @@ SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -
 LICENSE="Apache-2.0 MIT webui? ( BSD CC0-1.0 ISC ) tauri? ( BSD CC0-1.0 ISC )"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri webui"
+IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri test webui"
 
 # Only one system ROCm source can define ROCM_PATH.
 REQUIRED_USE="?? ( system-rocm system-therock )"
@@ -28,7 +28,7 @@ REQUIRED_USE="?? ( system-rocm system-therock )"
 # The C++ dependencies all come from the system (cpp-httplib through its
 # CMake package); only the web and Tauri app builds run npm install, which
 # downloads. verified 2026-10-29
-RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox )"
+RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox ) !test? ( test )"
 
 # Keep the systemd account/state across USE changes; OpenRC uses LEMONADE_USER.
 # Linux always links libdrm_amdgpu; require its flag. verified 2026-07-18
@@ -102,10 +102,18 @@ src_configure() {
 		-DCMAKE_INSTALL_PREFIX="/usr"
 		-DBUILD_WEB_APP=$(usex webui ON OFF)
 		-DBUILD_TAURI_APP=OFF
-		# Upstream's distro-packaging path; skips unshipped test binaries.
-		-DBUILD_TESTING=OFF
+		# Upstream's distro-packaging path skips the unshipped test binaries;
+		# USE=test builds them for src_test.
+		-DBUILD_TESTING=$(usex test)
 	)
 	cmake_src_configure
+}
+
+src_test() {
+	# Upstream's packaging CI runs the tests labelled cpp-ci; the rest are
+	# declared CI OFF upstream.
+	local myctestargs=( -L cpp-ci )
+	cmake_src_test
 }
 
 src_compile() {

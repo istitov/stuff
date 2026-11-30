@@ -15,14 +15,14 @@ SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri webui"
+IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri test webui"
 
 # Only one system ROCm source can define ROCM_PATH.
 REQUIRED_USE="?? ( system-rocm system-therock )"
 
 # Missing cpp-httplib pkg-config metadata and optional libwebsockets cause
 # upstream FetchContent downloads at configure time.
-RESTRICT="network-sandbox"
+RESTRICT="network-sandbox !test? ( test )"
 
 # Keep the systemd account/state across USE changes; OpenRC uses LEMONADE_USER.
 # Linux always links libdrm_amdgpu; require its flag. verified 2026-07-18
@@ -97,10 +97,25 @@ src_configure() {
 		-DCMAKE_INSTALL_PREFIX="/usr"
 		-DBUILD_WEB_APP=$(usex webui ON OFF)
 		-DBUILD_TAURI_APP=OFF
-		# Upstream's distro-packaging path; skips unshipped test binaries.
-		-DBUILD_TESTING=OFF
+		# Upstream's distro-packaging path skips the unshipped test binaries;
+		# USE=test builds them for src_test.
+		-DBUILD_TESTING=$(usex test)
 	)
 	cmake_src_configure
+}
+
+src_test() {
+	# Upstream's packaging CI runs the tests labelled cpp-ci; the rest are
+	# declared CI OFF upstream.
+	local myctestargs=( -L cpp-ci )
+	# Both fail in 11.9.0 and pass from 2026.46.2 on: three default-config
+	# checks of the merge test, and a const JSON lookup of a missing key that
+	# aborts the sync test. verified 2026-11-30
+	local CMAKE_SKIP_TESTS=(
+		ConfigMergingTest
+		ModelSyncAndAutoUpdateTest
+	)
+	cmake_src_test
 }
 
 src_compile() {
