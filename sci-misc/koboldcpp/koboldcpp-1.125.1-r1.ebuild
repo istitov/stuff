@@ -21,8 +21,9 @@ KEYWORDS="~amd64 ~arm64"
 
 # Vulkan is the only build-verified GPU backend here; CUDA and the unofficial
 # ROCm path remain unwired, with ROCm GPU_TARGETS still unresolved.
-IUSE="+vulkan"
+IUSE="test +vulkan"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+RESTRICT="!test? ( test )"
 
 # The launcher dlopens C++ backends but uses Jinja2 for chat templates. psutil is
 # optional; customtkinter is unpackaged, so this remains CLI-only. Repo-wide
@@ -41,6 +42,14 @@ DEPEND="
 "
 BDEPEND="
 	${PYTHON_DEPS}
+	test? (
+		$(python_gen_cond_dep '
+			dev-python/numpy[${PYTHON_USEDEP}]
+			dev-python/pyyaml[${PYTHON_USEDEP}]
+		')
+		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
+	)
 	vulkan? ( media-libs/shaderc )
 "
 
@@ -78,6 +87,17 @@ src_compile() {
 	fi
 
 	emake "${makeargs[@]}" "${targets[@]}"
+}
+
+src_test() {
+	# koboldcpp's own offline unit tests. test_autoguess downloads tokenizers for
+	# dozens of Hugging Face models, some gated, and stays out; the C++ files
+	# in tests/ belong to llama.cpp's CMake build, not this Makefile.
+	# verified 2026-11-30
+	cd tests || die
+	local -x PYTHONPATH="${S}:${S}/gguf-py"
+	"${EPYTHON}" -m unittest -v test_numeric_parsing test_anthropic_tool_choice \
+		test_kv_cache_scales || die "Tests failed with ${EPYTHON}"
 }
 
 src_install() {
