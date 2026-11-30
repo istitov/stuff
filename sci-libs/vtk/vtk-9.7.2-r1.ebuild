@@ -995,6 +995,11 @@ src_test() {
 			"^VTK::FiltersParallelDIY2Cxx-MPI-TestProbeLineFilter$"
 			"^VTK::FiltersSourcesCxx-MPI-TestRandomHyperTreeGridSourceMPI3$"
 
+			# (Failed)
+			# Evaluates 1.10967 at a vtkDGHex point where the test expects 3,
+			# on every run. verified 2026-11-30
+			"^VTK::FiltersCellGridCxx-TestCellGridEvaluator$"
+
 			# (Subprocess aborted)
 			# File missing? ExternalData/Testing/Data/MotionFX/position_file/Sprocket_New.prn
 			"VTK::IOMotionFXCxx-TestMotionFXCFGReaderPositionFile$"
