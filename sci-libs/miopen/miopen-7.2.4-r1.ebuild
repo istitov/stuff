@@ -64,6 +64,9 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-6.1.1-build-all-tests.patch
+	# boost::optional copy-list-init fails with dev-libs/boost-1.91.
+	# verified 2026-12-01
+	"${FILESDIR}"/${PN}-7.2.4-boost-1.91-optional.patch
 )
 
 src_prepare() {

@@ -1,0 +1,38 @@
+Build with Boost 1.91
+
+With Boost 1.91, `return {rec};` selects boost::optional's explicit
+converting constructor optional(U&&), which copy-list-initialization may
+not use. Construct the optional directly. MIOpen 10.0 returns
+std::optional here instead.
+
+--- a/src/find_controls.cpp
++++ b/src/find_controls.cpp
+@@ -161,7 +161,7 @@
+     if(res.empty())
+         return boost::none;
+     else
+-        return {res};
++        return boost::optional<std::vector<solver::Id>>{res};
+ }
+ 
+ } // namespace
+--- a/src/include/miopen/sqlite_db.hpp
++++ b/src/include/miopen/sqlite_db.hpp
+@@ -463,7 +463,7 @@
+                 ovr_rec.SetValues(vals.at(0), vals.at(1));
+             }
+             if(success)
+-                return {ovr_rec};
++                return boost::optional<DbRecord>{ovr_rec};
+         }
+         std::string clause;
+         std::vector<std::string> values;
+@@ -498,7 +498,7 @@
+         if(rec.GetSize() == 0)
+             return boost::none;
+         else
+-            return {rec};
++            return boost::optional<DbRecord>{rec};
+     }
+ 
+     /// Removes ID with associated VALUES from record with key PROBLEM_CONFIG from db.
