@@ -53,6 +53,16 @@ src_configure() {
 	cmake_src_configure
 }
 
+src_test() {
+	# With HIP found, test-simple-hip-install runs "cmake --build --target
+	# install" as a test; run in parallel it rewrites the build tree while
+	# other tests load the mock libraries ("file too short"). The simple-hip
+	# tests also need the GPU. verified 2026-11-30
+	addwrite /dev/kfd
+	addwrite /dev/dri
+	cmake_src_test -j1
+}
+
 src_install() {
 	cmake_src_install
 
