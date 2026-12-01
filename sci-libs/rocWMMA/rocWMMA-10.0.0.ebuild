@@ -84,6 +84,9 @@ src_configure() {
 src_test() {
 	check_amdgpu
 
+	# hipRTC regression tests compile the headers at runtime and fail with
+	# "rocwmma/rocwmma.hpp file not found" without this. verified 2026-11-30
+	local -x ROCWMMA_INCLUDE_PATH="${S}/library/include"
 	# gfx1100 takes about 936s at -j32; hide the APU by selecting the first GPU.
 	HIP_VISIBLE_DEVICES=0 cmake_src_test
 }
