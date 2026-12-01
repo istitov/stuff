@@ -112,6 +112,9 @@ src_test() {
 		compile_native_rcp__gfx803
 		compile_native_rsqrt__gfx803
 		compile_atomic_work_item_fence__*
+		# Expects llvm.amdgcn.rcp not to be constant folded; LLVM 23 folds it.
+		# verified 2026-11-30
+		constant_fold_lgamma_r__*
 	)
 
 	cmake_src_test
