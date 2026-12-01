@@ -7,7 +7,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13,14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 git-r3 cmake
+inherit distutils-r1 git-r3 cmake flag-o-matic
 
 DESCRIPTION="Tools to support the processing of materials-science data"
 HOMEPAGE="https://www.mantidproject.org/"
@@ -176,6 +176,11 @@ src_prepare() {
 
 src_configure() {
 	python_setup
+	# Upstream's Release builds define NDEBUG, and Mantid's asserts are
+	# developer checks: FunctionModel::checkIndex's, meant to be ignored for
+	# users, would otherwise abort Workbench. None of the asserts outside the
+	# tests has side effects. verified 2026-12-01
+	append-cppflags -DNDEBUG
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${MY_PREFIX}"
 		# mantid_sphinx_theme is unpackaged, so docs cannot build.
