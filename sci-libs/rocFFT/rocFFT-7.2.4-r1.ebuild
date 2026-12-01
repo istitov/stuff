@@ -126,7 +126,12 @@ src_test() {
 	check_amdgpu
 	cd "${BUILD_DIR}/clients/staging" || die
 	export LD_LIBRARY_PATH=${BUILD_DIR}/library/src/:${BUILD_DIR}/library/src/device
-	HIP_VISIBLE_DEVICES=0 edob ./rocfft-test
+	# upstream "standard" tier. Without --R/--V the memory limits default to
+	# all RAM and the whole GTT; on 10.0 the large pow5 cases drove gfx1150
+	# into the OOM killer. verified 2026-12-01
+	# use_fork: the clone()d "threadsafe" death test child segfaults in libsandbox
+	HIP_VISIBLE_DEVICES=0 edob ./rocfft-test --test_prob 0.02 --R 16 --V 2 \
+		--gtest_death_test_use_fork
 }
 
 src_install() {
