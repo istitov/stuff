@@ -128,6 +128,14 @@ src_prepare() {
 		eapply "${FILESDIR}/${PN}-6.16.1.1-occt-8.patch"
 	fi
 
+	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
+	# datetime converters; fix it while the header still includes it.
+	# verified 2026-12-01
+	if grep -q '#include <numpy/ndarraytypes.h>' \
+			Framework/PythonInterface/core/inc/MantidPythonInterface/core/Converters/DateAndTime.h; then
+		eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
+	fi
+
 	# Remove the obsolete WebEngine/WebKit preference block when present.
 	if grep -q 'Prefer WebEngineWidgets over WebkitWidgets' \
 			qt/widgets/common/CMakeLists.txt 2>/dev/null; then

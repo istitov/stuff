@@ -143,6 +143,10 @@ src_prepare() {
 	# Backport the Python 3.13 keyword-argument fix (#41974).
 	eapply "${FILESDIR}/${PN}-6.16.1.1-python3.13.patch"
 
+	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
+	# datetime converters. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
+
 	# Remove the obsolete WebEngine/WebKit preference block when present.
 	if grep -q 'Prefer WebEngineWidgets over WebkitWidgets' \
 			qt/widgets/common/CMakeLists.txt 2>/dev/null; then

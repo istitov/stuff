@@ -1,0 +1,28 @@
+Keep NumPy's C-API table out of the DateAndTime converter header.
+
+Since NumPy 2.5, numpy/ndarraytypes.h includes __multiarray_api.h. This
+header included it before any of its includers define
+PY_ARRAY_UNIQUE_SYMBOL, so CloneToNDArray.cpp, DateAndTime.cpp and the
+kernel TimeSeriesProperty and DateAndTime exports each got a private,
+never-initialised API table and PyArray_RUNTIME_VERSION of 0. The
+descriptor accessors then read the NumPy 1.x layout: every cloned
+vector came back as uninitialised memory, and direct API calls
+dereferenced a NULL table. The header needs only npy_datetime and a
+PyArray_Descr declaration, so include npy_common.h and declare the
+struct.
+
+--- a/Framework/PythonInterface/core/inc/MantidPythonInterface/core/Converters/DateAndTime.h
++++ b/Framework/PythonInterface/core/inc/MantidPythonInterface/core/Converters/DateAndTime.h
+@@ -9,7 +9,11 @@
+ #include "MantidKernel/DateAndTime.h"
+ #include "MantidPythonInterface/core/DllConfig.h"
+ #include <boost/python/object.hpp>
+-#include <numpy/ndarraytypes.h>
++// Only the scalar typedefs: since NumPy 2.5 ndarraytypes.h pulls in the C-API
++// table, which would be instantiated before the including file sets
++// PY_ARRAY_UNIQUE_SYMBOL.
++#include <numpy/npy_common.h>
++typedef struct _PyArray_Descr PyArray_Descr;
+ 
+ namespace Mantid {
+ namespace PythonInterface {
