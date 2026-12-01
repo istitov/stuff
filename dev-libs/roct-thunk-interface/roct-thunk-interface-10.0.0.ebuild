@@ -90,6 +90,12 @@ src_configure() {
 		filter-lto
 
 		export LIBHSAKMT_PATH="${BUILD_DIR}"
+		# kfdtest otherwise looks for a static libhsakmt.a, which this shared
+		# build does not produce. verified 2026-11-30
+		mycmakeargs+=(
+			-DCMAKE_DISABLE_FIND_PACKAGE_hsakmt=ON
+			-DHSAKMT_LIBRARY="${BUILD_DIR}/libhsakmt.so"
+		)
 		test_wrapper "${S}/tests/kfdtest" cmake_src_configure
 	fi
 }
@@ -112,7 +118,19 @@ src_test() {
 		KFDQMTest.mGPUShareBO                # wants at least two GPUs?
 		KFDPCSamplingTest.*                  # gfx1151: no pc sampling?
 		KFDQMTest.QueueLatency               # gfx1151: fails (issues with iGPU clock?)
+		# Allocate all/most of VRAM or a large share of system RAM. On APUs
+		# this starves other GPU clients (crashing the desktop session) or OOMs.
+		KFDMemoryTest.MemoryAllocAll
+		KFDMemoryTest.MMBench
+		KFDMemoryTest.MMBandWidth
+		KFDMemoryTest.CheckZeroInitializationSysMem
+		KFDLocalMemoryTest.Fragmentation
+		KFDEvictTest.*
+		KFDSVMEvictTest.*
+		KFDSVMRangeTest.VramOvercommitTest*
+		KFDSVMRangeTest.VramOvercommitGiantRangeTest*
+		KFDSVMRangeTest.MigrateLargeBufTest*
 	)
 	local IFS=:
-	./run_kfdtest.sh -e "${skipped_tests[*]}" || die
+	LD_LIBRARY_PATH="${BUILD_DIR}" ./run_kfdtest.sh -e "${skipped_tests[*]}" || die
 }
