@@ -5,7 +5,7 @@ EAPI=8
 
 ROCM_VERSION=${PV}
 
-inherit cmake fortran-2 rocm
+inherit cmake edo fortran-2 rocm
 
 DESCRIPTION="CU / ROCM agnostic marshalling library for LAPACK routines on the GPU"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipsolver"
@@ -20,9 +20,9 @@ REQUIRED_USE="${ROCM_REQUIRED_USE}"
 LICENSE="MIT"
 SLOT="0/$(ver_cut 1-2)"
 KEYWORDS="~amd64"
-IUSE="sparse"
+IUSE="sparse test"
 
-RESTRICT="test"
+RESTRICT="!test? ( test )"
 
 # Overlay -r90: link FlexiBLAS directly, keeping its runtime provider switch,
 # instead of the eselect-selected virtual/blas + virtual/lapack.
@@ -37,7 +37,12 @@ RDEPEND="
 		sci-libs/cholmod:=
 	)
 "
-DEPEND="${RDEPEND}"
+DEPEND="
+	${RDEPEND}
+	test? (
+		dev-cpp/gtest
+	)
+"
 BDEPEND="
 	dev-build/rocm-cmake
 	virtual/pkgconfig
@@ -67,6 +72,10 @@ src_configure() {
 		# libhipsolver_fortran.so; fortran-2 provides the compiler and runtime.
 		# verified 2026-11-28
 		-DBUILD_FORTRAN_BINDINGS=ON
+		-DBUILD_CLIENTS_TESTS=$(usex test ON OFF)
+		# The extra compatibility tests need installed hipBLAS/hipSPARSE.
+		-DBUILD_HIPBLAS_TESTS=OFF
+		-DBUILD_HIPSPARSE_TESTS=OFF
 		# geev uses CPU LAPACK; don't download and build OpenBLAS
 		-DHIPSOLVER_INTERNAL_LAPACK_BUILD=OFF
 		-DHIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG=OFF
@@ -79,4 +88,16 @@ src_configure() {
 	)
 
 	cmake_src_configure
+}
+
+src_test() {
+	check_amdgpu
+	# hipsolver-test registers no ctest tests; run the checkin subset the
+	# way rocSOLVER does, against reference LAPACK. verified 2026-11-30
+	local lib
+	lib=$(find "${BUILD_DIR}" -name "libhipsolver.so*" -type f -print -quit)
+	[[ -n ${lib} ]] || die "libhipsolver.so not found in the build tree"
+	cd "${BUILD_DIR}"/clients/staging || die
+	FLEXIBLAS=NETLIB LD_LIBRARY_PATH="${lib%/*}" \
+		edob ./hipsolver-test --gtest_filter="checkin*"
 }
