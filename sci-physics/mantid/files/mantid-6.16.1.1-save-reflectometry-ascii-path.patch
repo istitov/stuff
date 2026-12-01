@@ -1,0 +1,34 @@
+Split a group's file name at the file name's first dot, not the path's.
+
+For a workspace group, SaveReflectometryAscii writes one file per member
+and inserts the member's name before the extension. It looked for the
+first dot anywhere in the path, so with a dot in a directory name
+(/data/run.2026/out.mft, or any Portage build directory) the member
+name went into the directory, the file could not be created, and the
+algorithm still reported success. Look for the dot after the last path
+separator.
+
+--- a/Framework/DataHandling/src/SaveReflectometryAscii.cpp
++++ b/Framework/DataHandling/src/SaveReflectometryAscii.cpp
+@@ -313,16 +313,19 @@
+ /// Execution of group workspaces
+ bool SaveReflectometryAscii::processGroups() {
+   const std::string filename = getPropertyValue("Filename");
++  // The first dot of the file name, not of a directory in its path.
++  const auto nameStart = filename.find_last_of("/\\");
++  const auto dot = filename.find('.', nameStart == std::string::npos ? 0 : nameStart + 1);
+   for (auto i = 0u; i < m_group.size(); ++i) {
+     m_ws = m_group[i]->clone();
+     std::string ending{""};
+     try {
+-      ending = filename.substr(filename.find("."));
++      ending = filename.substr(dot);
+     } catch (...) {
+     }
+     if (ending.empty())
+       ending = m_ext;
+-    m_filename = filename.substr(0, filename.find(".")) + m_wsName[i] + ending;
++    m_filename = filename.substr(0, dot) + m_wsName[i] + ending;
+     this->exec();
+   }
+   return true;

@@ -146,6 +146,10 @@ REQUIRED_USE="^^ ( qt5 qt6 )"
 MY_PREFIX="/opt/mantid"
 
 src_prepare() {
+	# eapply cannot decompress xz patches.
+	xz -dc "${FILESDIR}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch.xz" \
+		> "${T}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch" || die
+
 	eapply "${FILESDIR}/${PN}-6.16.1.1-hdf-4.4.patch"
 	eapply "${FILESDIR}/${PN}-6.16.1.1-openssl-4.patch"
 	# The OCCT 7.6 API gate reads false on 8.0.
@@ -157,6 +161,21 @@ src_prepare() {
 	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
 	# datetime converters. verified 2026-12-01
 	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
+	# A fit function returning a non-float64 array crashed instead of raising:
+	# the error path read the array after releasing it. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-function-adapter-uaf.patch"
+	# Saving a workspace group into a dotted directory wrote nothing and
+	# reported success. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-save-reflectometry-ascii-path.patch"
+	# NumPy 2.5's eig returns complex arrays, so the Slice Viewer drew no
+	# spherical or ellipsoidal peak. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5-eig.patch"
+	# plotly 7 removed the API that SavePlot1D's plotly output used;
+	# upstream's fix from 7.0.0. verified 2026-12-01
+	eapply "${T}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch"
+	# The error report took old core dumps for recent ones and ran the
+	# missing pystack on them; upstream's fix from 7.0.0. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-error-report-core-dump-age.patch"
 
 	# Remove the obsolete WebEngine/WebKit preference block when present.
 	if grep -q 'Prefer WebEngineWidgets over WebkitWidgets' \

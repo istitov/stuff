@@ -128,6 +128,15 @@ src_prepare() {
 	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
 	# datetime converters. verified 2026-12-01
 	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
+	# A fit function returning a non-float64 array crashed instead of raising:
+	# the error path read the array after releasing it. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-function-adapter-uaf.patch"
+	# Saving a workspace group into a dotted directory wrote nothing and
+	# reported success. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-save-reflectometry-ascii-path.patch"
+	# NumPy 2.5's eig returns complex arrays, so the Slice Viewer drew no
+	# spherical or ellipsoidal peak. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5-eig.patch"
 
 	# Retarget OpenCascade's finder from upstream's /opt path to Gentoo's path.
 	sed -i -e 's:/OpenCASCADE:/opencascade:' buildconfig/CMake/FindOpenCascade.cmake || die

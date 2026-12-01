@@ -1,0 +1,22 @@
+Keep real eigenvectors for the Slice Viewer's peak ellipses on NumPy 2.5.
+
+NumPy 2.5 made linalg.eig always return complex arrays (gh-30411);
+before, it returned real ones when no eigenvalue had an imaginary part.
+slice_ellipsoid_matrix passes an eigenvector component to arctan2, which
+rejects complex input, so the Slice Viewer drew no spherical or
+ellipsoidal peak. Restore NumPy's previous rule, as its release notes
+suggest.
+
+--- a/qt/python/mantidqt/mantidqt/widgets/sliceviewer/peaksviewer/representation/ellipsoid.py
++++ b/qt/python/mantidqt/mantidqt/widgets/sliceviewer/peaksviewer/representation/ellipsoid.py
+@@ -267,6 +267,10 @@
+     MM = A / (0.25 * np.transpose(B) @ linalg.inv(A) @ B - (c - 1))
+     try:
+         eigvalues, eigvectors = linalg.eig(MM)
++        # NumPy 2.5 returns complex arrays even when no eigenvalue has an
++        # imaginary part; earlier versions returned real ones, as used below.
++        if not eigvalues.imag.any():
++            eigvalues, eigvectors = eigvalues.real, eigvectors.real
+         if isort is None:
+             isort = np.argsort(eigvalues)  # smallest eigenvalue corresponds to largest axis length
+         eigvalues = eigvalues[isort]

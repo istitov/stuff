@@ -1,0 +1,17 @@
+Compare a core dump's whole age, not its seconds-of-day, with the limit.
+
+Workbench's error report treated a core dump from an earlier day as recent
+and ran pystack on it, which fails where pystack is not installed. Part of
+upstream commit 4ee4a0f0ba0 (#42401, in 7.0.0).
+
+--- a/qt/python/mantidqt/mantidqt/dialogs/errorreports/run_pystack.py
++++ b/qt/python/mantidqt/mantidqt/dialogs/errorreports/run_pystack.py
+@@ -65,7 +65,7 @@
+         for latest_core_dump_file in files_sorted_by_latest:
+             # test it's recent enough
+             age = datetime.now() - datetime.fromtimestamp(latest_core_dump_file.stat().st_ctime)
+-            if age.seconds < CORE_DUMP_RECENCY_LIMIT:
++            if age.total_seconds() < CORE_DUMP_RECENCY_LIMIT:
+                 log.notice(f"Found recent file {latest_core_dump_file.as_posix()}")
+                 if _is_lz4_file(latest_core_dump_file):
+                     latest_core_dump_file = _decompress_lz4_file(latest_core_dump_file)

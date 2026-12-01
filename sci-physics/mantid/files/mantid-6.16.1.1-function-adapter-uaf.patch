@@ -1,0 +1,23 @@
+Read the rejected array's dtype before releasing the array.
+
+When a Python fit function returns an array that is not float64,
+evaluateFunction dropped its reference to the result and then read the
+array's descriptor for the error message. The array is freed at that
+point, so Python 3.14 reuses the memory and the type name read is
+garbage or a crash, instead of the "Unsupported numpy data type"
+error.
+
+--- a/Framework/PythonInterface/mantid/api/src/FitFunctions/IFunctionAdapter.cpp
++++ b/Framework/PythonInterface/mantid/api/src/FitFunctions/IFunctionAdapter.cpp
+@@ -296,10 +296,10 @@
+       std::memcpy(static_cast<void *>(out), PyArray_DATA(nparray), nData * sizeof(npy_double));
+       Py_DECREF(result);
+     } else {
+-      Py_DECREF(result);
+       PyArray_Descr *dtype = PyArray_DESCR(nparray);
+       std::string err("Unsupported numpy data type: '");
+       err.append(dtype->typeobj->tp_name).append("'. Currently only numpy.float64 is supported.");
++      Py_DECREF(result);
+       throw std::runtime_error(err);
+     }
+   } else {

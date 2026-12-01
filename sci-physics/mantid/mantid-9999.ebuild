@@ -144,6 +144,21 @@ src_prepare() {
 		eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
 	fi
 
+	# Fix these while the patches still apply (verified 2026-12-01):
+	# - a fit function returning a non-float64 array crashes instead of
+	#   raising: the error path reads the array after releasing it;
+	# - saving a workspace group into a dotted directory writes nothing and
+	#   reports success;
+	# - NumPy 2.5's eig returns complex arrays, so the Slice Viewer draws no
+	#   spherical or ellipsoidal peak.
+	local p
+	for p in function-adapter-uaf save-reflectometry-ascii-path numpy-2.5-eig; do
+		if patch -p1 --dry-run -s -f \
+				< "${FILESDIR}/${PN}-6.16.1.1-${p}.patch" >/dev/null; then
+			eapply "${FILESDIR}/${PN}-6.16.1.1-${p}.patch"
+		fi
+	done
+
 	# Remove the obsolete WebEngine/WebKit preference block when present.
 	if grep -q 'Prefer WebEngineWidgets over WebkitWidgets' \
 			qt/widgets/common/CMakeLists.txt 2>/dev/null; then
