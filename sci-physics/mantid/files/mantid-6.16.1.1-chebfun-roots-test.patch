@@ -1,0 +1,19 @@
+Loosen ChebfunBase's sine-root tolerance as upstream did.
+
+Test change from upstream commit 3d6bfe83f50 (#41914, in 6.16.1.2), which
+raises the tolerance of test_roots_Sin from 1e-5 to 5e-5; here the sine
+at one found root is 1.24e-5.
+
+diff --git a/Framework/CurveFitting/test/Functions/ChebfunBaseTest.h b/Framework/CurveFitting/test/Functions/ChebfunBaseTest.h
+index e7b9dec692e..f564c650b84 100644
+--- a/Framework/CurveFitting/test/Functions/ChebfunBaseTest.h
++++ b/Framework/CurveFitting/test/Functions/ChebfunBaseTest.h
+@@ -106,7 +106,7 @@ public:
+ 
+   void test_roots_Quadratic() { do_test_roots(Quadratic, -4, 4, 2); }
+ 
+-  void test_roots_Sin() { do_test_roots(Sin, -M_PI, M_PI, 3, 1e-5); }
++  void test_roots_Sin() { do_test_roots(Sin, -M_PI, M_PI, 3, 5e-5); }
+ 
+   void test_roots_Cos() { do_test_roots(Cos, -M_PI, M_PI, 2, 1e-9); }
+ 

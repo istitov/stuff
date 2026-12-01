@@ -1,0 +1,20 @@
+Expect Python 3.13's tracebacks in the error formatter test.
+
+Since Python 3.13 a traceback marks the called expression with ~ and its
+arguments with ^. Test change from upstream commit b1ce65f2277 (#42036, in
+6.16.1.2).
+
+diff --git a/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_errorformatter.py b/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_errorformatter.py
+index 0d5483e474d..40c971df140 100644
+--- a/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_errorformatter.py
++++ b/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_errorformatter.py
+@@ -60,7 +60,8 @@ foo()
+             "NameError:.*'_local'.*",
+             r'  File ".*test_errorformatter.py", line \d+, in test_standard_exception',
+             "    exec(.*).*",
+-            r"    \^+",
++            # Since 3.13 the callable of a call is marked with ~ and the arguments with ^
++            r"    ~*\^+",
+             r'  File "<string>", line \d+, in <module>',
+             r'  File "<string>", line \d+, in foo',
+             r'  File "<string>", line \d+, in bar',

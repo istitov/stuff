@@ -1,0 +1,31 @@
+Accept NumPy 2.5's signatures in the script editor's call-tip tests.
+
+NumPy 2.5 documents np.zeros with dtype=None rather than float, and
+gives np.asarray a signature, which the call-tip code reads like a
+Python function's: without the keyword-only device, copy and like that
+the docstring path listed. Accept both forms.
+
+--- a/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_completion.py
++++ b/qt/python/mantidqt/mantidqt/widgets/codeeditor/test/test_completion.py
+@@ -57,8 +57,10 @@
+         self._run_check_call_tip_generated("import numpy as np\n# My code", r"np\.asarray\(a, \[dtype\], .*\)")
+ 
+     def test_numpy_call_tips_generated_handling_wildcards_properly_if_numpy_imported_in_script(self):
++        # NumPy 2.5 gives asarray a signature, read like a Python function's,
++        # without the keyword-only arguments that its docstring listed.
+         self._run_check_call_tip_generated(
+-            "import numpy as np\n# My code", r"np\.asarray\(a, \[dtype\], \[order\], \*, \[device\], \[copy\], \[like\]\)"
++            "import numpy as np\n# My code", r"np\.asarray\(a, \[dtype\], \[order\](, \*, \[device\], \[copy\], \[like\])?\)"
+         )
+ 
+     def test_call_tips_generated_if_syntax_errors_in_script(self):
+@@ -103,7 +105,8 @@
+     def test_get_builtin_argspec_generates_argspec_for_numpy_builtin(self):
+         argspec = get_builtin_argspec(np.zeros)
+         self.assertIn("shape, dtype, order", ", ".join(argspec.args))
+-        self.assertIn("float, 'C'", ", ".join(argspec.defaults))
++        # NumPy 2.5 documents dtype=None.
++        self.assertRegex(", ".join(argspec.defaults), r"^(float|None), 'C'")
+ 
+     def test_get_module_import_alias_finds_import_aliases(self):
+         script = (

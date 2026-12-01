@@ -1,0 +1,53 @@
+Compare three test results with a tolerance that allows FMA rounding.
+
+Built for a CPU with fused multiply-add (any -march from the last
+decade), these tests end one rounding step away from their expected
+values, which they compare exactly or within less than one step:
+- SofQCommonTest's reference Q at zero energy transfer is the square
+  root of a difference of equal numbers, which FMA leaves as ~1e-15,
+  so it comes out ~3e-8 instead of 0;
+- TrustRegionMinimizerTest's SVD gives 2.9999999999999996 for 3;
+- PolynomialTest's values near 2e4 differ by 3.6e-12 against a
+  tolerance of 1e-12.
+Generic x86-64 builds, such as upstream's, have no FMA and match
+exactly.
+
+--- a/Framework/Algorithms/test/SofQCommonTest.h
++++ b/Framework/Algorithms/test/SofQCommonTest.h
+@@ -152,7 +152,9 @@
+     std::pair<double, double> minmaxQ;
+     TS_ASSERT_THROWS_NOTHING(minmaxQ = s.qBinHints(*ws, minE, maxE))
+     TS_ASSERT(minmaxQ.first < minmaxQ.second)
+-    TS_ASSERT_EQUALS(minmaxQ.first, minQ)
++    // Q is the square root of a difference of near-equal numbers here, so a
++    // last-bit difference, as FMA makes, becomes about 1e-7.
++    TS_ASSERT_DELTA(minmaxQ.first, minQ, 1e-6)
+     TS_ASSERT_DELTA(minmaxQ.second, maxQ, 1e-12)
+   }
+ 
+--- a/Framework/CurveFitting/test/FuncMinimizers/TrustRegionMinimizerTest.h
++++ b/Framework/CurveFitting/test/FuncMinimizers/TrustRegionMinimizerTest.h
+@@ -305,7 +305,8 @@
+     double s1 = 0;
+     double sn = 0;
+     getSvdJ(A, s1, sn);
+-    TS_ASSERT_EQUALS(s1, 5);
+-    TS_ASSERT_EQUALS(sn, 3);
++    // With FMA the SVD can end one rounding step away from the exact values.
++    TS_ASSERT_DELTA(s1, 5, 1e-12);
++    TS_ASSERT_DELTA(sn, 3, 1e-12);
+   }
+ };
+--- a/Framework/CurveFitting/test/Functions/PolynomialTest.h
++++ b/Framework/CurveFitting/test/Functions/PolynomialTest.h
+@@ -73,7 +73,9 @@
+     for (size_t i = 0; i < numPoints; i++) {
+       auto i3 = static_cast<double>(i);
+       i3 = i3 * i3 * i3;
+-      TS_ASSERT_DELTA(yValues[i], a0 + a1 * static_cast<double>(i) + a3 * i3, 1e-12);
++      // One rounding step near the largest values (~2e4) is 3.6e-12, which
++      // FMA can make; allow a few.
++      TS_ASSERT_DELTA(yValues[i], a0 + a1 * static_cast<double>(i) + a3 * i3, 1e-9);
+     }
+   }
+ 

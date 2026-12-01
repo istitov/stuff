@@ -1,0 +1,49 @@
+Run PhaseQuad's two equal-phase cases only on builds without FMA.
+
+testExecPhaseTable and testSwapOrder give every detector asymmetry 1 and
+phase 2, so the 2x2 matrix that PhaseQuadMuon::squash() inverts is
+singular (sxx*syy - sxy^2 is exactly zero), and the values the tests
+expect are the rounding of upstream's build. When the target has FMA,
+Eigen uses FMA instructions and the results differ by about 40%: built
+for alderlake both cases fail, and they pass with PhaseQuadMuon.cpp built
+with -mno-fma (-ffp-contract=off alone changes nothing). Guard them the
+way upstream guards tests that differ on ARM.
+
+--- a/Framework/Muon/test/PhaseQuadMuonTest.h
++++ b/Framework/Muon/test/PhaseQuadMuonTest.h
+@@ -205,6 +205,10 @@
+     TS_ASSERT_DELTA(specImE[50], 0.3360, DELTA);
+   }
+   void testExecPhaseTable() {
++// Every detector has the same phase here, so the matrix that PhaseQuad
++// inverts is singular and the expected values are rounding, which
++// Eigen's FMA code changes.
++#ifndef __FMA__
+     auto phaseQuad = setupAlg(m_loadedData, true);
+     TS_ASSERT_THROWS_NOTHING(phaseQuad->execute());
+     TS_ASSERT(phaseQuad->isExecuted());
+@@ -239,6 +243,7 @@
+     TS_ASSERT_DELTA(specImE[0], 0.0003, DELTA);
+     TS_ASSERT_DELTA(specImE[20], 0.0004, DELTA);
+     TS_ASSERT_DELTA(specImE[50], 0.0005, DELTA);
++#endif
+   }
+   void testNoPhase() {
+     std::vector<std::string> names = {"ID", "Asym", "dummy"};
+@@ -262,6 +267,8 @@
+     TS_ASSERT_THROWS(phaseQuad->execute(), const std::runtime_error &);
+   }
+   void testSwapOrder() {
++// As in testExecPhaseTable.
++#ifndef __FMA__
+     std::vector<std::string> names = {"ID", "phase", "Asymm"};
+     auto phaseQuad = setupAlg(m_loadedData, true, names, true);
+     TS_ASSERT_THROWS_NOTHING(phaseQuad->execute());
+@@ -295,6 +302,7 @@
+     TS_ASSERT_DELTA(specImE[0], 0.0003, DELTA);
+     TS_ASSERT_DELTA(specImE[20], 0.0004, DELTA);
+     TS_ASSERT_DELTA(specImE[50], 0.0005, DELTA);
++#endif
+   }
+   // add test for different order
+ 
