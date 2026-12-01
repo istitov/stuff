@@ -42,8 +42,12 @@ RESTRICT="test"
 # hdf5[cxx,mpi] additionally needs hdf5[unsupported].
 # Runtime atoms cover the installed NEEDED set; Mantid vendors its NeXus C API.
 # Build-only tools, docs dependencies, and unused libraries stay out of RDEPEND.
+# Upstream requires euphonic >=1.6.0,<2.0 and constrains matplotlib to 3.10.*;
+# Abins cannot load euphonic files under euphonic 2, and the 3D, power-scale
+# and TexturePlanner plots fail under matplotlib 3.11. verified 2026-12-01
 RDEPEND="
-	dev-python/euphonic[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/euphonic-1.6.0[${PYTHON_SINGLE_USEDEP}]
+	<dev-python/euphonic-2[${PYTHON_SINGLE_USEDEP}]
 	sci-libs/gsl:=
 	>=sci-libs/hdf-4.4:=
 	sci-libs/hdf5:=[cxx]
@@ -77,7 +81,8 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-libs/boost:=[python,${PYTHON_USEDEP}]
 		>=dev-python/h5py-3.2.0[${PYTHON_USEDEP}]
-		dev-python/matplotlib[${PYTHON_USEDEP}]
+		>=dev-python/matplotlib-3.10[${PYTHON_USEDEP}]
+		<dev-python/matplotlib-3.11[${PYTHON_USEDEP}]
 		>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		>=dev-python/pydantic-2.11.4[${PYTHON_USEDEP}]
