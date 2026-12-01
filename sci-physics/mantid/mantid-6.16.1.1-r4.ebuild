@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 git-r3 cmake
+inherit distutils-r1 git-r3 cmake virtualx
 
 DESCRIPTION="Tools to support the processing of materials-science data"
 HOMEPAGE="https://www.mantidproject.org/"
@@ -31,10 +31,13 @@ KEYWORDS="~amd64 ~arm64"
 # Qt5 needs the deprecation-guard workaround and overlay-only PyQt5; Qt6 needs
 # upstream's 6.11 floor. pyqt5 supplies the Qt5-only pyrcc5 build tool.
 # lz4 is required by the GUI crash handler. Omit unavailable pystack,
-# quasielasticbayes, and quickBayes; only their crash/algorithm paths degrade.
+# pystog, quasielasticbayes, and quickBayes; only their crash/algorithm paths
+# degrade.
 # No CUDA sources or build integration exist.
 IUSE="qt5 +qt6 test"
-RESTRICT="!test? ( test )"
+# The unit tests download about a thousand data files from Mantid's servers.
+PROPERTIES="test_network"
+RESTRICT="test"
 
 # hdf5[cxx,mpi] additionally needs hdf5[unsupported].
 # Runtime atoms cover the installed NEEDED set; Mantid vendors its NeXus C API.
@@ -175,6 +178,11 @@ src_prepare() {
 	sed -i -e 's/COMPONENTS date_time regex serialization filesystem system/COMPONENTS date_time regex serialization filesystem/' \
 		buildconfig/CMake/CommonSetup.cmake || die
 
+	# The framework test targets depend on UnitTestData, which downloads the
+	# data while they build; src_test fetches it, where test_network allows it.
+	sed -i -e '/^\s*add_dependencies([A-Za-z0-9_]* UnitTestData)\s*$/d' \
+		Framework/*/test/CMakeLists.txt || die
+
 	# Keep pip offline and PEP-668-safe, honor DESTDIR, and skip redundant Git probes.
 
 	sed -i \
@@ -199,10 +207,52 @@ src_configure() {
 		# Avoid implicit ccache use and pre-commit source-tree mutation.
 		-DENABLE_PRECOMMIT=OFF
 		-DUSE_CCACHE=OFF
+		# Mantid has no C++20 modules, but CMake scans every C++20 source for
+		# them and keeps a preprocessed copy of each: 34 GB with the unit tests.
+		# verified 2026-11-30
+		-DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 		# Do not inherit upstream's platform-dependent toolkit default.
 		-DMANTID_QT_VERSION=$(usex qt6 6 5)
 	)
 	cmake_src_configure
+}
+
+src_compile() {
+	cmake_src_compile
+	# Upstream's unit tests are not part of the default target.
+	use test && cmake_build AllTests
+}
+
+src_test() {
+	# As upstream's CI does (buildconfig/Jenkins/Conda/build and run-tests):
+	# fetch the unit- and doc-test data, cap each test at two OpenMP threads,
+	# and run the tests labelled UnitTest under X.
+	cmake_build StandardTestData
+	mkdir -p "${HOME}/.mantid" || die
+	echo MultiThreaded.MaxCores=2 > "${HOME}/.mantid/Mantid.user.properties" || die
+	# Upstream's build runs pip with PYTHONUSERBASE=bin/; with site-packages
+	# not writable here, pip installed the editable Python packages (mantid,
+	# mantidqt, ...) as a user install there, so point the tests at it.
+	# verified 2026-12-01
+	local -x PYTHONUSERBASE="${BUILD_DIR}/bin"
+	# Portage unsets USER for the phases (save-ebuild-env.sh), and
+	# ConfigServiceTest checks that Mantid finds a username.
+	# verified 2026-12-01
+	local -x USER=$(whoami)
+	local CMAKE_SKIP_TESTS=(
+		# These import the unpackaged quickBayes, or test algorithms that
+		# Mantid registers only when the unpackaged pystog is present.
+		# verified 2026-12-01
+		python.WorkflowAlgorithms.BayesQuasi2Test
+		python.WorkflowAlgorithms.BayesStretch2Test
+		python.algorithms.PDConvertRealSpaceTest
+		python.algorithms.PDConvertReciprocalSpaceTest
+		# Two cases test an empty array's truth value under mocks, an error
+		# since NumPy 2.2; upstream pins NumPy 2.1. verified 2026-12-01
+		python.Engineering.texture.test_texture_helper
+	)
+	local myctestargs=( -L UnitTest )
+	virtx cmake_src_test
 }
 
 src_install() {
