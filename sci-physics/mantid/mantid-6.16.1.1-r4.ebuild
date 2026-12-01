@@ -39,7 +39,10 @@ IUSE="qt5 +qt6 test"
 PROPERTIES="test_network"
 RESTRICT="test"
 
-# hdf5[cxx,mpi] additionally needs hdf5[unsupported].
+# Mantid reads HDF5 from several threads at once, which upstream's thread-safe
+# HDF5 allows; without hdf5[threads] the concurrent-read tests crash.
+# verified 2026-12-01
+# hdf5[cxx] with threads or mpi additionally needs hdf5[unsupported].
 # Runtime atoms cover the installed NEEDED set; Mantid vendors its NeXus C API.
 # Build-only tools, docs dependencies, and unused libraries stay out of RDEPEND.
 # Upstream requires euphonic >=1.6.0,<2.0 and constrains matplotlib to 3.10.*;
@@ -50,7 +53,7 @@ RDEPEND="
 	<dev-python/euphonic-2[${PYTHON_SINGLE_USEDEP}]
 	sci-libs/gsl:=
 	>=sci-libs/hdf-4.4:=
-	sci-libs/hdf5:=[cxx]
+	sci-libs/hdf5:=[cxx,threads]
 	dev-libs/jsoncpp:=
 	dev-libs/librdkafka:=
 	dev-cpp/muParser:=

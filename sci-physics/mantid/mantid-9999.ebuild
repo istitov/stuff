@@ -31,7 +31,10 @@ KEYWORDS=""
 IUSE="test"
 RESTRICT="!test? ( test )"
 
-# hdf5[cxx,mpi] additionally needs hdf5[unsupported].
+# Mantid reads HDF5 from several threads at once, which upstream's thread-safe
+# HDF5 allows; without hdf5[threads] the concurrent-read tests crash.
+# verified 2026-12-01
+# hdf5[cxx] with threads or mpi additionally needs hdf5[unsupported].
 # lz4 is required by the GUI crash handler. Omit unavailable pystack and
 # quickBayes; only their crash/algorithm paths degrade.
 # Runtime atoms mirror the tagged installed NEEDED set; Mantid vendors NeXus.
@@ -43,7 +46,7 @@ RDEPEND="
 	<dev-python/euphonic-2[${PYTHON_SINGLE_USEDEP}]
 	sci-libs/gsl:=
 	>=sci-libs/hdf-4.4:=
-	sci-libs/hdf5:=[cxx]
+	sci-libs/hdf5:=[cxx,threads]
 	dev-libs/jsoncpp:=
 	dev-libs/librdkafka:=
 	dev-cpp/muParser:=
