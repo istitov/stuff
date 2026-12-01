@@ -37,6 +37,12 @@ BDEPEND="dev-build/rocm-cmake:${SLOT}"
 
 RESTRICT="!test? ( test )"
 
+# The tests define std::hash<__int128>, which libstdc++ 16 provides too.
+# verified 2026-11-30
+PATCHES=(
+	"${FILESDIR}"/${PN}-10.1.0-int128-hash.patch
+)
+
 src_prepare() {
 	# Install namespaced benchmark binaries.
 	if use benchmark; then
