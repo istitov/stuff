@@ -9,7 +9,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 # The subslot-pinned ROCm stack must use one LLVM major.
 LLVM_COMPAT=( 23 )
 
-inherit cmake flag-o-matic multiprocessing llvm-r2 python-any-r1 rocm
+inherit cmake edo flag-o-matic multiprocessing llvm-r2 python-any-r1 rocm
 DESCRIPTION="General matrix-matrix operations library for AMD Instinct accelerators"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipblaslt"
 MY_BASE="https://github.com/ROCm/rocm-libraries/releases/download/therock-$(ver_cut 1-2)"
@@ -17,6 +17,8 @@ SRC_URI="
 	${MY_BASE}/hipblaslt.tar.gz -> hipblaslt-${PV}.tar.gz
 	${MY_BASE}/origami.tar.gz -> origami-${PV}.tar.gz
 	${MY_BASE}/stinkytofu.tar.gz -> stinkytofu-${PV}.tar.gz
+	benchmark? ( ${MY_BASE}/mxdatagenerator.tar.gz -> mxdatagenerator-${PV}.tar.gz )
+	test? ( ${MY_BASE}/mxdatagenerator.tar.gz -> mxdatagenerator-${PV}.tar.gz )
 "
 
 S="${WORKDIR}/hipblaslt"
@@ -110,6 +112,10 @@ src_unpack() {
 	unpack "hipblaslt-${PV}.tar.gz"
 	unpack "origami-${PV}.tar.gz"
 	unpack "stinkytofu-${PV}.tar.gz"
+	# the clients (tests and benchmark) link mxDataGenerator. verified 2026-12-01
+	if use benchmark || use test; then
+		unpack "mxdatagenerator-${PV}.tar.gz"
+	fi
 }
 
 src_prepare() {
@@ -144,6 +150,13 @@ src_prepare() {
 	grep -q '\.\./\.\./shared/origami' CMakeLists.txt ||
 		die "origami sibling-path anchor moved"
 	sed -e 's:../../shared/origami:../origami:' -i CMakeLists.txt || die
+
+	if use benchmark || use test; then
+		grep -q '\.\./\.\./shared/mxdatagenerator' clients/common/CMakeLists.txt ||
+			die "mxdatagenerator sibling-path anchor moved"
+		sed -e 's:\.\./\.\./shared/mxdatagenerator:../mxdatagenerator:' \
+			-i clients/common/CMakeLists.txt || die
+	fi
 
 	grep -q '\.\./\.\./\.\./\.\./shared/stinkytofu' tensilelite/rocisa/CMakeLists.txt ||
 		die "stinkytofu sibling-path anchor moved"
@@ -244,6 +257,11 @@ src_install() {
 src_test() {
 	check_amdgpu
 
+	# hipblaslt-test is added to CTest only within the rocm-libraries tree
+	# (shared/ctest), so cmake_src_test finds no tests; run it like TheRock CI
+	# does (no filter). verified 2026-12-01
+	cd "${BUILD_DIR}"/clients || die
 	# Avoid the known dGPU+iGPU MatrixTransformTest.MultipleDevices failure.
-	HIP_VISIBLE_DEVICES=0 cmake_src_test
+	local -x HIP_VISIBLE_DEVICES=0
+	edob ./hipblaslt-test
 }

@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 LLVM_COMPAT=( 22 )
 
-inherit cmake flag-o-matic multiprocessing llvm-r2 python-any-r1 rocm
+inherit cmake edo flag-o-matic multiprocessing llvm-r2 python-any-r1 rocm
 DESCRIPTION="General matrix-matrix operations library for AMD Instinct accelerators"
 HOMEPAGE="https://github.com/ROCm/rocm-libraries/tree/develop/projects/hipblaslt"
 SRC_URI="
@@ -189,6 +189,10 @@ src_test() {
 	check_amdgpu
 
 	# 7900 XTX: 340s full; 5s with GTEST_FILTER='*quick*'.
+	# hipblaslt-test registers no CTest tests in the release tarball, so
+	# cmake_src_test finds nothing; run the binary. verified 2026-12-01
+	cd "${BUILD_DIR}"/clients || die
 	# Pin the dGPU to avoid the known dGPU+iGPU MultipleDevices failure.
-	HIP_VISIBLE_DEVICES=0 cmake_src_test
+	local -x HIP_VISIBLE_DEVICES=0
+	edob ./hipblaslt-test
 }

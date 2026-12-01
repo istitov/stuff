@@ -17,6 +17,7 @@ SRC_URI="
 	${MY_URI}/origami.tar.gz -> origami-${PV}.tar.gz
 	${MY_URI}/stinkytofu.tar.gz -> stinkytofu-${PV}.tar.gz
 	benchmark? ( ${MY_URI}/mxdatagenerator.tar.gz -> mxdatagenerator-${PV}.tar.gz )
+	test? ( ${MY_URI}/mxdatagenerator.tar.gz -> mxdatagenerator-${PV}.tar.gz )
 "
 
 # monorepo layout: hipBLASLt refers to ../../shared/{origami,stinkytofu,mxdatagenerator}
@@ -110,7 +111,10 @@ src_unpack() {
 	popd >/dev/null || die
 	pushd shared >/dev/null || die
 	unpack origami-${PV}.tar.gz stinkytofu-${PV}.tar.gz
-	use benchmark && unpack mxdatagenerator-${PV}.tar.gz
+	# the clients (tests and benchmark) link mxDataGenerator. verified 2026-12-01
+	if use benchmark || use test; then
+		unpack mxdatagenerator-${PV}.tar.gz
+	fi
 	popd >/dev/null || die
 }
 
