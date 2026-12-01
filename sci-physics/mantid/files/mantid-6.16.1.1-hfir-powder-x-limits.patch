@@ -1,0 +1,25 @@
+Read HFIRPowderReduction's XMin and XMax as single values.
+
+XMin and XMax are array properties, so a supplied value stayed a one-element
+array through the binning arithmetic, and NumPy 2.5 no longer converts such
+an array to the int that ResampleX's NumberBins takes: the reduction failed
+whenever either was given. 6.16.1.2 reworked this code with scalar
+properties (#42125); take the one value here instead.
+
+--- a/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/HFIRPowderReduction.py
++++ b/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/HFIRPowderReduction.py
+@@ -1638,11 +1638,12 @@
+         if self.getProperty("xMin").isDefault:
+             _xMin = 1e16
+         else:
+-            _xMin = self.getProperty("XMin").value
++            # XMin and XMax are array properties, copied from ResampleX.
++            _xMin = self.getProperty("XMin").value.item()
+         if self.getProperty("xMax").isDefault:
+             _xMax = -1e16
+         else:
+-            _xMax = self.getProperty("XMax").value
++            _xMax = self.getProperty("XMax").value.item()
+ 
+         # update values based on all workspaces
+         for name in workspaces:

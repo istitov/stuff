@@ -147,8 +147,11 @@ MY_PREFIX="/opt/mantid"
 
 src_prepare() {
 	# eapply cannot decompress xz patches.
-	xz -dc "${FILESDIR}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch.xz" \
-		> "${T}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch" || die
+	local p b
+	for p in "${FILESDIR}"/${PN}-6.16.1.1-{numpy-2-scipy-compat,orsopy-1.2.3,saveplot1d-plotly-7}.patch.xz; do
+		b=${p##*/}
+		xz -dc "${p}" > "${T}/${b%.xz}" || die
+	done
 
 	eapply "${FILESDIR}/${PN}-6.16.1.1-hdf-4.4.patch"
 	eapply "${FILESDIR}/${PN}-6.16.1.1-openssl-4.patch"
@@ -170,6 +173,17 @@ src_prepare() {
 	# NumPy 2.5's eig returns complex arrays, so the Slice Viewer drew no
 	# spherical or ellipsoidal peak. verified 2026-12-01
 	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5-eig.patch"
+	# NumPy 2 and current SciPy broke the ILL reflectometry angles,
+	# CrystalField fits, Abins and several SciPy imports; upstream's fixes
+	# from 6.16.1.2 without its Instrument 2.0 changes. verified 2026-12-01
+	eapply "${T}/${PN}-6.16.1.1-numpy-2-scipy-compat.patch"
+	# HFIRPowderReduction failed whenever XMin or XMax was given: NumPy 2.5
+	# does not convert their one-element arrays. verified 2026-12-01
+	eapply "${FILESDIR}/${PN}-6.16.1.1-hfir-powder-x-limits.patch"
+	# orsopy 1.2.3, the version packaged, reordered File's fields, so ORSO
+	# output lost its file comments; upstream's fix from 6.16.1.2.
+	# verified 2026-12-01
+	eapply "${T}/${PN}-6.16.1.1-orsopy-1.2.3.patch"
 	# plotly 7 removed the API that SavePlot1D's plotly output used;
 	# upstream's fix from 7.0.0. verified 2026-12-01
 	eapply "${T}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch"
