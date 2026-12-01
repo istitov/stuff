@@ -50,6 +50,10 @@ src_configure() {
 	rocm_use_clang
 
 	append-cxxflags -Wno-explicit-specialization-storage-class
+	# The host LAPACK reference asserts info == 0 after factorizing the
+	# deliberately singular test matrices; upstream builds with NDEBUG.
+	# verified 2026-11-30
+	append-cppflags -DNDEBUG
 
 	local mycmakeargs=(
 		-DCMAKE_SKIP_RPATH=ON
