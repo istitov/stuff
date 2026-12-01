@@ -116,8 +116,18 @@ src_configure() {
 
 src_test() {
 	check_amdgpu
+	# no RPATH: use the library from the build tree, not an installed one
+	local -x LD_LIBRARY_PATH="${BUILD_DIR}/library"
+	# host-side unit tests
+	cmake_src_test
+
+	# upstream "standard" category; the unfiltered run also takes the nightly
+	# and stress categories and was still going after 1.5 h on gfx1150.
+	# csritilu0 diverges on gfx1100 depending on the preceding tests (f32
+	# sync_split), and async_split with Chevron2 fails intermittently.
+	# verified 2026-11-30
 	cd "${BUILD_DIR}/clients/staging" || die
-	LD_LIBRARY_PATH="${BUILD_DIR}/library" edob ./rocsparse-test
+	edob ./rocsparse-test --gtest_filter="quick/*:pre_checkin/*-*known_bug*:*csritilu0*precond*"
 }
 
 src_install() {
