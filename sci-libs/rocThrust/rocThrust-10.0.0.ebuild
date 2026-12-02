@@ -31,13 +31,14 @@ RESTRICT="!test? ( test )"
 
 RDEPEND="dev-util/hip:${SLOT}
 	sci-libs/rocPRIM:${SLOT}
-	test? ( dev-cpp/gtest )
 	benchmark? (
 		>=dev-cpp/benchmark-1.9.5:=
 		sci-libs/rocRAND:${SLOT}
 	)
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? ( dev-cpp/gtest )
+"
 BDEPEND="
 	>=dev-build/cmake-3.22
 	dev-build/rocm-cmake
