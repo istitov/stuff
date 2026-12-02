@@ -148,6 +148,7 @@ src_install() {
 		local HTML_DOCS=( "${WORKDIR}"/html/. )
 		DOCS+=( "${DISTDIR}"/${MY_PN}-{user,ref}-${DOC_PV}.pdf )
 	fi
+	einstalldocs
 
 	# Let the current Python 3 NumPy own the unversioned f2py link.
 	rm "${ED}"/usr/bin/f2py || die
