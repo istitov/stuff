@@ -15,9 +15,24 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
+PATCHES=(
+	"${FILESDIR}"/${P}-log-mantissa-exponent.patch
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DGCEM_BUILD_TESTS=$(usex test ON OFF)
 	)
 	cmake_src_configure
+}
+
+src_test() {
+	# Upstream builds standalone test programs but does not register CTest tests.
+	cmake_build gcem_tests
+
+	local test
+	for test in "${BUILD_DIR}"/tests/*.test; do
+		einfo "Running ${test##*/}"
+		"${test}" || die "${test##*/} failed"
+	done
 }

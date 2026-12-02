@@ -1,0 +1,54 @@
+Take log()'s mantissa and decimal exponent from the same scaling steps.
+
+log_breakup() computed mantissa(x) and find_exponent(x) separately.
+mantissa() scales by 10 per step; find_exponent() scales by 1e4, 1e2 or
+10 and compares against T(1e-03) and T(1e-01), which are double
+literals. For long double the two can land on different sides of a
+decade boundary: 0.1L is below T(1e-01), so find_exponent() takes the
+1e2 step, reaches exactly 10 and returns -2, while mantissa() reaches 1.
+log(0.1L) then returns log(0.01L), and so does every function built on
+log(), such as incomplete_beta() (tests/incomplete_beta.cpp fails).
+Double inputs near the bottom of the range (1e-300) hit the same
+mismatch.
+
+Scale x once and carry the exponent along, so both parts always
+describe the same x. mantissa() and find_exponent() are left in place.
+See https://github.com/kthohr/gcem/issues/59 (the open fix, pull 60,
+keeps the two separate functions and still mismatches elsewhere).
+
+--- a/include/gcem_incl/log.hpp
++++ b/include/gcem_incl/log.hpp
+@@ -115,10 +115,21 @@
+ template<typename T>
+ constexpr
+ T
+-log_breakup(const T x)
++log_breakup(const T x, const llint_t exponent)
+ noexcept
+-{   // x = a*b, where b = 10^c
+-    return( log_mantissa(mantissa(x)) + T(GCEM_LOG_10) * T(find_exponent(x,0)) );
++{   // x = a*b, where b = 10^c; a and c come from the same scaling steps
++    return( // < 1
++            x < T(1e-03) ? \
++                log_breakup(x * T(1e+04), exponent - llint_t(4)) :
++            x < T(1e-01) ? \
++                log_breakup(x * T(1e+02), exponent - llint_t(2)) :
++            x < T(1) ? \
++                log_breakup(x * T(10), exponent - llint_t(1)) :
++            // > 10
++            x > T(10) ? \
++                log_breakup(x / T(10), exponent + llint_t(1)) :
++            // else
++                log_mantissa(x) + T(GCEM_LOG_10) * T(exponent) );
+ }
+ 
+ template<typename T>
+@@ -144,7 +155,7 @@
+             // else
+                 (x < T(0.5) || x > T(1.5)) ?
+                 // if 
+-                    log_breakup(x) :
++                    log_breakup(x, llint_t(0)) :
+                 // else
+                     log_main(x) );
+ }
