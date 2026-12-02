@@ -35,10 +35,11 @@ RDEPEND="
 	sci-libs/odrpack95:=
 	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
 "
-# robin-map is header-only, used by the static nanobind.
+# robin-map is header-only, used by the static nanobind; the nanobind wrap's
+# meson.build requires tsl-robin-map >=1.4.0. verified 2026-12-02
 DEPEND="
 	${RDEPEND}
-	dev-cpp/robin-map
+	>=dev-cpp/robin-map-1.4.0
 "
 BDEPEND="
 	app-arch/unzip
