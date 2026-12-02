@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (327) ---
+# --- pypi (328) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -1205,6 +1205,10 @@ pypi = "xyzservices"
 ["dev-python/zarr"]
 source = "pypi"
 pypi = "zarr"
+
+["dev-python/zarr-sqlite"]
+source = "pypi"
+pypi = "zarr-sqlite"
 
 ["dev-python/zensical"]
 source = "pypi"
