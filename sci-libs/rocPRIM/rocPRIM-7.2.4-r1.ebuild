@@ -36,6 +36,10 @@ BDEPEND="dev-build/rocm-cmake"
 
 RESTRICT="!test? ( test )"
 
+PATCHES=(
+	"${FILESDIR}"/${P}-cstring.patch
+)
+
 src_prepare() {
 	# Install benchmark binaries.
 	if use benchmark; then

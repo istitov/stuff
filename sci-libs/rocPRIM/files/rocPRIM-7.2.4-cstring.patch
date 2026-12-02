@@ -1,0 +1,16 @@
+texture_cache_iterator.hpp calls memset() without including <cstring>, and
+none of the headers it does include declares it. Host code that includes
+rocprim/rocprim.hpp before anything that does then sees only the __device__
+memset overload from the HIP headers and fails to compile. Upstream added
+the include by 10.0.0.
+
+--- a/rocprim/include/rocprim/iterator/texture_cache_iterator.hpp
++++ b/rocprim/include/rocprim/iterator/texture_cache_iterator.hpp
+@@ -23,6 +23,7 @@
+ 
+ #include <iterator>
+ #include <cstddef>
++#include <cstring>
+ #include <type_traits>
+ 
+ #include "../config.hpp"
