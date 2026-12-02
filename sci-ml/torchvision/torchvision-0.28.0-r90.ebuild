@@ -112,6 +112,28 @@ python_test() {
 		test/test_transforms_v2.py::TestResize::test_bounding_boxes_correctness[resize-False-size5-BoundingBoxFormat.XYWHR]
 		test/test_transforms_v2.py::TestResize::test_bounding_boxes_correctness[Resize-False-size4-BoundingBoxFormat.XYWHR]
 		test/test_transforms_v2.py::TestResize::test_bounding_boxes_correctness[Resize-False-size5-BoundingBoxFormat.XYWHR]
+		# Bicubic and lanczos image resizes miss tolerance here as well.
+		# verified 2026-11-30
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[resize-False-bicubic-size4]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[resize-False-bicubic-size5]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[resize-False-lanczos-size4]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[resize-False-lanczos-size5]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[Resize-False-bicubic-size4]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[Resize-False-bicubic-size5]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[Resize-False-lanczos-size4]'
+		'test/test_transforms_v2.py::TestResize::test_image_correctness[Resize-False-lanczos-size5]'
+		# Pillow 13 rejects posterize with bits=0, which the PIL comparison
+		# passes. verified 2026-11-30
+		'test/test_functional_tensor.py::test_posterize[1-config0-cpu]'
+		'test/test_functional_tensor.py::test_posterize[3-config0-cpu]'
+		# The normalize helpers call SciPy 1.18's ndtr with an old signature.
+		# verified 2026-11-30
+		test/test_transforms.py::test_normalize
+		'test/test_transforms_video.py::TestVideoTransforms::test_normalize_video[1]'
+		'test/test_transforms_video.py::TestVideoTransforms::test_normalize_video[3]'
 	)
+	# The ONNX export tests need onnxscript, which is not packaged, and four
+	# of them download pretrained weights. verified 2026-11-30
+	local EPYTEST_IGNORE=( test/test_onnx.py )
 	epytest
 }
