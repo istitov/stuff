@@ -136,6 +136,16 @@ src_unpack() {
 
 src_prepare() {
 	use cuda && cuda_src_prepare
+
+	# Since master-1171, USE=webp without webm fails on an undeclared
+	# WEBP_MAX_DIMENSION: webp/encode.h is included only for WebM. Apply the
+	# fix while master still needs it. verified 2026-12-02
+	local f=src/dgl/ops/video_encoding.cpp
+	if [[ -f ${f} ]] && ! sed -n '/^#ifdef SD_USE_WEBP$/,/^#endif$/p' "${f}" |
+			grep -q 'webp/encode\.h'; then
+		eapply "${FILESDIR}/${PN}-0_pre1171-webp-encode-include.patch"
+	fi
+
 	cmake_src_prepare
 }
 
