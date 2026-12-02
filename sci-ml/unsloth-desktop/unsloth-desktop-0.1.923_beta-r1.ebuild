@@ -625,7 +625,7 @@ S="${WORKDIR}/unsloth-${PV/_beta/-beta}"
 # 0.1.911_beta shortened the doc comment above resolve_backend_binary(),
 # which broke that hunk's context, so the system-backend patch was
 # rebased; the hunks are otherwise unchanged. Verified 2026-10-26.
-# Applies unchanged to 0.1.922_beta. Verified 2026-11-22.
+# Applies unchanged to 0.1.923_beta. Verified 2026-11-24.
 PATCHES=(
 	"${FILESDIR}/${PN}-0.1.911-system-backend.patch"
 	# url 2.5.8, reachable through tauri, overflows the stack on nested
@@ -664,6 +664,7 @@ DEPEND="
 	x11-libs/pango
 "
 RDEPEND="
+	dev-libs/libayatana-appindicator
 	${DEPEND}
 	sci-ml/unsloth[studio]
 "

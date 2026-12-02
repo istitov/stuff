@@ -663,6 +663,7 @@ DEPEND="
 	x11-libs/pango
 "
 RDEPEND="
+	dev-libs/libayatana-appindicator
 	${DEPEND}
 	sci-ml/unsloth[studio]
 "
