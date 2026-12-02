@@ -1,0 +1,27 @@
+Look up cuMemGetAllocationGranularity by version on CUDA 13.
+
+cudaGetDriverEntryPoint() is deprecated in CUDA 13, and the 13.x runtime
+returns cudaErrorInvalidValue for this symbol, so constructing a
+nanovdb::cuda::DeviceStreamMap aborts with "CUDA error 1: invalid
+argument" (TestNanoVDBCUDA.DeviceStreamMap). Use
+cudaGetDriverEntryPointByVersion() there.
+
+Backport of upstream commit 3b64696777f1 ("Fix CUDA 13 deprecation
+warning", #2100), released in 13.0.0.
+
+diff --git a/nanovdb/nanovdb/cuda/DeviceStreamMap.h b/nanovdb/nanovdb/cuda/DeviceStreamMap.h
+--- a/nanovdb/nanovdb/cuda/DeviceStreamMap.h
++++ b/nanovdb/nanovdb/cuda/DeviceStreamMap.h
+@@ -77,7 +77,11 @@ DeviceStreamMap::DeviceStreamMap(DeviceType t, std::vector<int> exclude, int ver
+     cudaCheck(cudaSetDevice(current));// reset to the previous device
+ 
+     void* entryPoint = nullptr;
+-#if CUDART_VERSION >= 12000// queryResult argument was added in CUDA 12
++#if CUDART_VERSION >= 13000
++    cudaDriverEntryPointQueryResult queryResult;
++    cudaCheck(cudaGetDriverEntryPointByVersion("cuMemGetAllocationGranularity", &entryPoint, 13000, cudaEnableDefault, &queryResult));
++    NANOVDB_ASSERT(queryResult == cudaDriverEntryPointSuccess);
++#elif CUDART_VERSION >= 12000// queryResult argument was added in CUDA 12
+     cudaDriverEntryPointQueryResult queryResult;
+     cudaCheck(cudaGetDriverEntryPoint("cuMemGetAllocationGranularity", &entryPoint, cudaEnableDefault, &queryResult));
+     NANOVDB_ASSERT(queryResult == cudaDriverEntryPointSuccess);

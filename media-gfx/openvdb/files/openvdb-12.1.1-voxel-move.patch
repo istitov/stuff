@@ -1,0 +1,39 @@
+Fix the move operations of VoxelBlockManagerHandle.
+
+The move constructor and move assignment read other.mblockCount,
+other.mfirstOffset, other.mlastOffset and other.mlowerCount, which do
+not exist; the members are spelled mBlockCount and so on. The class is a
+template, so this fails to compile only where a handle is moved, as in
+NanoVDB's CUDA unit test.
+
+--- a/nanovdb/nanovdb/tools/VoxelBlockManager.h
++++ b/nanovdb/nanovdb/tools/VoxelBlockManager.h
+@@ -56,20 +56,20 @@
+     VoxelBlockManagerHandle& operator=(VoxelBlockManagerHandle&& other) noexcept {
+         mFirstLeafID = std::move(other.mFirstLeafID);
+         mJumpMap = std::move(other.mJumpMap);
+-        mBlockCount = other.mblockCount;
+-        mFirstOffset = other.mfirstOffset;
+-        mLastOffset = other.mlastOffset;
+-        mLowerCount = other.mlowerCount;
++        mBlockCount = other.mBlockCount;
++        mFirstOffset = other.mFirstOffset;
++        mLastOffset = other.mLastOffset;
++        mLowerCount = other.mLowerCount;
+         return *this;
+     }
+ 
+     VoxelBlockManagerHandle(VoxelBlockManagerHandle&& other) noexcept {
+         mFirstLeafID = std::move(other.mFirstLeafID);
+         mJumpMap = std::move(other.mJumpMap);
+-        mBlockCount = other.mblockCount;
+-        mFirstOffset = other.mfirstOffset;
+-        mLastOffset = other.mlastOffset;
+-        mLowerCount = other.mlowerCount;
++        mBlockCount = other.mBlockCount;
++        mFirstOffset = other.mFirstOffset;
++        mLastOffset = other.mLastOffset;
++        mLowerCount = other.mLowerCount;
+     }
+ 
+     ~VoxelBlockManagerHandle() { this->reset(); }

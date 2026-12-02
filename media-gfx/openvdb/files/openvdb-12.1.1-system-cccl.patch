@@ -1,0 +1,25 @@
+Use the CUDA toolkit's CCCL for NanoVDB.
+
+With NANOVDB_USE_CUDA, upstream clones the main branch of nvidia/cccl
+through CPM at configure time: a network fetch inside the build, and a
+moving target. The CUDA toolkit ships CCCL with a CMake config; use
+that.
+
+--- a/nanovdb/nanovdb/CMakeLists.txt
++++ b/nanovdb/nanovdb/CMakeLists.txt
+@@ -117,14 +117,7 @@
+   find_package(CUDAToolkit)
+ 
+ 
+-  include(../../cmake/CPM.cmake)
+-
+-  # This will automatically clone CCCL from GitHub and make the exported cmake targets available
+-  CPMAddPackage(
+-      NAME CCCL
+-      GITHUB_REPOSITORY nvidia/cccl
+-      GIT_TAG main # Fetches the latest commit on the main branch
+-  )
++  find_package(CCCL CONFIG REQUIRED HINTS "${CUDAToolkit_LIBRARY_DIR}/cmake/cccl")
+ 
+   find_package(NCCL)
+ endif()

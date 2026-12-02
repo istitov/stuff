@@ -1318,7 +1318,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (255) ---
+# --- github (256) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2276,6 +2276,12 @@ source = "github"
 github = "woelper/oculante"
 use_max_tag = true
 include_regex = '^[0-9]+\.[0-9]+\.[0-9]+$'
+prefix = "v"
+
+["media-gfx/openvdb"]
+source = "github"
+github = "AcademySoftwareFoundation/openvdb"
+use_max_tag = true
 prefix = "v"
 
 ["media-gfx/orcaslicer"]
