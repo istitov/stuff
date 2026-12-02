@@ -30,6 +30,7 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}
 # comfy_kitchen in eight, so both are hard dependencies. verified 2026-10-06
 # The GGUF freeze entry belongs to a custom node, not core. verified 2026-09-09
 RDEPEND="${PYTHON_DEPS}
+	~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_SINGLE_USEDEP},cuda=]
 	sci-ml/caffe2[${PYTHON_SINGLE_USEDEP},cuda?,rocm?]
 	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.50.3[${PYTHON_SINGLE_USEDEP}]
@@ -39,7 +40,6 @@ RDEPEND="${PYTHON_DEPS}
 	~dev-python/comfyui-embedded-docs-0.5.17[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		~dev-python/comfy-aimdo-bin-0.6.0[${PYTHON_USEDEP},cuda=]
-		~dev-python/comfy-kitchen-bin-0.2.41[${PYTHON_USEDEP},cuda=]
 		>=sci-ml/safetensors-0.4.2[${PYTHON_USEDEP}]
 		sci-ml/sentencepiece[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.25.0[${PYTHON_USEDEP}]
@@ -87,9 +87,7 @@ RDEPEND="${PYTHON_DEPS}
 "
 # Triton floats because caffe2/torchvision do not pin torch; pin the full stack
 # before Triton. verified 2026-09-09
-# nodes_glsl needs both PyOpenGL and comfy_angle; without the latter it is
-# silently skipped. The import target exists, but GL runtime remains unverified.
-# verified against 0.34.3 on 2026-09-03
+# The GLSL node uses PyOpenGL for EGL and GLES3 and comfy-angle for the renderer.
 BDEPEND="${PYTHON_DEPS}"
 
 src_install() {
@@ -144,7 +142,8 @@ pkg_postinst() {
 		elog "backend. comfy_aimdo's VRAM offload is a no-op on ROCm."
 	else
 		elog "USE=-cuda -rocm: comfy_aimdo/comfy_kitchen install their pure-python"
-		elog "fallbacks (no GPU offload, eager kernels) and ComfyUI runs on CPU -- slow."
+		elog "fallbacks (no GPU offload, eager kernels). These USE flags do not"
+		elog "select ComfyUI's runtime device. For CPU execution, run: comfyui --cpu"
 	fi
 	if use compile; then
 		elog ""
