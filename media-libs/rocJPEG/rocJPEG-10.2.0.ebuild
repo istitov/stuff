@@ -46,9 +46,6 @@ RDEPEND="
 	x11-libs/libdrm[video_cards_amdgpu]
 "
 DEPEND="${RDEPEND}"
-BDEPEND="
-	dev-build/rocm-cmake:${SLOT}
-"
 
 src_configure() {
 	rocm_use_clang
