@@ -13,23 +13,27 @@ HOMEPAGE="
 	https://github.com/gpoore/latex2pydata
 	https://pypi.org/project/latex2pydata/
 "
-# PV follows the independently tagged LaTeX component; its Python package
-# remains 0.5.0. minted 3.8 rejects the development .sty in python/v0.5.0.
-# verified 2026-07-27
 SRC_URI="
-	https://github.com/gpoore/${PN}/archive/refs/tags/latex/v${PV}.tar.gz
+	https://github.com/gpoore/${PN}/archive/refs/tags/python/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 "
 
-S="${WORKDIR}/${PN}-latex-v${PV}"
+S="${WORKDIR}/${PN}-python-v${PV}"
 
 LICENSE="LPPL-1.3c"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# fourier.sty and upquote.sty.
+# Tests require fourier.sty and upquote.sty.
 BDEPEND="
 	>=dev-texlive/texlive-fontsextra-2024
+	>=dev-texlive/texlive-latexextra-2024
+"
+
+# The installed latex2pydata.sty loads fvextra and errors out on one older
+# than 2024/05/16; texlive-latexextra-2024 ships 2024/11/17.
+# verified 2026-12-02
+RDEPEND="
 	>=dev-texlive/texlive-latexextra-2024
 "
 

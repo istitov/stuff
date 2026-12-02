@@ -30,6 +30,13 @@ BDEPEND="
 	>=dev-texlive/texlive-latexextra-2024
 "
 
+# The installed latex2pydata.sty loads fvextra and errors out on one older
+# than 2024/05/16; texlive-latexextra-2024 ships 2024/11/17.
+# verified 2026-12-02
+RDEPEND="
+	>=dev-texlive/texlive-latexextra-2024
+"
+
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
