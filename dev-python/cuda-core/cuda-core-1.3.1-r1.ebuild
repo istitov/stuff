@@ -47,10 +47,11 @@ KEYWORDS="~amd64"
 # cuda-bindings is also a build dependency because .pyx files cimport its .pxd
 # headers, despite upstream declaring it only in runtime extras. From 1.3.0
 # the cu13 extra sets a cuda-bindings floor that build_hooks.py and the
-# import-time check both enforce.
+# import-time check both enforce, and caps it below 14. verified 2026-12-02
 RDEPEND="
 	>=dev-python/cuda-pathfinder-1.4.2[${PYTHON_USEDEP}]
 	>=dev-python/cuda-bindings-13.5.0[${PYTHON_USEDEP}]
+	<dev-python/cuda-bindings-14[${PYTHON_USEDEP}]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-util/nvidia-cuda-toolkit:=
 "
@@ -58,9 +59,14 @@ DEPEND="${RDEPEND}"
 BDEPEND="
 	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
 	>=dev-python/cuda-bindings-13.5.0[${PYTHON_USEDEP}]
+	<dev-python/cuda-bindings-14[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
 	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
+	|| (
+		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-scm-10.1.1[${PYTHON_USEDEP}]
+	)
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
 
@@ -76,6 +82,14 @@ src_unpack() {
 		--strip-components=1 "cccl-${CCCL_COMMIT}/libcudacxx/include" || die
 	[[ -f ${dest}/libcudacxx/include/cuda/tma ]] ||
 		die "pinned CCCL lacks <cuda/tma>; build_hooks.py would reject it"
+}
+
+src_prepare() {
+	# ${S}/_build_shared.py is a link into cuda_bindings_13, outside ${S}.
+	pushd .. >/dev/null || die
+	eapply "${FILESDIR}/${PN}-1.3.1-no-forced-strip.patch"
+	popd >/dev/null || die
+	distutils-r1_src_prepare
 }
 
 # build_hooks.py requires CUDA_HOME to locate cuda.h.

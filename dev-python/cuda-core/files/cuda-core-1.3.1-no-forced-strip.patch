@@ -1,0 +1,13 @@
+Leave symbol stripping to the package manager instead of removing symbols
+while linking Python extensions. cuda_core/_build_shared.py links here.
+
+--- a/cuda_bindings_13/_build_shared.py
++++ b/cuda_bindings_13/_build_shared.py
+@@ -246,7 +246,6 @@
+             extra_compile_args += ["-g", "-O0", "-D _GLIBCXX_ASSERTIONS"]
+         else:
+             extra_compile_args += ["-g0", "-O2"]
+-            extra_link_args += ["-Wl,--strip-all"]
+ 
+     if coverage:
+         # CYTHON_TRACE_NOGIL indicates to trace nogil functions.  It is not
