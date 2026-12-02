@@ -58,6 +58,23 @@ src_prepare() {
 	done
 	sed -e "/cmake_minimum_required/ s/3\.5/3.10/" \
 		-i opencl/khronos/icd/CMakeLists.txt opencl/khronos/headers/opencl2.2/tests/CMakeLists.txt || die
+
+	# Allocate all free memory or a buffer of the maximum allocation size.
+	# On APUs this starves other GPU clients (crashing the desktop session) or OOMs.
+	cat >> opencl/tests/ocltst/module/runtime/oclruntime.exclude <<-EOF || die
+		OCLMemoryInfo
+		OCLCreateBuffer
+		OCLCreateImage
+	EOF
+
+	# rocclr finds glXGetProcAddress via dlsym(RTLD_DEFAULT); expose the GL
+	# libraries of the oclgl module, or every GL interop test fails to open.
+	# verified 2026-12-02
+	grep -qF 'dlopen(m_paths[i].c_str(), RTLD_NOW)' opencl/tests/ocltst/env/ocltst.cpp ||
+		die "ocltst module dlopen anchor moved"
+	sed -e "s/dlopen(m_paths\[i\].c_str(), RTLD_NOW)/dlopen(m_paths[i].c_str(), RTLD_NOW | RTLD_GLOBAL)/" \
+		-i opencl/tests/ocltst/env/ocltst.cpp || die
+
 	cmake_src_prepare
 }
 
@@ -65,6 +82,12 @@ src_configure() {
 	# Avoid strict-aliasing and LTO failures (bug #856088, ROCm/clr#64).
 	append-flags -fno-strict-aliasing
 	filter-lto
+
+	use debug && CMAKE_BUILD_TYPE="Debug"
+	# Upstream release builds have assertions disabled; some are reachable
+	# (e.g. Isa::isCompatible on gfx90c), aborting otherwise working programs.
+	# Bug: https://bugs.gentoo.org/984577
+	use debug || append-cppflags -DNDEBUG
 
 	# Fix the ld.lld link (ROCm-OpenCL-Runtime#155).
 	append-ldflags $(test-flags-CCLD -Wl,--undefined-version)

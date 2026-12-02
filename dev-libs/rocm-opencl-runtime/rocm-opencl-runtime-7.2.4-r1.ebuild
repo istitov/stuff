@@ -46,6 +46,23 @@ src_prepare() {
 	# Raise the obsolete CMake minimum.
 	sed -e "/cmake_minimum_required/ s/3\.5/3.10/" \
 		-i opencl/khronos/icd/CMakeLists.txt opencl/khronos/headers/opencl2.2/tests/CMakeLists.txt || die
+
+	# Allocate all free memory or a buffer of the maximum allocation size.
+	# On APUs this starves other GPU clients (crashing the desktop session) or OOMs.
+	cat >> opencl/tests/ocltst/module/runtime/oclruntime.exclude <<-EOF || die
+		OCLMemoryInfo
+		OCLCreateBuffer
+		OCLCreateImage
+	EOF
+
+	# rocclr finds glXGetProcAddress via dlsym(RTLD_DEFAULT); expose the GL
+	# libraries of the oclgl module, or every GL interop test fails to open.
+	# verified 2026-12-02
+	grep -qF 'dlopen(m_paths[i].c_str(), RTLD_NOW)' opencl/tests/ocltst/env/ocltst.cpp ||
+		die "ocltst module dlopen anchor moved"
+	sed -e "s/dlopen(m_paths\[i\].c_str(), RTLD_NOW)/dlopen(m_paths[i].c_str(), RTLD_NOW | RTLD_GLOBAL)/" \
+		-i opencl/tests/ocltst/env/ocltst.cpp || die
+
 	cmake_src_prepare
 }
 
@@ -53,6 +70,12 @@ src_configure() {
 	# Avoid strict-aliasing and LTO failures (Gentoo bug 856088; clr issue 64).
 	append-flags -fno-strict-aliasing
 	filter-lto
+
+	use debug && CMAKE_BUILD_TYPE="Debug"
+	# Upstream release builds have assertions disabled; some are reachable
+	# (e.g. Isa::isCompatible on gfx90c), aborting otherwise working programs.
+	# Bug: https://bugs.gentoo.org/984577
+	use debug || append-cppflags -DNDEBUG
 
 	# Permit undefined symbol versions with lld (upstream issue 155).
 	append-ldflags $(test-flags-CCLD -Wl,--undefined-version)
@@ -85,6 +108,16 @@ src_install() {
 	doins tools/cltrace/libcltrace.so
 }
 
+# 7.2's ocltst exits 0 even when tests fail (10.0 returns 1), so check the
+# failure count in each module's own log. verified 2026-12-02
+_ocltst_check() {
+	local log=${1}
+	grep -Eq '^Total Failed Tests: +0 ' "${log}" || {
+		cat "${log}"
+		die "ocltst reported failed tests, see ${log}"
+	}
+}
+
 src_test() {
 	check_amdgpu
 	cd "${BUILD_DIR}"/tests/ocltst || die
@@ -100,13 +133,17 @@ src_test() {
 			ewarn "${instruction2}"
 			die "This display does not have AMD OpenGL vendor!"
 		fi
-		./ocltst -m $(realpath liboclgl.so) -A ogl.exclude
-		eend $? || die "oclgl test failed"
+		./ocltst -m $(realpath liboclgl.so) -A ogl.exclude |& tee "${T}"/ocltst-oclgl.log
+		eend ${PIPESTATUS[0]} || die "oclgl test failed"
+		_ocltst_check "${T}"/ocltst-oclgl.log
 	else
 		ewarn "${instruction1}"
 		ewarn "${instruction2}"
 		die "\${OCLGL_DISPLAY} not set."
 	fi
-	edob ./ocltst -m $(realpath liboclruntime.so) -A oclruntime.exclude
-	edob ./ocltst -m $(realpath liboclperf.so) -A oclperf.exclude
+	local m
+	for m in oclruntime oclperf; do
+		edob -l ocltst-${m} ./ocltst -m $(realpath lib${m}.so) -A ${m}.exclude
+		_ocltst_check "${T}"/ocltst-${m}.log
+	done
 }
