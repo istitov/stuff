@@ -19,14 +19,21 @@ S="${WORKDIR}/${P}/fastmcp_slim"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-# No ~arm64: ::gentoo's dev-python/authlib lacks arm64. verified 2026-10-03
+# No ~arm64 before 4.2.6: ::gentoo's dev-python/authlib lacks arm64. 4.2.6
+# dropped authlib, but has not been tried on arm64. verified 2026-11-25
 KEYWORDS="~amd64"
 
 # Ship the union of fastmcp-slim's base, mcp, client, and server groups; provider
 # extras are outside the root metapackage and depend on unpackaged integrations.
 # Audit bundled fastmcp_slim/pyproject.toml, not root Requires-Dist, which only
-# pins slim extras. Since 4.0.0 these groups gained two deps: beartype in 4.1.0
-# (Python 3.15 only) and jsonschema in 4.1.7. verified 2026-11-10
+# pins slim extras. Since 4.0.0 these groups gained beartype in 4.1.0 (Python
+# 3.15 only) and jsonschema in 4.1.7. By 4.2.1 the opentelemetry-api floor
+# rose to 1.45.2, past CVE-2026-126360, and the py-key-value-aio cap to <0.6.
+# server also lists certifi, which fastmcp does not import; ::gentoo's
+# certifi serves the system CA store, so its floor does not apply and it is
+# left out. 4.2.6 dropped authlib from both client and server, and
+# fastmcp_slim no longer imports it.
+# verified 2026-12-02
 RDEPEND="
 	>=dev-python/mcp-types-2.0.0[${PYTHON_USEDEP}]
 	<dev-python/mcp-types-3[${PYTHON_USEDEP}]
@@ -41,11 +48,10 @@ RDEPEND="
 	>=dev-python/httpx2-2.5.0[${PYTHON_USEDEP}]
 	>=dev-python/mcp-2.3.0[${PYTHON_USEDEP}]
 	<dev-python/mcp-3[${PYTHON_USEDEP}]
-	>=dev-python/opentelemetry-api-1.28.0[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-api-1.45.2[${PYTHON_USEDEP}]
 	>=dev-python/starlette-1.0.1[${PYTHON_USEDEP}]
-	>=dev-python/authlib-1.9.5[${PYTHON_USEDEP}]
 	>=dev-python/py-key-value-aio-0.4.6[${PYTHON_USEDEP}]
-	<dev-python/py-key-value-aio-0.5[${PYTHON_USEDEP}]
+	<dev-python/py-key-value-aio-0.6[${PYTHON_USEDEP}]
 	>=dev-python/cyclopts-4.0.0[${PYTHON_USEDEP}]
 	>=dev-python/griffelib-2.0.0[${PYTHON_USEDEP}]
 	>=dev-python/jsonref-1.1.0[${PYTHON_USEDEP}]
@@ -68,8 +74,8 @@ BDEPEND="
 	>=dev-python/uv-dynamic-versioning-0.7.0[${PYTHON_USEDEP}]
 "
 
-# The plain py-key-value-aio atom already supplies the requested filetree,
-# keyring, and memory extras. # verified 2026-09-01
+# The plain py-key-value-aio atom already supplies the requested filetree and
+# memory extras. # verified 2026-12-02
 
 # The upstream suite requires its full development workspace and live service
 # integrations, including Node-based MCP conformance tests.
