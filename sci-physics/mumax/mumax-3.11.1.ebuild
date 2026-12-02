@@ -22,9 +22,11 @@ PATCHES=( "${FILESDIR}/${PN}-opt-cuda-stubs.patch" )
 src_prepare() {
 	default
 
-	# CUDA 13 adds a CUctxCreateParams argument to cuCtxCreate; apply the
-	# compatibility patch only when that type exists, preserving CUDA 12.
-	if grep -q '\bCUctxCreateParams\b' \
+	# CUDA 13 maps cuCtxCreate to cuCtxCreate_v4, which takes an extra
+	# CUctxCreateParams argument. Test that mapping, not the type: CUDA 12.5
+	# to 12.9 already declare CUctxCreateParams but map cuCtxCreate to the
+	# 3-argument cuCtxCreate_v2. verified 2026-12-02
+	if grep -Eq '^#define cuCtxCreate[[:space:]]+cuCtxCreate_v4$' \
 			"${ESYSROOT}"/opt/cuda/include/cuda.h 2>/dev/null; then
 		eapply "${FILESDIR}/mumax-cuda13-cuCtxCreate.patch"
 	fi
