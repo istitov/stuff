@@ -79,7 +79,7 @@ RDEPEND="
 	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/xformers-0.0.27_p2[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		dev-python/click[${PYTHON_USEDEP}]
+		>=dev-python/click-8.0[${PYTHON_USEDEP}]
 		dev-python/hf-transfer[${PYTHON_USEDEP}]
 		>=dev-python/json5-0.9.25[${PYTHON_USEDEP}]
 		dev-python/nest-asyncio[${PYTHON_USEDEP}]
