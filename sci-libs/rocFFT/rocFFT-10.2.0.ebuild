@@ -39,7 +39,6 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
-	${PYTHON_DEPS}
 	dev-util/hip:${SLOT}
 	benchmark? (
 		dev-db/sqlite:3
@@ -55,6 +54,7 @@ DEPEND="
 "
 
 BDEPEND="
+	${PYTHON_DEPS}
 	dev-build/rocm-cmake
 	dev-db/sqlite
 "

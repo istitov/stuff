@@ -37,7 +37,6 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
-	${PYTHON_DEPS}
 	benchmark? (
 		dev-libs/boost
 		sci-libs/hipRAND:${SLOT}
@@ -52,6 +51,7 @@ DEPEND="
 "
 
 BDEPEND="
+	${PYTHON_DEPS}
 	dev-build/rocm-cmake:${SLOT}
 	dev-db/sqlite
 "
