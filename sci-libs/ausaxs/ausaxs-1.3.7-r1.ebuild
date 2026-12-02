@@ -20,23 +20,31 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="doc executables test"
 
-RDEPEND="net-misc/curl:="
+# Installed headers include gcem.hpp (math/ConstexprMath.h),
+# BS_thread_pool.hpp (core/utility/MultiThreading.h) and CLI/CLI.hpp
+# (api/cli/detail/CLICommon.h). verified 2026-12-02
+RDEPEND="
+	dev-cpp/bshoshany-thread-pool
+	dev-cpp/cli11
+	dev-cpp/gcem
+	net-misc/curl:=
+"
 DEPEND="
 	${RDEPEND}
-	dev-cpp/gcem
-	dev-cpp/cli11
-	dev-cpp/bshoshany-thread-pool
 	dev-libs/pocketfft
+	test? ( >=dev-cpp/catch-3:0 )
 "
 BDEPEND="
 	doc? ( app-text/doxygen )
-	test? ( dev-cpp/catch )
 "
 RESTRICT="!test? ( test )"
 
 src_prepare() {
-	# Use the user's flags. 1.3.8 no longer links libgcc/libstdc++ statically.
-	# verified 2026-11-25
+	# Use the dynamic toolchain and user flags.
+	sed -i \
+		-e 's/-static-libgcc//g' \
+		-e 's/-static-libstdc++//g' \
+		CMakeLists.txt || die
 	sed -i \
 		-e '/^[[:space:]]*-O3$/d' \
 		-e '/^[[:space:]]*-ffast-math$/d' \
@@ -97,10 +105,13 @@ src_compile() {
 src_test() {
 	# These download residue definitions from files.rcsb.org and pass with
 	# the network sandbox off. verified 2026-10-17
+	# The CCD definitions test, new in 1.3.7, downloads its ligand files the
+	# same way. verified 2026-11-27
 	# cmake.eclass word-splits the patterns, so "." stands in for spaces.
 	local CMAKE_SKIP_TESTS=()
 	if has network-sandbox ${FEATURES}; then
 		CMAKE_SKIP_TESTS+=(
+			"^ResidueParser:.CCD.definitions$"
 			"^CIFReader:.file.residues.agrees.with.PDB$"
 			"^ResidueParser:.cif_reader_all$"
 			"^ResidueParser:.cif_reader_single$"
