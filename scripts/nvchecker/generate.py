@@ -1254,6 +1254,21 @@ def expand_pypi_pn(spec: str, pkg_name: str) -> str:
     return spec
 
 
+def expand_pn_case(spec: str | None, pkg_name: str) -> str | None:
+    """Expand bash case modification of PN captured from MY_PN=.
+
+    dev-libs/imath sets MY_PN=${PN^} for its "Imath" GitHub repo; left
+    unexpanded, the literal ${PN^} ends up in the SRC_URI and the package is
+    skipped as a custom upstream. ${PN^} upper-cases the first letter,
+    ${PN^^} all of them.
+    """
+    if spec == "${PN^}":
+        return pkg_name[:1].upper() + pkg_name[1:]
+    if spec == "${PN^^}":
+        return pkg_name.upper()
+    return spec
+
+
 def expand_vars(text: str | None, pkg_name: str, my_pn: str | None = None) -> str | None:
     """Best-effort expansion of the bash variables that commonly appear in
     SRC_URI / HOMEPAGE, so the URL-matching regexes can traverse them.
@@ -1606,7 +1621,7 @@ def main() -> int:
                 continue
 
             text = strip_comments(ebuild.read_text(errors="replace"))
-            my_pn = first_group(MY_PN_RE.search(text))
+            my_pn = expand_pn_case(first_group(MY_PN_RE.search(text)), pkg_dir.name)
             homepage = expand_vars(first_group(HOMEPAGE_RE.search(text)), pkg_dir.name, my_pn)
             src_uri = expand_vars(first_group(SRC_URI_RE.search(text)), pkg_dir.name, my_pn)
             egit = expand_vars(first_group(EGIT_REPO_URI_RE.search(text)), pkg_dir.name, my_pn)
