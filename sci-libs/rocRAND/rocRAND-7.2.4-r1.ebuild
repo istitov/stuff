@@ -30,7 +30,6 @@ RDEPEND="
 	benchmark? ( >=dev-cpp/benchmark-1.9.1 )
 "
 DEPEND="${RDEPEND}
-	dev-build/rocm-cmake
 	test? ( dev-cpp/gtest )"
 BDEPEND="dev-build/rocm-cmake"
 

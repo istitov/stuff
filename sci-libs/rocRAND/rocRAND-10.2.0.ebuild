@@ -31,7 +31,6 @@ RDEPEND="
 	benchmark? ( dev-util/amdsmi:${SLOT} )
 "
 DEPEND="${RDEPEND}
-	dev-build/rocm-cmake
 	test? ( dev-cpp/gtest )"
 BDEPEND="dev-build/rocm-cmake"
 
