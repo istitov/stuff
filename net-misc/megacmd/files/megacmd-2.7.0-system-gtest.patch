@@ -1,0 +1,20 @@
+Find the system GoogleTest for ENABLE_MEGACMD_TESTS without vcpkg.
+
+Only the vcpkg branch of load_megacmdserver_libraries() looks for GTest
+and links it into LMegacmdTestsCommon. The pkg-config branch never does,
+so the unit tests cannot link. Do the same there with dev-cpp/gtest's
+CMake config.
+
+--- a/build/cmake/modules/megacmd_libraries.cmake
++++ b/build/cmake/modules/megacmd_libraries.cmake
+@@ -13,6 +13,10 @@
+         endif()
+ 
+     else() # No VCPKG usage. Use pkg-config
++        if(ENABLE_MEGACMD_TESTS)
++            find_package(GTest CONFIG REQUIRED)
++            target_link_libraries(LMegacmdTestsCommon PUBLIC GTest::gtest GTest::gmock)
++        endif()
+         find_package(PkgConfig REQUIRED) # For libraries loaded using pkg-config
+ 
+         if(USE_PCRE) #TODO: UNTESTED!

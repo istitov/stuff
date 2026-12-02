@@ -23,7 +23,8 @@ S="${WORKDIR}/MEGAcmd-${PV}_Linux"
 LICENSE="BSD-2 Apache-2.0 MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+fuse pcre"
+IUSE="+fuse pcre test"
+RESTRICT="!test? ( test )"
 
 DEPEND="
 	dev-db/sqlite:3
@@ -42,6 +43,7 @@ DEPEND="
 	pcre? ( dev-libs/libpcre:3[cxx] )
 "
 RDEPEND="${DEPEND}"
+DEPEND+=" test? ( dev-cpp/gtest )"
 BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
@@ -51,6 +53,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-2.7.0-missing-links.patch
 	"${FILESDIR}"/${PN}-2.7.0-sdk-system-libs.patch
 	"${FILESDIR}"/${PN}-2.7.0-sdk-cryptopp-pc.patch
+	"${FILESDIR}"/${PN}-2.7.0-system-gtest.patch
 )
 
 src_prepare() {
@@ -68,6 +71,15 @@ src_configure() {
 	# (sdk#2679; the assert is still in 10.21.1, read 2026-11-19).
 	append-cppflags -DNDEBUG
 
+	megacmd_configure OFF
+	if use test; then
+		# The test switch instruments the server and installs test executables.
+		local BUILD_DIR="${WORKDIR}/unit-build"
+		megacmd_configure ON
+	fi
+}
+
+megacmd_configure() {
 	local mycmakeargs=(
 		# SDKlib has no install rules; link it into the binaries.
 		-DBUILD_SHARED_LIBS=OFF
@@ -78,11 +90,20 @@ src_configure() {
 		-DFULL_REQS=OFF
 		-DUSE_FREEIMAGE=OFF
 		-DENABLE_ISOLATED_GFX=OFF
-		-DENABLE_MEGACMD_TESTS=OFF
+		-DENABLE_MEGACMD_TESTS="$1"
 		-DUSE_PCRE=$(usex pcre)
 		-DWITH_FUSE=$(usex fuse)
 	)
 	cmake_src_configure
+}
+
+src_test() {
+	local BUILD_DIR="${WORKDIR}/unit-build"
+	cmake_src_compile mega-cmd-tests-unit
+	local HOME="${T}/unit-home" XDG_RUNTIME_DIR="${T}/unit-runtime"
+	export HOME XDG_RUNTIME_DIR
+	mkdir -p -m 0700 "${HOME}" "${XDG_RUNTIME_DIR}" || die
+	( cd "${HOME}" && "${BUILD_DIR}/mega-cmd-tests-unit" ) || die "Offline unit tests failed"
 }
 
 src_install() {
