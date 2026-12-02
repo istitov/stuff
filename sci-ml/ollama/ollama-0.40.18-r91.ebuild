@@ -41,17 +41,23 @@ RESTRICT="mirror test"
 
 CDEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	vulkan? ( media-libs/vulkan-loader )
 	rocm? (
 		>=dev-util/hip-${ROCM_VERSION}:=
 		>=sci-libs/hipBLAS-${ROCM_VERSION}:=
 		>=sci-libs/rocBLAS-${ROCM_VERSION}:=
 	)
 "
-DEPEND="${CDEPEND}"
+DEPEND="${CDEPEND}
+	vulkan? (
+		dev-util/spirv-headers
+		dev-util/vulkan-headers
+	)
+"
 BDEPEND="
 	>=dev-lang/go-1.26.10
+	dev-vcs/git
 	vulkan? (
-		dev-util/vulkan-headers
 		media-libs/shaderc
 	)
 "
@@ -59,7 +65,6 @@ RDEPEND="
 	${CDEPEND}
 	acct-group/${PN}
 	acct-user/${PN}[cuda?]
-	vulkan? ( media-libs/vulkan-loader )
 "
 
 PATCHES=(
