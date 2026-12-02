@@ -1,0 +1,25 @@
+Include webp/encode.h whenever WebP is enabled.
+
+encode_animated_webp() is built with SD_USE_WEBP and checks frame sizes
+against WEBP_MAX_DIMENSION, which webp/encode.h defines, but the header
+was only included with SD_USE_WEBM. An SD_WEBP=ON, SD_WEBM=OFF build
+fails with "use of undeclared identifier WEBP_MAX_DIMENSION". Broken
+since master-1171 (f93d45bb, "unify media I/O in DGL"); still on master
+as of 2026-12-02.
+
+--- a/src/dgl/ops/video_encoding.cpp
++++ b/src/dgl/ops/video_encoding.cpp
+@@ -14,12 +14,12 @@
+ 
+ #ifdef SD_USE_WEBP
+ #include <webp/decode.h>
++#include <webp/encode.h>
+ #include <webp/mux.h>
+ #endif
+ 
+ #ifdef SD_USE_WEBM
+ #include <mkvmuxer/mkvmuxer.h>
+-#include <webp/encode.h>
+ #endif
+ 
+ namespace sd::dgl::ops {
