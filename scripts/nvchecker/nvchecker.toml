@@ -1318,7 +1318,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (256) ---
+# --- github (257) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1470,6 +1470,12 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+
+["dev-libs/imath"]
+source = "github"
+github = "AcademySoftwareFoundation/Imath"
+use_max_tag = true
+prefix = "v"
 
 ["dev-libs/oocairo"]
 source = "github"

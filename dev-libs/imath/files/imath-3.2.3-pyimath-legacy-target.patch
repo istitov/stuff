@@ -1,0 +1,48 @@
+Keep the Imath 3.1 PyImath target for consumers that do not ask for it.
+
+Imath 3.1 put PyImath in the default export set as
+Imath::PyImath_Python<major>_<minor> (with ::gentoo's
+imath-3.1.11-fix_cmake_module_export.patch). 3.2 exports it as
+Imath::PyImath in PyImathTargets.cmake, which ImathConfig.cmake loads
+only for find_package(Imath COMPONENTS PyImath).
+media-gfx/alembic-1.8.8 calls find_package(Imath) and links
+Imath::PyImath_Python3_X, so PyAlembic fails to configure; alembic
+1.8.9 and later ask for the component.
+
+Load PyImathTargets.cmake whenever it is installed, and define the old
+name as an interface target linking Imath::PyImath, its Python version
+taken from the library's SONAME. Drop this once ::gentoo has alembic
+>= 1.8.9.
+
+--- a/config/ImathConfig.cmake.in
++++ b/config/ImathConfig.cmake.in
+@@ -25,3 +25,29 @@
+     endif()
+   endforeach()
+ endif()
++
++# Imath 3.1 exported PyImath with the default targets, named
++# Imath::PyImath_Python<major>_<minor>. Consumers written for it call
++# find_package(Imath) without COMPONENTS (Gentoo: media-gfx/alembic-1.8.8),
++# so load PyImath when it is installed and keep the old name as an alias.
++if(NOT TARGET Imath::PyImath AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/PyImathTargets.cmake")
++  include("${CMAKE_CURRENT_LIST_DIR}/PyImathTargets.cmake")
++endif()
++if(TARGET Imath::PyImath)
++  get_target_property(_imath_pyimath_configs Imath::PyImath IMPORTED_CONFIGURATIONS)
++  foreach(_imath_pyimath_config IN LISTS _imath_pyimath_configs)
++    get_target_property(_imath_pyimath_soname Imath::PyImath IMPORTED_SONAME_${_imath_pyimath_config})
++    if(_imath_pyimath_soname MATCHES "PyImath_(Python[0-9]+_[0-9]+)")
++      set(_imath_pyimath_legacy "Imath::PyImath_${CMAKE_MATCH_1}")
++      if(NOT TARGET ${_imath_pyimath_legacy})
++        add_library(${_imath_pyimath_legacy} INTERFACE IMPORTED)
++        set_target_properties(${_imath_pyimath_legacy} PROPERTIES
++          INTERFACE_LINK_LIBRARIES Imath::PyImath)
++      endif()
++    endif()
++  endforeach()
++  unset(_imath_pyimath_configs)
++  unset(_imath_pyimath_config)
++  unset(_imath_pyimath_soname)
++  unset(_imath_pyimath_legacy)
++endif()
