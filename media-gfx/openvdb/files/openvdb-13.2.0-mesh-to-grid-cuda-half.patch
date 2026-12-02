@@ -1,0 +1,33 @@
+Include thrust first in the NanoVDB mesh-to-grid CUDA example.
+
+mesh_to_grid_cuda.cpp includes OpenVDB headers before
+<thrust/universal_vector.h>. With USE_IMATH_HALF (OpenVDB built with
+OpenEXR, USE="utils openexr"), the OpenVDB headers pull in Imath's
+half.h, which declares a global "using half = Imath::half" unless
+CUDA's cuda_fp16.h came first; thrust then includes cuda_fp16.h, whose
+"typedef __half half" conflicts. Include thrust first so Imath sees
+__CUDA_FP16_HPP__ and leaves the global name to CUDA. The example uses
+neither half type.
+
+--- a/nanovdb/nanovdb/examples/ex_mesh_to_grid_cuda/mesh_to_grid_cuda.cpp
++++ b/nanovdb/nanovdb/examples/ex_mesh_to_grid_cuda/mesh_to_grid_cuda.cpp
+@@ -1,6 +1,10 @@
+ // Copyright Contributors to the OpenVDB Project
+ // SPDX-License-Identifier: Apache-2.0
+ 
++// cuda_fp16.h (through thrust) before Imath's half.h, which then leaves out
++// its global "half" that would clash with CUDA's
++#include <thrust/universal_vector.h>
++
+ // the following files are from OpenVDB
+ #include <openvdb/util/CpuTimer.h>
+ #include <openvdb/tools/MeshToVolume.h>
+@@ -8,8 +12,6 @@
+ // the following files are from NanoVDB
+ #include <nanovdb/NanoVDB.h>
+ 
+-#include <thrust/universal_vector.h>
+-
+ #include <fstream>
+ #include <iostream>
+ #include <sstream>

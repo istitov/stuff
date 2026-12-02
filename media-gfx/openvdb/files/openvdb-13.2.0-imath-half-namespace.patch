@@ -1,0 +1,27 @@
+Use Imath's namespaced half for openvdb::math::half.
+
+With USE_IMATH_HALF (OpenVDB built with OpenEXR, USE="utils openexr"),
+HalfDecl.h defines math::half as the global "half", expecting Imath's
+"using half = Imath::half". Imath leaves that alias out under nvcc or
+once CUDA's cuda_fp16.h is included, and the global "half" is then
+CUDA's __half: OpenVDB headers fail in CUDA code (isFinite and friends
+missing, ambiguous operators), as in the NanoVDB example
+ex_mesh_to_grid_cuda new in 13.x. Name IMATH_INTERNAL_NAMESPACE::half,
+the type Imath's own alias names.
+
+--- a/openvdb/openvdb/math/HalfDecl.h
++++ b/openvdb/openvdb/math/HalfDecl.h
+@@ -14,7 +14,13 @@
+ OPENVDB_USE_VERSION_NAMESPACE
+ namespace OPENVDB_VERSION_NAME {
+ namespace math {
++#ifdef OPENVDB_IMATH_VERSION
++// Name Imath's type: the global "half" is CUDA's __half under nvcc or
++// after cuda_fp16.h, and Imath then leaves out its own global alias.
++using half = IMATH_INTERNAL_NAMESPACE::half;
++#else
+ using half = half;
++#endif
+ }}}
+ #else
+ #include <openvdb/math/Half.h>
