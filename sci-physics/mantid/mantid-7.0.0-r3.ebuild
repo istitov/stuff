@@ -6,7 +6,7 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 git-r3 cmake flag-o-matic optfeature virtualx
+inherit distutils-r1 git-r3 cmake desktop flag-o-matic optfeature virtualx xdg
 
 DESCRIPTION="Tools to support the processing of materials-science data"
 HOMEPAGE="https://www.mantidproject.org/"
@@ -276,9 +276,18 @@ src_install() {
 		export PYTHONPATH="${sp_dir}:${MY_PREFIX}/bin:${MY_PREFIX}/plugins\${PYTHONPATH:+:\${PYTHONPATH}}"
 		exec ${EPYTHON} "\$@"
 	EOF
+
+	# A launcher on PATH and a menu entry for the workbench; upstream ships
+	# neither outside conda. The standalone launcher resolves its install
+	# dir with readlink -f, so a symlink to it works.
+	dosym -r "${MY_PREFIX}"/bin/launch_mantidworkbench.standalone /usr/bin/mantidworkbench
+	newicon -s 256 "${S}"/images/mantid_workbench.png mantidworkbench.png
+	make_desktop_entry mantidworkbench "Mantid Workbench" mantidworkbench \
+		"Science;Physics;DataVisualization;"
 }
 
 pkg_postinst() {
+	xdg_pkg_postinst
 	optfeature "SavePlot1D plotly output" dev-python/plotly
 
 	elog "Mantid is installed under ${MY_PREFIX} rather than /usr."
@@ -300,10 +309,11 @@ pkg_postinst() {
 	elog "This build links Qt6 and its Python layer binds pyqt6."
 	elog "qtpy does not pick the newest binding available - it reads"
 	elog "QT_API and falls back to pyqt5 - so the launcher below exports"
-	elog "QT_API=pyqt6 for you. Use it rather than invoking the workbench"
-	elog "directly:"
+	elog "QT_API=pyqt6 for you. Use it, or the \"Mantid Workbench\" menu"
+	elog "entry, rather than invoking the workbench directly:"
 	elog
-	elog "    ${MY_PREFIX}/bin/launch_mantidworkbench.standalone"
+	elog "    mantidworkbench"
+	elog "    (a link to ${MY_PREFIX}/bin/launch_mantidworkbench.standalone)"
 	elog
 	elog "Calling ${MY_PREFIX}/bin/workbench by hand needs QT_API set"
 	elog "explicitly, or mantidqt looks for the extension of whichever"
