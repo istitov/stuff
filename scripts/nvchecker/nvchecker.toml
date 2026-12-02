@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (325) ---
+# --- pypi (327) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -1094,6 +1094,10 @@ pypi = "thinc"
 source = "pypi"
 pypi = "tiktoken"
 
+["dev-python/tilelang"]
+source = "pypi"
+pypi = "tilelang"
+
 ["dev-python/toolwrapper"]
 source = "pypi"
 pypi = "toolwrapper"
@@ -1314,7 +1318,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (256) ---
+# --- github (255) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2082,12 +2086,6 @@ prefix = "v"
 ["dev-python/term-image"]
 source = "github"
 github = "AnonymouX47/term-image"
-use_max_tag = true
-prefix = "v"
-
-["dev-python/tilelang"]
-source = "github"
-github = "tile-ai/tilelang"
 use_max_tag = true
 prefix = "v"
 
@@ -3127,7 +3125,7 @@ cpan = "Term-Sk"
 source = "cpan"
 cpan = "Term-Twiddle"
 
-# --- special (38) ---
+# --- special (39) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3262,16 +3260,16 @@ gitea = "fsphil/fswebcam"
 host = "codeberg.org"
 use_max_tag = true
 
-["sci-libs/onnxruntime"]
-source = "pypi"
-pypi = "onnxruntime"
-
 ["net-libs/libinfinity"]
 source = "github"
 github = "gobby/libinfinity"
 use_max_tag = true
 include_regex = '^[0-9]+(?:\.[0-9]+)+$'
 sort_version_key = "parse_version"
+
+["sci-libs/onnxruntime"]
+source = "pypi"
+pypi = "onnxruntime"
 
 ["sci-libs/vtk"]
 source = "gitlab"
