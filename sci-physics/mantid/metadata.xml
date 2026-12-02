@@ -4,6 +4,12 @@
   <maintainer type="person">
     <email>lebedev.vasya@gmail.com</email>
   </maintainer>
+  <longdescription>
+    Mantid needs sci-libs/hdf5 with the cxx flag. Where hdf5 also has mpi
+    enabled, for example because ParaView, netcdf or cgnslib ask for
+    hdf5[mpi=], hdf5 allows cxx together with mpi only with the unsupported
+    flag: set "sci-libs/hdf5 cxx mpi unsupported" in package.use.
+  </longdescription>
   <use>
     <flag name="qt5">Build the workbench against Qt 5 instead of Qt 6, using this overlay's revived Qt 5 set and <pkg>dev-python/pyqt5</pkg></flag>
   </use>
