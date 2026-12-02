@@ -26,13 +26,11 @@ RESTRICT="test"
 
 # Upstream also excludes datasets 4.0.*, 4.1.0, 4.4.* and 4.5.0; none of
 # those is in ::gentoo or this overlay. verified 2026-10-13
-# 2026.11.12 raised the datasets ceiling from <5.0.0 to <=5.2.0.
-# verified 2026-11-25
 RDEPEND="
 	>=dev-python/cut-cross-entropy-25.1.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/accelerate-0.34.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/datasets-3.4.1[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/datasets-5.2.1[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/datasets-5[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.34[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/peft-0.18[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/pytorch-2.4[${PYTHON_SINGLE_USEDEP}]
@@ -46,6 +44,7 @@ RDEPEND="
 		~sci-ml/trl-1.18.2[${PYTHON_SINGLE_USEDEP}]
 	)
 	$(python_gen_cond_dep '
+		>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
 		dev-python/einops[${PYTHON_USEDEP}]
 		dev-python/filelock[${PYTHON_USEDEP}]
 		dev-python/hf-transfer[${PYTHON_USEDEP}]
