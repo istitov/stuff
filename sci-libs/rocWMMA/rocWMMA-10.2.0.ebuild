@@ -28,18 +28,19 @@ REQUIRED_USE="test? ( ${ROCM_REQUIRED_USE} )"
 
 RESTRICT="!test? ( test )"
 
-DEPEND="
+# interface dependencies of header library
+RDEPEND="
 	dev-util/hip:${SLOT}
 	llvm-runtimes/openmp
 "
-# interface dependencies of header library
-RDEPEND="${DEPEND}"
-
-BDEPEND="
+DEPEND="${RDEPEND}
 	test? (
 		>=dev-cpp/gtest-1.16.0
 		sci-libs/rocBLAS:${SLOT}
 	)
+"
+
+BDEPEND="
 	dev-build/rocm-cmake
 "
 

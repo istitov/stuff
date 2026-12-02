@@ -35,18 +35,18 @@ RESTRICT="!test? ( test )"
 
 # amdsmi replaces rocm-smi and is test-only; the header library needs neither.
 # verified 2026-08-30
-DEPEND="
+# Header-library interface dependency.
+RDEPEND="
 	dev-util/hip:${SLOT}
 "
-# Header-library interface dependency.
-RDEPEND="${DEPEND}"
-
-BDEPEND="
+DEPEND="${RDEPEND}
 	test? (
 		>=dev-cpp/gtest-1.16.0
-		dev-util/amdsmi:${SLOT}
 		sci-libs/rocBLAS:${SLOT}
 	)
+"
+
+BDEPEND="
 	dev-build/rocm-cmake:${SLOT}
 "
 
