@@ -205,6 +205,12 @@ def main() -> int:
         # identifies the artifact selected from that release manifest.
         if entry == "dev-libs/cudnn":
             newest_pv = re.sub(r'^(\d+\.\d+\.\d+)\.\d+$', r'\1', newest_pv)
+        # The JPEG XR SDK is packaged as 1.1; its source commit is also
+        # tagged v2019.10.9. Compare in tag space only for that exact pin.
+        if entry == "media-libs/jxrlib" and newest_pv == "1.1":
+            if re.search(r'^MY_COMMIT="?f7521879862b9085318e814c6157490dd9dbbdb4"?$',
+                         newest_eb.read_text(), re.MULTILINE):
+                newest_pv = "2019.10.9"
         data[entry] = {"version": newest_pv}
 
     out = {"version": 2, "data": data}
