@@ -38,6 +38,17 @@ RDEPEND="
 	')
 "
 
+BDEPEND="
+	$(python_gen_cond_dep '
+		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
+	')
+"
+
 EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest
+
+# The sdist lacks the tests' helper modules, and the suite needs the
+# unpackaged pytest-cases and pytest-pyvista plugins, so collection
+# aborts. verified 2026-12-02
+RESTRICT="test"
