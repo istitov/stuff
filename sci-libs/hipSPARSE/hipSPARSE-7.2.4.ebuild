@@ -48,10 +48,11 @@ RDEPEND="
 	dev-util/hip:${SLOT}
 	sci-libs/rocSPARSE:${SLOT}
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? ( dev-cpp/gtest )
+"
 BDEPEND="
 	dev-build/rocm-cmake
-	test? ( dev-cpp/gtest )
 "
 
 src_prepare() {

@@ -51,12 +51,13 @@ RDEPEND="
 	dev-util/hip:${SLOT}
 	sci-libs/rocSPARSE:${SLOT}
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? ( dev-cpp/gtest )
+"
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-build/rocm-cmake
 	test? (
-		dev-cpp/gtest
 		$(python_gen_any_dep "dev-python/pyyaml[\${PYTHON_USEDEP}]")
 	)
 "
