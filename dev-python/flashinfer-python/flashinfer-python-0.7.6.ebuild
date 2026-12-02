@@ -100,8 +100,8 @@ src_compile() {
 python_install_all() {
 	distutils-r1_python_install_all
 
-	# Remove PEP-517 helpers leaked into top-level site-packages; they also add a
-	# false runtime setuptools dependency. verified 2026-05-07
+	# The wheel ships both build helpers as top-level modules. Exclude them
+	# from the runtime install; the backend imports setuptools. verified 2026-11-21
 	rm -f "${ED}"/usr/lib/python*/site-packages/build_backend.py || die
 	rm -f "${ED}"/usr/lib/python*/site-packages/build_utils.py || die
 	rm -rf "${ED}"/usr/lib/python*/site-packages/__pycache__/build_backend.* || die
