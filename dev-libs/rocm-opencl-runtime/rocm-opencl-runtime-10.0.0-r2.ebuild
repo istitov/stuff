@@ -28,10 +28,11 @@ RDEPEND="
 	media-libs/mesa[-opencl]
 	numa? ( sys-process/numactl )
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? ( media-libs/glew )
+"
 BDEPEND="
 	dev-build/rocm-cmake:${SLOT}
-	media-libs/glew
 	test? ( >=x11-apps/mesa-progs-8.5.0[X] )
 "
 

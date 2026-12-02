@@ -25,10 +25,11 @@ RDEPEND="
 	>=virtual/opencl-3
 	media-libs/mesa[-opencl]
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	test? ( media-libs/glew )
+"
 BDEPEND="
 	>=dev-build/rocm-cmake-6.0
-	media-libs/glew
 	test? ( >=x11-apps/mesa-progs-8.5.0[X] )
 "
 
