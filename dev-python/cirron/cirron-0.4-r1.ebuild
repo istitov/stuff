@@ -30,6 +30,13 @@ src_prepare() {
 	sed -i \
 		-e 's|"cirronlib.cpp",|"cirronlib.cpp", "cirronlib.so",|' \
 		setup.py || die
+	# cirron.py finds its bundled files with pkg_resources, which setuptools
+	# no longer ships; look next to the module instead. verified 2026-12-03
+	sed -i \
+		-e '/^from pkg_resources import resource_filename$/d' \
+		-e 's|resource_filename(__name__, \("cirronlib\.[a-z]*"\))|os.path.join(os.path.dirname(__file__), \1)|' \
+		cirron/cirron.py || die
+	grep -q 'pkg_resources\|resource_filename' cirron/cirron.py && die "pkg_resources still used"
 	distutils-r1_src_prepare
 }
 
