@@ -23,11 +23,10 @@ fi
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-# Qt6 fully merged and runtime-smoked; Qt5 fully built and installed but not
-# runtime-tested. Both completed 3028 build steps on amd64. The HDF 4.4 patch
-# was compile/link tested without a NeXus fixture. Verified 2026-09-10.
+# Qt6 merged and runtime-smoked; Qt5 built and installed but not
+# runtime-tested. The HDF 4.4 patch was compile/link tested without a NeXus
+# fixture. Verified 2026-09-10.
 #
-# Select Qt5 or Qt6 explicitly because upstream defaults vary by platform.
 # Qt5 needs the deprecation-guard workaround and overlay-only PyQt5; Qt6 needs
 # upstream's 6.11 floor. pyqt5 supplies the Qt5-only pyrcc5 build tool.
 # lz4 is required by the GUI crash handler. Omit unavailable pystack,
@@ -44,7 +43,6 @@ RESTRICT="test"
 # verified 2026-12-01
 # hdf5[cxx] with threads or mpi additionally needs hdf5[unsupported].
 # Runtime atoms cover the installed NEEDED set; Mantid vendors its NeXus C API.
-# Build-only tools, docs dependencies, and unused libraries stay out of RDEPEND.
 # Upstream requires euphonic >=1.6.0,<2.0 and constrains matplotlib to 3.10.*;
 # Abins cannot load euphonic files under euphonic 2, and the 3D, power-scale
 # and TexturePlanner plots fail under matplotlib 3.11. verified 2026-12-01
