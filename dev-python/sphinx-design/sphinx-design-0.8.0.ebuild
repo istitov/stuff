@@ -21,11 +21,16 @@ RDEPEND="
 	>=dev-python/sphinx-7.2[${PYTHON_USEDEP}]
 	<dev-python/sphinx-10[${PYTHON_USEDEP}]
 "
+# ::gentoo's myst-parser, needed by the tests, has no python3_12 target.
+# verified 2026-12-04
+REQUIRED_USE+=" test? ( !python_targets_python3_12 )"
 BDEPEND="
 	test? (
 		dev-python/defusedxml[${PYTHON_USEDEP}]
-		>=dev-python/myst-parser-4[${PYTHON_USEDEP}]
-		<dev-python/myst-parser-6[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			>=dev-python/myst-parser-4[${PYTHON_USEDEP}]
+			<dev-python/myst-parser-6[${PYTHON_USEDEP}]
+		' python3_{13..14})
 		dev-python/rcssmin[${PYTHON_USEDEP}]
 		dev-python/tinycss2[${PYTHON_USEDEP}]
 	)
