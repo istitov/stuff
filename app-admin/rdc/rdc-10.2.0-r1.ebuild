@@ -19,8 +19,7 @@ KEYWORDS="~amd64"
 
 IUSE="+rocr"
 
-# rocr installs prebuilt diagnostic kernels, including gfx950 and selected gfx10
-# targets. No gfx11 or gfx12 images are shipped. Keep host strip away from them.
+# rocr installs prebuilt diagnostic kernels; keep host strip away from them.
 QA_PREBUILT="usr/lib*/rdc/hsaco/*/*.hsaco"
 
 # gRPC 1.78.1, libcap, and amd_smi 27.0.0 are required with no bundled fallback;
