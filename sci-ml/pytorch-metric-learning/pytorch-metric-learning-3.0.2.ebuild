@@ -25,9 +25,12 @@ RDEPEND="
 		>=dev-python/numpy-2.5.3[${PYTHON_USEDEP}]
 	')
 "
+# Upstream's build-system pins setuptools==84.0.0, which ::gentoo no longer
+# carries. The pin only selects the build backend; 84.2.1 builds the same
+# package. verified 2026-12-03
 BDEPEND="
 	$(python_gen_cond_dep '
-		~dev-python/setuptools-84.0.0[${PYTHON_USEDEP}]
+		>=dev-python/setuptools-84[${PYTHON_USEDEP}]
 	')
 "
 
