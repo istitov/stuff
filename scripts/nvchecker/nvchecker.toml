@@ -1322,7 +1322,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (258) ---
+# --- github (259) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1633,6 +1633,13 @@ source = "github"
 github = "sffjunkie/astral"
 use_max_tag = true
 prefix = ""
+
+["dev-python/bibtexparser"]
+source = "github"
+github = "sciunto-org/python-bibtexparser"
+use_max_tag = true
+include_regex = '^v1\.[0-9]+\.[0-9]+$'
+prefix = "v"
 
 ["dev-python/blake3"]
 source = "github"

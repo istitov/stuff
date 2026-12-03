@@ -186,6 +186,11 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "dev-python/astral": {
         "prefix": "",
     },
+    # The overlay keeps the 1.x line for pymatgen-core (bibtexparser>=1,<2);
+    # ::gentoo carries 2.x. Track 1.x releases only.
+    "dev-python/bibtexparser": {
+        "include_regex": r"^v1\.[0-9]+\.[0-9]+$",
+    },
     # Both PyPI artifacts for 2.1.0 are yanked; keep later tags eligible.
     "dev-python/catalogue": {
         "include_regex": r"^(?!v2\.1\.0$).+$",
