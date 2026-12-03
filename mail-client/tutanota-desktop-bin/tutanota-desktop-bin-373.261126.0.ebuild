@@ -23,6 +23,7 @@ RESTRICT="bindist mirror strip"
 
 # The executable links directly to both Mesa's libgbm and libudev.
 # Keep virtual/libudev explicit regardless of Mesa's enabled features.
+# verified 2026-08-26
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	app-crypt/libsecret
