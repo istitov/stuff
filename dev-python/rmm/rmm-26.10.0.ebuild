@@ -29,7 +29,7 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RESTRICT="network-sandbox test"
+RESTRICT="test"
 
 # Installed librmm supplies rmm-config.cmake through its cmake.prefix entry
 # point and provides the bundled CCCL configuration used by this build.
