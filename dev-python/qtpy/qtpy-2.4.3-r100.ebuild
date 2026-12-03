@@ -19,9 +19,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
 
-# Preserve the optional PyQt5 backend for legacy Qt5 applications.
-# Enabling USE=pyqt5 keeps QT_API=pyqt5 available rather than forcing
-# those applications onto a Qt6 backend.
+# Keep the optional PyQt5 backend: USE=pyqt5 leaves QT_API=pyqt5 available to
+# legacy Qt5 applications instead of forcing them onto a Qt6 backend.
 _IUSE_QT_MODULES="
 	bluetooth +dbus designer +gui help multimedia +network nfc opengl pdfium
 	positioning +printsupport qml quick quick3d remoteobjects scxml sensors
