@@ -1,0 +1,46 @@
+--- a/cupy/fft/_fft.py
++++ b/cupy/fft/_fft.py
+@@ -656,6 +656,11 @@
+ 
+     _, axes_sorted = _prep_fftn_axes(a.ndim, s, axes, value_type)
+     if len(axes_sorted) > 1 and _nd_plan_is_possible(axes_sorted, a.ndim):
++        # Preserve NumPy's projection of non-Hermitian spectra when
++        # the real output axis has length one.
++        if value_type == 'C2R' and s is not None and s[-1] == 1:
++            return _fft
++
+         # circumvent two potential hipFFT/rocFFT bugs as of ROCm 3.5.0
+         # TODO(leofang): understand hipFFT better and test newer ROCm versions
+         if cupy.cuda.runtime.is_hip:
+--- /dev/null
++++ b/tests/cupy_tests/fft_tests/test_singleton_irfftn.py
+@@ -0,0 +1,29 @@
++"""Regression coverage for inverse-real FFTs with a singleton output axis."""
++import cupy
++import numpy
++import pytest
++
++
++@pytest.mark.parametrize('shape', [(2, 3, 1), (3, 2, 1), (4, 5, 1), (2, 3, 2), (2, 3, 3)])
++@pytest.mark.parametrize('axes', [(0, 1, 2), (1, 0, 2)])
++@pytest.mark.parametrize('norm', [None, 'ortho', 'forward'])
++@pytest.mark.parametrize('dtype', [numpy.complex64, numpy.complex128])
++@pytest.mark.parametrize('valid_spectrum', [False, True])
++def test_irfftn_singleton_reference(shape, axes, norm, dtype, valid_spectrum):
++    rng = numpy.random.default_rng(20261117)
++    spectrum = numpy.fft.rfftn(rng.normal(size=shape), axes=axes, norm=norm)
++    if not valid_spectrum:
++        spectrum = (rng.normal(size=spectrum.shape)
++                    + 1j * rng.normal(size=spectrum.shape))
++    spectrum = spectrum.astype(dtype)
++    sizes = tuple(shape[axis] for axis in axes)
++    expected = numpy.fft.irfftn(spectrum, s=sizes, axes=axes, norm=norm)
++    gpu = cupy.array(spectrum, order='C')
++    actual = cupy.fft.irfftn(gpu, s=sizes, axes=axes, norm=norm)
++    real_dtype = numpy.float32 if dtype == numpy.complex64 else numpy.float64
++    assert actual.dtype == real_dtype
++    assert actual.shape == shape
++    tolerance = 1e-5 if dtype == numpy.complex64 else 1e-12
++    numpy.testing.assert_allclose(cupy.asnumpy(actual), expected,
++                                  rtol=tolerance, atol=tolerance)
++    numpy.testing.assert_array_equal(cupy.asnumpy(gpu), spectrum)

@@ -64,6 +64,9 @@ src_prepare() {
 	# cuSPARSELt 0.7 removed cusparseLtMatmulAlgSelectionDestroy, and 0.7.1's
 	# library lacks two functions its header declares. verified 2026-11-28
 	eapply "${FILESDIR}/cupy-14-cusparselt-0.7.patch"
+	# irfftn with a length-1 real output axis takes the n-D plan and drops
+	# NumPy's projection of non-Hermitian input. verified 2026-12-03
+	eapply "${FILESDIR}/cupy-14-singleton-irfftn.patch"
 	eprefixify cupy/cuda/compiler.py
 	cuda_src_prepare
 }
