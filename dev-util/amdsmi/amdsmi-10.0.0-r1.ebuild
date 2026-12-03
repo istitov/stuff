@@ -38,14 +38,16 @@ RESTRICT="!test? ( test )"
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
-DEPEND="
-	${PYTHON_DEPS}
-	test? ( dev-cpp/gtest )
-	x11-libs/libdrm[video_cards_amdgpu]
-	dev-libs/rocm-core:${SLOT}
-"
 RDEPEND="
 	${PYTHON_DEPS}
+	dev-libs/libnl:3
+	net-libs/libmnl
+	x11-libs/libdrm[video_cards_amdgpu]
+"
+DEPEND="
+	${RDEPEND}
+	dev-libs/rocm-core:${SLOT}
+	test? ( dev-cpp/gtest )
 "
 BDEPEND="virtual/pkgconfig"
 
@@ -110,17 +112,24 @@ src_test() {
 	"${BUILD_DIR}/tests/amd_smi_test/amdsmitst" || die "Test failed"
 }
 
+python_install_modules() {
+	local site=$(python_get_sitedir)
+	python_domodule "${ED}"/usr/libexec/amdsmi_cli
+	python_domodule "${ED}"/usr/share/amd_smi/amdsmi
+	python_fix_shebang "${D}${site}"/amdsmi_cli
+	fperms a+x "${site#"${EPREFIX}"}"/amdsmi_cli/amdsmi_cli.py
+}
+
 src_install() {
 	cmake_src_install
 
 	rm "${ED}"/usr/share/amd_smi/amdsmi/{libamd_smi.so,LICENSE,README.md} || die
 
-	python_fix_shebang "${ED}"/usr/libexec/amdsmi_cli
-	python_domodule "${ED}"/usr/libexec/amdsmi_cli
-	python_domodule "${ED}"/usr/share/amd_smi/amdsmi
-
-	fperms a+x "/usr/lib/${EPYTHON}/site-packages/amdsmi_cli/amdsmi_cli.py"
-	dosym -r "/usr/lib/${EPYTHON}/site-packages/amdsmi_cli/amdsmi_cli.py" /usr/bin/amd-smi
+	# Install the bindings and the CLI for every enabled implementation.
+	python_foreach_impl python_install_modules
+	python_setup
+	local site=$(python_get_sitedir)
+	dosym -r "${site#"${EPREFIX}"}"/amdsmi_cli/amdsmi_cli.py /usr/bin/amd-smi
 
 	rm -rf "${ED}"/usr/share/amd_smi "${ED}"/usr/libexec/amdsmi_cli || die
 }
