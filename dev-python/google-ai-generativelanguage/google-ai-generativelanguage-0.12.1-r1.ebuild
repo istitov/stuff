@@ -27,10 +27,13 @@ KEYWORDS="~amd64 ~arm64"
 # verified 2026-07-27
 RDEPEND="
 	>=dev-python/google-api-core-2.28.0[grpc,${PYTHON_USEDEP}]
+	<dev-python/google-api-core-3[grpc,${PYTHON_USEDEP}]
 	>=dev-python/google-auth-2.14.1[${PYTHON_USEDEP}]
+	<dev-python/google-auth-3[${PYTHON_USEDEP}]
 	>=dev-python/proto-plus-1.26.1[${PYTHON_USEDEP}]
 	<dev-python/proto-plus-2[${PYTHON_USEDEP}]
 	>=dev-python/protobuf-6.33.5[${PYTHON_USEDEP}]
+	<dev-python/protobuf-8[${PYTHON_USEDEP}]
 	>=dev-python/grpcio-1.59.0[${PYTHON_USEDEP}]
 	<dev-python/grpcio-2[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
