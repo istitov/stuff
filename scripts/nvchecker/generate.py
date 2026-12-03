@@ -195,6 +195,11 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "dev-python/catalogue": {
         "include_regex": r"^(?!v2\.1\.0$).+$",
     },
+    # Releases are tagged bare X.Y.Z beside stray "alpha" and "delete" tags.
+    "sci-ml/datasets": {
+        "include_regex": r"^[0-9]+\.[0-9]+\.[0-9]+$",
+        "prefix": "",
+    },
     # TinyCC tags releases as release_X_Y_Z while the ebuild uses X.Y.Z.
     "dev-lang/tcc": {
         "include_regex": r"^release_[0-9]+_[0-9]+_[0-9]+$",

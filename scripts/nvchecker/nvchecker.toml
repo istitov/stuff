@@ -1322,7 +1322,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (259) ---
+# --- github (260) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2822,6 +2822,13 @@ github = "pytorch/pytorch"
 use_max_tag = true
 include_regex = '^v[0-9]+\.[0-9]+\.[0-9]+$'
 prefix = "v"
+
+["sci-ml/datasets"]
+source = "github"
+github = "huggingface/datasets"
+use_max_tag = true
+include_regex = '^[0-9]+\.[0-9]+\.[0-9]+$'
+prefix = ""
 
 ["sci-ml/evaluate"]
 source = "github"
