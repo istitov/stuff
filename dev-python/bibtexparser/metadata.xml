@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription>
+    The 1.x line of bibtexparser, removed from ::gentoo, which carries 2.x.
+    <pkg>dev-python/pymatgen-core</pkg> requires bibtexparser 1.x and uses
+    its bparser, bibdatabase and bwriter modules. It cannot be installed
+    together with packages that need 2.x, such as dev-python/pyzotero.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">sciunto-org/python-bibtexparser</remote-id>
+    <remote-id type="pypi">bibtexparser</remote-id>
+  </upstream>
+</pkgmetadata>
