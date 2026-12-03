@@ -55,8 +55,8 @@ RDEPEND="
 	dev-python/pyvista[${PYTHON_SINGLE_USEDEP}]
 	dev-python/pyvistaqt[${PYTHON_SINGLE_USEDEP}]
 	x11-libs/qscintilla:=[qt6(+)]
-	>=dev-qt/qtbase-6.11:6[concurrent,gui,network,opengl,widgets,xml]
-	>=dev-qt/qttools-6.11:6[assistant]
+	>=dev-qt/qtbase-6.12:6[concurrent,gui,network,opengl,widgets,xml]
+	>=dev-qt/qttools-6.12:6[assistant]
 	dev-cpp/tbb:=
 	sci-libs/opencascade:=
 	virtual/glu
@@ -196,6 +196,11 @@ src_configure() {
 	# users, would otherwise abort Workbench. None of the asserts outside the
 	# tests has side effects. verified 2026-12-01
 	append-cppflags -DNDEBUG
+	# Master removed MantidKernel/System.h (85ad278c103), which gave every file
+	# <cstdint>; GCC 16's headers do not pull it in, so headers such as
+	# GeometryTriangulator.h and IMDNode.h lose uint32_t and uint64_t.
+	# verified 2026-12-03
+	append-cxxflags -include cstdint
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${MY_PREFIX}"
 		# mantid_sphinx_theme is unpackaged, so docs cannot build.
