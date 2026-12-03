@@ -22,15 +22,14 @@ SLOT="0"
 # No ~arm64: ::gentoo's dev-python/authlib lacks arm64. verified 2026-10-03
 KEYWORDS="~amd64"
 
-# Ship the union of fastmcp-slim's base, mcp, client, and server groups; provider
-# extras are outside the root metapackage and depend on unpackaged integrations.
-# Audit bundled fastmcp_slim/pyproject.toml, not root Requires-Dist, which only
-# pins slim extras. Since 4.0.0 these groups gained beartype in 4.1.0 (Python
-# 3.15 only) and jsonschema in 4.1.7. By 4.2.1 the opentelemetry-api floor
-# rose to 1.45.2, past CVE-2026-126360, and the py-key-value-aio cap to <0.6.
-# server also lists certifi, which fastmcp does not import; ::gentoo's
-# certifi serves the system CA store, so its floor does not apply and it is
-# left out. verified 2026-12-02
+# Ship the union of fastmcp-slim's base, mcp, client, and server groups;
+# provider extras are outside the root metapackage and depend on unpackaged
+# integrations. Audit bundled fastmcp_slim/pyproject.toml, not root
+# Requires-Dist, which only pins slim extras. beartype, which upstream requires
+# only on Python 3.15, is left out. The opentelemetry-api floor of 1.45.2 is
+# past CVE-2026-126360. server also lists certifi, which fastmcp does not
+# import; ::gentoo's certifi serves the system CA store, so its floor does not
+# apply and it is left out. verified 2026-12-02
 RDEPEND="
 	>=dev-python/mcp-types-2.0.0[${PYTHON_USEDEP}]
 	<dev-python/mcp-types-3[${PYTHON_USEDEP}]
