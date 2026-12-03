@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription>
+    Hugging Face datasets, ahead of ::gentoo, whose newest version caps
+    <pkg>sci-ml/huggingface_hub</pkg> below 2. Upstream allows the 2.x line
+    that <pkg>sci-ml/transformers</pkg> needs.
+  </longdescription>
+  <use>
+    <flag name="torch">Use pytorch</flag>
+    <flag name="vision">Support vision</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">huggingface/datasets</remote-id>
+    <remote-id type="pypi">datasets</remote-id>
+  </upstream>
+</pkgmetadata>
