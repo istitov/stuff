@@ -12,20 +12,6 @@ EAPI=8
 # archive against its locked checksum. Compare its file list and contents
 # with the corresponding cargo_home/gentoo directory in the vendor bundle,
 # excluding only Cargo's generated .cargo-checksum.json from the comparison.
-# 0.164.0: all 1,297 crates in the tarball match crates.io; the eight
-# microsoft/mxc crates collapse into one mxc-sdk at b2112016, the rmcp
-# git pin moved to 98a54789 (same crate paths), the other git pins hold,
-# and the v8 crate moved to 152.2.0, so RUSTY_V8_TAG follows.
-# Verified 2026-10-26.
-# 0.166.0: all 1,296 crates match crates.io; v8 stays at 152.2.0 but is now
-# patched to the seanh-oai/rusty_v8 fork at 350c5a85, one more git pin.
-# Verified 2026-10-30.
-# 0.167.0: all 1,296 crates match crates.io; the git pins and v8 152.2.0 hold.
-# Verified 2026-11-06.
-# 0.167.1: all 1,296 crates match crates.io; Cargo.lock and the git pins
-# are unchanged from 0.167.0. Verified 2026-11-12.
-# 0.167.2: all 1,296 crates match crates.io; Cargo.lock is unchanged from
-# 0.167.1. Verified 2026-11-12.
 # 0.169.0: all 1,296 crates match crates.io. The lock now carries openssl
 # 0.10.82 and openssl-sys 0.9.118, so the OpenSSL 4 override is gone; the
 # tungstenite pair and v8 moved to new openai-oss-forks commits, and
