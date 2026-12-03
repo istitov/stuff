@@ -22,7 +22,12 @@ KEYWORDS="~amd64 ~arm64"
 # Vulkan is the only build-verified GPU backend here; CUDA and the unofficial
 # ROCm path remain unwired, with ROCm GPU_TARGETS still unresolved.
 IUSE="test +vulkan"
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+# The tests need PyTorch and Transformers, which have no python3_15 target.
+# verified 2026-12-04
+REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
+	test? ( !python_single_target_python3_15 )
+"
 RESTRICT="!test? ( test )"
 
 # The launcher dlopens C++ backends but uses Jinja2 for chat templates. psutil is
@@ -47,8 +52,10 @@ BDEPEND="
 			dev-python/numpy[${PYTHON_USEDEP}]
 			dev-python/pyyaml[${PYTHON_USEDEP}]
 		')
-		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
+		$(python_gen_cond_dep '
+			sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+			sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
+		' python3_{12..14})
 	)
 	vulkan? ( media-libs/shaderc )
 "
