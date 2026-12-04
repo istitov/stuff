@@ -1,0 +1,16 @@
+Rust 1.100 infers the never type for a call whose result is discarded,
+which implements neither Deserialize nor zvariant::Type, so ashpd 0.8.1
+fails with E0277 (rust-lang/rust#148922). Name the unit type, as ashpd
+0.12 does.
+
+--- a/src/desktop/clipboard.rs
++++ b/src/desktop/clipboard.rs
+@@ -67,7 +67,7 @@
+     #[doc(alias = "SetSelection")]
+     pub async fn set_selection(&self, session: &Session<'_>, mime_types: &[&str]) -> Result<()> {
+         let options = SetSelectionOptions { mime_types };
+-        self.0.call("SetSelection", &(session, options)).await?;
++        self.0.call::<()>("SetSelection", &(session, options)).await?;
+ 
+         Ok(())
+     }

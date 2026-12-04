@@ -1064,6 +1064,16 @@ PATCHES=(
 	"${FILESDIR}/${P}-cargo-lock-rustsec.patch"
 )
 
+src_prepare() {
+	# Rust 1.100 no longer compiles the vendored ashpd 0.8.1, which rfd
+	# 0.14.1 pins. verified 2026-12-04
+	pushd "${ECARGO_VENDOR}/ashpd-0.8.1" >/dev/null || die
+	eapply "${FILESDIR}/ashpd-0.8.1-never-type-fallback.patch"
+	popd >/dev/null || die
+
+	default
+}
+
 src_configure() {
 	# Bundled glslang declares a pre-3.5 floor rejected by CMake 4. Retain
 	# glsl-to-spirv to avoid shaderc. # verified 2026-07-11 with CMake 4.3.4
