@@ -1,0 +1,455 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_EXT=1
+DISTUTILS_USE_PEP517=maturin
+PYTHON_COMPAT=( python3_{12..15} )
+
+RUST_MIN_VER="1.89.0"
+CRATES="
+	adler2@2.0.1
+	ahash@0.8.14
+	aho-corasick@1.1.5
+	allocator-api2@0.2.21
+	anyhow@1.0.105
+	ariadne@0.6.0
+	arraydeque@0.5.1
+	arrayref@0.3.9
+	arrayvec@0.7.8
+	ast_node@7.0.0
+	auto_impl@1.4.0
+	autocfg@1.5.1
+	base64-simd@0.8.0
+	base64@0.22.1
+	base64@0.23.1
+	better_scoped_tls@1.0.1
+	bitflags@2.13.2
+	block-buffer@0.10.4
+	borrow-or-share@0.2.4
+	bstr@1.14.0
+	bumpalo@3.19.0
+	bytemuck@1.25.2
+	bytemuck_derive@1.12.1
+	byteorder-lite@0.1.0
+	bytes-str@0.2.9
+	bytes@1.12.2
+	calendrical_calculations@0.2.4
+	castaway@0.2.4
+	cc@1.12.0
+	cfg-if@1.0.5
+	color_quant@1.1.0
+	combine@4.6.9
+	compact_str@0.9.1
+	core_detect@1.0.0
+	core_maths@0.1.1
+	cow-utils@0.1.3
+	cpufeatures@0.2.17
+	crc32fast@1.5.6
+	crossbeam-channel@0.5.17
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-queue@0.3.14
+	crossbeam-utils@0.8.23
+	crossbeam@0.8.5
+	crypto-common@0.1.7
+	data-url@0.3.2
+	digest@0.10.7
+	dispatch2@0.3.1
+	displaydoc@0.2.7
+	dragonbox_ecma@0.0.5
+	either@1.19.0
+	encoding_rs@0.8.44
+	equivalent@1.0.3
+	errno@0.3.15
+	euclid@0.22.14
+	fastrand@2.5.0
+	fdeflate@0.3.7
+	file-id@0.2.3
+	find-msvc-tools@0.1.16
+	fixed_decimal@0.7.3
+	fixedbitset@0.5.9
+	flate2@1.1.11
+	float-cmp@0.9.0
+	fluent-uri@0.4.1
+	foldhash@0.1.5
+	font-types@0.12.7
+	fontdb@0.24.0
+	form_urlencoded@1.2.3
+	from_variant@3.0.0
+	futures-core@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.3
+	gif@0.14.2
+	globset@0.4.22
+	harfrust@0.12.0
+	hashbrown@0.14.5
+	hashbrown@0.15.5
+	hashbrown@0.17.2
+	hashlink@0.10.0
+	heck@0.5.0
+	hstr@4.0.3
+	html-escape@0.2.15
+	html5gum@0.8.4
+	http@1.5.0
+	httparse@1.10.1
+	httpdate@1.0.3
+	icu_calendar@2.4.0
+	icu_calendar_data@2.4.0
+	icu_casemap@2.4.0
+	icu_casemap_data@2.4.0
+	icu_collections@2.4.0
+	icu_datetime@2.4.0
+	icu_datetime_data@2.4.0
+	icu_decimal@2.4.0
+	icu_decimal_data@2.4.0
+	icu_locale_core@2.4.0
+	icu_locale_fallback@2.4.0
+	icu_locale_fallback_data@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_pattern@0.5.1
+	icu_plurals@2.4.0
+	icu_plurals_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	icu_segmenter@2.4.0
+	icu_segmenter_data@2.4.0
+	icu_time@2.4.0
+	icu_time_data@2.4.0
+	idna@1.1.0
+	idna_adapter@1.2.2
+	image-webp@0.2.4
+	imagesize@0.15.0
+	indexmap@2.14.2
+	inotify-sys@0.1.8
+	inotify@0.11.5
+	is-macro@0.3.8
+	itertools@0.14.0
+	itoa@1.0.19
+	ixdtf@0.6.7
+	jiff-core@0.1.8
+	jiff-static@0.2.46
+	jiff-tzdb-platform@0.1.3
+	jiff-tzdb@0.1.10
+	jiff@0.2.46
+	jni-macros@0.22.4
+	jni-sys-macros@0.4.1
+	jni-sys@0.4.1
+	jni@0.22.4
+	jpeg-encoder@0.7.1
+	js-sys@0.3.107
+	kqueue-sys@1.1.2
+	kqueue@1.2.1
+	kurbo@0.13.1
+	lazy_static@1.5.1
+	lexical-core@1.0.6
+	lexical-parse-float@1.0.6
+	lexical-parse-integer@1.0.6
+	lexical-util@1.0.7
+	lexical-write-float@1.0.6
+	lexical-write-integer@1.0.6
+	lexical@7.0.5
+	libc@0.2.191
+	libm@0.2.16
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	log@0.4.35
+	matchit@0.9.2
+	memchr@2.8.3
+	memo-map@0.3.4
+	minijinja-contrib@2.24.0
+	minijinja@2.24.0
+	miniz_oxide@0.8.9
+	miniz_oxide@0.9.1
+	mio@1.2.5
+	multiversion_no_op@1.0.0
+	ndk-context@0.1.1
+	new_debug_unreachable@1.0.6
+	nonmax@0.5.5
+	notify-types@2.2.0
+	notify@8.2.2
+	nu-ansi-term@0.50.3
+	num-bigint@0.4.8
+	num-integer@0.1.47
+	num-traits@0.2.19
+	objc2-app-kit@0.3.2
+	objc2-core-foundation@0.3.2
+	objc2-core-services@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2@0.6.5
+	once_cell@1.21.4
+	ordered-float@5.4.0
+	outref@0.5.2
+	owo-colors@4.4.0
+	oxc-miette-derive@2.7.1
+	oxc-miette@2.7.1
+	oxc_allocator@0.81.0
+	oxc_ast@0.81.0
+	oxc_ast_macros@0.81.0
+	oxc_ast_visit@0.81.0
+	oxc_cfg@0.81.0
+	oxc_codegen@0.81.0
+	oxc_data_structures@0.81.0
+	oxc_diagnostics@0.81.0
+	oxc_ecmascript@0.81.0
+	oxc_estree@0.81.0
+	oxc_index@3.1.0
+	oxc_parser@0.81.0
+	oxc_regular_expression@0.81.0
+	oxc_semantic@0.81.0
+	oxc_sourcemap@4.0.5
+	oxc_span@0.81.0
+	oxc_syntax@0.81.0
+	percent-encoding@2.3.2
+	petgraph@0.8.3
+	phf@0.12.1
+	phf_generator@0.12.1
+	phf_macros@0.12.1
+	phf_shared@0.12.1
+	pico-args@0.5.0
+	pin-project-lite@0.2.18
+	png@0.18.1
+	polycool@0.4.0
+	portable-atomic-util@0.2.8
+	portable-atomic@1.15.0
+	potential_utf@0.1.6
+	ppv-lite86@0.2.21
+	proc-macro2@1.0.107
+	pyo3-build-config@0.29.3
+	pyo3-ffi@0.29.3
+	pyo3-macros-backend@0.29.3
+	pyo3-macros@0.29.3
+	pyo3@0.29.3
+	quick-error@2.0.1
+	quote@1.0.47
+	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.9.5
+	rand_chacha@0.9.0
+	rand_core@0.9.5
+	read-fonts@0.41.0
+	ref-cast-impl@1.0.27
+	ref-cast@1.0.27
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
+	resvg@0.48.1
+	rgb@0.8.53
+	ring@0.17.14
+	roxmltree@0.21.2
+	rustc-hash@2.1.3
+	rustc_version@0.4.1
+	rustix@1.1.6
+	rustls-pki-types@1.16.0
+	rustls-webpki@0.103.17
+	rustls@0.23.46
+	rustversion@1.0.23
+	ryu@1.0.23
+	same-file@1.0.6
+	saphyr-parser@0.0.6
+	saphyr@0.0.6
+	scoped-tls@1.0.1
+	scopeguard@1.2.0
+	self_cell@1.3.0
+	semver@1.0.28
+	seq-macro@0.3.6
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.154
+	sha1_smol@1.0.1
+	sha2@0.10.9
+	sharded-slab@0.1.7
+	shlex@2.0.1
+	simd-adler32@0.3.10
+	simd_cesu8@1.2.0
+	simdutf8@0.1.5
+	simplecss@0.2.2
+	siphasher@1.0.4
+	skrifa@0.44.0
+	slab@0.4.12
+	slotmap@1.1.1
+	smallvec@1.16.6
+	smawk@0.3.3
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	strict-num@0.1.1
+	string_enum@1.0.2
+	subtle@2.6.1
+	svgtypes@0.16.2
+	swc_atoms@10.0.1
+	swc_common@27.0.0
+	swc_css@33.0.0
+	swc_css_ast@27.0.0
+	swc_css_codegen@27.0.0
+	swc_css_codegen_macros@1.0.2
+	swc_css_minifier@27.0.0
+	swc_css_parser@27.0.0
+	swc_css_utils@27.0.0
+	swc_css_visit@27.0.0
+	swc_eq_ignore_macros@1.0.1
+	swc_macros_common@1.0.2
+	swc_visit@2.0.2
+	syn@2.0.119
+	syn@3.0.10
+	synstructure@0.14.0
+	target-lexicon@0.13.6
+	tempfile@3.27.0
+	textwrap@0.16.4
+	thiserror-impl@2.0.21
+	thiserror@2.0.21
+	thread_local@1.1.10
+	tiny-skia-path@0.12.0
+	tiny-skia@0.12.0
+	tinystr@0.8.5
+	tinyvec@1.13.3
+	tracing-attributes@0.1.31
+	tracing-chrome@0.7.2
+	tracing-core@0.1.36
+	tracing-log@0.2.0
+	tracing-subscriber@0.3.23
+	tracing@0.1.44
+	triomphe@0.1.17
+	tungstenite@0.29.0
+	typenum@1.20.1
+	unicode-bidi@0.3.18
+	unicode-id-start@1.5.0
+	unicode-ident@1.0.27
+	unicode-script@0.5.9
+	unicode-segmentation@1.13.3
+	unicode-vo@0.1.0
+	unicode-width@0.2.3
+	untrusted@0.9.0
+	ureq-proto@0.7.1
+	ureq@3.5.2
+	url@2.5.9
+	usvg@0.48.1
+	utf16_iter@1.1.0
+	utf8-zero@0.8.1
+	utf8_iter@1.1.0
+	utf_types@1.0.0
+	valuable@0.1.1
+	version_check@0.9.5
+	vsimd@0.8.0
+	walkdir@2.5.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	web-sys@0.3.107
+	webbrowser@1.2.7
+	webpki-roots@1.0.12
+	weezl@0.1.12
+	winapi-util@0.1.11
+	windows-link@0.2.1
+	windows-sys@0.52.0
+	windows-sys@0.60.2
+	windows-sys@0.61.2
+	windows-targets@0.52.6
+	windows-targets@0.53.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_gnullvm@0.53.1
+	windows_aarch64_msvc@0.52.6
+	windows_aarch64_msvc@0.53.1
+	windows_i686_gnu@0.52.6
+	windows_i686_gnu@0.53.1
+	windows_i686_gnullvm@0.52.6
+	windows_i686_gnullvm@0.53.1
+	windows_i686_msvc@0.52.6
+	windows_i686_msvc@0.53.1
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnu@0.53.1
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_gnullvm@0.53.1
+	windows_x86_64_msvc@0.52.6
+	windows_x86_64_msvc@0.53.1
+	wit-bindgen@0.57.1
+	write16@1.0.0
+	writeable@0.6.4
+	xmlwriter@0.1.0
+	yansi@1.0.1
+	yoke-derive@0.8.4
+	yoke@0.8.4
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
+	zerofrom-derive@0.1.8
+	zerofrom@0.1.8
+	zeroize@1.9.2
+	zerotrie@0.2.5
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
+	zlib-rs@0.6.9
+	zmij@1.0.23
+	zune-core@0.5.3
+	zune-jpeg@0.5.15
+"
+
+declare -A GIT_CRATES=(
+	[zrx-diagnostic]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-diagnostic'
+	[zrx-executor]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-executor'
+	[zrx-graph]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-graph'
+	[zrx-id]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-id'
+	[zrx-path]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-path'
+	[zrx-scheduler]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-scheduler'
+	[zrx-storage]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-storage'
+	[zrx-store]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-store'
+	[zrx-stream]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx-stream'
+	[zrx]='https://github.com/zensical/zrx;60793b586b9e2e2cc65b8f99c88abeda9545c3f9;zrx-%commit%/crates/zrx'
+)
+
+inherit cargo distutils-r1 optfeature pypi
+
+DESCRIPTION="Static site generator from the creators of Material for MkDocs"
+HOMEPAGE="
+	https://zensical.org/
+	https://github.com/zensical/zensical
+	https://pypi.org/project/zensical/
+"
+SRC_URI+=" ${CARGO_CRATE_URIS}"
+
+LICENSE="MIT"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD CC0-1.0
+	CDLA-Permissive-2.0 IJG ISC MIT MIT-0 Unicode-3.0 ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64"
+
+# tomli is imported unconditionally (config.py) and pinned >=2.4, the
+# first TOML 1.1 release; stdlib tomllib still rejects TOML 1.1 on
+# Python 3.14 (verified 2026-09-24), so pkgcheck's DeprecatedDep stays.
+RDEPEND="
+	>=dev-python/click-8.1.8[${PYTHON_USEDEP}]
+	>=dev-python/jinja2-3.1[${PYTHON_USEDEP}]
+	>=dev-python/markdown-3.7[${PYTHON_USEDEP}]
+	>=dev-python/pathspec-1.0.4[${PYTHON_USEDEP}]
+	>=dev-python/pygments-2.20[${PYTHON_USEDEP}]
+	>=dev-python/pymdown-extensions-11.0[${PYTHON_USEDEP}]
+	>=dev-python/pyyaml-6.0.2[${PYTHON_USEDEP}]
+	>=dev-python/tomli-2.4.0[${PYTHON_USEDEP}]
+	~dev-python/zensical-ui-0.0.44[${PYTHON_USEDEP}]
+"
+
+BDEPEND="<dev-util/maturin-2[${PYTHON_USEDEP}]"
+
+QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/zensical/zensical.*.so"
+
+src_unpack() {
+	cargo_src_unpack
+}
+
+pkg_postinst() {
+	optfeature "the table_reader extension" "dev-python/pandas dev-python/tabulate"
+	optfeature "the git-revision-date-localized plugin" dev-vcs/git
+}
