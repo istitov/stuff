@@ -56,7 +56,7 @@ CPU_FLAGS_X86=(
 	avx512vbmi avx_vnni bmi2 f16c fma3 sse4_2
 )
 
-IUSE="debug openblas +openmp blis flexiblas hipblaslt rocm cuda opencl vulkan webm webp"
+IUSE="debug openblas +openmp blis flexiblas hipblaslt rocm cuda opencl +ssl vulkan webm webp"
 IUSE+=" ${CPU_FLAGS_X86[@]/#/cpu_flags_x86_}"
 
 REQUIRED_USE="
@@ -82,6 +82,7 @@ CDEPEND="
 		hipblaslt? ( >=sci-libs/hipBLASLt-${ROCM_VERSION}:= )
 	)
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	ssl? ( >=dev-libs/openssl-3:= )
 	webp? ( media-libs/libwebp:= )
 	webm? ( media-libs/libwebm:= )
 "
@@ -195,6 +196,10 @@ src_configure() {
 		# verified 2026-10-06
 		-DGGML_OPENCL_USE_ADRENO_KERNELS=$(usex arm64)
 		-DSD_VULKAN=$(usex vulkan)
+		# TLS for the CLI and server's model downloads; found OpenSSL is linked
+		# automagically. verified 2026-12-04
+		-DSD_OPENSSL=$(usex ssl)
+		-DSD_BUILD_BORINGSSL=OFF
 		-DSD_WEBP=$(usex webp)
 		-DSD_USE_SYSTEM_WEBP=$(usex webp)
 		-DSD_WEBM=$(usex webm)
