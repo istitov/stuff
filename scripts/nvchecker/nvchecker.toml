@@ -3087,7 +3087,7 @@ bitbucket = "Lithopsian/deadbeef-opus"
 use_max_tag = true
 prefix = "v"
 
-# --- cpan (18) ---
+# --- cpan (19) ---
 
 ["dev-perl/Chemistry-Elements"]
 source = "cpan"
@@ -3160,6 +3160,10 @@ cpan = "Term-Sk"
 ["dev-perl/Term-Twiddle"]
 source = "cpan"
 cpan = "Term-Twiddle"
+
+["dev-perl/Text-BibTeX"]
+source = "cpan"
+cpan = "Text-BibTeX"
 
 # --- special (39) ---
 
