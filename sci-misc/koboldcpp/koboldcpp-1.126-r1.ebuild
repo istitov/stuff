@@ -124,6 +124,9 @@ src_install() {
 	python_fix_shebang "${ED}${dest}"/{koboldcpp,kcpp_agent}.py
 
 	make_wrapper "${PN}" "${EPYTHON} ${EPREFIX}${dest}/koboldcpp.py"
+	# 1.126's own install rule ships the agent as a command as well.
+	# verified 2026-12-05
+	make_wrapper kcpp_agent "${EPYTHON} ${EPREFIX}${dest}/kcpp_agent.py"
 
 	dodoc README.md
 }
@@ -143,4 +146,7 @@ pkg_postinst() {
 		elog "to offload to the GPU."
 	fi
 	elog "Models are NOT bundled; download a .gguf yourself."
+	elog
+	elog "kcpp_agent is a small stdlib-only agent for an OpenAI-compatible"
+	elog "endpoint such as a running koboldcpp; see kcpp_agent --help."
 }
