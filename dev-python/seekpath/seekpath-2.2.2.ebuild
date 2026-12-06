@@ -29,10 +29,12 @@ RDEPEND="
 		dev-python/scipy[${PYTHON_USEDEP}]
 	')
 "
+# Upstream's flit_core <4 build cap is flit's boilerplate: the wheel
+# builds the same on flit_core 4.2.0, apart from dist-info metadata,
+# so the cap is not carried. verified 2026-12-05
 BDEPEND="${RDEPEND}
 	$(python_gen_cond_dep '
 		>=dev-python/flit-core-3.4[${PYTHON_USEDEP}]
-		<dev-python/flit-core-4[${PYTHON_USEDEP}]
 	')
 "
 
