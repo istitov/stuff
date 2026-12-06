@@ -23,8 +23,10 @@ KEYWORDS="~amd64 ~arm64"
 # Cloud-backend extras (S3, GS, Azure) are optional and omitted.
 RDEPEND="${PYTHON_DEPS}"
 DEPEND="${RDEPEND}"
+# Upstream's flit_core <4 build cap is flit's boilerplate: the wheel
+# builds the same on flit_core 4.2.0, apart from dist-info metadata,
+# so the cap is not carried. verified 2026-12-05
 BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-python/flit-core-3.2[${PYTHON_USEDEP}]
-	<dev-python/flit-core-4[${PYTHON_USEDEP}]
 "
