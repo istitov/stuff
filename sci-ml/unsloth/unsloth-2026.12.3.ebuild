@@ -153,9 +153,10 @@ src_prepare() {
 	# in_studio_venv assignment. Verified 2026-10-09.
 	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.9.12-system-studio.patch" )
 	# In the same mode, keep workers off the ~/.unsloth/studio transformers
-	# sidecars, whose --no-deps pins reject the system tokenizers.
-	# Verified 2026-10-26.
-	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.10.9-system-transformers.patch" )
+	# sidecars, whose --no-deps pins reject the system tokenizers. Rebased for
+	# 2026.12.3, which put a GGUF-training sidecar branch ahead of the tier
+	# check; the early return now precedes it. Verified 2026-12-07.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.3-system-transformers.patch" )
 	# Nor pip-install usearch into the system prefix on demand.
 	# Verified 2026-11-20.
 	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.11.7-system-hnsw.patch" )
