@@ -664,6 +664,18 @@ SPECIAL_SOURCES: dict[str, dict[str, object]] = {
         "include_regex": r"^[0-9]+(?:\.[0-9]+)+$",
         "sort_version_key": "parse_version",
     },
+    # SRC_URI fetches from SourceForge, which nvchecker has no source for, so
+    # the classifier skipped deadbeef and 1.10.3 went unnoticed for six
+    # months. The GitHub repo carries the same release tags (bare X.Y.Z, no
+    # GitHub releases); the regex drops the -rcN, -betaN and old v0.x tags.
+    # verified 2026-12-07: newest match 1.10.4, the SourceForge release.
+    "media-sound/deadbeef": {
+        "source": "github",
+        "github": "DeaDBeeF-Player/deadbeef",
+        "use_max_tag": True,
+        "include_regex": r"^[0-9]+(?:\.[0-9]+)+$",
+        "sort_version_key": "parse_version",
+    },
     # The older 3.24 tag sorts above its successor 3.0.28a.
     "dev-cpp/safeint": {
         "source": "github",

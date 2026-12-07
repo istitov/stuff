@@ -3165,7 +3165,7 @@ cpan = "Term-Twiddle"
 source = "cpan"
 cpan = "Text-BibTeX"
 
-# --- special (39) ---
+# --- special (40) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3293,6 +3293,13 @@ to_pattern = '\1'
 source = "regex"
 url = "https://download.osgeo.org/libtiff/"
 regex = 'href="tiff-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.xz"'
+
+["media-sound/deadbeef"]
+source = "github"
+github = "DeaDBeeF-Player/deadbeef"
+use_max_tag = true
+include_regex = '^[0-9]+(?:\.[0-9]+)+$'
+sort_version_key = "parse_version"
 
 ["media-video/fswebcam"]
 source = "gitea"
@@ -3500,7 +3507,6 @@ prefix = "v"
 # ["media-plugins/deadbeef-musical-spectrum"] skipped: upstream GitHub repository removed; no release feed
 # ["media-plugins/deadbeef-quick-search"] skipped: upstream GitHub repository removed; no release feed
 # ["media-plugins/deadbeef-vfs-rar"] skipped: upstream GitHub repository removed; no release feed
-# ["media-sound/deadbeef"] skipped: sourceforge/deadbeef — no built-in source in nvchecker 2.x; add a `regex` entry against the RSS feed if tracking is wanted
 # ["sci-libs/cholmod"] skipped: SuiteSparse sub-library — use sci-libs/suitesparseconfig as canary
 # ["sci-libs/pgplot"] skipped: custom upstream at sites.astro.caltech.edu; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["sci-mathematics/sofastatistics"] skipped: sourceforge/sofastatistics — no built-in source in nvchecker 2.x; add a `regex` entry against the RSS feed if tracking is wanted
