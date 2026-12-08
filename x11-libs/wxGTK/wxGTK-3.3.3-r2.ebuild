@@ -16,15 +16,13 @@ HOMEPAGE="https://wxwidgets.org/"
 SRC_URI="
 	https://github.com/wxWidgets/wxWidgets/releases/download/v${PV}/wxWidgets-${PV}.tar.bz2
 	doc? ( https://github.com/wxWidgets/wxWidgets/releases/download/v${PV}/wxWidgets-${PV}-docs-html.tar.bz2 )"
+# An earlier 3.3.3 payload used a different top-level directory.
 S="${WORKDIR}/wxWidgets-${PV}"
 
 LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
-# 3.3 is a development series: the library soname follows the release number
-# (WX_CURRENT in build/bakefiles/version.bkl; 3.3.3 is .so.3, this is .so.4),
-# so every release is its own subslot. verified 2026-10-11
-SLOT="${WXRELEASE}/$(ver_cut 1-3)"
+SLOT="${WXRELEASE}/3.3"
 KEYWORDS="~amd64 ~arm64"
-IUSE="+X appindicator curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit webp"
+IUSE="+X curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit webp"
 REQUIRED_USE="test? ( tiff ) tiff? ( X ) webp? ( X ) spell? ( X ) keyring? ( X )"
 RESTRICT="!test? ( test )"
 
@@ -33,11 +31,10 @@ RDEPEND="
 	virtual/zlib:=[${MULTILIB_USEDEP}]
 	dev-libs/expat[${MULTILIB_USEDEP}]
 	dev-libs/libpcre2[pcre16,pcre32,unicode]
-	sdl? ( media-libs/libsdl3[${MULTILIB_USEDEP}] )
+	sdl? ( media-libs/libsdl2[${MULTILIB_USEDEP}] )
 	curl? ( net-misc/curl )
 	lzma? ( app-arch/xz-utils )
 	X? (
-		>=app-accessibility/at-spi2-core-2.46.0:2[${MULTILIB_USEDEP}]
 		>=dev-libs/glib-2.22:2[${MULTILIB_USEDEP}]
 		media-libs/libjpeg-turbo:=[${MULTILIB_USEDEP}]
 		media-libs/libpng:0=[${MULTILIB_USEDEP}]
@@ -50,7 +47,6 @@ RDEPEND="
 		x11-libs/libXxf86vm[${MULTILIB_USEDEP}]
 		media-libs/fontconfig
 		x11-libs/pango[${MULTILIB_USEDEP}]
-		appindicator? ( dev-libs/libayatana-appindicator )
 		keyring? ( app-crypt/libsecret )
 		gstreamer? (
 			media-libs/gstreamer:1.0[${MULTILIB_USEDEP}]
@@ -59,6 +55,7 @@ RDEPEND="
 		)
 		libnotify? ( x11-libs/libnotify[${MULTILIB_USEDEP}] )
 		opengl? (
+			media-libs/libglvnd[${MULTILIB_USEDEP}]
 			virtual/opengl[${MULTILIB_USEDEP}]
 			wayland? ( dev-libs/wayland )
 		)
@@ -71,19 +68,19 @@ DEPEND="${RDEPEND}
 	opengl? ( virtual/glu[${MULTILIB_USEDEP}] )
 	X? ( x11-base/xorg-proto )"
 BDEPEND="
+	test? ( >=dev-util/cppunit-1.8.0 )
 	>=app-eselect/eselect-wxwidgets-20131230
 	virtual/pkgconfig"
 
 # Configure probes gst-plugins-base without linking it; retain the dependency.
 # Wayland is an automagic GLCanvas header dep and does not replace X for GUI builds.
-# The GTK accessibility code calls ATK itself since 3.3.4; at-spi2-core ships it.
 
 # wxWidgets 3.3 has native test and Wayland configure switches, superseding
-# Gentoo's 3.2 patches, and 3.3.4 itself searches /lib64 before /lib in the
-# DynamicLibrary test. The retained patches apply with fuzz=0.
+# Gentoo's 3.2 patches. The retained Gentoo patches apply with fuzz=0.
 PATCHES=(
+	"${FILESDIR}/${PN}-3.2.1-prefer-lib64-in-tests.patch"
 	"${FILESDIR}/${PN}-3.2.5-dont-break-flags.patch"
-	"${FILESDIR}/${PN}-3.3.3-lzma-eof.patch"
+	"${FILESDIR}/${P}-lzma-eof.patch"
 )
 
 multilib_src_configure() {
@@ -98,13 +95,7 @@ multilib_src_configure() {
 		--with-expat=sys
 		--enable-compat30
 		--enable-xrc
-		# Configure takes SDL 3 when it is installed and falls back to SDL 2
-		# otherwise; the dependency makes that SDL 3 everywhere.
 		$(use_with sdl)
-		# Configure would otherwise use media-libs/nanosvg when installed.
-		# The bundled copy is wxWidgets' own fork, which adds CSS classes and
-		# paint order to the SVG parser. verified 2026-10-11
-		--with-nanosvg=builtin
 		$(use_with lzma liblzma)
 		# Pin the current curl default.
 		$(use_enable curl webrequest)
@@ -114,15 +105,14 @@ multilib_src_configure() {
 
 		# Avoid a hard-coded wx-config libdir prefix.
 		--libdir='${prefix}'/$(get_libdir)
-
-		# The libraries would otherwise get a RUNPATH into the build tree,
-		# left for Portage to strip from the image. src_test names the path.
-		--disable-rpath
 	)
 
-	# Default to GLX: PrusaSlicer lacks EGL support (PrusaSlicer#9774), pending
-	# wxWidgets#22325. Wayland applications can run via XWayland.
-	myeconfargs+=( "--disable-glcanvasegl" )
+	# Build the EGL backend next to GLX, as upstream does: wxGLCanvas needs it
+	# under Wayland and prefers it under X11 too, unless the application
+	# calls wxGLCanvas::PreferGLX() or wx_opengl_egl=0 is set. The EGL 1.4
+	# support of wxWidgets#22325 is in every 3.3 release here.
+	# verified 2026-12-08
+	myeconfargs+=( $(use_enable opengl glcanvasegl) )
 
 	# debug=max enables costly level-2 assertions; no separate debug libs exist.
 	use debug && myeconfargs+=( --enable-debug=max )
@@ -142,8 +132,6 @@ multilib_src_configure() {
 		$(use_enable gstreamer mediactrl)
 		$(multilib_native_use_enable webkit webview)
 		$(use_with libnotify)
-		# wxTaskBarIcon needs it under Wayland; it has no multilib build.
-		$(multilib_native_use_with appindicator)
 		$(use_with opengl)
 		$(use_with tiff libtiff sys)
 		# Avoid WebP autodetection and bundled fallback; USE guarantees the sys lib.
@@ -167,6 +155,12 @@ multilib_src_configure() {
 	export ac_cv_path_lt_DD="dd"
 
 	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
+
+	# Configure drops to GLX alone when it cannot find egl.pc; fail instead.
+	if use opengl && use X; then
+		grep -q '^#define wxHAS_EGL 1' lib/wx/include/*/wx/setup.h ||
+			die "configure did not enable the EGL backend"
+	fi
 }
 
 multilib_src_test() {
@@ -174,7 +168,6 @@ multilib_src_test() {
 
 	emake
 	# Run the reliable non-network subset; GUI tests still need Xvfb.
-	local -x LD_LIBRARY_PATH="${BUILD_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 	edo ./test '~[.]~[net]'
 
 	popd >/dev/null || die

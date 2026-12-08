@@ -54,6 +54,7 @@ RDEPEND="
 		)
 		libnotify? ( x11-libs/libnotify[${MULTILIB_USEDEP}] )
 		opengl? (
+			media-libs/libglvnd[${MULTILIB_USEDEP}]
 			virtual/opengl[${MULTILIB_USEDEP}]
 			wayland? ( dev-libs/wayland )
 		)
@@ -105,9 +106,12 @@ multilib_src_configure() {
 		--libdir='${prefix}'/$(get_libdir)
 	)
 
-	# Default to GLX: PrusaSlicer lacks EGL support (PrusaSlicer#9774), pending
-	# wxWidgets#22325. Wayland applications can run via XWayland.
-	myeconfargs+=( "--disable-glcanvasegl" )
+	# Build the EGL backend next to GLX, as upstream does: wxGLCanvas needs it
+	# under Wayland and prefers it under X11 too, unless the application
+	# calls wxGLCanvas::PreferGLX() or wx_opengl_egl=0 is set. The EGL 1.4
+	# support of wxWidgets#22325 is in every 3.3 release here.
+	# verified 2026-12-08
+	myeconfargs+=( $(use_enable opengl glcanvasegl) )
 
 	# debug=max enables costly level-2 assertions; no separate debug libs exist.
 	use debug && myeconfargs+=( --enable-debug=max )
@@ -150,6 +154,12 @@ multilib_src_configure() {
 	export ac_cv_path_lt_DD="dd"
 
 	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
+
+	# Configure drops to GLX alone when it cannot find egl.pc; fail instead.
+	if use opengl && use X; then
+		grep -q '^#define wxHAS_EGL 1' lib/wx/include/*/wx/setup.h ||
+			die "configure did not enable the EGL backend"
+	fi
 }
 
 multilib_src_test() {
