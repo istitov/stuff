@@ -1061,7 +1061,7 @@ src_prepare() {
 		# Skip the FA3 (Hopper) target body when no Hopper arch is in
 		# CUDA_ARCHS so Ampere/Ada builds don't compile unrunnable kernels.
 		eapply -p0 \
-			"${FILESDIR}/vllm-flash-attn-${VLLM_FA_COMMIT:0:7}-fa3-only-when-archs.patch"
+			"${FILESDIR}/vllm-flash-attn-fa3-only-when-archs.patch"
 		popd >/dev/null || die
 	fi
 }

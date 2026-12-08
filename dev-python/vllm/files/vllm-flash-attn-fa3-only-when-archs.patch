@@ -19,9 +19,12 @@ which added TORCH_TARGET_VERSION and USE_CUDA to the _vllm_fa3_C
 target_compile_definitions block; both are folded inside the FA3_ARCHS guard
 along with the rest.  cuda build-verification deferred to a NVIDIA host.
 
---- CMakeLists.txt.orig
+Shared by every vllm version here: flash-attention 9cd61de (0.32.0),
+b273a02 (0.33.0), d8dca8f (0.34.0) and 1b32c5c (0.35.0) take the same
+change, and only the hunk offsets differ. verified 2026-12-09
+--- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -278,50 +278,57 @@
+@@ -287,50 +287,57 @@
              CUDA_ARCHS "${FA3_ARCHS}")
      endif()
  

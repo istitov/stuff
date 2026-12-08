@@ -22,6 +22,9 @@ whose CMakeLists.txt moved to C++20 and adds a per-target CXX_STANDARD
 property; the new set_target_properties(_vllm_fa3_C ...) line is folded into
 the FA3_ARCHS guard. cuda build-verification deferred to a NVIDIA host.
 
+
+Shared by vllm 0.32.0, 0.33.0 and 0.34.0 (flash-attention 9cd61de,
+b273a02, d8dca8f); 1b32c5c allows 3.14 itself. verified 2026-12-09
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
 @@ -19,7 +19,7 @@
