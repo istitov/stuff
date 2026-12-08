@@ -119,6 +119,9 @@ RDEPEND="
 	x11-libs/pango
 	x11-libs/wxGTK:${WX_GTK_VER}=[X,curl,gstreamer,keyring,opengl,webkit]
 "
+# OrcaSlicer reads wxHAS_EGL at build time: without it, it forces
+# GDK_BACKEND=x11 and runs through XWayland. Built against the EGL-enabled
+# wxGTK 3.3 revisions. verified 2026-12-08
 DEPEND="${RDEPEND}
 	media-libs/qhull[static-libs]
 "
