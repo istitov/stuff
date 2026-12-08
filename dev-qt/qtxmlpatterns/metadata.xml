@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<!--
+Local revival of dev-qt/qtxmlpatterns:5, treecleaned from ::gentoo on
+2026-03-23 (bug #948836, qt5 EOL) and re-added on request (#317).
+Picked up at v5.15.19-lts-lgpl; the KDE Qt5 Patch Collection carries
+no commits for this module past that tag (verified 2026-12-08), so
+there is no extra-stuff bundle. Part of the non-qtbase qt5 split set.
+-->
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <use>
+    <flag name="qml">Build the XmlListModel import for QtQuick (requires QtDeclarative)</flag>
+  </use>
+  <upstream>
+    <bugs-to>https://qt-project.atlassian.net/</bugs-to>
+    <doc>https://doc.qt.io/</doc>
+    <remote-id type="kde-invent">qt/qt/qtxmlpatterns</remote-id>
+  </upstream>
+  <slots>
+    <subslots>
+      Must only be used by packages that are known to use private parts of the Qt API.
+    </subslots>
+  </slots>
+</pkgmetadata>
