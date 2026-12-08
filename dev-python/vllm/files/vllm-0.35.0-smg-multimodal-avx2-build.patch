@@ -1,0 +1,177 @@
+llm-multimodal: build with AVX2 enabled for the whole build.
+
+With RUSTFLAGS that enable AVX2 everywhere (-C target-cpu=znver5,
+x86-64-v3, native on most current CPUs), multiversion emits no
+#[target_feature(enable = "avx2")] clone of a dispatcher, so the
+match_target! arm that calls an AVX2 kernel sits in a function without
+the attribute. rustc rejects those six calls with E0133, and the
+workspace denies unsafe_code, so they cannot be wrapped in unsafe.
+
+Backport of the approach in smg b3ca9c72e ("fix(multimodal): compile
+with AVX2 on for the whole build", #9570): when target_feature = "avx2"
+is set for the build, each dispatcher takes its plain path. The
+upstream commit does not apply to the f23bf08 pin vllm-0.35.0 uses
+(media.rs and pixel_convert.rs moved on), so the same cfg is written
+out at each call site. The unused kernels then draw dead_code warnings,
+which upstream silences with expect(dead_code); left as warnings here.
+
+--- a/crates/multimodal/src/jpeg_turbo.rs
++++ b/crates/multimodal/src/jpeg_turbo.rs
+@@ -328,9 +328,18 @@
+ 
+     #[multiversion(targets("x86_64+avx2"))]
+     fn convert_blocks(buf: &mut [u8]) -> usize {
+-        match_target! {
+-            "x86_64+avx2" => convert_blocks_avx2(buf),
+-            _ => super::convert_pixels(buf, 0),
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            super::convert_pixels(buf, 0)
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => convert_blocks_avx2(buf),
++                _ => super::convert_pixels(buf, 0),
++            }
+         }
+     }
+ 
+--- a/crates/multimodal/src/pixel_convert.rs
++++ b/crates/multimodal/src/pixel_convert.rs
+@@ -509,9 +509,18 @@
+     /// `src` into `dst`.
+     #[multiversion(targets("x86_64+avx2"))]
+     pub(super) fn write_bf16(dst: &mut [u8], src: &[u8], scale: f32, offset: f32, reciprocal: f32) {
+-        match_target! {
+-            "x86_64+avx2" => write_bf16_avx2(dst, src, scale, offset, reciprocal),
+-            _ => write_bf16_scalar(dst, src, scale, offset, reciprocal),
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            write_bf16_scalar(dst, src, scale, offset, reciprocal)
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => write_bf16_avx2(dst, src, scale, offset, reciprocal),
++                _ => write_bf16_scalar(dst, src, scale, offset, reciprocal),
++            }
+         }
+     }
+ 
+@@ -519,9 +528,18 @@
+     /// into `dst`.
+     #[multiversion(targets("x86_64+avx2"))]
+     pub(super) fn write_f32(dst: &mut [u8], src: &[u8], scale: f32, offset: f32, divisor: f32) {
+-        match_target! {
+-            "x86_64+avx2" => write_f32_avx2(dst, src, scale, offset, divisor),
+-            _ => write_f32_scalar(dst, src, scale, offset, divisor),
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            write_f32_scalar(dst, src, scale, offset, divisor)
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => write_f32_avx2(dst, src, scale, offset, divisor),
++                _ => write_f32_scalar(dst, src, scale, offset, divisor),
++            }
+         }
+     }
+ 
+--- a/crates/multimodal/src/vision/orientation.rs
++++ b/crates/multimodal/src/vision/orientation.rs
+@@ -461,9 +461,18 @@
+     /// length).
+     #[multiversion(targets("x86_64+avx2"))]
+     pub(super) fn reverse_pixels(row: &[u8], out_row: &mut [u8]) {
+-        match_target! {
+-            "x86_64+avx2" => reverse_pixels_avx2(row, out_row),
+-            _ => super::reverse_pixels_scalar(row, out_row),
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            super::reverse_pixels_scalar(row, out_row)
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => reverse_pixels_avx2(row, out_row),
++                _ => super::reverse_pixels_scalar(row, out_row),
++            }
+         }
+     }
+ 
+@@ -479,9 +488,11 @@
+         y0: usize,
+         layout: Transpose,
+     ) {
+-        match_target! {
+-            "x86_64+avx2" => transpose_tile_avx2(src, w, out, out_w, x0, y0, layout),
+-            _ => super::transpose_block(
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            super::transpose_block(
+                 src,
+                 w,
+                 out,
+@@ -492,7 +503,25 @@
+                 16,
+                 &|x| layout.row_of(w, x),
+                 &|y| layout.col_of(out_w, y),
+-            ),
++            )
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => transpose_tile_avx2(src, w, out, out_w, x0, y0, layout),
++                _ => super::transpose_block(
++                    src,
++                    w,
++                    out,
++                    out_w,
++                    x0,
++                    y0,
++                    16,
++                    16,
++                    &|x| layout.row_of(w, x),
++                    &|y| layout.col_of(out_w, y),
++                ),
++            }
+         }
+     }
+ 
+--- a/crates/multimodal/src/vision/rgb_runs.rs
++++ b/crates/multimodal/src/vision/rgb_runs.rs
+@@ -149,9 +149,18 @@
+     /// bytes each).
+     #[multiversion(targets("x86_64+avx2"))]
+     pub(super) fn split(pixels: &[u8], r: &mut [u8], g: &mut [u8], b: &mut [u8]) {
+-        match_target! {
+-            "x86_64+avx2" => split_avx2(pixels, r, g, b),
+-            _ => super::split_scalar(pixels, r, g, b),
++        // Under a build-wide AVX2 target feature multiversion emits no
++        // #[target_feature] clone, so the kernel cannot be called here.
++        #[cfg(target_feature = "avx2")]
++        {
++            super::split_scalar(pixels, r, g, b)
++        }
++        #[cfg(not(target_feature = "avx2"))]
++        {
++            match_target! {
++                "x86_64+avx2" => split_avx2(pixels, r, g, b),
++                _ => super::split_scalar(pixels, r, g, b),
++            }
+         }
+     }
+ 
