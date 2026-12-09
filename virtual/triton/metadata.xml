@@ -5,4 +5,7 @@
     <email>iohann.s.titov@gmail.com</email>
     <name>Ivan S. Titov</name>
   </maintainer>
+  <use>
+    <flag name="triton-wheel">Use <pkg>dev-python/triton-bin</pkg>, the upstream binary wheel, as the provider instead of a source build</flag>
+  </use>
 </pkgmetadata>
