@@ -49,7 +49,7 @@ RESTRICT="bindist mirror strip"
 # releases; standalone kernel support does not establish stack compatibility.
 
 RDEPEND="
-	!!dev-python/triton
+	!dev-python/triton
 	virtual/zlib:0/1
 "
 QA_PREBUILT="usr/lib/python3.*/site-packages/triton/*"

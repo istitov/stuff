@@ -4,26 +4,23 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=no
-# Match the torch stack within upstream's >=3.10,<3.15 wheel range.
+# Match the torch stack within upstream's >=3.11,<3.16 wheel range.
 PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
 MY_PN=${PN%-bin}
 MY_BASE="https://files.pythonhosted.org/packages"
-# Triton publishes a single fat manylinux tag per (impl) wheel.
-WHL_TAIL="manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+# From 3.9.0 one cp312-abi3 wheel serves every non-free-threaded CPython
+# from 3.12 up, so a single distfile covers all PYTHON_TARGETS.
+MY_WHL="${MY_PN}-${PV}-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
 
 DESCRIPTION="Triton GPU programming language and compiler (binary wheels)"
 HOMEPAGE="
 	https://github.com/triton-lang/triton
 	https://pypi.org/project/triton/
 "
-SRC_URI="
-	python_targets_python3_12? ( ${MY_BASE}/c1/09/b7012e5bfae67640f268aa584caa80fe1674f6b0da949046b679972c33e3/${MY_PN}-${PV}-cp312-cp312-${WHL_TAIL} )
-	python_targets_python3_13? ( ${MY_BASE}/b0/b6/3394d5548404c1cabd1dadadd28d0b3f9478db1dff8180da53bb3f0a1e19/${MY_PN}-${PV}-cp313-cp313-${WHL_TAIL} )
-	python_targets_python3_14? ( ${MY_BASE}/93/d9/08c75f3459f19ad00425b564058e40efa4bcd79b816064cf27499303ea42/${MY_PN}-${PV}-cp314-cp314-${WHL_TAIL} )
-"
+SRC_URI="${MY_BASE}/3f/c9/af85b25e0d98bd921a7646ad1db1c8746250ee04b8f1595982d29b6283cf/${MY_WHL}"
 S="${WORKDIR}"
 
 # The wheel bundles LLVM/MLIR and proprietary CUDA tools under backends/nvidia.
@@ -32,9 +29,10 @@ SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
-# The self-contained wheel has no Requires-Dist and bundles LLVM/CUDA tools;
-# runtime JIT uses the system NVIDIA driver. Building its LLVM/MLIR tree in the
-# overlay is impractical, so use upstream's supported wheel.
+# The self-contained wheel has no Requires-Dist on Python 3.10+ and bundles
+# LLVM/CUDA tools; runtime JIT uses the system NVIDIA driver. Building its
+# LLVM/MLIR tree in the overlay is impractical, so use upstream's supported
+# wheel.
 # Track PyTorch's .ci/docker/triton_version.txt, not latest Triton:
 #
 #   torch 2.11.0 -> triton 3.6.0
@@ -50,7 +48,7 @@ RESTRICT="bindist mirror strip"
 # Select the Triton version required by the consuming Torch and vLLM
 # releases; standalone kernel support does not establish stack compatibility.
 
-RDEPEND="!!dev-python/triton"
+RDEPEND="!dev-python/triton"
 QA_PREBUILT="usr/lib/python3.*/site-packages/triton/*"
 
 BDEPEND+="
@@ -60,12 +58,8 @@ BDEPEND+="
 "
 
 src_unpack() {
-	# Prevent distutils-r1 from unpacking wheels directly into S; stage per impl.
-	mkdir -p "${S}/wheel" || die
-	local f
-	for f in ${A}; do
-		cp "${DISTDIR}/${f}" "${S}/wheel/" || die
-	done
+	# Keep the wheel packed; installer reads it from DISTDIR per impl.
+	:
 }
 
 src_install() {
@@ -73,12 +67,7 @@ src_install() {
 }
 
 install_wheel() {
-	# Map EPYTHON=python3.13 to wheel tag cp313.
-	local pyver=${EPYTHON#python}
-	local cptag=cp${pyver//./}
-	local whl="${MY_PN}-${PV}-${cptag}-${cptag}-${WHL_TAIL}"
-	[[ -f ${S}/wheel/${whl} ]] || die "expected wheel ${whl} not found"
-	${EPYTHON} -m installer --destdir="${D}" "${S}/wheel/${whl}" || die
+	${EPYTHON} -m installer --destdir="${D}" "${DISTDIR}/${MY_WHL}" || die
 	# Drop generic, multi-impl-clobbered profiler scripts; its module remains.
 	rm -f "${D}"/usr/bin/proton "${D}"/usr/bin/proton-viewer || die
 	# installer does not byte-compile.
