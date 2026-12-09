@@ -9,7 +9,7 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 flag-o-matic
 
-LLVM_REV="5f07f818"
+LLVM_REV="1f126a6d"
 
 DESCRIPTION="Language and compiler for custom deep-learning primitives"
 HOMEPAGE="https://github.com/triton-lang/triton"
@@ -36,13 +36,9 @@ RESTRICT="test"
 # verified 2026-10-05 by running JIT kernels from the staged image on CUDA 13.4
 # USE=cuda adds the toolkit and links; only the NVIDIA backend uses them.
 RDEPEND="
-	!!dev-python/triton-bin
-	virtual/zlib:=
+	!dev-python/triton-bin
 	cuda? ( dev-util/nvidia-cuda-toolkit )
 "
-# 3.8.0 always resolves nlohmann/json and, offline, insists on JSON_SYSPATH;
-# the system header-only copy replaces the v3.11.3 download. verified 2026-11-04
-DEPEND="dev-cpp/nlohmann_json"
 BDEPEND="
 	dev-build/cmake
 	dev-build/ninja
@@ -52,6 +48,8 @@ BDEPEND="
 # Use upstream's pinned LLVM and forbid setup.py downloads.
 export TRITON_OFFLINE_BUILD=1
 export TRITON_BUILD_PROTON=OFF
+
+PATCHES=( "${FILESDIR}/${P}-python315-annassign.patch" )
 
 src_prepare() {
 	# The combined AMD/NVIDIA library violates GCC's ODR checks under LTO.
@@ -68,7 +66,6 @@ src_unpack() {
 
 python_compile() {
 	local -x LLVM_SYSPATH="${WORKDIR}/llvm/llvm-${LLVM_REV}-ubuntu-x64-1"
-	local -x JSON_SYSPATH="${ESYSROOT}/usr"
 	# LLVM translation units use multiple GiB each; cap default concurrency.
 	local -x MAX_JOBS="${MAX_JOBS:-4}"
 	distutils-r1_python_compile
@@ -76,6 +73,7 @@ python_compile() {
 
 python_install() {
 	distutils-r1_python_install
+	rm -r "${D}$(python_get_sitedir)/triton/plugins" || die
 	rm "${D}$(python_get_sitedir)/triton/instrumentation/libGPUInstrumentationTestLib.so" || die
 
 	if use cuda; then
