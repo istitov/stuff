@@ -13,9 +13,12 @@
     source and installs the pure-Python launcher (koboldcpp.py) with the
     embedded web UI and resources; it does NOT ship the upstream
     PyInstaller binary or any model weights. AMD/NVIDIA GPU acceleration
-    is via Vulkan (the officially supported path); ROCm/hipBLAS is
-    best-effort.
+    is via Vulkan (the officially supported path); NVIDIA GPUs can also
+    use the CUDA backend.
   </longdescription>
+  <use>
+    <flag name="cuda">Build the CUDA (cuBLAS) backend, selected at run time with --usecuda; set CUDAARCHS (e.g. 86) to choose the GPU architectures</flag>
+  </use>
   <upstream>
     <remote-id type="github">LostRuins/koboldcpp</remote-id>
   </upstream>

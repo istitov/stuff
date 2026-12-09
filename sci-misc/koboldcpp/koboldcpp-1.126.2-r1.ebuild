@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit python-single-r1 toolchain-funcs wrapper
+inherit cuda python-single-r1 toolchain-funcs wrapper
 
 DESCRIPTION="All-in-one local AI server (LLM, image, speech, TTS) on ggml/llama.cpp"
 HOMEPAGE="https://github.com/LostRuins/koboldcpp"
@@ -19,9 +19,10 @@ LICENSE="AGPL-3+ Apache-2.0 BSD BSD-2 MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# Vulkan is the only build-verified GPU backend here; CUDA and the unofficial
-# ROCm path remain unwired, with ROCm GPU_TARGETS still unresolved.
-IUSE="test +vulkan"
+# Vulkan and CUDA are the wired GPU backends; the unofficial ROCm path remains
+# unwired, with ROCm GPU_TARGETS still unresolved. CUDA verified 2026-12-09 on
+# sm_86 with CUDA 13.5, with CUDAARCHS set to 86 or native and unset.
+IUSE="cuda test +vulkan"
 # The tests need PyTorch and Transformers, which have no python3_15 target.
 # verified 2026-12-04
 REQUIRED_USE="
@@ -39,6 +40,7 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/jinja2[${PYTHON_USEDEP}]
 	')
+	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	vulkan? ( media-libs/vulkan-loader )
 "
 DEPEND="
@@ -56,6 +58,10 @@ BDEPEND="
 			sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 			sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 		' python3_{12..14})
+	)
+	cuda? (
+		dev-util/nvidia-cuda-toolkit
+		<sys-devel/gcc-17_pre[cxx]
 	)
 	vulkan? ( media-libs/shaderc )
 "
@@ -77,6 +83,15 @@ src_prepare() {
 	# Drop bundled shader compilers and select system glslc below. 1.123 moved
 	# them under kcpp_src/bin. verified 2026-10-14
 	rm -f kcpp_src/bin/glslc-linux kcpp_src/bin/glslc.exe || die
+
+	if use cuda; then
+		# Without an LLAMA_ARCHES_* set, nvcc builds for the GPU it finds.
+		# Take the architectures from CUDAARCHS instead (see src_compile).
+		sed -i -e 's/^NVCCFLAGS += -arch=native$/NVCCFLAGS += $(KCPP_NVCC_ARCH)/' \
+			Makefile || die
+		grep -q '^NVCCFLAGS += $(KCPP_NVCC_ARCH)$' Makefile \
+			|| die "nvcc architecture line not found in Makefile"
+	fi
 }
 
 src_compile() {
@@ -87,6 +102,58 @@ src_compile() {
 		# Must be empty, not 0: the Makefile tests string length.
 		LLAMA_USE_BUNDLED_GLSLC=
 	)
+
+	if use cuda; then
+		targets+=( koboldcpp_cublas )
+		makeargs+=(
+			LLAMA_CUBLAS=1
+			# Unset, the include and stub library paths lose their root.
+			CUDA_PATH="${ESYSROOT}/opt/cuda"
+		)
+
+		local cuda_gcc_bindir
+		if cuda_gcc_bindir="$(cuda_gccdir)" && [[ -x ${cuda_gcc_bindir}/g++ ]]; then
+			makeargs+=( LLAMA_CUDA_CCBIN="${cuda_gcc_bindir}/g++" )
+		fi
+
+		if [[ -n ${CUDAARCHS} ]]; then
+			# CMake-style list, e.g. "86" or "75-virtual;89-real".
+			local arch nvcc_arch=()
+			for arch in ${CUDAARCHS//;/ }; do
+				case ${arch} in
+					native|all|all-major)
+						nvcc_arch+=( -arch=${arch} )
+						continue
+						;;
+				esac
+				[[ ${arch} =~ ^([0-9]+[a-z]?)(-real|-virtual)?$ ]] \
+					|| die "Unsupported CUDAARCHS entry: ${arch}"
+				arch=${BASH_REMATCH[1]}
+				if [[ ${BASH_REMATCH[2]} != -virtual ]]; then
+					nvcc_arch+=( -gencode arch=compute_${arch},code=sm_${arch} )
+				fi
+				if [[ ${BASH_REMATCH[2]} != -real ]]; then
+					nvcc_arch+=( -gencode arch=compute_${arch},code=compute_${arch} )
+				fi
+			done
+			makeargs+=( KCPP_NVCC_ARCH="${nvcc_arch[*]}" )
+			if [[ ${CUDAARCHS} == *native* ]]; then
+				# nvcc opens the GPU read-write to probe it. With the device
+				# nodes only predicted, it warns and falls back to its default
+				# architecture. verified 2026-12-09
+				cuda_add_sandbox -w
+				addpredict /dev/char/
+			fi
+		else
+			# Upstream's release set for this toolkit: PTX for a range of
+			# architectures, JIT-compiled by the driver on first use.
+			case $(cuda_toolkit_version) in
+				11.*) makeargs+=( LLAMA_ARCHES_CU11=1 ) ;;
+				12.*) makeargs+=( LLAMA_ARCHES_CU12=1 ) ;;
+				*) makeargs+=( LLAMA_ARCHES_CU13=1 ) ;;
+			esac
+		fi
+	fi
 
 	if use vulkan; then
 		targets+=( koboldcpp_vulkan )
@@ -144,6 +211,13 @@ pkg_postinst() {
 		elog "Vulkan (the official AMD/NVIDIA GPU path) is available; add"
 		elog "    --usevulkan"
 		elog "to offload to the GPU."
+	fi
+	if use cuda; then
+		elog "CUDA is available; add"
+		elog "    --usecuda"
+		elog "to offload to an NVIDIA GPU. The kernels target CUDAARCHS as set at"
+		elog "build time; without it they are PTX that the driver compiles on"
+		elog "first use, which makes the first start slow."
 	fi
 	elog "Models are NOT bundled; download a .gguf yourself."
 	elog
