@@ -45,6 +45,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-opaque-ipc-handle.patch"
 	"${FILESDIR}/${P}-cpu-cache-stamps.patch"
 	"${FILESDIR}/${P}-numpy-test-fixtures.patch"
+	"${FILESDIR}/${P}-system-ctk-from-nvrtc.patch"
 )
 
 pkg_postinst() {

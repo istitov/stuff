@@ -1,0 +1,36 @@
+get_system_ctk() only tries /usr/local/cuda. With the toolkit elsewhere
+(Gentoo installs it under /opt/cuda) and CUDA_HOME unset, libdevice,
+cudalib_dir and static_cudalib_dir stay unresolved and every kernel
+launch fails with "Missing libdevice file". _get_nvvm already infers the
+toolkit root from the system-found libnvrtc; reuse that as a fallback.
+
+--- a/numba_cuda/numba/cuda/cuda_paths.py
++++ b/numba_cuda/numba/cuda/cuda_paths.py
+@@ -195,10 +195,27 @@
+         result = os.path.join("/usr/local/cuda", *subdirs)
+         if os.path.exists(result):
+             return result
++        # Otherwise use the toolkit whose libnvrtc the dynamic loader finds,
++        # as _get_nvvm does (e.g. a toolkit installed under /opt/cuda).
++        root = _system_ctk_root_from_nvrtc()
++        if root is not None:
++            result = os.path.join(root, *subdirs)
++            if os.path.exists(result):
++                return result
+         return None
+     return None
+ 
+ 
++def _system_ctk_root_from_nvrtc():
++    try:
++        nvrtc = _get_nvrtc()
++    except pathfinder.DynamicLibNotFoundError:
++        return None
++    if nvrtc.found_via != "system-search":
++        return None
++    return _find_cuda_home_from_lib_path(nvrtc.abs_path)
++
++
+ def get_system_ctk_libdir():
+     """Return path to directory containing the shared libraries of cudatoolkit."""
+     system_ctk_dir = get_system_ctk()
