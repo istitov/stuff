@@ -1,0 +1,71 @@
+Select the available shared libcerf interface rather than assuming a C-only build.
+
+25.1 moved the cerfcx() call from EvaluateRoughnessScattering.cpp to
+Base/Math/GaussianMoments.cpp; the bridge follows it.
+
+--- a/cmake/BornAgain/FindLibraries.cmake
++++ b/cmake/BornAgain/FindLibraries.cmake
+@@ -46,9 +46,16 @@
+ 
+ list(APPEND BA_Dependencies "${GSL_LIBRARIES}")
+ 
+-find_package(cerf CONFIG REQUIRED COMPONENTS shared CXX)
+-get_property(Cerf_LIBRARIES TARGET cerf::cerfcpp PROPERTY LOCATION)
+-message(STATUS "cerf: C++ version = ${cerf_VERSION}, lib=${Cerf_LIBRARIES}")
+-set(cerf_target cerf::cerfcpp)
++find_package(cerf CONFIG REQUIRED COMPONENTS shared)
++if(TARGET cerf::cerfcpp)
++    set(cerf_target cerf::cerfcpp)
++elseif(TARGET cerf::cerf)
++    set(cerf_target cerf::cerf)
++    add_compile_definitions(BA_LIBCERF_C_INTERFACE)
++else()
++    message(FATAL_ERROR "No supported shared libcerf target")
++endif()
++get_property(Cerf_LIBRARIES TARGET ${cerf_target} PROPERTY LOCATION)
++message(STATUS "cerf: ${cerf_VERSION}, lib=${Cerf_LIBRARIES}")
+ 
+ list(APPEND BA_Dependencies "${Cerf_LIBRARIES}")
+--- a/Base/Math/GaussianMoments.cpp
++++ b/Base/Math/GaussianMoments.cpp
+@@ -18,6 +18,7 @@
+ #include "Base/Util/Assert.h"
+ #include <algorithm>
+ #include <cerf.h>
++#include <cstring>
+ #include <limits>
+ #include <numbers>
+ #include <stdexcept>
+@@ -29,6 +30,23 @@
+ constexpr double EPS = std::numeric_limits<double>::epsilon();
+ const complex_t I_UNIT{0., 1.};
+ 
++// Bridge std::complex<double> <-> double _Complex for the libcerf C ABI.
++// Layout is identical (two adjacent doubles, real then imag) on every
++// supported platform, so a bitwise copy round-trips losslessly.
++inline complex_t cerfcx_cxx(complex_t z)
++{
++#ifdef BA_LIBCERF_C_INTERFACE
++    double _Complex cz;
++    std::memcpy(&cz, &z, sizeof(cz));
++    const double _Complex cr = ::cerfcx(cz);
++    complex_t r;
++    std::memcpy(&r, &cr, sizeof(r));
++    return r;
++#else
++    return ::cerfcx(z);
++#endif
++}
++
+ //! Normalized half-Gaussian moments for t > 0 by forward recurrence,
+ //! P_{m+1} = i z P_m + phi(0) He_m(0). Returns false if rounding could exceed `bound`.
+ bool forwardMoments(complex_t z, size_t count, double bound, std::span<complex_t> result)
+@@ -132,7 +150,7 @@
+ {
+     return side == Side::Full
+                ? std::exp(-z * z / 2.)
+-               : 0.5 * cerfcx((side == Side::Above ? -I_UNIT : I_UNIT) * z / std::sqrt(2.));
++               : 0.5 * cerfcx_cxx((side == Side::Above ? -I_UNIT : I_UNIT) * z / std::sqrt(2.));
+ }
+ 
+ std::vector<complex_t> Math::GaussHermite::halfGaussianMoments(complex_t z, size_t count,
