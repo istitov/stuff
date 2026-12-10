@@ -12,17 +12,6 @@ EAPI=8
 # archive against its locked checksum. Compare its file list and contents
 # with the corresponding cargo_home/gentoo directory in the vendor bundle,
 # excluding only Cargo's generated .cargo-checksum.json from the comparison.
-# 0.169.0: all 1,296 crates match crates.io. The lock now carries openssl
-# 0.10.82 and openssl-sys 0.9.118, so the OpenSSL 4 override is gone; the
-# tungstenite pair and v8 moved to new openai-oss-forks commits, and
-# sqlx-core/sqlx-sqlite come from transact-rs/sqlx at 10462fa4.
-# Verified 2026-11-14.
-# 0.170.0: all 1,296 crates match crates.io; the lock only adds the
-# workspace crate codex-http-headers-helper, and the git pins and v8
-# 152.2.0 hold. Verified 2026-11-18.
-# 0.171.0: all 1,305 crates match crates.io. The crossterm fork moved to
-# 37ca4a27 and the rmcp pin to b11a40d8 (same crate paths); the other git
-# pins and v8 152.2.0 hold. Verified 2026-11-20.
 # 0.173.0: all 1,310 crates match crates.io. mxc-sdk moved to c6620183
 # (same crate path) and the tungstenite pair to new openai-oss-forks
 # commits; the other git pins and v8 152.2.0 hold. Verified 2026-12-02.
