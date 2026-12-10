@@ -1,0 +1,48 @@
+Include <cstdint> where the fixed-width integer types are used.
+
+These headers use uint8_t to uint64_t but include only <memory>,
+<vector>, <string> and the like. Up to GCC 15, libstdc++ pulled
+<cstdint> in through those headers; GCC 16 no longer does, and every
+translation unit that includes one of them fails with "'uint32_t' was
+not declared in this scope". Still on main as of 2026-12-10.
+
+--- a/Framework/API/inc/MantidAPI/IMDNode.h
++++ b/Framework/API/inc/MantidAPI/IMDNode.h
+@@ -9,6 +9,7 @@
+ #include "MantidGeometry/MDGeometry/MDTypes.h"
+ #include "MantidKernel/VMD.h"
+ #include <algorithm>
++#include <cstdint>
+ #include <functional>
+ #include <memory>
+ #include <string>
+--- a/Framework/Algorithms/inc/MantidAlgorithms/InterpolationOption.h
++++ b/Framework/Algorithms/inc/MantidAlgorithms/InterpolationOption.h
+@@ -7,6 +7,7 @@
+ #pragma once
+ 
+ #include "MantidAlgorithms/DllConfig.h"
++#include <cstdint>
+ #include <memory>
+ #include <string>
+ 
+--- a/Framework/DataHandling/inc/MantidDataHandling/PulseIndexer.h
++++ b/Framework/DataHandling/inc/MantidDataHandling/PulseIndexer.h
+@@ -9,6 +9,7 @@
+ #include "MantidDataHandling/DllConfig.h"
+ 
+ #include <cstddef>
++#include <cstdint>
+ #include <memory>
+ #include <string>
+ #include <vector>
+--- a/Framework/Geometry/inc/MantidGeometry/Rendering/GeometryTriangulator.h
++++ b/Framework/Geometry/inc/MantidGeometry/Rendering/GeometryTriangulator.h
+@@ -7,6 +7,7 @@
+ #pragma once
+ 
+ #include "MantidGeometry/DllConfig.h"
++#include <cstdint>
+ #include <memory>
+ #include <vector>
+ 

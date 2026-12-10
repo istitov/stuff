@@ -1,0 +1,17 @@
+Include <cstdint> in IDynamicRebinning.h.
+
+The same GCC 16 failure as mantid-7.0.0-gcc16-cstdint.patch: the header
+declares uint64_t methods. 7.0.0 included MantidKernel/Logger.h, which
+brings <cstdint> in through Poco/Message.h and Poco/Types.h; 7.0.0.1
+switched to Logger_fwd.h, which does not.
+
+--- a/Framework/MDAlgorithms/inc/MantidMDAlgorithms/IDynamicRebinning.h
++++ b/Framework/MDAlgorithms/inc/MantidMDAlgorithms/IDynamicRebinning.h
+@@ -6,6 +6,7 @@
+ // SPDX - License - Identifier: GPL - 3.0 +
+ #pragma once
+ #include "MantidKernel/Logger_fwd.h"
++#include <cstdint>
+ //
+ namespace Mantid {
+ namespace MDAlgorithms {
