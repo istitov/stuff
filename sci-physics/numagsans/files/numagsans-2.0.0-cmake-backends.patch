@@ -1,0 +1,43 @@
+Make the CUDA executable an explicit option that fails when CUDA is
+missing, instead of silently skipping it, and build the CPU executable
+from the same tree.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,6 +2,8 @@
+ project(NuMagSANS LANGUAGES CXX)
+ 
+ option(NUMAGSANS_ENABLE_HDF5 "Enable optional HDF5 output backend" OFF)
++option(NUMAGSANS_ENABLE_CUDA "Build the CUDA executable" ON)
++option(NUMAGSANS_ENABLE_CPU "Build the CPU executable" ON)
+ 
+ include(CTest)
+ 
+@@ -13,12 +15,9 @@
+ endif()
+ 
+ # -----------------------------------------------------------
+-# Optional CUDA support (detect automatically)
++# Optional CUDA support
+ # -----------------------------------------------------------
+-include(CheckLanguage)
+-check_language(CUDA)
+-
+-if(CMAKE_CUDA_COMPILER)
++if(NUMAGSANS_ENABLE_CUDA)
+     enable_language(CUDA)
+     message(STATUS "✅ CUDA compiler found: ${CMAKE_CUDA_COMPILER}")
+ 
+@@ -48,8 +47,10 @@
+     # (optional) Additional flags or architecture targets
+     # set_target_properties(NuMagSANS PROPERTIES CUDA_ARCHITECTURES "60;70;75;80")
+ 
+-else()
+-    message(WARNING "⚠️ CUDA compiler not found — skipping CUDA build.")
++endif()
++
++if(NUMAGSANS_ENABLE_CPU)
++    add_subdirectory(cpu)
+ endif()
+ 
+ # -----------------------------------------------------------

@@ -1,0 +1,47 @@
+Find the installed executables on PATH instead of in the source
+checkout, and default the work directory to the current directory
+instead of site-packages. Without the CUDA executable, the default GPU
+backend falls back to NuMagSANS_CPU with a warning.
+
+--- a/NuMagSANS/NuMagSANS.py
++++ b/NuMagSANS/NuMagSANS.py
+@@ -1,4 +1,6 @@
++import shutil
+ import subprocess
++import warnings
+ from pathlib import Path
+ from typing import Iterable
+ 
+@@ -75,24 +77,17 @@
+         if backend not in ("gpu", "cpu"):
+             raise ValueError(f"Unknown backend {backend!r}. Expected 'gpu' or 'cpu'.")
+ 
+-        # Projekt-Root bestimmen (eine Ebene über python/)
+-        project_root = Path(__file__).resolve().parents[1]
+-
+-        if executable is None and backend == "cpu":
+-            executable = project_root / "build-cpu" / "NuMagSANS_CPU"
+-
+         if executable is None:
+-            # Bevorzuge build/NuMagSANS
+-            candidate = project_root / "build" / "NuMagSANS"
+-
+-            if candidate.exists():
+-                executable = candidate
+-            else:
+-                # Fallback (falls jemand manuell kopiert hat)
+-                executable = project_root / "NuMagSANS"
++            name = "NuMagSANS_CPU" if backend == "cpu" else "NuMagSANS"
++            executable = shutil.which(name)
++            if executable is None and backend == "gpu" and shutil.which("NuMagSANS_CPU"):
++                warnings.warn("The CUDA executable is not installed; using NuMagSANS_CPU.", stacklevel=2)
++                executable = shutil.which("NuMagSANS_CPU")
++            if executable is None:
++                executable = Path("/usr/bin") / name
+ 
+         self.executable = Path(executable).resolve()
+-        self.workdir = Path(workdir).resolve() if workdir else project_root
++        self.workdir = Path(workdir).resolve() if workdir else Path.cwd()
+ 
+     # ------------------------------------------------------------
+     # CONFIG GENERATION

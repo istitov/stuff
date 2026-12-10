@@ -7,7 +7,10 @@
   </maintainer>
   <longdescription>
     NuMagSANS calculates magnetic and nuclear small-angle neutron scattering
-    cross sections from atomistic simulation data using NVIDIA CUDA.
+    cross sections from atomistic simulation data on NVIDIA GPUs with CUDA.
+    Since 2.0 it also computes small-angle X-ray scattering, ships a CPU
+    executable that needs no GPU, and a Python package that writes input
+    files, runs either executable and designs model systems.
   </longdescription>
   <upstream>
     <remote-id type="github">AdamsMP92/NuMagSANS</remote-id>

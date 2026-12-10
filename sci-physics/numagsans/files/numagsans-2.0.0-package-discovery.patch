@@ -1,0 +1,13 @@
+Install only the NuMagSANS package. Namespace discovery also picks up
+the examples and tests directories as top-level packages.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -65,6 +65,7 @@
+ 
+ [tool.setuptools.packages.find]
+ where = ["."]
++include = ["NuMagSANS", "NuMagSANS.*"]
+ 
+ [tool.setuptools.package-data]
+ NuMagSANS = ["llms-full.txt"]

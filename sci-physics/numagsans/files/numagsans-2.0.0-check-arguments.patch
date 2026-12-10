@@ -1,0 +1,16 @@
+Print a usage line instead of dereferencing a missing argv[1].
+
+--- a/src/NuMagSANS.cu
++++ b/src/NuMagSANS.cu
+@@ -14,6 +14,11 @@
+ 
+ int main(int argc, char* argv[]) {
+ 
++    if (argc != 2) {
++        cerr << "Usage: NuMagSANS <input-file>" << endl;
++        return 1;
++    }
++
+     // Input File Name
+     string InputFileName = argv[1];
+ 
