@@ -124,6 +124,9 @@ src_prepare() {
 	eapply "${FILESDIR}/${PN}-6.16.1.1-openssl-4.patch"
 	# The OCCT 7.6 API gate reads false on 8.0.
 	eapply "${FILESDIR}/${PN}-6.16.1.1-occt-8.patch"
+	# GCC 16's libstdc++ headers no longer pull in <cstdint>.
+	# verified 2026-12-10
+	eapply "${FILESDIR}/${PN}-7.0.0-gcc16-cstdint.patch"
 	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
 	# datetime converters. verified 2026-12-01
 	eapply "${FILESDIR}/${PN}-6.16.1.1-numpy-2.5.patch"
