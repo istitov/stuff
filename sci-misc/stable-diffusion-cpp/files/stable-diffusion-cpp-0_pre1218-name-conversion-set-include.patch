@@ -1,0 +1,18 @@
+Include <set> in name_conversion.cpp.
+
+The Ideogram 4.6 tensor-name mapping declares a std::set but the file
+includes only <map>, <unordered_map> and <unordered_set>, so it builds
+only where another header pulls <set> in. Here it fails with "no
+template named 'set' in namespace 'std'". Broken since master-1218
+(1f843098, "feat: add Ideogram 4.6 dev support"); still on master as
+of 2026-12-10.
+
+--- a/src/name_conversion.cpp
++++ b/src/name_conversion.cpp
+@@ -1,5 +1,6 @@
+ #include <initializer_list>
+ #include <map>
++#include <set>
+ #include <unordered_map>
+ #include <unordered_set>
+ 

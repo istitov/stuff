@@ -1,0 +1,34 @@
+Build the built-in DGL template table from string_view literals.
+
+The server header CMake generates holds 141 templates as a constexpr
+std::array of string_views made from raw string literals. Each view's
+length is then computed in constant evaluation through
+char_traits::length, one step per character, and Clang (the ROCm
+build's compiler) stops at its default limit of 1048576 steps:
+"constexpr variable 'k_builtin_dgl_templates' must be initialized by a
+constant expression". An "sv" suffix passes each literal's length
+directly, so nothing is counted. Broken since master-1218 (392bc245,
+"add built-in DGL templates"); still on master as of 2026-12-10.
+
+--- a/examples/server/CMakeLists.txt
++++ b/examples/server/CMakeLists.txt
+@@ -113,7 +113,7 @@
+     set(TEMPLATE_FILE "${DGL_TEMPLATES_DIR}/${TEMPLATE_ID}")
+     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${TEMPLATE_FILE}")
+     file(READ "${TEMPLATE_FILE}" TEMPLATE_SOURCE)
+-    string(APPEND SD_BUILTIN_DGL_TEMPLATES "    {\"${TEMPLATE_ID}\", R\"SD_DGL_TEMPLATE(${TEMPLATE_SOURCE})SD_DGL_TEMPLATE\"},\n")
++    string(APPEND SD_BUILTIN_DGL_TEMPLATES "    {\"${TEMPLATE_ID}\", R\"SD_DGL_TEMPLATE(${TEMPLATE_SOURCE})SD_DGL_TEMPLATE\"sv},\n")
+ endforeach()
+ configure_file(dgl_templates_builtin.h.in "${CMAKE_CURRENT_BINARY_DIR}/dgl_templates_builtin.h" @ONLY)
+ target_include_directories(${TARGET} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+--- a/examples/server/dgl_templates_builtin.h.in
++++ b/examples/server/dgl_templates_builtin.h.in
+@@ -4,6 +4,8 @@
+ #include <array>
+ #include <string_view>
+ 
++using namespace std::string_view_literals;
++
+ struct BuiltinDglTemplate {
+     std::string_view id;
+     std::string_view source;
