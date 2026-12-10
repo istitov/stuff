@@ -44,3 +44,12 @@ sci-ml/unsloth-desktop-bin
 # Lift once ::gentoo moves to OCCT 8.
 >=sci-libs/opencascade-8
 >=media-gfx/orcaslicer-2.5.0
+
+# Ivan S. Titov <iohann.s.titov@gmail.com> (2026-12-10)
+# Upstream is gone: the Bitbucket repository returns 410 Gone and the
+# author's account was deleted, with no successor found on GitHub,
+# GitLab or Codeberg (checked 2026-12-10). DeaDBeeF has decoded Opus
+# itself since 1.8.0; enable media-sound/deadbeef[deadbeef_plugins_opus]
+# instead. Both packages install /usr/lib64/deadbeef/opus.so.
+# Removal on 2027-01-10.
+media-plugins/deadbeef-opus
