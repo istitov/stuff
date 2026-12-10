@@ -136,6 +136,16 @@ src_prepare() {
 		eapply "${FILESDIR}/${PN}-6.16.1.1-occt-8.patch"
 	fi
 
+	# GCC 16's libstdc++ headers no longer pull in <cstdint>; add it while
+	# the patches still apply. verified 2026-12-10
+	local p
+	for p in 7.0.0-gcc16-cstdint 7.0.0.1-gcc16-cstdint-dynamic-rebinning; do
+		if patch -p1 --dry-run -s -f \
+				< "${FILESDIR}/${PN}-${p}.patch" >/dev/null; then
+			eapply "${FILESDIR}/${PN}-${p}.patch"
+		fi
+	done
+
 	# NumPy 2.5's ndarraytypes.h instantiates an unset C-API table in the
 	# datetime converters; fix it while the header still includes it.
 	# verified 2026-12-01
@@ -151,7 +161,6 @@ src_prepare() {
 	#   reports success;
 	# - NumPy 2.5's eig returns complex arrays, so the Slice Viewer draws no
 	#   spherical or ellipsoidal peak.
-	local p
 	for p in function-adapter-uaf save-reflectometry-ascii-path numpy-2.5-eig; do
 		if patch -p1 --dry-run -s -f \
 				< "${FILESDIR}/${PN}-6.16.1.1-${p}.patch" >/dev/null; then
