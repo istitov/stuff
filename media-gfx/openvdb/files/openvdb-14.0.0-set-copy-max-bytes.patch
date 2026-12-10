@@ -1,0 +1,22 @@
+Keep io::File::setCopyMaxBytes() as a deprecated no-op.
+
+14.0 removed the delayed-loading API deprecated in 13.2, including this
+setter, which 13.2 had already reduced to an empty stub. Blender 5.0
+and its main branch still call file.setCopyMaxBytes(0) (Cycles' Hydra
+field loader and the volume grid file cache), so without it Blender
+fails to build against 14.0. Restore the 13.2 stub; no other API in
+14.0's removal list appears in Blender 5.0's sources. Checked
+2026-12-10.
+
+--- a/openvdb/openvdb/io/File.h
++++ b/openvdb/openvdb/io/File.h
+@@ -70,6 +70,9 @@
+     /// @throw IoError if the file size cannot be determined.
+     Index64 getSize() const;
+ 
++    OPENVDB_DEPRECATED_MESSAGE("Delayed loading is no longer supported; this method does nothing.")
++    void setCopyMaxBytes(Index64 /*bytes*/) { }
++
+     /// Return @c true if a grid of the given name exists in this file.
+     bool hasGrid(const Name&) const;
+ 

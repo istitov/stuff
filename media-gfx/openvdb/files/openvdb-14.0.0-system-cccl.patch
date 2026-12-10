@@ -1,0 +1,36 @@
+Use the CUDA toolkit's CCCL for NanoVDB.
+
+With NANOVDB_USE_CUDA, upstream clones nvidia/cccl (tag v3.4.2 in
+14.0.0) through CPM at configure time, a network fetch inside the
+build. The CUDA toolkit ships CCCL with a CMake config (3.5.0 in CUDA
+13.5); use that. 14.0 also records the CCCL major version for the
+installed NanoVDBConfig.cmake, parsed from the tag; take it from the
+found package instead.
+
+--- a/nanovdb/nanovdb/CMakeLists.txt
++++ b/nanovdb/nanovdb/CMakeLists.txt
+@@ -181,22 +181,10 @@
+   find_package(CUDAToolkit)
+ 
+ 
+-  include(../../cmake/CPM.cmake)
+-
+-  # Clones CCCL from GitHub and makes the exported cmake targets available.
+-  # Pinned to a release so an upstream commit cannot change what CI builds;
+-  # bump it deliberately.
+-  set(NANOVDB_CCCL_TAG "v3.4.2" CACHE STRING "Git tag of the CCCL release to build against")
+-  CPMAddPackage(
+-      NAME CCCL
+-      GITHUB_REPOSITORY nvidia/cccl
+-      GIT_TAG ${NANOVDB_CCCL_TAG}
+-  )
++  find_package(CCCL CONFIG REQUIRED HINTS "${CUDAToolkit_LIBRARY_DIR}/cmake/cccl")
+ 
+   # Installed consumers need a CCCL with the same major version
+-  string(REGEX MATCH "^v?([0-9]+)" _nanovdb_cccl_major "${NANOVDB_CCCL_TAG}")
+-  set(NANOVDB_CCCL_MAJOR_VERSION ${CMAKE_MATCH_1})
+-  unset(_nanovdb_cccl_major)
++  set(NANOVDB_CCCL_MAJOR_VERSION ${CCCL_VERSION_MAJOR})
+ 
+   find_package(NCCL)
+ endif()
