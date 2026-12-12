@@ -7,3 +7,10 @@
 # only as an unkeyworded live ebuild. system-kokoro is off by default, and
 # enabling it means accepting that live package. accepted 2026-10-03
 sci-ml/lemonade sci-ml/kokoros
+
+# ::gentoo masked dev-python/orjson for removal (bug 988247). The newest
+# versions moved to dev-python/meteorjson; the older ones stay on orjson
+# by the maintainer's choice until ::gentoo removes it, then get dropped
+# or patched. accepted 2026-12-12
+dev-python/mp-api dev-python/orjson
+dev-python/pymatgen-core dev-python/orjson
