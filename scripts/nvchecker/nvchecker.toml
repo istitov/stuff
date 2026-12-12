@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (328) ---
+# --- pypi (329) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -545,6 +545,10 @@ pypi = "mcp-types"
 ["dev-python/mergedeep"]
 source = "pypi"
 pypi = "mergedeep"
+
+["dev-python/meteorjson"]
+source = "pypi"
+pypi = "meteorjson"
 
 ["dev-python/misaki"]
 source = "pypi"
