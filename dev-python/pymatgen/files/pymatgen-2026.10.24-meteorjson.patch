@@ -1,0 +1,248 @@
+Replace orjson with meteorjson.
+
+orjson has unpatched code-execution bugs (Gentoo bug 988247) and is
+masked for removal in ::gentoo. meteorjson is Trail of Bits' drop-in
+fork with them fixed, and vllm upstream moved to it; pymatgen upstream
+has not switched yet. This renames the module everywhere, with no
+change in behaviour.
+
+diff -ruN a/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries.py b/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries.py
+--- a/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries.py	2026-10-24 01:01:32.852709500 +0200
++++ b/src/pymatgen/analysis/chemenv/coordination_environments/coordination_geometries.py	2026-12-12 15:10:55.407225602 +0100
+@@ -15,7 +15,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MontyDecoder, MSONable
+ from scipy.special import factorial
+ 
+@@ -1013,7 +1013,7 @@
+                 for line in file:
+                     cg_file = f"{MODULE_DIR}/{line.strip()}"
+                     with open(cg_file, "rb") as f:
+-                        dd = orjson.loads(f.read())
++                        dd = meteorjson.loads(f.read())
+                     self.cg_list.append(CoordinationGeometry.from_dict(dd))
+         else:
+             # preconvert once; avoid repeated .replace calls in the loop body
+@@ -1021,7 +1021,7 @@
+                 fsymbol = symbol.replace(":", "#")
+                 cg_file = f"{MODULE_DIR}/coordination_geometries_files/{fsymbol}.json"
+                 with open(cg_file, "rb") as f:
+-                    dd = orjson.loads(f.read())
++                    dd = meteorjson.loads(f.read())
+                 self.cg_list.append(CoordinationGeometry.from_dict(dd))
+ 
+         # keep sentinels exactly as before
+diff -ruN a/src/pymatgen/analysis/chemenv/utils/chemenv_config.py b/src/pymatgen/analysis/chemenv/utils/chemenv_config.py
+--- a/src/pymatgen/analysis/chemenv/utils/chemenv_config.py	2026-10-24 01:01:32.865374300 +0200
++++ b/src/pymatgen/analysis/chemenv/utils/chemenv_config.py	2026-12-12 15:10:55.404947270 +0100
+@@ -5,7 +5,7 @@
+ import os
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ 
+ from pymatgen.analysis.chemenv.utils.scripts_utils import strategies_class_lookup
+ from pymatgen.core import SETTINGS
+@@ -154,7 +154,7 @@
+                 print("Configuration not saved")
+                 return config_file
+         with open(config_file, "wb") as file:
+-            file.write(orjson.dumps(config_dict))
++            file.write(meteorjson.dumps(config_dict))
+         print("Configuration saved")
+         return config_file
+ 
+@@ -172,7 +172,7 @@
+         config_file = f"{root_dir}/config.json"
+         try:
+             with open(config_file, "rb") as file:
+-                config_dict = orjson.loads(file.read())
++                config_dict = meteorjson.loads(file.read())
+             return ChemEnvConfig(package_options=config_dict["package_options"])
+ 
+         except OSError:
+diff -ruN a/src/pymatgen/analysis/compatibility/computed_entries.py b/src/pymatgen/analysis/compatibility/computed_entries.py
+--- a/src/pymatgen/analysis/compatibility/computed_entries.py	2026-10-24 01:01:32.867866800 +0200
++++ b/src/pymatgen/analysis/compatibility/computed_entries.py	2026-12-12 15:10:55.399884468 +0100
+@@ -12,7 +12,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MontyDecoder
+ from scipy.interpolate import interp1d
+ 
+@@ -32,9 +32,9 @@
+ __date__ = "April 2020"
+ 
+ with open(os.path.join(os.path.dirname(__file__), "data/g_els.json"), "rb") as file:
+-    G_ELEMS = orjson.loads(file.read())
++    G_ELEMS = meteorjson.loads(file.read())
+ with open(os.path.join(os.path.dirname(__file__), "data/nist_gas_gf.json"), "rb") as file:
+-    G_GASES = orjson.loads(file.read())
++    G_GASES = meteorjson.loads(file.read())
+ 
+ 
+ class GibbsComputedStructureEntry(ComputedStructureEntry):  # type: ignore[name-defined]
+diff -ruN a/src/pymatgen/analysis/diffraction/neutron.py b/src/pymatgen/analysis/diffraction/neutron.py
+--- a/src/pymatgen/analysis/diffraction/neutron.py	2026-10-24 01:01:32.871573700 +0200
++++ b/src/pymatgen/analysis/diffraction/neutron.py	2026-12-12 15:10:55.401861164 +0100
+@@ -7,7 +7,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ 
+ from pymatgen.analysis.diffraction.core import (
+     AbstractDiffractionPatternCalculator,
+@@ -33,7 +33,7 @@
+     os.path.join(os.path.dirname(__file__), "neutron_scattering_length.json"),
+     "rb",
+ ) as file:
+-    ATOMIC_SCATTERING_LEN = orjson.loads(file.read())
++    ATOMIC_SCATTERING_LEN = meteorjson.loads(file.read())
+ 
+ 
+ class NDCalculator(AbstractDiffractionPatternCalculator):
+diff -ruN a/src/pymatgen/analysis/diffraction/tem.py b/src/pymatgen/analysis/diffraction/tem.py
+--- a/src/pymatgen/analysis/diffraction/tem.py	2026-10-24 01:01:32.872261000 +0200
++++ b/src/pymatgen/analysis/diffraction/tem.py	2026-12-12 15:10:55.401236493 +0100
+@@ -7,7 +7,7 @@
+ from typing import TYPE_CHECKING, NamedTuple, cast
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ import pandas as pd
+ import plotly.graph_objects as go
+ import scipy.constants as sc
+@@ -35,7 +35,7 @@
+ 
+ MODULE_DIR = os.path.dirname(__file__)
+ with open(f"{MODULE_DIR}/atomic_scattering_params.json", "rb") as file:
+-    ATOMIC_SCATTERING_PARAMS = orjson.loads(file.read())
++    ATOMIC_SCATTERING_PARAMS = meteorjson.loads(file.read())
+ 
+ 
+ class TEMCalculator(AbstractDiffractionPatternCalculator):
+diff -ruN a/src/pymatgen/analysis/diffraction/xrd.py b/src/pymatgen/analysis/diffraction/xrd.py
+--- a/src/pymatgen/analysis/diffraction/xrd.py	2026-10-24 01:01:32.872661600 +0200
++++ b/src/pymatgen/analysis/diffraction/xrd.py	2026-12-12 15:10:55.401630772 +0100
+@@ -7,7 +7,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ 
+ from pymatgen.analysis.diffraction.core import (
+     AbstractDiffractionPatternCalculator,
+@@ -53,7 +53,7 @@
+     os.path.join(os.path.dirname(__file__), "atomic_scattering_params.json"),
+     "rb",
+ ) as file:
+-    ATOMIC_SCATTERING_PARAMS = orjson.loads(file.read())
++    ATOMIC_SCATTERING_PARAMS = meteorjson.loads(file.read())
+ 
+ 
+ class XRDCalculator(AbstractDiffractionPatternCalculator):
+diff -ruN a/src/pymatgen/analysis/interface_reactions.py b/src/pymatgen/analysis/interface_reactions.py
+--- a/src/pymatgen/analysis/interface_reactions.py	2026-10-24 01:01:32.893176600 +0200
++++ b/src/pymatgen/analysis/interface_reactions.py	2026-12-12 15:10:55.393160591 +0100
+@@ -10,7 +10,7 @@
+ 
+ import matplotlib.pyplot as plt
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MSONable
+ from pandas import DataFrame
+ from plotly.graph_objects import Figure, Scatter
+@@ -32,7 +32,7 @@
+ __date__ = "Sep 1, 2021"
+ 
+ with open(f"{PKG_DIR}/util/plotly_interface_rxn_layouts.json", "rb") as file:
+-    plotly_layouts = orjson.loads(file.read())
++    plotly_layouts = meteorjson.loads(file.read())
+ 
+ 
+ @due.dcite(
+diff -ruN a/src/pymatgen/analysis/prototypes/__init__.py b/src/pymatgen/analysis/prototypes/__init__.py
+--- a/src/pymatgen/analysis/prototypes/__init__.py	2026-10-24 01:01:32.898962500 +0200
++++ b/src/pymatgen/analysis/prototypes/__init__.py	2026-12-12 15:10:55.404289417 +0100
+@@ -31,7 +31,7 @@
+ from string import ascii_uppercase, digits
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ from monty.fractions import gcd
+ 
+ from pymatgen.analysis.prototypes._data import (
+@@ -205,7 +205,7 @@
+         check=True,
+     )
+ 
+-    aflow_proto = orjson.loads(output.stdout)
++    aflow_proto = meteorjson.loads(output.stdout)
+ 
+     aflow_label = aflow_proto["aflow_prototype_label"]
+     chemsys = struct.chemical_system
+diff -ruN a/src/pymatgen/apps/borg/hive.py b/src/pymatgen/apps/borg/hive.py
+--- a/src/pymatgen/apps/borg/hive.py	2026-10-24 01:01:32.907855000 +0200
++++ b/src/pymatgen/apps/borg/hive.py	2026-12-12 15:10:55.413344083 +0100
+@@ -9,7 +9,7 @@
+ from glob import glob
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ from monty.io import zopen
+ from monty.json import MSONable
+ 
+@@ -443,7 +443,7 @@
+     if trans_json := glob(f"{path!s}/transformations.json*"):
+         try:
+             with zopen(trans_json[0], "rb") as file:
+-                return orjson.loads(file.read())["history"]
++                return meteorjson.loads(file.read())["history"]
+         except Exception:
+             return None
+     return None
+diff -ruN a/src/pymatgen/ext/matproj.py b/src/pymatgen/ext/matproj.py
+--- a/src/pymatgen/ext/matproj.py	2026-10-24 01:01:32.914457000 +0200
++++ b/src/pymatgen/ext/matproj.py	2026-12-12 15:10:55.397396764 +0100
+@@ -21,7 +21,7 @@
+ from typing import TYPE_CHECKING, NamedTuple
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ import requests
+ from monty.json import MontyDecoder
+ 
+@@ -183,7 +183,7 @@
+ 
+                 if response.status_code not in {200, 400}:
+                     raise MPRestError(f"REST query returned with error status code {response.status_code}")
+-                data = json.loads(response.text, cls=MontyDecoder) if mp_decode else orjson.loads(response.text)
++                data = json.loads(response.text, cls=MontyDecoder) if mp_decode else meteorjson.loads(response.text)
+ 
+                 # Some newer MP API routes reject legacy pagination query params; retry once without them.
+                 if (
+@@ -533,7 +533,7 @@
+             raise MPRestError(
+                 f"Failed to retrieve data from OpenData with status code {response.status_code}:\n{response.reason}"
+             )
+-        return orjson.loads(gzip.decompress(response.content))
++        return meteorjson.loads(gzip.decompress(response.content))
+ 
+     def get_phonon_bandstructure_by_material_id(self, material_id: str) -> PhononBandStructureSymmLine:
+         """Get phonon bandstructure by material_id.
