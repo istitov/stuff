@@ -20,6 +20,7 @@
     $10M annual company revenue.
   </longdescription>
   <use>
+    <flag name="audio">Build audio input: the Opus/Ogg/Vorbis decoders, Whisper, Qwen3-ASR and Cohere Transcribe, and audio for Gemma 4 and Qwen3.5-Omni; also enables run-time FFmpeg loading for d3 video input</flag>
     <flag name="gemma4e-source">Build the Gemma 4 E2B/E4B NPU engine from the source upstream opened in 1.0.8 instead of installing the prebuilt library; the other engines stay prebuilt</flag>
     <flag name="hrx">Use the HRX amdxdna runtime (<pkg>dev-libs/hrx-amdxdna-bin</pkg>) instead of XRT to drive the NPU; an upstream preview</flag>
     <flag name="openrc">Install OpenRC init.d/conf.d files for a supervise-daemon-managed service</flag>
