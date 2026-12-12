@@ -60,6 +60,5 @@ pkg_postinst() {
 	optfeature "OTLP export of traces, metrics and logs" \
 		"dev-python/opentelemetry-sdk dev-python/opentelemetry-exporter-otlp-proto-http"
 	optfeature_header "Alternative JSON responses"
-	optfeature "ORJSONResponse" dev-python/orjson
 	optfeature "UJSONResponse" dev-python/ujson
 }

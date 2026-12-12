@@ -58,6 +58,5 @@ pkg_postinst() {
 	optfeature "session middleware support" dev-python/itsdangerous
 	optfeature "YAML support" dev-python/pyyaml
 	optfeature_header "Alternative JSON responses"
-	optfeature "ORJSONResponse" dev-python/orjson
 	optfeature "UJSONResponse" dev-python/ujson
 }
