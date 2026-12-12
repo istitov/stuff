@@ -1,0 +1,197 @@
+Replace orjson with meteorjson.
+
+orjson has unpatched code-execution bugs (Gentoo bug 988247) and is
+masked for removal in ::gentoo. meteorjson is Trail of Bits' drop-in
+fork with them fixed, and vllm upstream moved to it; mp-api upstream
+has not switched yet. This renames the module everywhere outside the
+tests (the ebuild restricts them), with no change in behaviour.
+
+--- a/pyproject.toml	2020-02-02 01:00:00.000000000 +0100
++++ b/pyproject.toml	2026-12-12 14:46:45.969807698 +0100
+@@ -45,7 +45,7 @@
+   "monty>=2024.12.10",
+   "emmet-core>=0.88.0",
+   "boto3>=1.34",
+-  "orjson >= 3.10,<4",
++  "meteorjson >= 3.13.0,<4",
+   "pyarrow >= 20.0.0",
+   "deltalake>=1.4.0,<1.6.0",
+   "rich>=13.0",
+diff -ruN a/mp_api/client/contribs/client.py b/mp_api/client/contribs/client.py
+--- a/mp_api/client/contribs/client.py	2020-02-02 01:00:00.000000000 +0100
++++ b/mp_api/client/contribs/client.py	2026-12-12 14:46:45.950286668 +0100
+@@ -18,7 +18,7 @@
+ from typing import TYPE_CHECKING, Literal, cast, overload
+ from urllib.parse import urlsplit
+ 
+-import orjson
++import meteorjson
+ import pandas as pd
+ import requests
+ from bravado.client import SwaggerClient
+@@ -272,7 +272,7 @@
+ @functools.lru_cache(maxsize=1000)
+ def _load(protocol, host, headers_json, project, version):
+     spec_dict = _raw_specs(protocol, host, version)
+-    headers = orjson.loads(headers_json)
++    headers = meteorjson.loads(headers_json)
+ 
+     if not spec_dict["paths"]:
+         url = f"{protocol}://{host}"
+@@ -303,7 +303,7 @@
+         protocol,
+         host,
+         version,
+-        orjson.dumps(projects),
++        meteorjson.dumps(projects),
+         api_key=headers.get("x-api-key"),
+     )
+     spec.http_client.session.headers.update(headers)
+@@ -321,7 +321,7 @@
+     spec_dict = None
+ 
+     if apispec.exists():
+-        spec_dict = orjson.loads(apispec.read_bytes())
++        spec_dict = meteorjson.loads(apispec.read_bytes())
+         MPCC_LOGGER.debug(
+             f"Specs for {origin_url} and {version} re-loaded from {apispec}."
+         )
+@@ -330,7 +330,7 @@
+         spec_dict = loader.load_spec(origin_url)
+ 
+         with apispec.open("wb") as f:
+-            f.write(orjson.dumps(spec_dict))
++            f.write(meteorjson.dumps(spec_dict))
+ 
+         MPCC_LOGGER.debug(f"Specs for {origin_url} and {version} saved as {apispec}.")
+ 
+@@ -353,7 +353,7 @@
+ )
+ def _expand_params(protocol, host, version, projects_json, api_key=None):
+     columns = {"string": [], "number": []}
+-    projects = orjson.loads(projects_json)
++    projects = meteorjson.loads(projects_json)
+     query = {"project__in": ",".join(projects)}
+     query["_fields"] = "columns"
+     url = f"{protocol}://{host}"
+@@ -509,7 +509,7 @@
+         self.headers = headers or {}
+         self.headers = {"x-api-key": api_key} if api_key else self.headers
+         self.headers["Content-Type"] = "application/json"
+-        self.headers_json = orjson.dumps(
++        self.headers_json = meteorjson.dumps(
+             {k: self.headers[k] for k in sorted(self.headers)}
+         )
+         self.host = host or MPCC_SETTINGS.API_HOST
+@@ -683,7 +683,7 @@
+         }
+ 
+         if method == "put" and data:
+-            kwargs["data"] = orjson.dumps(data)
++            kwargs["data"] = meteorjson.dumps(data)
+ 
+         future = getattr(self.session, method)(f"{self.url}/{rel_url}/", **kwargs)
+         future.track_id = track_id
+@@ -2217,7 +2217,7 @@
+                                     f"SKIPPED: update of {project_name}/{pk} empty."
+                                 )
+ 
+-                            payload = orjson.dumps(c)
++                            payload = meteorjson.dumps(c)
+                             if len(payload) < MPCC_SETTINGS.MAX_PAYLOAD:
+                                 futures.append(put_future(pk, payload))
+                             else:
+@@ -2226,13 +2226,13 @@
+                                 )
+                         else:
+                             next_post_chunk = post_chunk + [c]
+-                            next_payload = orjson.dumps(next_post_chunk)
++                            next_payload = meteorjson.dumps(next_post_chunk)
+                             if (
+                                 len(next_post_chunk) > nmax
+                                 or len(next_payload) >= MPCC_SETTINGS.MAX_PAYLOAD
+                             ):
+                                 if post_chunk:
+-                                    payload = orjson.dumps(post_chunk)
++                                    payload = meteorjson.dumps(post_chunk)
+                                     futures.append(post_future(idx, payload))
+                                     post_chunk = []
+                                     idx += 1
+@@ -2245,7 +2245,7 @@
+                             post_chunk.append(c)
+ 
+                     if post_chunk and len(futures) < ncontribs:
+-                        payload = orjson.dumps(post_chunk)
++                        payload = meteorjson.dumps(post_chunk)
+                         futures.append(post_future(idx, payload))
+ 
+                     if not futures:
+@@ -2391,7 +2391,7 @@
+ 
+                 for path in paths:
+                     with gzip.open(path, "rb") as f:
+-                        for c in orjson.loads(f.read()):
++                        for c in meteorjson.loads(f.read()):
+                             components_loaded[component][c["id"]] = (
+                                 component_cls.from_dict(c)
+                             )
+@@ -2414,7 +2414,7 @@
+ 
+             for path in paths:
+                 with gzip.open(path, "rb") as f:
+-                    for c in orjson.loads(f.read()):
++                    for c in meteorjson.loads(f.read()):
+                         contrib = MPCDict(c)
+                         for component in components_loaded:
+                             contrib[component] = [
+diff -ruN a/mp_api/client/contribs/utils.py b/mp_api/client/contribs/utils.py
+--- a/mp_api/client/contribs/utils.py	2020-02-02 01:00:00.000000000 +0100
++++ b/mp_api/client/contribs/utils.py	2026-12-12 14:46:45.951504271 +0100
+@@ -7,7 +7,7 @@
+ from hashlib import md5
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ from swagger_spec_validator.common import SwaggerValidationError
+ 
+ from mp_api.client.contribs.settings import MPCC_SETTINGS
+@@ -43,7 +43,7 @@
+         int : the length of the compressed data
+         bytes : the compressed data
+     """
+-    content = gzip.compress(orjson.dumps(data))
++    content = gzip.compress(meteorjson.dumps(data))
+     return len(content), content
+ 
+ 
+@@ -79,7 +79,7 @@
+ 
+ def get_md5(d: dict[str, Any]) -> str:
+     """Get the MD5 of a JSONable dict."""
+-    s = orjson.dumps({k: d[k] for k in sorted(d)})
++    s = meteorjson.dumps({k: d[k] for k in sorted(d)})
+     return md5(s).hexdigest()
+ 
+ 
+diff -ruN a/mp_api/client/core/utils.py b/mp_api/client/core/utils.py
+--- a/mp_api/client/core/utils.py	2020-02-02 01:00:00.000000000 +0100
++++ b/mp_api/client/core/utils.py	2026-12-12 14:46:45.944960913 +0100
+@@ -9,7 +9,7 @@
+ from typing import TYPE_CHECKING
+ from urllib.parse import unquote, urljoin
+ 
+-import orjson
++import meteorjson
+ import pyarrow as pa
+ import pyarrow.compute as pc
+ import pyarrow.dataset as ds
+@@ -96,7 +96,7 @@
+     json_like: str | bytes, deser: bool = False, encoding: str = "utf-8"
+ ) -> Any:
+     """Utility to load json in consistent manner."""
+-    data = orjson.loads(
++    data = meteorjson.loads(
+         json_like if isinstance(json_like, bytes) else json_like.encode(encoding)
+     )
+     return MontyDecoder().process_decoded(data) if deser else data

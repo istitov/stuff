@@ -31,8 +31,8 @@ RDEPEND="
 		>=dev-python/requests-2.23.0[${PYTHON_USEDEP}]
 		>=dev-python/monty-2024.12.10[${PYTHON_USEDEP}]
 		>=dev-python/boto3-1.34[${PYTHON_USEDEP}]
-		>=dev-python/orjson-3.10[${PYTHON_USEDEP}]
-		<dev-python/orjson-4[${PYTHON_USEDEP}]
+		>=dev-python/meteorjson-3.13.0[${PYTHON_USEDEP}]
+		<dev-python/meteorjson-4[${PYTHON_USEDEP}]
 		>=dev-python/pyarrow-20.0.0[${PYTHON_USEDEP}]
 		>=dev-python/deltalake-1.4.0[${PYTHON_USEDEP}]
 		<dev-python/deltalake-1.6.0[${PYTHON_USEDEP}]
@@ -44,6 +44,12 @@ BDEPEND="
 		dev-python/uv-dynamic-versioning[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES=(
+	# orjson is masked in ::gentoo (bug 988247); use its fork meteorjson,
+	# as vllm upstream did. verified 2026-12-12
+	"${FILESDIR}/${PN}-0.47.2-meteorjson.patch"
+)
 
 # The sdist carries no git metadata for uv-dynamic-versioning to read.
 export UV_DYNAMIC_VERSIONING_BYPASS=${PV}
