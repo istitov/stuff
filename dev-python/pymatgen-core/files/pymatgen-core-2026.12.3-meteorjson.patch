@@ -1,0 +1,439 @@
+Replace orjson with meteorjson.
+
+orjson has unpatched code-execution bugs (Gentoo bug 988247) and is
+masked for removal in ::gentoo. meteorjson is Trail of Bits' drop-in
+fork with them fixed, and vllm upstream moved to it; pymatgen-core
+upstream has not switched yet. This renames the module everywhere,
+with no change in behaviour.
+
+--- a/pyproject.toml	2026-12-04 01:22:41.420071100 +0100
++++ b/pyproject.toml	2026-12-12 14:45:02.558809064 +0100
+@@ -61,7 +61,7 @@
+     # https://numpy.org/devdocs/dev/depending_on_numpy.html#runtime-dependency-version-ranges
+     "numpy>=1.25.0,<3; python_version<'3.13'",
+     "numpy>=2.1.0,<3; python_version>='3.13'",
+-    "orjson>=3.10,<4",
++    "meteorjson>=3.13.0,<4",
+     "palettable>=3.3.3",
+     "pandas>=2",
+     "plotly>=5.0",
+diff -ruN a/src/pymatgen/alchemy/materials.py b/src/pymatgen/alchemy/materials.py
+--- a/src/pymatgen/alchemy/materials.py	2026-12-04 01:22:41.421027400 +0100
++++ b/src/pymatgen/alchemy/materials.py	2026-12-12 14:45:02.518986100 +0100
+@@ -11,7 +11,7 @@
+ from datetime import UTC, datetime
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ from monty.json import MSONable, jsanitize
+ 
+ from pymatgen.core.structure import Structure
+@@ -195,7 +195,7 @@
+             **kwargs: All keyword args supported by the VASP input set.
+         """
+         dct = vasp_input_set(self.final_structure, **kwargs).get_input_set()
+-        dct["transformations.json"] = orjson.dumps(self.as_dict()).decode()
++        dct["transformations.json"] = meteorjson.dumps(self.as_dict()).decode()
+         return dct
+ 
+     def write_vasp_input(
+diff -ruN a/src/pymatgen/analysis/chempot_diagram.py b/src/pymatgen/analysis/chempot_diagram.py
+--- a/src/pymatgen/analysis/chempot_diagram.py	2026-12-04 01:22:41.421027400 +0100
++++ b/src/pymatgen/analysis/chempot_diagram.py	2026-12-12 14:45:02.491168745 +0100
+@@ -28,7 +28,7 @@
+ from typing import cast
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ import plotly.express as px
+ from monty.json import MSONable
+ from plotly.graph_objects import Figure, Mesh3d, Scatter, Scatter3d
+@@ -42,7 +42,7 @@
+ from pymatgen.util.string import htmlify
+ 
+ with open(f"{PKG_DIR}/util/plotly_chempot_layouts.json", "rb") as file:
+-    plotly_layouts = orjson.loads(file.read())
++    plotly_layouts = meteorjson.loads(file.read())
+ 
+ 
+ @due.dcite(
+diff -ruN a/src/pymatgen/analysis/phase_diagram.py b/src/pymatgen/analysis/phase_diagram.py
+--- a/src/pymatgen/analysis/phase_diagram.py	2026-12-04 01:22:41.421464200 +0100
++++ b/src/pymatgen/analysis/phase_diagram.py	2026-12-12 14:45:02.494313351 +0100
+@@ -14,7 +14,7 @@
+ 
+ import matplotlib.pyplot as plt
+ import numpy as np
+-import orjson
++import meteorjson
+ import plotly.graph_objects as go
+ from matplotlib import cm
+ from matplotlib.cm import ScalarMappable
+@@ -54,7 +54,7 @@
+     os.path.join(os.path.dirname(pymatgen.util.__file__), "plotly_pd_layouts.json"),
+     "rb",
+ ) as file:
+-    plotly_layouts = orjson.loads(file.read())
++    plotly_layouts = meteorjson.loads(file.read())
+ 
+ 
+ class PDEntry(Entry):
+diff -ruN a/src/pymatgen/core/bonds.py b/src/pymatgen/core/bonds.py
+--- a/src/pymatgen/core/bonds.py	2026-12-04 01:22:41.423284800 +0100
++++ b/src/pymatgen/core/bonds.py	2026-12-12 14:45:02.503594923 +0100
+@@ -7,7 +7,7 @@
+ from collections import defaultdict
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ 
+ from pymatgen.core import Element
+ 
+@@ -33,7 +33,7 @@
+         "rb",
+     ) as file:
+         data: dict[tuple, dict] = defaultdict(dict)
+-        for row in orjson.loads(file.read()):
++        for row in meteorjson.loads(file.read()):
+             els = sorted(row["elements"])
+             data[tuple(els)][row["bond_order"]] = row["length"]
+         return data
+diff -ruN a/src/pymatgen/core/entries.py b/src/pymatgen/core/entries.py
+--- a/src/pymatgen/core/entries.py	2026-12-04 01:22:41.424628000 +0100
++++ b/src/pymatgen/core/entries.py	2026-12-12 14:45:02.516609784 +0100
+@@ -28,7 +28,7 @@
+ from typing import TYPE_CHECKING, cast
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MontyDecoder, MontyEncoder, MSONable
+ 
+ from pymatgen.core.structure_matcher import SpeciesComparator, StructureMatcher
+@@ -53,9 +53,9 @@
+ __date__ = "April 2020"
+ 
+ with open(os.path.join(os.path.dirname(__file__), "data/g_els.json"), "rb") as file:
+-    G_ELEMS = orjson.loads(file.read())
++    G_ELEMS = meteorjson.loads(file.read())
+ with open(os.path.join(os.path.dirname(__file__), "data/nist_gas_gf.json"), "rb") as file:
+-    G_GASES = orjson.loads(file.read())
++    G_GASES = meteorjson.loads(file.read())
+ 
+ 
+ __author__ = "Shyue Ping Ong, Anubhav Jain, Ayush Gupta"
+diff -ruN a/src/pymatgen/core/libxcfunc.py b/src/pymatgen/core/libxcfunc.py
+--- a/src/pymatgen/core/libxcfunc.py	2026-12-04 01:22:41.426071200 +0100
++++ b/src/pymatgen/core/libxcfunc.py	2026-12-12 14:45:02.503410347 +0100
+@@ -12,7 +12,7 @@
+ from enum import Enum, unique
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ from monty.json import MontyEncoder
+ 
+ if TYPE_CHECKING:
+@@ -29,7 +29,7 @@
+ 
+ # Load libxc info from JSON file
+ with open(os.path.join(os.path.dirname(__file__), "libxc_docs.json"), "rb") as file:
+-    _all_xcfuncs = {int(k): v for k, v in orjson.loads(file.read()).items()}
++    _all_xcfuncs = {int(k): v for k, v in meteorjson.loads(file.read()).items()}
+ 
+ 
+ @unique
+diff -ruN a/src/pymatgen/core/local_env.py b/src/pymatgen/core/local_env.py
+--- a/src/pymatgen/core/local_env.py	2026-12-04 01:22:41.427071300 +0100
++++ b/src/pymatgen/core/local_env.py	2026-12-12 14:45:02.513514801 +0100
+@@ -17,7 +17,7 @@
+ from typing import TYPE_CHECKING, Literal, NamedTuple, cast, get_args, overload
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.dev import requires
+ from monty.serialization import loadfn
+ from ruamel.yaml import YAML
+@@ -63,7 +63,7 @@
+ cn_opt_params = CN_OPT_PARAMS  # needed externally
+ 
+ with open(f"{MODULE_DIR}/ionic_radii.json", "rb") as file:
+-    _ION_RADII = orjson.loads(file.read())
++    _ION_RADII = meteorjson.loads(file.read())
+ 
+ 
+ class ValenceIonicRadiusEvaluator:
+diff -ruN a/src/pymatgen/core/periodic_table.py b/src/pymatgen/core/periodic_table.py
+--- a/src/pymatgen/core/periodic_table.py	2026-12-04 01:22:41.428071300 +0100
++++ b/src/pymatgen/core/periodic_table.py	2026-12-12 14:45:02.501506667 +0100
+@@ -20,7 +20,7 @@
+ from typing import TYPE_CHECKING, overload
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MSONable
+ 
+ from pymatgen.core.units import SUPPORTED_UNIT_NAMES, FloatWithUnit, Ha_to_eV, Length, Mass, Unit
+@@ -37,7 +37,7 @@
+ # NOTE: you should not update the JSON file manually,
+ # see `dev_scripts/generate_periodic_table_yaml_json.py`
+ with gzip.open(Path(__file__).absolute().parent / "periodic_table.json.gz", mode="rb") as ptable_json:
+-    _RAW_PT_DATA: dict = orjson.loads(ptable_json.read())
++    _RAW_PT_DATA: dict = meteorjson.loads(ptable_json.read())
+ 
+ _PT_UNIT: dict[str, str] = _RAW_PT_DATA.pop("_unit")
+ _PT_DATA: dict[str, Any] = _RAW_PT_DATA
+diff -ruN a/src/pymatgen/core/structure.py b/src/pymatgen/core/structure.py
+--- a/src/pymatgen/core/structure.py	2026-12-04 01:22:41.429071200 +0100
++++ b/src/pymatgen/core/structure.py	2026-12-12 14:45:02.509936142 +0100
+@@ -35,7 +35,7 @@
+ )
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.dev import deprecated
+ from monty.json import MontyDecoder, MSONable
+ from tabulate import tabulate
+@@ -5562,4 +5562,4 @@
+ 
+ 
+ with open(os.path.join(os.path.dirname(__file__), "func_groups.json"), "rb") as file:
+-    FunctionalGroups = {k: Molecule(v["species"], v["coords"]) for k, v in orjson.loads(file.read()).items()}
++    FunctionalGroups = {k: Molecule(v["species"], v["coords"]) for k, v in meteorjson.loads(file.read()).items()}
+diff -ruN a/src/pymatgen/core/structure_prediction/substitution_probability.py b/src/pymatgen/core/structure_prediction/substitution_probability.py
+--- a/src/pymatgen/core/structure_prediction/substitution_probability.py	2026-12-04 01:22:41.431537200 +0100
++++ b/src/pymatgen/core/structure_prediction/substitution_probability.py	2026-12-12 14:45:02.524050785 +0100
+@@ -11,7 +11,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.design_patterns import cached_class
+ 
+ from pymatgen.core import Species, get_el_sp
+@@ -62,7 +62,7 @@
+             module_dir = os.path.dirname(__file__)
+             json_file = f"{module_dir}/data/lambda.json"
+             with open(json_file, "rb") as file:
+-                self._lambda_table = orjson.loads(file.read())
++                self._lambda_table = meteorjson.loads(file.read())
+ 
+         # build map of specie pairs to lambdas
+         self.alpha = alpha
+diff -ruN a/src/pymatgen/core/surface.py b/src/pymatgen/core/surface.py
+--- a/src/pymatgen/core/surface.py	2026-12-04 01:22:41.432071200 +0100
++++ b/src/pymatgen/core/surface.py	2026-12-12 14:45:02.515597166 +0100
+@@ -25,7 +25,7 @@
+ from typing import TYPE_CHECKING, Literal, SupportsIndex, cast, overload
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from scipy.cluster.hierarchy import fcluster, linkage
+ 
+ from pymatgen.core import Lattice, PeriodicSite, Structure, get_el_sp
+@@ -1769,7 +1769,7 @@
+ # Load the reconstructions_archive JSON file
+ MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
+ with open(f"{MODULE_DIR}/reconstructions_archive.json", "rb") as data_file:
+-    RECONSTRUCTIONS_ARCHIVE = orjson.loads(data_file.read())
++    RECONSTRUCTIONS_ARCHIVE = meteorjson.loads(data_file.read())
+ 
+ 
+ def get_d(slab: Slab) -> float:
+diff -ruN a/src/pymatgen/io/common.py b/src/pymatgen/io/common.py
+--- a/src/pymatgen/io/common.py	2026-12-04 01:22:41.437071300 +0100
++++ b/src/pymatgen/io/common.py	2026-12-12 14:45:02.474518397 +0100
+@@ -13,7 +13,7 @@
+ from typing import TYPE_CHECKING, SupportsIndex, cast
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.io import zopen
+ from monty.json import MSONable
+ 
+@@ -418,7 +418,7 @@
+                 ds = grp.create_dataset(k, self.data[k].shape, dtype="float")
+                 ds[...] = self.data[k]
+             file.attrs["name"] = self.name
+-            file.attrs["structure_json"] = orjson.dumps(self.structure.as_dict()).decode()
++            file.attrs["structure_json"] = meteorjson.dumps(self.structure.as_dict()).decode()
+ 
+     @classmethod
+     def from_hdf5(cls, filename: PathLike, **kwargs) -> Self:
+@@ -438,7 +438,7 @@
+             data_aug = None
+             if "vdata_aug" in file:
+                 data_aug = {k: np.asarray(v) for k, v in file["vdata_aug"].items()}
+-            structure = Structure.from_dict(orjson.loads(file.attrs["structure_json"]))
++            structure = Structure.from_dict(meteorjson.loads(file.attrs["structure_json"]))
+             return cls(structure, data=data, data_aug=data_aug, **kwargs)  # type:ignore[arg-type]
+ 
+     def to_cube(self, filename: PathLike, comment: str = "") -> None:
+diff -ruN a/src/pymatgen/io/optimade.py b/src/pymatgen/io/optimade.py
+--- a/src/pymatgen/io/optimade.py	2026-12-04 01:22:41.446071400 +0100
++++ b/src/pymatgen/io/optimade.py	2026-12-12 14:45:02.479053670 +0100
+@@ -17,7 +17,7 @@
+ from functools import reduce
+ from typing import TYPE_CHECKING
+ 
+-import orjson
++import meteorjson
+ 
+ from pymatgen.core.structure import Lattice, Structure
+ 
+@@ -166,7 +166,7 @@
+         """
+         if isinstance(resource, str):
+             try:
+-                resource = orjson.loads(resource)
++                resource = meteorjson.loads(resource)
+             except json.JSONDecodeError as exc:
+                 raise ValueError(f"Could not decode the input OPTIMADE resource as JSON: {exc}")
+ 
+diff -ruN a/src/pymatgen/io/registry.py b/src/pymatgen/io/registry.py
+--- a/src/pymatgen/io/registry.py	2026-12-04 01:22:41.448450600 +0100
++++ b/src/pymatgen/io/registry.py	2026-12-12 14:45:02.477695519 +0100
+@@ -531,26 +531,26 @@
+ 
+ 
+ def _json_read_struct(s: str, **kwargs) -> IStructure:
+-    import orjson
++    import meteorjson
+ 
+-    return _structure_from_dict(orjson.loads(s))
++    return _structure_from_dict(meteorjson.loads(s))
+ 
+ 
+ def _json_read_mol(s: str, **kwargs) -> IMolecule:
+-    import orjson
++    import meteorjson
+ 
+-    return _molecule_from_dict(orjson.loads(s))
++    return _molecule_from_dict(meteorjson.loads(s))
+ 
+ 
+ def _json_write(obj: object, **kwargs) -> str:
+     import json as _json
+ 
+-    import orjson
++    import meteorjson
+ 
+     as_dict = obj.as_dict()  # type:ignore[attr-defined]
+     if kwargs:
+         return _json.dumps(as_dict, **kwargs)
+-    return orjson.dumps(as_dict, option=orjson.OPT_SERIALIZE_NUMPY).decode()
++    return meteorjson.dumps(as_dict, option=meteorjson.OPT_SERIALIZE_NUMPY).decode()
+ 
+ 
+ def _yaml_read_struct(s: str, **kwargs) -> IStructure:
+diff -ruN a/src/pymatgen/io/vasp/help.py b/src/pymatgen/io/vasp/help.py
+--- a/src/pymatgen/io/vasp/help.py	2026-12-04 01:22:41.450044600 +0100
++++ b/src/pymatgen/io/vasp/help.py	2026-12-12 14:45:02.540161261 +0100
+@@ -4,7 +4,7 @@
+ 
+ import re
+ 
+-import orjson
++import meteorjson
+ import requests
+ 
+ 
+@@ -80,7 +80,7 @@
+         response = requests.get(url, timeout=60)
+         response.raise_for_status()
+ 
+-        response_dict = orjson.loads(response.text)
++        response_dict = meteorjson.loads(response.text)
+ 
+         def extract_titles(data):
+             """Extract keywords from from Wikimedia response data.
+@@ -98,7 +98,7 @@
+             response = requests.get(url + f"&cmcontinue={response_dict['continue']['cmcontinue']}", timeout=60)
+             response.raise_for_status()
+ 
+-            response_dict = orjson.loads(response.text)
++            response_dict = meteorjson.loads(response.text)
+             tags = tags + extract_titles(response_dict)
+ 
+         return tags
+diff -ruN a/src/pymatgen/io/vasp/inputs.py b/src/pymatgen/io/vasp/inputs.py
+--- a/src/pymatgen/io/vasp/inputs.py	2026-12-04 01:22:41.450071300 +0100
++++ b/src/pymatgen/io/vasp/inputs.py	2026-12-12 14:45:02.541744700 +0100
+@@ -22,7 +22,7 @@
+ from zipfile import ZipFile
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.dev import deprecated
+ from monty.io import zopen
+ from monty.json import MontyDecoder, MSONable
+@@ -815,7 +815,7 @@
+ 
+     # INCAR tag/value recording
+     with open(os.path.join(MODULE_DIR, "incar_parameters.json"), encoding="utf-8") as json_file:
+-        INCAR_PARAMS: ClassVar[dict[Literal["type", "values"], Any]] = orjson.loads(json_file.read())
++        INCAR_PARAMS: ClassVar[dict[Literal["type", "values"], Any]] = meteorjson.loads(json_file.read())
+ 
+     def __init__(self, params: Mapping[str, Any] | None = None) -> None:
+         """
+diff -ruN a/src/pymatgen/io/vasp/outputs.py b/src/pymatgen/io/vasp/outputs.py
+--- a/src/pymatgen/io/vasp/outputs.py	2026-12-04 01:22:41.451071500 +0100
++++ b/src/pymatgen/io/vasp/outputs.py	2026-12-12 14:45:02.536729346 +0100
+@@ -17,7 +17,7 @@
+ from typing import TYPE_CHECKING, Any, cast
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from lxml import etree
+ from monty.dev import requires
+ from monty.io import zopen
+@@ -7508,7 +7508,7 @@
+         elif input_data["potcar"].get("spec"):
+             # modified vaspout.h5 with only POTCAR spec
+ 
+-            self.potcar_spec = orjson.loads(input_data["potcar"]["spec"])
++            self.potcar_spec = meteorjson.loads(input_data["potcar"]["spec"])
+             self.potcar_symbols = [spec["titel"] for spec in self.potcar_spec]
+ 
+         # TODO: do we want POSCAR stored?
+@@ -7782,7 +7782,7 @@
+             potcar_spec = self.potcar_spec
+ 
+         # rather than define custom HDF5 hierarchy for POTCAR spec, just dump JSONable dict to str
+-        hdf5_data["input"]["potcar"]["spec"] = orjson.dumps(potcar_spec, option=orjson.OPT_SERIALIZE_NUMPY).decode()
++        hdf5_data["input"]["potcar"]["spec"] = meteorjson.dumps(potcar_spec, option=meteorjson.OPT_SERIALIZE_NUMPY).decode()
+ 
+         # if file is to be compressed, first write uncompressed file
+         with h5py.File(filename, "w") as h5_file:
+diff -ruN a/src/pymatgen/phonon/ir_spectra.py b/src/pymatgen/phonon/ir_spectra.py
+--- a/src/pymatgen/phonon/ir_spectra.py	2026-12-04 01:22:41.455439000 +0100
++++ b/src/pymatgen/phonon/ir_spectra.py	2026-12-12 14:45:02.517487750 +0100
+@@ -9,7 +9,7 @@
+ from typing import TYPE_CHECKING
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.json import MSONable
+ 
+ from pymatgen.core.spectrum import Spectrum
+@@ -93,7 +93,7 @@
+     def write_json(self, filename: PathLike) -> None:
+         """Save a JSON file with this data."""
+         with open(filename, "wb") as file:
+-            file.write(orjson.dumps(self.as_dict()))
++            file.write(meteorjson.dumps(self.as_dict()))
+ 
+     def get_ir_spectra(
+         self,

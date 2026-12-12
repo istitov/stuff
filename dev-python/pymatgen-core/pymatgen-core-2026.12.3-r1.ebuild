@@ -31,8 +31,8 @@ RDEPEND="
 		>=dev-python/matplotlib-3.8[${PYTHON_USEDEP}]
 		>=dev-python/monty-2026.7.16[${PYTHON_USEDEP}]
 		>=dev-python/networkx-2.7[${PYTHON_USEDEP}]
-		>=dev-python/orjson-3.10[${PYTHON_USEDEP}]
-		<dev-python/orjson-4[${PYTHON_USEDEP}]
+		>=dev-python/meteorjson-3.13.0[${PYTHON_USEDEP}]
+		<dev-python/meteorjson-4[${PYTHON_USEDEP}]
 		>=dev-python/palettable-3.3.3[${PYTHON_USEDEP}]
 		>=dev-python/pandas-2[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.13[${PYTHON_USEDEP}]
@@ -63,3 +63,9 @@ BDEPEND="
 		>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES=(
+	# orjson is masked in ::gentoo (bug 988247); use its fork meteorjson,
+	# as vllm upstream did. verified 2026-12-12
+	"${FILESDIR}/${PN}-2026.12.3-meteorjson.patch"
+)
