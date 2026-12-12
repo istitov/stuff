@@ -36,6 +36,8 @@ RDEPEND="
 	<dev-python/pybtex-1[${PYTHON_USEDEP}]
 		dev-python/blake3[${PYTHON_USEDEP}]
 		dev-python/inflect[${PYTHON_USEDEP}]
+		>=dev-python/meteorjson-3.13.0[${PYTHON_USEDEP}]
+		<dev-python/meteorjson-4[${PYTHON_USEDEP}]
 		dev-python/pubchempy[${PYTHON_USEDEP}]
 	')
 "
@@ -44,6 +46,13 @@ BDEPEND="
 		dev-python/uv-dynamic-versioning[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES=(
+	# Upstream imports orjson without declaring it. orjson is masked in
+	# ::gentoo (bug 988247); use its fork meteorjson, as vllm upstream
+	# did. verified 2026-12-12
+	"${FILESDIR}/${PN}-0.88.3-meteorjson.patch"
+)
 
 # The sdist carries no git metadata for uv-dynamic-versioning to read.
 export UV_DYNAMIC_VERSIONING_BYPASS=${PV}

@@ -1,0 +1,275 @@
+Replace orjson with meteorjson.
+
+orjson has unpatched code-execution bugs (Gentoo bug 988247) and is
+masked for removal in ::gentoo. meteorjson is Trail of Bits' drop-in
+fork with them fixed, and vllm upstream moved to it; emmet upstream
+has not switched yet. This renames the module everywhere, with no
+change in behaviour.
+
+diff -ruN a/emmet/core/featurization/robocrys/util.py b/emmet/core/featurization/robocrys/util.py
+--- a/emmet/core/featurization/robocrys/util.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/featurization/robocrys/util.py	2026-12-12 15:09:49.267903524 +0100
+@@ -16,7 +16,7 @@
+ from importlib.resources import files
+ 
+ import gzip
+-import orjson
++import meteorjson
+ import re
+ from collections import defaultdict
+ 
+@@ -35,7 +35,7 @@
+         .open(mode="rb") as file_in
+     ):
+         with gzip.open(file_in) as f:
+-            all_aliases = orjson.loads(f.read())
++            all_aliases = meteorjson.loads(f.read())
+ 
+     return {
+         k: all_aliases["alias"][i] if all_aliases["alias"][i] is not None else k
+diff -ruN a/emmet/core/lobster.py b/emmet/core/lobster.py
+--- a/emmet/core/lobster.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/lobster.py	2026-12-12 15:09:49.251271651 +0100
+@@ -5,7 +5,7 @@
+ import logging
+ import time
+ import json
+-import orjson
++import meteorjson
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Self
+ 
+@@ -404,7 +404,7 @@
+ 
+                 filename = dir_name / f"condensed_bonding_analysis_{which_bonds}"
+                 with open(f"{filename}.json", "w") as fp:
+-                    # fp.write(orjson.dumps(analyse.condensed_bonding_analysis))
++                    # fp.write(meteorjson.dumps(analyse.condensed_bonding_analysis))
+                     fp.write(json.dumps(analyse.condensed_bonding_analysis))
+                 with open(f"{filename}.txt", "w") as fp:
+                     fp.write("\n".join(describe.text))
+@@ -988,7 +988,7 @@
+ 
+                 for obj in data:
+                     file.write(
+-                        orjson.dumps(
++                        meteorjson.dumps(
+                             jsanitize(
+                                 obj, allow_bson=False, strict=True, enum_values=True
+                             )
+@@ -1027,7 +1027,7 @@
+                     # Use monty encoder to automatically convert pymatgen
+                     # objects and other data json compatible dict format
+                     file.write(
+-                        orjson.dumps(
++                        meteorjson.dumps(
+                             {
+                                 k: jsanitize(
+                                     v,
+@@ -1230,7 +1230,7 @@
+     lobster_data: dict[str, Any] = {}
+     with zopen(filename, "rb") as file:
+         for line in file:
+-            data = orjson.loads(line)
++            data = meteorjson.loads(line)
+             if query is None:
+                 lobster_data.update(data)
+             elif query in data:
+diff -ruN a/emmet/core/neb.py b/emmet/core/neb.py
+--- a/emmet/core/neb.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/neb.py	2026-12-12 15:09:49.256919330 +0100
+@@ -6,7 +6,7 @@
+ from typing import TYPE_CHECKING, Any, cast, Self
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.os.path import zpath
+ from pydantic import (
+     BaseModel,
+@@ -329,13 +329,13 @@
+ 
+         format = info.context.get("format") if info.context else None
+         if format == "arrow":
+-            return orjson.dumps(default_serialized_object)
++            return meteorjson.dumps(default_serialized_object)
+ 
+         return default_serialized_object
+ 
+     @field_validator("objects", mode="before")
+     def objects_deserializer(cls, d):
+-        return orjson.loads(d) if isinstance(d, str) else d
++        return meteorjson.loads(d) if isinstance(d, str) else d
+ 
+     @classmethod
+     def from_directory(
+diff -ruN a/emmet/core/settings.py b/emmet/core/settings.py
+--- a/emmet/core/settings.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/settings.py	2026-12-12 15:09:49.254452385 +0100
+@@ -3,7 +3,7 @@
+ from __future__ import annotations
+ 
+ import gzip
+-import orjson
++import meteorjson
+ from pathlib import Path
+ from typing import TYPE_CHECKING
+ 
+@@ -198,12 +198,12 @@
+         if config_file_path.startswith("http"):
+             response = requests.get(config_file_path)
+             if response.content.startswith(b"\x1f\x8b"):
+-                new_values = orjson.loads(gzip.decompress(response.content))
++                new_values = meteorjson.loads(gzip.decompress(response.content))
+             else:
+-                new_values = orjson.loads(response.content)
++                new_values = meteorjson.loads(response.content)
+         elif Path(config_file_path).exists():
+             with zopen(config_file_path, "rb") as f:
+-                new_values = orjson.loads(f.read())
++                new_values = meteorjson.loads(f.read())
+ 
+         new_values.update(values)
+ 
+diff -ruN a/emmet/core/types/pymatgen_types/computed_entries_adapter.py b/emmet/core/types/pymatgen_types/computed_entries_adapter.py
+--- a/emmet/core/types/pymatgen_types/computed_entries_adapter.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/types/pymatgen_types/computed_entries_adapter.py	2026-12-12 15:09:49.266837836 +0100
+@@ -1,6 +1,6 @@
+ from typing import Annotated, Any, TypeVar, NotRequired, TypedDict
+ 
+-import orjson
++import meteorjson
+ from pydantic import (
+     BaseModel,
+     BeforeValidator,
+@@ -217,7 +217,7 @@
+ 
+     format = info.context.get("format") if info.context else None
+     if format == "arrow":
+-        default_serialized_object["energy_adjustments"] = orjson.dumps(
++        default_serialized_object["energy_adjustments"] = meteorjson.dumps(
+             default_serialized_object["energy_adjustments"]
+         )
+ 
+@@ -260,7 +260,7 @@
+             validated_entry: dict[str, Any] = dict(
+                 TypeAdapter(entry_type).validate_python(entry_dict)
+             )
+-            validated_entry["energy_adjustments"] = orjson.loads(
++            validated_entry["energy_adjustments"] = meteorjson.loads(
+                 validated_entry["energy_adjustments"]
+             )
+             entry_dict = validated_entry
+diff -ruN a/emmet/core/types/pymatgen_types/electrode_adapter.py b/emmet/core/types/pymatgen_types/electrode_adapter.py
+--- a/emmet/core/types/pymatgen_types/electrode_adapter.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/types/pymatgen_types/electrode_adapter.py	2026-12-12 15:09:49.267573716 +0100
+@@ -2,7 +2,7 @@
+ from itertools import chain
+ from typing import Annotated, Any, TypeVar, TypedDict
+ 
+-import orjson
++import meteorjson
+ from pydantic import BeforeValidator, TypeAdapter, WrapSerializer
+ from emmet.core.io.pymatgen import (
+     ConversionElectrode,
+@@ -194,7 +194,7 @@
+     format = info.context.get("format") if info.context else None
+     if format == "arrow":
+         electrode_object_energy_adjustments_serde(
+-            default_serialized_object, battery_type, orjson.dumps
++            default_serialized_object, battery_type, meteorjson.dumps
+         )
+ 
+     return default_serialized_object
+@@ -269,7 +269,7 @@
+             ]
+         ):
+             eo = _deserialize_electrode_object_entries(eo, battery_type)
+-            electrode_object_energy_adjustments_serde(eo, battery_type, orjson.loads)
++            electrode_object_energy_adjustments_serde(eo, battery_type, meteorjson.loads)
+ 
+         eo["voltage_pairs"] = walk_voltage_pairs(eo["voltage_pairs"], battery_type)
+ 
+diff -ruN a/emmet/core/types/pymatgen_types/phase_diagram_adapter.py b/emmet/core/types/pymatgen_types/phase_diagram_adapter.py
+--- a/emmet/core/types/pymatgen_types/phase_diagram_adapter.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/types/pymatgen_types/phase_diagram_adapter.py	2026-12-12 15:09:49.267079028 +0100
+@@ -4,7 +4,7 @@
+ from typing import Annotated, Any, TypeVar, TypedDict
+ from collections.abc import ValuesView
+ 
+-import orjson
++import meteorjson
+ from pydantic import BeforeValidator, TypeAdapter, WrapSerializer
+ from emmet.core.io.pymatgen import PhaseDiagram
+ 
+@@ -104,7 +104,7 @@
+     format = info.context.get("format") if info.context else None
+     if format == "arrow":
+         phase_diagram_serde(
+-            default_serialized_object, mode=Mode.SHRED, serde_fn=orjson.dumps
++            default_serialized_object, mode=Mode.SHRED, serde_fn=meteorjson.dumps
+         )
+ 
+     return default_serialized_object
+@@ -119,7 +119,7 @@
+             key in value["computed_data"]
+             for key in ["el_refs_elements", "el_refs_entries"]
+         ):
+-            phase_diagram_serde(value, mode=Mode.STITCH, serde_fn=orjson.loads)
++            phase_diagram_serde(value, mode=Mode.STITCH, serde_fn=meteorjson.loads)
+         return PhaseDiagram.from_dict(value)
+     return value
+ 
+diff -ruN a/emmet/core/types/typing.py b/emmet/core/types/typing.py
+--- a/emmet/core/types/typing.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/types/typing.py	2026-12-12 15:09:49.265970029 +0100
+@@ -18,7 +18,7 @@
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Annotated, Any, overload, TypedDict
+ 
+-import orjson
++import meteorjson
+ from pydantic import BeforeValidator, Field, PlainSerializer, WrapSerializer
+ 
+ from emmet.core.mpid import MPID, AlphaID
+@@ -491,7 +491,7 @@
+ 
+     format = info.context.get("format") if info.context else None
+     if format == "arrow" and default_serialized_object is not None:
+-        return orjson.dumps(default_serialized_object).decode()
++        return meteorjson.dumps(default_serialized_object).decode()
+ 
+     return default_serialized_object
+ 
+@@ -500,7 +500,7 @@
+     """Deserialize a generic JSON-like object from a str or object."""
+     if hasattr(d, "as_dict"):
+         d = d.as_dict()
+-    return orjson.loads(d) if isinstance(d, str | bytes) else d
++    return meteorjson.loads(d) if isinstance(d, str | bytes) else d
+ 
+ 
+ JsonDictType = Annotated[
+diff -ruN a/emmet/core/vasp/calculation.py b/emmet/core/vasp/calculation.py
+--- a/emmet/core/vasp/calculation.py	2020-02-02 01:00:00.000000000 +0100
++++ b/emmet/core/vasp/calculation.py	2026-12-12 15:09:49.263015389 +0100
+@@ -12,7 +12,7 @@
+ from typing import TYPE_CHECKING, Annotated, Any, NotRequired, TypedDict
+ 
+ import numpy as np
+-import orjson
++import meteorjson
+ from monty.io import zopen
+ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+ 
+@@ -186,8 +186,8 @@
+             with zopen(file_path, "rt") as psf:
+                 try:
+                     # POTCAR spec is a model-dumped list of PotcarSpec
+-                    return [cls(**ps) for ps in orjson.loads(psf.read())]
+-                except orjson.JSONDecodeError:
++                    return [cls(**ps) for ps in meteorjson.loads(psf.read())]
++                except meteorjson.JSONDecodeError:
+                     # POTCAR spec is a pymatgen-style newline-delimited list of symbols
+                     return [cls(titel=symb) for symb in psf.read().splitlines()]  # type: ignore[arg-type,call-arg]
+         return cls.from_potcar(VaspPotcar.from_file(str(file_path)))
