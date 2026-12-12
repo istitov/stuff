@@ -802,7 +802,8 @@ RDEPEND="
 		>=dev-python/aiohttp-3.14.4[${PYTHON_USEDEP}]
 		>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
 		>=dev-python/multidict-6.9.1[${PYTHON_USEDEP}]
-		>=dev-python/orjson-3.11.6[${PYTHON_USEDEP}]
+		>=dev-python/meteorjson-3.13.0[${PYTHON_USEDEP}]
+		<dev-python/meteorjson-4[${PYTHON_USEDEP}]
 		>=dev-python/openai-2.25.0[${PYTHON_USEDEP}]
 		>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
 		>=dev-python/prometheus-client-0.18.0[${PYTHON_USEDEP}]
@@ -959,6 +960,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 PATCHES=(
 	"${FILESDIR}/${PN}-0.35.0-cargo-lock-rustsec.patch"
 	"${FILESDIR}/${PN}-0.32.0-rocm-f16-asm-true16.patch"
+	# Upstream's switch from orjson (masked in ::gentoo, bug 988247) to
+	# its fork meteorjson, from vllm main. verified 2026-12-12
+	"${FILESDIR}/${PN}-0.35.0-meteorjson.patch.xz"
 )
 
 pkg_setup() {
@@ -993,6 +997,15 @@ src_unpack() {
 }
 
 src_prepare() {
+	# eapply cannot read xz payloads; expand those into T first.
+	local i b
+	mkdir -p "${T}"/patches || die
+	for i in "${!PATCHES[@]}"; do
+		[[ ${PATCHES[i]} == *.xz ]] || continue
+		b=${PATCHES[i]##*/}
+		xz -dc "${PATCHES[i]}" > "${T}/patches/${b%.xz}" || die
+		PATCHES[i]="${T}/patches/${b%.xz}"
+	done
 	distutils-r1_src_prepare
 
 	if use rust; then
