@@ -3,15 +3,15 @@
 
 # Overlay-local fork (stuff overlay): identical to ::gentoo's
 # wxwidgets.eclass except the WX_GTK_VER case guard also accepts
-# "3.3-gtk3", to support the overlay's x11-libs/wxGTK-3.3.* slot
-# (needed by media-gfx/orcaslicer-2.4.0, which upstream-requires
+# "3.3-gtk3" and "3.4-gtk3", to support the overlay's x11-libs/wxGTK-3.3.*
+# and 3.4.* slots (needed by media-gfx/orcaslicer, which upstream-requires
 # wxWidgets >=3.3).  ::gentoo only ships the 3.2-gtk3 slot -- verified
-# 2026-07-27, x11-libs/wxGTK-3.2.8.1-r2 is its sole version.  The
-# setup-wxwidgets() body already handles the 3.3 wx-config naming
-# (gtk3-unicode-3.3) via the ${WX_GTK_VER%%-*} branch, so only the
-# guard changed, along with the two doc/die strings that enumerate the
-# accepted slots.  Re-sync (and drop this fork) once ::gentoo adds a
-# 3.3-gtk3 slot.
+# 2026-12-13, x11-libs/wxGTK-3.2.8.1-r2 is its sole version.  The
+# setup-wxwidgets() body already handles the 3.3/3.4 wx-config naming
+# (gtk3-unicode-3.3, gtk3-unicode-3.4) via the ${WX_GTK_VER%%-*} branch,
+# so only the guard changed, along with the two doc/die strings that
+# enumerate the accepted slots.  Re-sync (and drop this fork) once
+# ::gentoo adds the slots consumers here need.
 # @MAINTAINER below is upstream ::gentoo's; report overlay-specific
 # issues at https://github.com/istitov/stuff/issues.
 
@@ -48,11 +48,12 @@ _WXWIDGETS_ECLASS=1
 # @REQUIRED
 # @DESCRIPTION:
 # The SLOT of the x11-libs/wxGTK you're targeting.  Needs to be defined before
-# inheriting the eclass.  Currently "3.2-gtk3" and "3.3-gtk3" are supported.
+# inheriting the eclass.  Currently "3.2-gtk3", "3.3-gtk3" and "3.4-gtk3" are
+# supported.
 case ${WX_GTK_VER} in
-	3.2-gtk3|3.3-gtk3) ;;
+	3.2-gtk3|3.3-gtk3|3.4-gtk3) ;;
 	"") die "WX_GTK_VER not declared" ;;
-	*)  die "Invalid WX_GTK_VER: must be set to a valid wxGTK SLOT ('3.2-gtk3' or '3.3-gtk3')" ;;
+	*)  die "Invalid WX_GTK_VER: must be set to a valid wxGTK SLOT ('3.2-gtk3', '3.3-gtk3' or '3.4-gtk3')" ;;
 esac
 readonly WX_GTK_VER
 
