@@ -44,6 +44,7 @@ RDEPEND="
 		x11-libs/libX11[${MULTILIB_USEDEP}]
 		x11-libs/libXtst
 		x11-libs/libXxf86vm[${MULTILIB_USEDEP}]
+		x11-libs/libxkbcommon[${MULTILIB_USEDEP}]
 		media-libs/fontconfig
 		x11-libs/pango[${MULTILIB_USEDEP}]
 		keyring? ( app-crypt/libsecret )
@@ -62,6 +63,7 @@ RDEPEND="
 		tiff? ( media-libs/tiff:=[${MULTILIB_USEDEP}] )
 		webp? ( media-libs/libwebp:=[${MULTILIB_USEDEP}] )
 		webkit? ( net-libs/webkit-gtk:4.1= )
+		wayland? ( dev-libs/wayland[${MULTILIB_USEDEP}] )
 	)"
 DEPEND="${RDEPEND}
 	opengl? ( virtual/glu[${MULTILIB_USEDEP}] )
@@ -69,10 +71,15 @@ DEPEND="${RDEPEND}
 BDEPEND="
 	test? ( >=dev-util/cppunit-1.8.0 )
 	>=app-eselect/eselect-wxwidgets-20131230
-	virtual/pkgconfig"
+	virtual/pkgconfig
+	X? ( wayland? ( dev-util/wayland-scanner ) )"
 
 # Configure probes gst-plugins-base without linking it; retain the dependency.
 # Wayland is an automagic GLCanvas header dep and does not replace X for GUI builds.
+# libxkbcommon translates key codes and is linked whenever configure finds it,
+# with no switch; gtk+:3 pulls it in only with USE=wayland.
+# --with-wayland needs wayland-scanner for its bundled protocols; without it
+# configure silently leaves Wayland support out. verified 2026-12-13
 
 # wxWidgets 3.3 has native test and Wayland configure switches, superseding
 # Gentoo's 3.2 patches. The retained Gentoo patches apply with fuzz=0.
