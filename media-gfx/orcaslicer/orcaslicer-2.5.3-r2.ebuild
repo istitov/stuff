@@ -4,7 +4,7 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
-WX_GTK_VER="3.3-gtk3"
+WX_GTK_VER="3.4-gtk3"
 MY_PN="OrcaSlicer"
 EIGEN5_PV="5.0.1"
 # Pinned by deps/SLVS/SLVS.cmake and deps/wxInspector/wxInspector.cmake.
@@ -36,7 +36,9 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="AGPL-3 Apache-2.0 Boost-1.0 BSD GPL-2 GPL-3 LGPL-2.1+ LGPL-3 MIT MPL-2.0
 	wxWinLL-3.1"
 SLOT="0"
-# Requires private Eigen 5 and the overlay's wxGTK 3.3 slot. verified 2026-11-07
+# Requires private Eigen 5 and wxWidgets >=3.3 (find_package minimum in
+# src/CMakeLists.txt), met by the overlay's wxGTK 3.4 slot.
+# verified 2026-12-13
 KEYWORDS="~amd64 ~arm64"
 IUSE="test"
 
@@ -121,7 +123,7 @@ RDEPEND="
 "
 # OrcaSlicer reads wxHAS_EGL at build time: without it, it forces
 # GDK_BACKEND=x11 and runs through XWayland. Built against the EGL-enabled
-# wxGTK 3.3 revisions. verified 2026-12-08
+# wxGTK 3.4.0. verified 2026-12-13
 DEPEND="${RDEPEND}
 	media-libs/qhull[static-libs]
 "
