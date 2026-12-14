@@ -1,0 +1,52 @@
+Drop the unconditional transaction-header and PM-id diagnostics that
+aiebu prints to stdout on every kernel setup. Upstream aiebu (e.g.
+347cc613, in XRT 2.23) moved these same lines to log_info(), which is
+hidden at its default warn level; this aiebu has no logger, so they go.
+--- a/src/cpp/preprocessor/aie2/aie2_blob_preprocessor_input.cpp
++++ b/src/cpp/preprocessor/aie2/aie2_blob_preprocessor_input.cpp
+@@ -24,7 +24,6 @@
+     auto error_msg = boost::format("Preemption save/restore code for not available for txn buffer with col:(%d)\n") % col;
+     throw error(error::error_code::invalid_asm, error_msg.str());
+   }
+-  std::cout << "Save/Restore preemption code added for col" << col << "\n";
+   m_data[preempt_save].resize(stx_save_restore_map.at(col).first.size());
+   std::memcpy(m_data[preempt_save].data(), stx_save_restore_map.at(col).first.data(), stx_save_restore_map.at(col).first.size());
+ 
+@@ -498,8 +497,6 @@
+           if (std::find(pm_id_list.begin(), pm_id_list.end(), pm_id) == pm_id_list.end())
+           {
+             pm_exist = false;
+-            std::cout << "PM id:" << std::hex << pm_id << std::dec
+-                      << " has no corresponding pm control packet given by user!!!\n";
+           }
+           ptr += sizeof(XAie_PmLoadHdr);
+           break;
+@@ -666,8 +663,6 @@
+           if (std::find(pm_id_list.begin(), pm_id_list.end(), pm_id) == pm_id_list.end())
+           {
+             pm_exist = false;
+-            std::cout << "PM id:" << std::hex << pm_id << std::dec
+-                      << " has no corresponding pm control packet given by user!!!\n";
+           }
+           ptr += sizeof(XAie_PmLoadHdr);
+           break;
+@@ -734,19 +729,11 @@
+     const char *ptr = (mc_code.data());
+     auto txn_header = reinterpret_cast<const XAie_TxnHeader *>(ptr);
+ 
+-    printf("Header version %d.%d\n", txn_header->Major, txn_header->Minor);
+-    printf("Device Generation: %d\n", txn_header->DevGen);
+-    printf("Cols, Rows, NumMemRows : (%d, %d, %d)\n", txn_header->NumCols,
+-         txn_header->NumRows, txn_header->NumMemTileRows);
+-    printf("TransactionSize: %u\n", txn_header->TxnSize);
+-    printf("NumOps: %u\n", txn_header->NumOps);
+-
+     /**
+      * Check if Header Version is 1.0 then call optimized API else continue with this
+      * function to service the TXN buffer.
+      */
+     if ((txn_header->Major == MAJOR_VER) && (txn_header->Minor == MINOR_VER)) {
+-        printf("Optimized HEADER version detected \n");
+         return process_txn_opt(ptr, mc_code, section_name, argname);
+     }
+     return process_txn(ptr, mc_code, section_name, argname);

@@ -103,6 +103,8 @@ src_prepare() {
 
 	pushd "src/runtime_src/core/common/aiebu" || die
 	eapply "${FILESDIR}"/aiebu-no-downloads.patch
+	# Keep aiebu off stdout; FastFlowLM engines link this libaiebu.a.
+	eapply "${FILESDIR}"/${P}-aiebu-quiet-diagnostics.patch
 	popd || die
 
 	sed -e 's/-Werror//' -i src/runtime_src/core/common/aiebu/cmake/linux.cmake || die
