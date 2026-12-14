@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake flag-o-matic optfeature python-single-r1 systemd toolchain-funcs
+inherit cmake optfeature python-single-r1 systemd toolchain-funcs
 
 DESCRIPTION="NPU-first LLM runtime for AMD Ryzen AI (XDNA2) processors"
 HOMEPAGE="
@@ -49,7 +49,7 @@ LICENSE="MIT FastFlowLM-NPU-Binary"
 LICENSE+=" Apache-2.0 BSD BSD-2 ZLIB || ( public-domain MIT-0 )"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+audio gemma4e-source hrx openrc systemd"
+IUSE="+audio engines-source hrx openrc systemd"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 # Cargo (inside tokenizers-cpp/rust) fetches the crates the shipped Cargo.lock
@@ -86,10 +86,14 @@ RDEPEND="
 		media-libs/opus
 	)
 "
-# xrt-2.21.75-r1 is the first to install aiebu's headers.
+# xrt-2.21.75-r1 is the first to install aiebu's headers; -r2 keeps the
+# libaiebu.a that USE=engines-source links off stdout.
 DEPEND="
 	${RDEPEND}
-	!hrx? ( >=dev-util/xrt-2.21.75-r1 )
+	!hrx? (
+		>=dev-util/xrt-2.21.75-r1
+		engines-source? ( >=dev-util/xrt-2.21.75-r2 )
+	)
 "
 
 CMAKE_USE_DIR="${S}/src"
@@ -102,15 +106,15 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.0.13-system-audio-codecs.patch"
 )
 
-# The source-built engine needs OpenMP (find_package REQUIRED).
+# The source-built engines need OpenMP.
 pkg_pretend() {
-	if [[ ${MERGE_TYPE} != binary ]] && use gemma4e-source; then
+	if [[ ${MERGE_TYPE} != binary ]] && use engines-source; then
 		tc-check-openmp
 	fi
 }
 
 pkg_setup() {
-	if [[ ${MERGE_TYPE} != binary ]] && use gemma4e-source; then
+	if [[ ${MERGE_TYPE} != binary ]] && use engines-source; then
 		tc-check-openmp
 	fi
 	python-single-r1_pkg_setup
@@ -165,7 +169,77 @@ src_prepare() {
 	sed -i 's/^#include <cstdint>/#include <climits>\n&/' "${npu_cmd}" || die
 	grep -q '^#include <climits>' "${npu_cmd}" || die "climits include not added"
 
+	if use engines-source; then
+		local devkit="${S}/flm-dev-kit/FLM_DLL"
+		# Each engine Makefile links the prebuilt libaiebu.a by path. Use
+		# XRT's instead (see DEPEND), and its headers rather than the
+		# bundled copy. The engines call only aiebu_assembler_get_elf()
+		# with the blob-transaction type, declared the same way in both.
+		# verified 2026-12-14
+		local mk
+		for mk in "${devkit}"/detail/*/Makefile; do
+			sed -i "s|\.\./\.\./\.\./\.\./src/lib/xrt/libaiebu\.a|${ESYSROOT}/usr/$(get_libdir)/libaiebu.a|" \
+				"${mk}" || die
+		done
+		grep -l 'src/lib/xrt/libaiebu\.a' "${devkit}"/detail/*/Makefile &&
+			die "an engine Makefile still links the prebuilt aiebu"
+		rm -r "${devkit}"/include/aiebu || die
+
+		# The engines replace every prebuilt engine library of the
+		# runtime in use; src_configure checks each one came back.
+		local rt=$(usex hrx hrx xrt)
+		find "${S}/src/lib/${rt}" -maxdepth 1 -name 'lib*.so' -printf '%f\n' \
+			| sort > "${T}/prebuilt-engines" || die
+		[[ -s ${T}/prebuilt-engines ]] || die "no prebuilt engines found"
+		xargs -I{} rm "${S}/src/lib/${rt}/{}" < "${T}/prebuilt-engines" || die
+	fi
+
 	cmake_src_prepare
+}
+
+# Build the flm-dev-kit engine libraries (USE=engines-source). Each engine
+# Makefile compiles its library in one compiler call, so a generated
+# top-level Makefile runs them in parallel; the shared units go first, as
+# upstream's build.sh does.
+flm_build_engines() {
+	local devkit="${S}/flm-dev-kit/FLM_DLL" shared=( q4nx mha gemm dequant lm_head )
+	local d n engines=()
+	for d in "${devkit}"/detail/*/; do
+		n=$(basename "${d}")
+		[[ -f ${d}Makefile ]] || continue
+		has "${n}" "${shared[@]}" || engines+=( "${n}" )
+	done
+
+	{
+		echo ".PHONY: all ${shared[*]} ${engines[*]}"
+		echo "all: ${engines[*]}"
+		echo "${engines[*]}: ${shared[*]}"
+		echo "${shared[*]} ${engines[*]}:"
+		printf '\t$(MAKE) -C detail/$@\n'
+	} > "${devkit}/gentoo.mk" || die
+
+	# Upstream's CXX_FLAGS (-O3 -ffast-math, the AVX-512 set in FLM_MARCH,
+	# per-engine BF16/VNNI) stay; CXX carries the user's CXXFLAGS ahead of
+	# them, and LDFLAGS from the environment is appended to by each
+	# Makefile.
+	local -x LDFLAGS="${LDFLAGS}"
+	local makeargs=( CXX="$(tc-getCXX) ${CXXFLAGS}" )
+	if use hrx; then
+		makeargs+=( FLM_USE_HRX=1 HRX_HOME="${ESYSROOT}/opt/hrx-amdxdna" )
+	else
+		makeargs+=( XRT_ROOT="${ESYSROOT}/usr" )
+	fi
+	emake -C "${devkit}" -f gentoo.mk "${makeargs[@]}"
+
+	local rt=$(usex hrx hrx xrt) lib
+	while read -r lib; do
+		[[ -f ${devkit}/build/lib/${lib} ]] ||
+			die "engine ${lib} was not built from source"
+		cp "${devkit}/build/lib/${lib}" "${S}/src/lib/${rt}/" || die
+	done < "${T}/prebuilt-engines"
+	[[ $(find "${devkit}/build/lib" -maxdepth 1 -name 'lib*.so' | wc -l) == \
+		$(wc -l < "${T}/prebuilt-engines") ]] ||
+		die "engine set differs from the prebuilt one"
 }
 
 src_configure() {
@@ -176,10 +250,9 @@ src_configure() {
 	# FLM_ENABLE_RAI before 1.0.10), kept off: the library is not
 	# public, and a build that links it targets an unreleased NPU generation
 	# and offers none of the current models. It also adds the source of the
-	# Gemma 4 E2B/E4B engine, built in place of the prebuilt
-	# libgemma4e_npu.so under USE=gemma4e-source. Upstream compiles it with
-	# fixed AVX-512 flags; FLM_ENGINE_NATIVE_ARCH stays off so CXXFLAGS decide
-	# the rest. Verified 2026-10-13.
+	# Gemma 4 E2B/E4B engine (FLM_BUILD_GEMMA4E), superseded here by
+	# USE=engines-source, which builds every engine from flm-dev-kit.
+	# Verified 2026-12-14.
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="/opt/fastflowlm"
 		-DCMAKE_XCLBIN_PREFIX="/opt/fastflowlm/share/flm"
@@ -187,20 +260,20 @@ src_configure() {
 		-DNPU_VERSION="32.0.203.304"
 		-DFLM_USE_HRX=$(usex hrx)
 		-DFLM_ENABLE_CORE=OFF
-		-DFLM_BUILD_GEMMA4E=$(usex gemma4e-source)
+		-DFLM_BUILD_GEMMA4E=OFF
 		# 1.0.16: OFF builds text and image input only, without the audio
 		# decoders, Whisper and the ASR engines, and also without run-time
 		# FFmpeg loading for video. verified 2026-12-12
 		-DFLM_ENABLE_AUDIO=$(usex audio)
 		-DFLM_ENGINE_NATIVE_ARCH=OFF
 	)
-	# The engine source type-puns through pointers (GCC's strict-aliasing
-	# warnings, which Portage reports as a QA notice). verified 2026-10-13
-	use gemma4e-source && append-flags -fno-strict-aliasing
-
 	use hrx && mycmakeargs+=(
 		-Dhrx_DIR="${ESYSROOT}/opt/hrx-amdxdna/lib/cmake/hrx"
 	)
+	# flm links the engine libraries, and CMake collects them from
+	# src/lib/<runtime> at configure time, so they must exist first.
+	use engines-source && flm_build_engines
+
 	cmake_src_configure
 }
 
