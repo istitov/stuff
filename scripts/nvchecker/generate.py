@@ -548,6 +548,11 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "sci-ml/fastflowlm": {
         "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
     },
+    # Since 1.0.16 the converter ships from FastFlowLM's tree, so it reads
+    # the same tags. verified 2026-12-14
+    "sci-ml/flm-q4nx-converter": {
+        "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
+    },
     # ROCm/FlyDSL tags releases `vX.Y.Z` and fix-ups `vX.Y.Z.W` (v0.3.4.1),
     # plus `vX.Y.Z.devN` snapshots; none of them follow the org-wide
     # therock-X.Y line, which would match nothing here. Keep releases only.
@@ -1131,9 +1136,6 @@ SKIP_PKGS: dict[str, str] = {
     # actually resolves to, not <owner>/<PN>.
     "x11-apps/skb":                        "polachok/skb has no release tags (verified 2026-08-29: 0 tags; the ebuild pins EGIT_COMMIT)",
     "app-benchmarks/kmscube":              "mesa/kmscube on gitlab.freedesktop.org has no tags (verified 2026-11-11: 0 tags; the ebuild pins COMMIT)",
-    # Without this entry the ^ROCm/.+ tag filter would give the repository a
-    # therock-X.Y stanza that can never resolve.
-    "sci-ml/flm-q4nx-converter":           "ROCm/FLM_Q4NX_Converter has no tags or releases (verified 2026-10-11: 0 tags, 0 releases; the ebuild pins MY_COMMIT, the tip of main)",
     # Upstreams that are gone or use non-public distribution channels.
     "media-plugins/deadbeef-musical-spectrum": "upstream GitHub repository removed; no release feed",
     "media-plugins/deadbeef-quick-search":     "upstream GitHub repository removed; no release feed",
