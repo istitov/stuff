@@ -13,7 +13,7 @@
     FastFlowLM already supports, with the same architecture and size.
   </longdescription>
   <upstream>
-    <remote-id type="github">ROCm/FLM_Q4NX_Converter</remote-id>
-    <bugs-to>https://github.com/ROCm/FLM_Q4NX_Converter/issues</bugs-to>
+    <remote-id type="github">ROCm/FastFlowLM</remote-id>
+    <bugs-to>https://github.com/ROCm/FastFlowLM/issues</bugs-to>
   </upstream>
 </pkgmetadata>
