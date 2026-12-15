@@ -187,6 +187,9 @@ src_configure() {
 		-DSD_SERVER_BUILD_FRONTEND=OFF
 		-DGGML_NATIVE=0	# don't set march
 		-DGGML_RPC=ON
+		# Otherwise RPC links libibverbs whenever the build host has it.
+		# verified 2026-12-16
+		-DGGML_RPC_RDMA=OFF
 		# ggml enables OpenMP by default whenever the compiler supports it.
 		-DGGML_OPENMP=$(usex openmp)
 		-DSD_CUDA=$(usex cuda)
