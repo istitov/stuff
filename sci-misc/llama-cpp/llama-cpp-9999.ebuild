@@ -9,21 +9,51 @@ EAPI=8
 ROCM_VERSION="10.0"
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake cuda flag-o-matic git-r3 rocm linux-info python-any-r1 toolchain-funcs
+inherit cmake cuda flag-o-matic rocm linux-info python-any-r1 toolchain-funcs
 
 TINY_LLAMAS_COMMIT="99dd1a73db5a37100bd4ae633f4cfce6560e1567"
 
 DESCRIPTION="Port of Facebook's LLaMA model in C/C++"
 HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 
-EGIT_REPO_URI="https://github.com/ggml-org/llama.cpp.git"
+# The upstream tag this ebuild builds and the build number that goes with
+# it: a release is the vX.Y.Z tag, whose build upstream publishes as
+# nightly-tag.txt; a snapshot is the bN tag itself and is versioned
+# X.Y.Z_pN after the release it follows.
+LLAMA_SRC_TAG="b13304"
+LLAMA_BUILD_NUMBER="13304"
 
-SRC_URI="
+if [[ ${PV} == *9999* ]]; then
+	inherit git-r3
+	EGIT_REPO_URI="https://github.com/ggml-org/llama.cpp.git"
+	# No pinned UI distfile exists for a live checkout; CMake fetches it from
+	# Hugging Face at build time.
+	RESTRICT="webui? ( network-sandbox )"
+else
+	# A release carries upstream's own version; a snapshot is a dev build.
+	[[ ${LLAMA_SRC_TAG} == v* ]] && LLAMA_BUILD_IS_DEV=OFF || LLAMA_BUILD_IS_DEV=ON
+	MY_PV="${LLAMA_SRC_TAG}"
+	S="${WORKDIR}/llama.cpp-${LLAMA_SRC_TAG#v}"
+	LLAMA_UI="llama-b${LLAMA_BUILD_NUMBER}"
+	SRC_URI="
+		https://github.com/ggml-org/llama.cpp/archive/refs/tags/${LLAMA_SRC_TAG}.tar.gz -> ${P}.tar.gz
+		webui? (
+			https://github.com/ggml-org/llama.cpp/releases/download/b${LLAMA_BUILD_NUMBER}/${LLAMA_UI}-ui.tar.gz
+		)
+	"
+fi
+
+SRC_URI+="
 	examples? (
 		https://huggingface.co/ggml-org/tiny-llamas/resolve/${TINY_LLAMAS_COMMIT}/stories15M-q4_0.gguf
 			-> ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf
 	)
 "
+
+PATCHES=(
+	# Upstream fetches and builds a private Shaderc at configure time.
+	"${FILESDIR}/${PN}-1.1.1_p13304-vulkan-system-shaderc.patch"
+)
 
 LICENSE="MIT"
 SLOT="0"
@@ -49,14 +79,12 @@ REQUIRED_USE="
 	rocm? ( ${ROCM_REQUIRED_USE} )
 "
 
-# No pinned UI distfile exists for a live checkout; CMake fetches it from
-# Hugging Face at build time.
-RESTRICT="webui? ( network-sandbox )"
-
 # The SYCL backend needs Intel's icpx, MKL's SYCL BLAS and the GPU build of
 # oneDNN, none of which ::gentoo packages, so USE=sycl builds against an
 # oneAPI install outside portage (ONEAPI_ROOT, see pkg_setup). The Level Zero
 # loader is ::gentoo's. verified 2026-11-23 on oneAPI 2026.2
+# The Vulkan backend compiles its shaders at run time with Shaderc; upstream
+# builds against Shaderc 2026.4 with glslang 16.6. verified 2026-12-15
 CDEPEND="
 	sycl? ( dev-libs/level-zero:= )
 	openblas? ( sci-libs/openblas:= )
@@ -71,7 +99,11 @@ CDEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	openssl? ( dev-libs/openssl:= )
 	opencl? ( dev-libs/opencl-icd-loader )
-	vulkan? ( media-libs/vulkan-loader )
+	vulkan? (
+		>=media-libs/shaderc-2026.4
+		dev-util/spirv-tools
+		media-libs/vulkan-loader
+	)
 "
 DEPEND="${CDEPEND}
 	opencl? ( dev-util/opencl-headers )
@@ -85,11 +117,12 @@ RDEPEND="${CDEPEND}
 	sycl? ( sys-apps/hwloc )
 "
 # The OpenCL backend embeds its kernels with a stdlib-only Python script.
-# The BLAS backend finds its library through pkg-config.
+# The BLAS backend and the Vulkan backend's Shaderc are found through
+# pkg-config.
 # The GPU backends compile with the build host's hipcc or nvcc.
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
-	vulkan? ( media-libs/shaderc )
+	vulkan? ( virtual/pkgconfig )
 	openblas? ( virtual/pkgconfig )
 	blis? ( virtual/pkgconfig )
 	flexiblas? ( virtual/pkgconfig )
@@ -136,12 +169,6 @@ pkg_setup() {
 	fi
 }
 
-PATCHES=(
-	# Stock LLVM 23+ rejects __bf16 vectors for the bf16 MFMA builtins;
-	# upstream fixed the WMMA half in 9145ddb955. verified 2026-10-26
-	"${FILESDIR}"/${PN}-0.7.0_p11906-hip-bf16-mfma.patch
-)
-
 src_prepare() {
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
@@ -149,6 +176,12 @@ src_prepare() {
 		mkdir -p "${BUILD_DIR}/tinyllamas" || die
 		cp "${DISTDIR}/ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf" \
 			"${BUILD_DIR}/tinyllamas/stories15M-q4_0.gguf" || die
+	fi
+	# Assets in ui/apps/chat/dist (tools/ui/dist before b12451) take priority
+	# over the npm build and the Hugging Face download, bug #979245.
+	# verified 2026-11-17
+	if use webui && [[ ${PV} != *9999* ]]; then
+		cp -a "${WORKDIR}/${LLAMA_UI}" "${S}/ui/apps/chat/dist" || die
 	fi
 }
 
@@ -193,6 +226,8 @@ src_configure() {
 		# ggml would wrap the compiler in any ccache it finds; Portage's
 		# FEATURES=ccache decides that instead.
 		-DGGML_CCACHE=OFF
+		# llama-connect is only a prebuilt binary fetched at build time.
+		-DLLAMA_CONNECT=OFF
 		-DLLAMA_OPENSSL=$(usex openssl)
 		-DGENTOO_REMOVE_CMAKE_BLAS_HACK=ON
 		-DGGML_CUDA=$(usex cuda)
@@ -211,14 +246,25 @@ src_configure() {
 		-DCMAKE_INSTALL_RPATH="${rpath}"
 	)
 
-	# USE=webui fetches upstream's prebuilt UI from Hugging Face (the
-	# checkout's build number, else "latest"). The npm build stays off:
-	# it would run only when the build host happens to have npm.
-	# A live checkout keeps git describe's version.
-	mycmakeargs+=(
-		-DLLAMA_BUILD_UI=OFF
-		-DLLAMA_USE_PREBUILT_UI=$(usex webui)
-	)
+	if [[ ${PV} == *9999* ]]; then
+		# USE=webui fetches upstream's prebuilt UI from Hugging Face (the
+		# checkout's build number, else "latest"). The npm build stays off:
+		# it would run only when the build host happens to have npm.
+		mycmakeargs+=(
+			-DLLAMA_BUILD_UI=OFF
+			-DLLAMA_USE_PREBUILT_UI=$(usex webui)
+		)
+	else
+		mycmakeargs+=(
+			# Never provision the UI over the network; without the distfile
+			# the server is built with an empty UI.
+			-DLLAMA_BUILD_UI=OFF
+			-DLLAMA_USE_PREBUILT_UI=OFF
+			-DLLAMA_BUILD_IS_DEV=${LLAMA_BUILD_IS_DEV}
+			-DLLAMA_BUILD_NUMBER="${LLAMA_BUILD_NUMBER}"
+			-DLLAMA_BUILD_COMMIT="${MY_PV}"
+		)
+	fi
 
 	mycmakeargs+=(
 		-DGGML_SSE42=$(usex cpu_flags_x86_sse4_2)
@@ -301,9 +347,9 @@ src_compile() {
 
 	# A failed fetch only warns and builds the server without a UI. Assets
 	# placed in the checkout's ui/apps/chat/dist (e.g. by a user patch) are
-	# embedded from there instead; the UI moved there from tools/ui in
-	# b12451. verified 2026-11-17
-	if use webui && [[ ! -f ${BUILD_DIR}/ui/apps/chat/dist/index.html &&
+	# embedded from there instead.
+	if [[ ${PV} == *9999* ]] && use webui &&
+		[[ ! -f ${BUILD_DIR}/ui/apps/chat/dist/index.html &&
 		! -f ${S}/ui/apps/chat/dist/index.html ]]; then
 		die "USE=webui: the prebuilt UI could not be fetched from Hugging Face"
 	fi
