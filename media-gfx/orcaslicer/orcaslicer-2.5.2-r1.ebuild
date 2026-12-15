@@ -51,7 +51,7 @@ PATCHES=(
 	# System wxGTK enables assertions unlike upstream's bundled build; suppress
 	# the modal assertion dialog that otherwise wedges startup.
 	"${FILESDIR}/${PN}-2.3.2-wx-noop-assert-handler.patch"
-	"${FILESDIR}/${PN}-2.4.1-optional-wayland.patch"
+	"${FILESDIR}/${PN}-2.4.1-no-wayland-link.patch"
 	# wxWidgets 3.3.4 renamed the grid choice editor's close-up handler.
 	"${FILESDIR}/${PN}-2.4.1-wx-3.3.4-grid-editor.patch"
 	# Static-link customized clipper2_z; use system md4c. Uninstalled shared

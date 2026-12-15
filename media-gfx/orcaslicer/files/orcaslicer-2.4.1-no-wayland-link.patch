@@ -1,0 +1,28 @@
+Don't link the Wayland libraries into libslic3r_gui.
+
+Upstream links wayland-server, wayland-egl and wayland-client, a leftover
+from its static wxWidgets build. OrcaSlicer's own code uses none of their
+symbols. With the shared system wxGTK 3.3/3.4, whose libraries reference
+Wayland interface symbols that libwayland-server also exports, the link
+only left a spurious libwayland-server.so.0 in NEEDED, and a missing
+library broke X-only builds.
+
+--- a/src/slic3r/CMakeLists.txt
++++ b/src/slic3r/CMakeLists.txt
+@@ -980,16 +980,10 @@
+ if (MSVC)
+     target_link_libraries(libslic3r_gui Setupapi.lib)
+ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-    FIND_LIBRARY(WAYLAND_SERVER_LIBRARIES NAMES wayland-server)
+-    FIND_LIBRARY(WAYLAND_EGL_LIBRARIES    NAMES wayland-egl)
+-    FIND_LIBRARY(WAYLAND_CLIENT_LIBRARIES NAMES wayland-client)
+     find_package(CURL REQUIRED)
+     target_link_libraries(libslic3r_gui
+         OpenGL::EGL
+         ${DBUS_LIBRARIES}
+-        ${WAYLAND_SERVER_LIBRARIES}
+-        ${WAYLAND_EGL_LIBRARIES}
+-        ${WAYLAND_CLIENT_LIBRARIES}
+         ${CURL_LIBRARIES}
+     )
+ elseif (APPLE)

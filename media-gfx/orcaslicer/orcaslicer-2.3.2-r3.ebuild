@@ -42,8 +42,8 @@ PATCHES=(
 	"${FILESDIR}/${P}-wx-noop-assert-handler.patch"
 	# wx 3.2's GstPlayer lacks audio-sink; guard it to avoid a GLib critical.
 	"${FILESDIR}/${P}-mediactrl-audio-sink-guard.patch"
-	# Link Wayland only when GTK provides its backend.
-	"${FILESDIR}/${PN}-2.4.1-optional-wayland.patch"
+	# Don't link the Wayland libraries; nothing in OrcaSlicer uses them.
+	"${FILESDIR}/${PN}-2.4.1-no-wayland-link.patch"
 	"${FILESDIR}/${PN}-2.4.0-clipper2-static.patch"
 	# Without libspnav[static-libs], 3D-mouse support was silently left out.
 	"${FILESDIR}/${PN}-2.4.2-spnav-shared.patch"
