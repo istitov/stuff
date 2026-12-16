@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription>
+    goose is an open-source AI agent that installs, executes, edits and
+    tests code with any LLM provider, or with local models run in-process.
+    This package installs upstream's prebuilt command-line binary.
+  </longdescription>
+  <use>
+    <flag name="vulkan">Install the build whose in-process local inference
+      runs on Vulkan instead of the CPU</flag>
+  </use>
+  <upstream>
+    <doc>https://goose-docs.ai</doc>
+    <remote-id type="github">aaif-goose/goose</remote-id>
+    <bugs-to>https://github.com/aaif-goose/goose/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

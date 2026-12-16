@@ -191,6 +191,12 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "dev-python/bibtexparser": {
         "include_regex": r"^v1\.[0-9]+\.[0-9]+$",
     },
+    # goose's tags include v2 and v2.0.0 release candidates that the max
+    # tag would rank above the v1 releases. Track plain X.Y.Z only.
+    # verified 2026-12-16
+    "dev-util/goose-bin": {
+        "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
+    },
     # Both PyPI artifacts for 2.1.0 are yanked; keep later tags eligible.
     "dev-python/catalogue": {
         "include_regex": r"^(?!v2\.1\.0$).+$",
