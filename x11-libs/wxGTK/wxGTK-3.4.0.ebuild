@@ -24,7 +24,7 @@ LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
 # keep the soname at .so.0 across 3.4.x, as ::gentoo's 3.2 uses /3.2.
 # verified 2026-12-13
 SLOT="${WXRELEASE}/$(ver_cut 1-2)"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="+X appindicator curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit webp"
 REQUIRED_USE="test? ( tiff ) tiff? ( X ) webp? ( X ) spell? ( X ) keyring? ( X )"
 RESTRICT="!test? ( test )"
