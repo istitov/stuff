@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 WX_GTK_VER="3.3-gtk3"
 MY_PN="OrcaSlicer"
 EIGEN5_PV="5.0.1"
