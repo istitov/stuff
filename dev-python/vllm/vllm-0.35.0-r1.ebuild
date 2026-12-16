@@ -728,7 +728,10 @@ REQUIRED_USE="
 
 # Use system OpenMP instead of cpu.txt's proprietary intel-openmp. Require
 # caffe2-r90+ to avoid its former public MKL/MPI link pollution.
-# amd-quark is Quark-only and supports Python 3.11/3.12; install it separately.
+# ROCm's requirements pin amd-quark==0.12.post1, used only for Quark
+# quantization. It caps Python below 3.14, so it stays out of RDEPEND; on
+# Python 3.13, install =dev-python/amd-quark-bin-0.12_p1* separately.
+# Verified 2026-12-16.
 # CUDA pins quack-kernels-0.6.5 and cutlass-dsl-4.8.0 as an ABI-matched pair;
 # cutlass-dsl supplies cu13 libraries transitively.
 # humming is optional and lazy; verified without humming-kernels 2026-07-05.
