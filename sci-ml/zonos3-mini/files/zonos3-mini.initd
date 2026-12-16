@@ -1,0 +1,78 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="ZONOS3-Mini text-to-speech server"
+
+supervisor=supervise-daemon
+command=/usr/bin/zonos3-server
+command_user="${ZONOS3_USER}"
+output_log="${ZONOS3_LOG:-/var/log/zonos3-mini.log}"
+error_log="${output_log}"
+
+depend() {
+	need localmount
+	use net
+}
+
+start_pre() {
+	local dir="${ZONOS3_MODEL_DIR}" heads="/usr/share/zonos3-mini/laci_heads"
+	local pair lang file
+
+	if [ -z "${ZONOS3_USER}" ]; then
+		eerror "Set ZONOS3_USER in /etc/conf.d/${RC_SVCNAME}"
+		return 1
+	fi
+	if ! getent passwd "${ZONOS3_USER}" >/dev/null; then
+		eerror "ZONOS3_USER '${ZONOS3_USER}' does not exist"
+		return 1
+	fi
+	# supervise-daemon evals command_args, so a path must not split there.
+	case "${dir}${ZONOS3_LACI_HEADS}" in
+		*[\'\"\\\$\`\;\&\|\<\>\(\)\*\?\[]*)
+			eerror "ZONOS3_MODEL_DIR and ZONOS3_LACI_HEADS must not contain"
+			eerror "quotes or shell metacharacters"
+			return 1
+			;;
+	esac
+	case "${dir}" in
+		*[[:space:]]*)
+			eerror "ZONOS3_MODEL_DIR must not contain whitespace"
+			return 1
+			;;
+	esac
+	if [ ! -f "${dir}/backbone-ptq.gguf" ]; then
+		eerror "No backbone-ptq.gguf in ZONOS3_MODEL_DIR '${dir}'"
+		return 1
+	fi
+
+	command_args="${dir}/backbone-ptq.gguf
+		--host ${ZONOS3_HOST:-127.0.0.1} --port ${ZONOS3_PORT:-1919}
+		${ZONOS3_BACKEND}"
+	[ -f "${dir}/spk-encoder.gguf" ] &&
+		command_args="${command_args} --spk-encoder ${dir}/spk-encoder.gguf"
+	[ -f "${dir}/steer.gguf" ] &&
+		command_args="${command_args} --steer ${dir}/steer.gguf"
+	# An empty value disables the default voices.
+	if [ -d "${dir}/voices" ]; then
+		command_args="${command_args} --tts-default-voices-dir ${dir}/voices"
+	else
+		command_args="${command_args} --tts-default-voices-dir ''"
+	fi
+	for pair in ${ZONOS3_LACI_HEADS}; do
+		lang="${pair%%=*}"
+		file="${pair#*=}"
+		case "${file}" in
+			/*) ;;
+			*) file="${heads}/${file}" ;;
+		esac
+		command_args="${command_args} --laci-heads ${lang}=${file}"
+	done
+	command_args="${command_args} ${ZONOS3_OPTS}"
+
+	if [ "${ZONOS3_HIDE_ROCM}" = yes ]; then
+		export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
+	fi
+
+	checkpath -f -m 0640 -o "${ZONOS3_USER}" "${output_log}"
+}

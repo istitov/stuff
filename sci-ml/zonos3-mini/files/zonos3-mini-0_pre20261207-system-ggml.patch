@@ -1,0 +1,81 @@
+Build against the system ggml instead of the patched submodule.
+
+The submodule build applies servers/ggml/patches at configure time with
+git, and its ggml installs libggml and headers that collide with those
+of sci-ml/ggml. Eleven of the twelve patches touch only the CUDA, Metal
+and SYCL backends; the twelfth adds an op that zonos3 uses on Metal only
+(see the conv1d patch).
+
+--- a/servers/ggml/CMakeLists.txt
++++ b/servers/ggml/CMakeLists.txt
+@@ -34,36 +34,12 @@
+     set(GGML_CUDA_GRAPHS ON CACHE BOOL "" FORCE) # CUDA-graph replay for real-time decode
+ endif()
+ 
+-# --- ggml (upstream submodule, pinned to a pristine SHA) ---
+-# We carry local ggml fixes as patches under patches/ rather than forking the
+-# submodule. They are (re)applied idempotently at configure time: the reverse
+-# --check skips an already-patched tree, so re-running cmake is a no-op. If a
+-# future submodule bump makes a patch no longer apply, configure fails loudly.
+-find_package(Git REQUIRED)
+-file(GLOB GGML_PATCHES ${CMAKE_CURRENT_SOURCE_DIR}/patches/*.patch)
+-list(SORT GGML_PATCHES)
+-foreach(_patch ${GGML_PATCHES})
+-    get_filename_component(_name ${_patch} NAME)
+-    execute_process(
+-        COMMAND ${GIT_EXECUTABLE} -C ${CMAKE_CURRENT_SOURCE_DIR}/ggml apply --reverse --check ${_patch}
+-        RESULT_VARIABLE _applied OUTPUT_QUIET ERROR_QUIET)
+-    if (_applied EQUAL 0)
+-        message(STATUS "ggml patch already applied: ${_name}")
+-    else()
+-        execute_process(
+-            COMMAND ${GIT_EXECUTABLE} -C ${CMAKE_CURRENT_SOURCE_DIR}/ggml apply ${_patch}
+-            RESULT_VARIABLE _rc ERROR_VARIABLE _err)
+-        if (_rc EQUAL 0)
+-            message(STATUS "ggml patch applied: ${_name}")
+-        else()
+-            message(FATAL_ERROR "Failed to apply ggml patch ${_name}:\n${_err}")
+-        endif()
+-    endif()
+-endforeach()
+-
+-set(GGML_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
+-set(GGML_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+-add_subdirectory(ggml)
++# --- ggml: the system library (Gentoo) ---
++# Use the installed ggml instead of the patched submodule. The carried patches
++# only touch the CUDA, Metal and SYCL backends, except metal-conv1d-implicit,
++# whose new op zonos3 uses on Metal only; ZONOS3_SYSTEM_GGML compiles it out.
++find_package(ggml REQUIRED)
++add_compile_definitions(ZONOS3_SYSTEM_GGML)
+ 
+ # The CPU ZAC calls Accelerate's sgemm directly (src/zac.cpp) so each conv accumulates its taps,
+ # bias and residual into one output buffer. Every target compiling zac.cpp uses zonos3_use_zac().
+@@ -106,12 +82,12 @@
+ # src/zonos3-generation.cpp.
+ zonos3_embed_json(${CMAKE_CURRENT_SOURCE_DIR}/../../model/src/zonos3/registries/generation.json
+     zonos3_generation_json zonos3-generation-json.h)
+-target_link_libraries(zonos3 PUBLIC ggml zonos3-text)
++target_link_libraries(zonos3 PUBLIC ggml::ggml zonos3-text)
+ 
+ add_library(zonos3-audio STATIC
+     src/zac.cpp src/zac-encoder.cpp src/ssl-encoder.cpp src/spk-encoder.cpp src/audio-decode.cpp src/wav.cpp)
+ target_include_directories(zonos3-audio PUBLIC src ggml/include PRIVATE vendor)
+-target_link_libraries(zonos3-audio PUBLIC ggml zonos3-text)
++target_link_libraries(zonos3-audio PUBLIC ggml::ggml zonos3-text)
+ zonos3_use_zac(zonos3-audio)
+ 
+ # --- Pronunciation lexicon (plan 7.9): vendored LMDB 0.9.36 (OpenLDAP libraries/liblmdb, tag LMDB_0.9.36)
+@@ -166,10 +142,10 @@
+ 
+ add_executable(quantize-cli src/quantize.cpp)
+ target_include_directories(quantize-cli PRIVATE src ggml/include)
+-target_link_libraries(quantize-cli PRIVATE ggml)
++target_link_libraries(quantize-cli PRIVATE ggml::ggml)
+ add_executable(prune-cli src/prune.cpp)
+ target_include_directories(prune-cli PRIVATE src ggml/include)
+-target_link_libraries(prune-cli PRIVATE ggml)
++target_link_libraries(prune-cli PRIVATE ggml::ggml)
+ add_executable(zonos3-perplexity src/perplexity.cpp)
+ target_link_libraries(zonos3-perplexity PRIVATE zonos3)
+ target_include_directories(zonos3-perplexity PRIVATE vendor)

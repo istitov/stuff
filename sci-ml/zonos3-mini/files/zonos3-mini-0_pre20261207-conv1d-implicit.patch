@@ -1,0 +1,40 @@
+Compile the implicit-GEMM conv1d path out with the system ggml.
+
+ggml_conv_1d_implicit comes from the metal-conv1d-implicit ggml patch and
+is missing from upstream ggml. zonos3 enables it only when a GPU backend
+supports the op, which only the patched Metal backend does, so without it
+use_conv1d stays false and the encoder keeps the im2col path it already
+takes on CPU and Vulkan.
+
+--- a/servers/ggml/src/zac-encoder.cpp
++++ b/servers/ggml/src/zac-encoder.cpp
+@@ -455,7 +455,12 @@
+         ggml_context * pc = ggml_init({ 4 * ggml_tensor_overhead(), nullptr, true });
+         ggml_tensor * w = ggml_new_tensor_2d(pc, GGML_TYPE_BF16, 7 * 64, 64);
+         ggml_tensor * x = ggml_new_tensor_2d(pc, GGML_TYPE_F32, 64, 128);
++#ifdef ZONOS3_SYSTEM_GGML
++        (void) w; (void) x;
++        m.use_conv1d = false;
++#else
+         m.use_conv1d = m.is_gpu && ggml_backend_supports_op(m.backend, ggml_conv_1d_implicit(pc, w, x, 7, 1, 1, 6));
++#endif
+         ggml_free(pc);
+     }
+     fprintf(stderr,"zac-encoder: loaded %zu tensors on %s (native BF16 modules, F32 RVQ)\n",m.t.size(),m.is_gpu?"GPU":"CPU");
+--- a/servers/ggml/src/zac.cpp
++++ b/servers/ggml/src/zac.cpp
+@@ -543,12 +543,14 @@
+         auto * kernel = ggml_cont(ctx, ggml_permute(ctx, w, 1, 2, 0, 3)); // [K,IC,OC]
+         weights = ggml_cast(ctx, ggml_reshape_2d(ctx, kernel, K * IC, OC), GGML_TYPE_BF16);
+         const int left = (int) (K - 1) * dilation + 1 - stride;
++#ifndef ZONOS3_SYSTEM_GGML
+         if (rc.m.use_conv1d) {
+             // Implicit GEMM: gathers the im2col windows inside the BF16 matmul tile loader, with
+             // the same accumulation order as the im2col path below.
+             auto * y = ggml_conv_1d_implicit(ctx, weights, x, (int) K, stride, dilation, left);
+             return encoder_round(rc, add_bias(ctx, encoder_round(rc, y), bias));
+         }
++#endif
+         auto * padded = ggml_pad_ext(ctx, x, 0, 0, left, 0, 0, 0, 0, 0);
+         auto * input = ggml_cont(ctx, ggml_transpose(ctx, padded)); // [T+left,IC]
+         // F32 im2col preserves the already-rounded BF16 inputs exactly; F16

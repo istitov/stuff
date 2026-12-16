@@ -1142,6 +1142,7 @@ SKIP_PKGS: dict[str, str] = {
     # actually resolves to, not <owner>/<PN>.
     "x11-apps/skb":                        "polachok/skb has no release tags (verified 2026-08-29: 0 tags; the ebuild pins EGIT_COMMIT)",
     "app-benchmarks/kmscube":              "mesa/kmscube on gitlab.freedesktop.org has no tags (verified 2026-11-11: 0 tags; the ebuild pins COMMIT)",
+    "sci-ml/zonos3-mini":                  "Zyphra/ZONOS3-Mini has no tags or releases (verified 2026-12-16: 0 tags; the ebuild pins MY_COMMIT, HEAD 77a3baf)",
     # Upstreams that are gone or use non-public distribution channels.
     "media-plugins/deadbeef-musical-spectrum": "upstream GitHub repository removed; no release feed",
     "media-plugins/deadbeef-quick-search":     "upstream GitHub repository removed; no release feed",

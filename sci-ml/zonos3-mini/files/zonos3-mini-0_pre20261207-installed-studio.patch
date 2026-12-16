@@ -1,0 +1,18 @@
+Find the studio where the Gentoo package installs it.
+
+zonos3-server looks for the studio web UI only next to a checkout or the
+executable, so a server started by hand served no UI at / . Also look in
+<exe_dir>/../share/zonos3-mini/studio, where the ebuild installs it.
+
+--- a/servers/ggml/src/exe-path.h
++++ b/servers/ggml/src/exe-path.h
+@@ -59,7 +59,8 @@
+         if (!dir.has_parent_path() || dir.parent_path() == dir) break;
+         dir = dir.parent_path();
+     }
+-    for (const fs::path & c : {exe / "studio", exe / ".." / "Resources" / "studio"})
++    for (const fs::path & c : {exe / "studio", exe / ".." / "Resources" / "studio",
++                               exe / ".." / "share" / "zonos3-mini" / "studio"})
+         if (fs::is_regular_file(c / "index.html", ec)) return c.lexically_normal().string();
+     return "";
+ }

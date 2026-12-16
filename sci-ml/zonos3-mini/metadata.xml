@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription lang="en">
+    ZONOS3-Mini is Zyphra's open text-to-speech model, speaking 44
+    languages including Russian and Ukrainian. This package builds the
+    native ggml implementation from servers/ggml: zonos3-server, an HTTP
+    server with the studio web UI, and zonos3-cli. It links the system
+    sci-ml/ggml, whose backends (CPU, Vulkan, ROCm, CUDA) it uses.
+
+    The weights are not bundled; pkg_postinst lists the files to fetch.
+  </longdescription>
+  <use>
+    <flag name="openrc">Install the OpenRC service and its conf.d file</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">Zyphra/ZONOS3-Mini</remote-id>
+    <bugs-to>https://github.com/Zyphra/ZONOS3-Mini/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

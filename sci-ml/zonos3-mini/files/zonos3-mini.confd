@@ -1,0 +1,34 @@
+# User the server runs as (required). It needs read access to
+# ZONOS3_MODEL_DIR and, for the GPU, membership in the video and render
+# groups.
+#ZONOS3_USER=""
+
+# Directory holding backbone-ptq.gguf and zac-keep2.gguf (required), plus
+# the optional voices/ (default voices). The server also picks up
+# steer.gguf and the cloning encoders (spk-encoder.gguf, zac-encoder.gguf,
+# ssl-teacher.gguf) when they sit next to the backbone.
+#ZONOS3_MODEL_DIR=""
+
+# The server binds to loopback unless told otherwise.
+ZONOS3_HOST="127.0.0.1"
+ZONOS3_PORT="1919"
+
+# --gpu runs the backbone on the first GPU device ggml registers, --zac-gpu
+# the audio decoder; --cpu runs both on the CPU.
+ZONOS3_BACKEND="--gpu --zac-gpu"
+
+# sci-ml/ggml built with both rocm and vulkan registers ROCm first. On a
+# Radeon 890M, Vulkan generated at 0.15 of real time and ROCm at 0.25
+# (2026-12-16). Uncomment to hide the ROCm device so --gpu takes Vulkan.
+#ZONOS3_HIDE_ROCM="yes"
+
+# LACI alignment heads as LANG=FILE pairs; a bare FILE name is looked up
+# in /usr/share/zonos3-mini/laci_heads. Russian and Ukrainian need them
+# to finish sentences reliably (requests must also send "laci": true).
+ZONOS3_LACI_HEADS="ru=zonos3_mini_heads_ru.json uk=zonos3_mini_heads_uk.json en_us=zonos3_mini_heads.json"
+
+# Further zonos3-server options, see zonos3-server without arguments.
+ZONOS3_OPTS=""
+
+# Created owned by ZONOS3_USER: supervise-daemon opens it as that user.
+ZONOS3_LOG="/var/log/zonos3-mini.log"
