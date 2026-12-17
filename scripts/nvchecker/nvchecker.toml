@@ -1326,7 +1326,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (262) ---
+# --- github (263) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1353,6 +1353,13 @@ source = "github"
 github = "vkmark/vkmark"
 use_max_tag = true
 prefix = "v"
+
+["app-editors/bluerig"]
+source = "github"
+github = "blue-panels/bluerig"
+use_max_tag = true
+include_regex = '^bluerig-\d+\.\d+\.\d+$'
+prefix = "bluerig-"
 
 ["app-editors/gobby"]
 source = "github"

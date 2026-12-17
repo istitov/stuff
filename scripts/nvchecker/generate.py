@@ -330,6 +330,12 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
         "include_regex": r"^libbinio-\d+\.\d+$",
         "prefix": "libbinio-",
     },
+    # blue-panels/bluerig tags its releases `bluerig-X.Y.Z`; the tags of the
+    # mc code it came from are not its own (verified 2026-12-17).
+    "app-editors/bluerig": {
+        "include_regex": r"^bluerig-\d+\.\d+\.\d+$",
+        "prefix": "bluerig-",
+    },
     # xintrea/mytetra_dev uses `v.X.Y.Z` (note the dot after v) rather than
     # the standard `vX.Y.Z`; from_pattern strips the `v.` prefix so the
     # returned version matches the plain-number Portage PV.
