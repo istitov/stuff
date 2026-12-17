@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <use>
+    <flag name="dap">Build the debugger's debug adapter (DAP), the language server (LSP) and the PostgreSQL/MongoDB query plugins, which need <pkg>dev-libs/json-glib</pkg></flag>
+    <flag name="spell">Enable spell checking through <pkg>app-text/hunspell</pkg> or <pkg>app-text/aspell</pkg>, loaded at run time</flag>
+  </use>
+  <upstream>
+    <bugs-to>https://github.com/blue-panels/bluerig/issues</bugs-to>
+    <remote-id type="github">blue-panels/bluerig</remote-id>
+  </upstream>
+</pkgmetadata>
