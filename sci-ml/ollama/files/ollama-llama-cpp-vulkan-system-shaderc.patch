@@ -1,0 +1,26 @@
+Link the system Shaderc instead of building a private one.
+
+Since b13265 the Vulkan backend compiles its shaders at run time with
+Shaderc. Upstream builds Shaderc, glslang and SPIRV-Tools in a nested
+ExternalProject whose FetchContent downloads them at configure time,
+which a network-sandboxed build cannot do. The system media-libs/shaderc
+provides the same API (shaderc.hpp) and SPIRV-Tools provides libspirv.h.
+
+--- a/ggml/src/ggml-vulkan/CMakeLists.txt
++++ b/ggml/src/ggml-vulkan/CMakeLists.txt
+@@ -15,8 +15,13 @@
+     string(APPEND CMAKE_CXX_FLAGS " -D_ITERATOR_DEBUG_LEVEL=0")
+ endif()
+ 
+-include(cmake/shaderc.cmake)
+-ggml_vk_add_shaderc()
++# Gentoo: link the system Shaderc and SPIRV-Tools instead of fetching and
++# building private copies at configure time.
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(GGML_VK_SHADERC REQUIRED IMPORTED_TARGET shaderc SPIRV-Tools-shared)
++add_library(ggml-vulkan::shaderc INTERFACE IMPORTED)
++set_target_properties(ggml-vulkan::shaderc PROPERTIES
++    INTERFACE_LINK_LIBRARIES PkgConfig::GGML_VK_SHADERC)
+ 
+ if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+     # Parallel build object files
