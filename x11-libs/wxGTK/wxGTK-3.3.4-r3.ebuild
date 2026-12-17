@@ -23,7 +23,7 @@ LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
 # (WX_CURRENT in build/bakefiles/version.bkl; 3.3.3 is .so.3, this is .so.4),
 # so every release is its own subslot. verified 2026-10-11
 SLOT="${WXRELEASE}/$(ver_cut 1-3)"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="+X appindicator curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit webp"
 REQUIRED_USE="test? ( tiff ) tiff? ( X ) webp? ( X ) spell? ( X ) keyring? ( X )"
 RESTRICT="!test? ( test )"
