@@ -20,11 +20,12 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 # Make the widely used datetime extra unconditional. Version 2 drops pytz for
 # zoneinfo; upstream's tzdata dependency is Windows-only. verified 2026-07-27
+# Upstream caps python-dateutil below 3.0.0; the full test suite passes
+# against 3.0.0 and 4.0.0, so the cap is dropped. verified 2026-12-17
 RDEPEND="
 	>=dev-python/mbstrdecoder-1.0.0[${PYTHON_USEDEP}]
 	<dev-python/mbstrdecoder-2[${PYTHON_USEDEP}]
 	>=dev-python/python-dateutil-2.8.0[${PYTHON_USEDEP}]
-	<dev-python/python-dateutil-3.0.0[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 "
 BDEPEND="
