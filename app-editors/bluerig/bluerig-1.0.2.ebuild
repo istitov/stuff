@@ -18,7 +18,7 @@ SRC_URI="https://github.com/blue-panels/bluerig/releases/download/${P}/${P}.tar.
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm ~arm64"
 IUSE="+dap gpm lua nls +slang spell test X"
 REQUIRED_USE="lua? ( ${LUA_REQUIRED_USE} )"
 RESTRICT="!test? ( test )"
