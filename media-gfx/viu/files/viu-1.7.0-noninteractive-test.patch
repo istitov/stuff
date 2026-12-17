@@ -1,0 +1,14 @@
+Keep the filename test from negotiating a graphics protocol: it only
+needs to decode a file. viuer 0.12 always builds sixel support, and its
+DA1 probe reads the terminal reply with no timeout.
+
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -82,6 +82,7 @@
+             viuer_config: ViuerConfig {
+                 absolute_offset: false,
+                 use_kitty: false,
++                use_sixel: false,
+                 ..Default::default()
+             },
+             frame_duration: None,
