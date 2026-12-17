@@ -147,9 +147,11 @@ pkg_postinst() {
 	elog
 	elog "Russian and Ukrainian need LACI to finish sentences reliably: load"
 	elog "their heads with --laci-heads ru=/usr/share/${PN}/laci_heads/zonos3_mini_heads_ru.json"
-	elog "(the OpenRC conf.d does) and send \"laci\": true. The default voices"
-	elog "include no Russian one, and an English voice garbles Russian text:"
-	elog "send Russian without a voice or with a Russian reference clip."
+	elog "(the OpenRC conf.d does); LACI then runs on every request in those"
+	elog "languages. The default voices include no Russian one, and an English"
+	elog "voice garbles Russian text: send Russian without a voice or with a"
+	elog "Russian reference clip. Ukrainian without a voice often stops after"
+	elog "about a second, so give it a voice."
 	# zonos3 dlopens espeak-ng only when ZONOS3_ESPEAK_NG_LIBRARY names it.
 	optfeature "guessed pronunciations (ZONOS3_ESPEAK_NG_LIBRARY=libespeak-ng.so.1)" \
 		app-accessibility/espeak-ng

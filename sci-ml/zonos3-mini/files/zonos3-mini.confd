@@ -24,7 +24,8 @@ ZONOS3_BACKEND="--gpu --zac-gpu"
 
 # LACI alignment heads as LANG=FILE pairs; a bare FILE name is looked up
 # in /usr/share/zonos3-mini/laci_heads. Russian and Ukrainian need them
-# to finish sentences reliably (requests must also send "laci": true).
+# to finish sentences reliably. LACI then runs on every request in a
+# language whose heads are loaded; the request's "laci" field is ignored.
 ZONOS3_LACI_HEADS="ru=zonos3_mini_heads_ru.json uk=zonos3_mini_heads_uk.json en_us=zonos3_mini_heads.json"
 
 # Further zonos3-server options, see zonos3-server without arguments.
