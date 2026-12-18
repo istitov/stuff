@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (329) ---
+# --- pypi (330) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -821,6 +821,10 @@ pypi = "pymeshfix"
 ["dev-python/pympler"]
 source = "pypi"
 pypi = "pympler"
+
+["dev-python/pymupdf-chart"]
+source = "pypi"
+pypi = "pymupdf-chart"
 
 ["dev-python/pymupdf4llm"]
 source = "pypi"
