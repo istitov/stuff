@@ -1,0 +1,21 @@
+Upstream installs only the library. Install the C API header and a
+pkg-config file so consumers such as dev-python/odrpack can link it.
+
+--- a/meson.build
++++ b/meson.build
+@@ -157,6 +157,15 @@
+   link_with: [odrpack_lib]
+ )
+ 
++# Install the C API header and a pkg-config file, so other projects can
++# link the installed library.
++install_headers('c/include/odrpack/odrpack.h', subdir: 'odrpack')
++pkg = import('pkgconfig')
++pkg.generate(
++  odrpack_lib,
++  description: 'Weighted orthogonal distance regression (ODR) library',
++)
++
+ # Valgrind: wrap the tests and examples. Leaks are only checked where no allocatable variable
+ # of a Fortran main program is involved, because gfortran does not free them at exit.
+ valgrind = find_program('valgrind', required: get_option('valgrind_tests'))
