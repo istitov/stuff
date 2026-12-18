@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">jupytext/jupytext</remote-id>
+    <remote-id type="pypi">jupytext</remote-id>
+    <bugs-to>https://github.com/jupytext/jupytext/issues</bugs-to>
+  </upstream>
+</pkgmetadata>
