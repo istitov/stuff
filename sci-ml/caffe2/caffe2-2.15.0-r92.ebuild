@@ -14,7 +14,7 @@ ROCM_VERSION=10.0
 # upstream compiles out, such as storage().use_count() == 1 in the
 # generated autograd code. verified 2026-09-16
 CMAKE_BUILD_TYPE=Release
-inherit python-single-r1 cmake cuda flag-o-matic prefix rocm
+inherit python-single-r1 cmake cuda flag-o-matic prefix rocm toolchain-funcs
 
 MYPN=pytorch
 MYP=${MYPN}-${PV}
@@ -63,17 +63,20 @@ REQUIRED_USE="
 	cusparselt? ( || ( cuda rocm ) )
 	flash? ( || ( cuda rocm ) )
 	memefficient? ( || ( cuda rocm ) )
-	nccl? ( rocm )
+	nccl? ( rocm distributed )
 "
 
 # The one-argument Quantize API works with FBGEMM 1.4 and 1.7, but 1.7's
 # new rounding path is untested; retain the build-verified 1.4 cap.
 # verified 2026-09-02
-# aotriton-0.13b now matches upstream and supplies ROCm 10's rocm7.15 shim.
-# verified 2026-09-02
-# 2.12 moved IntraNodeComm to the amd_smi header, loading libamd_smi at
-# run time; 2.14 dropped the rocm_smi lookup and link, so this package needs
-# neither rocm-smi nor the rsmi_init link patch. verified 2026-10-30
+# 2.15 pins aotriton 0.14.2b, whose varlen API 0.13 lacks, and includes it
+# on ROCm for flash as well as memefficient. verified 2026-10-29
+# LoadHIP requires amd_smi for every ROCm >= 7.14 build since 2.15; it is
+# linked only into the distributed build. verified 2026-10-29
+# Kineto is vendored in-tree since 2.15 as the archived pytorch/kineto's
+# final commit, which sci-ml/kineto packages; only README.md differs.
+# sci-ml/kineto cannot build its ROCm backend yet, so ROCm builds get
+# CPU-only profiling. verified 2026-10-29
 # torch._C lives here; block older pytorch copies before merge.
 RDEPEND="
 	${PYTHON_DEPS}
@@ -95,7 +98,7 @@ RDEPEND="
 	)
 	fbgemm? ( >=sci-ml/FBGEMM-1.4 <sci-ml/FBGEMM-1.5 )
 	gloo? ( >=sci-ml/gloo-2025.06.04[cuda?,rocm?] )
-	kineto? ( ~sci-ml/kineto-0.4.0_p20260323 )
+	kineto? ( ~sci-ml/kineto-0.4.0_p20260925[cuda?] )
 	mimalloc? ( dev-libs/mimalloc )
 	mpi? ( virtual/mpi )
 	nnpack? (
@@ -124,8 +127,8 @@ RDEPEND="
 		>=sci-libs/rocBLAS-6.3:=   <sci-libs/rocBLAS-11:=
 		>=sci-libs/rocRAND-6.3:=   <sci-libs/rocRAND-11:=
 		>=sci-libs/rocSOLVER-6.3:= <sci-libs/rocSOLVER-11:=
-		memefficient? ( =sci-libs/aotriton-bin-0.13*:= )
-		distributed? ( >=dev-util/amdsmi-6.3:= <dev-util/amdsmi-11:= )
+		flash? ( >=sci-libs/aotriton-bin-0.14.2b:= <sci-libs/aotriton-bin-0.15:= )
+		>=dev-util/amdsmi-6.3:= <dev-util/amdsmi-11:=
 		cusparselt? ( >=sci-libs/hipsparselt-6.3:= <sci-libs/hipsparselt-11:= )
 	)
 	distributed? (
@@ -143,10 +146,14 @@ RDEPEND="
 # AsyncMM.cu instantiates a cooperative SM90 GEMM whose tile-scheduler call
 # matches cutlass 4.6 and later; 4.4.2 rejects it as too few arguments. 4.6.1
 # and 4.7.0 both compile it, so the cap stops at the first untested minor
-# rather than pinning: that call has already changed once across cutlass
-# releases. verified 2026-09-16
+# release rather than pinning: that call has already changed once across
+# cutlass releases. verified 2026-09-16
+# 2.15 moves its gitlink to cutlass 4.8.0, which nothing packages yet; the
+# CUDA build of 2.15 has not been run against the bounds above.
+# verified 2026-10-29
 DEPEND="
 	${RDEPEND}
+	dev-cpp/eigen:3
 	dev-cpp/nlohmann_json
 	dev-libs/flatbuffers
 	dev-libs/FXdiv
@@ -155,8 +162,6 @@ DEPEND="
 	sci-ml/FP16
 	$(python_gen_cond_dep '
 		dev-python/pybind11[${PYTHON_USEDEP}]
-		dev-python/pyyaml[${PYTHON_USEDEP}]
-		dev-python/typing-extensions[${PYTHON_USEDEP}]
 	')
 	cuda? ( >=dev-libs/cutlass-4.6.1[tools(+)] <dev-libs/cutlass-4.8[tools(+)] )
 	onednn? ( sci-ml/ideep )
@@ -167,21 +172,32 @@ DEPEND="
 	)
 	qnnpack? ( dev-libs/clog )
 "
+# torchgen runs at build time and needs typing-extensions 4.13 (pyproject's
+# build-system floor); flatc generates the mobile bytecode headers.
+# verified 2026-10-29
+BDEPEND="
+	${PYTHON_DEPS}
+	dev-libs/flatbuffers
+	$(python_gen_cond_dep '
+		>=dev-python/packaging-24.2[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
+	')
+"
 
 # Rebase against the post-sed source tree and keep shared patch names while
-# their context remains exact. All patches apply without fuzz. verified 2026-09-02
+# their context remains exact. All patches apply without fuzz. verified 2026-10-29
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.13.0-cuda-extension-arch.patch.xz
-	"${FILESDIR}"/${P}-unbundle_fmt.patch.xz
-	"${FILESDIR}"/${P}-unbundle_kineto.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-unbundle_fmt.patch.xz
+	"${FILESDIR}"/${PN}-2.15.0-unbundle_kineto.patch.xz
 	# Rebased for the Torch_SOURCE_DIR rename.
-	"${FILESDIR}"/${P}-unbundle_pocketfft.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-unbundle_pocketfft.patch.xz
 	"${FILESDIR}"/${PN}-2.5.1-cudnn_include_fix.patch.xz
-	"${FILESDIR}"/${P}-cpp-httplib.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-cpp-httplib.patch.xz
 	# cpp-httplib 0.56 made Params an insertion-ordered map, which no longer
 	# converts to the multimap reference the interface returns.
 	# verified 2026-09-16
-	"${FILESDIR}"/${PN}-2.11.0-cpp-httplib-params.patch.xz
+	"${FILESDIR}"/${PN}-2.15.0-cpp-httplib-params.patch.xz
 	"${FILESDIR}"/${PN}-2.5.1-glog-0.6.0.patch.xz
 	"${FILESDIR}"/${PN}-2.7.0-glog-0.7.1.patch.xz
 	# Use glog's public initialization API; the internal symbol does not link.
@@ -190,15 +206,16 @@ PATCHES=(
 	# Applies after the libaotriton-path rewrite below.
 	"${FILESDIR}"/${PN}-2.12.0-aotriton-fixes.patch.xz
 	"${FILESDIR}"/${PN}-2.8.0-rocm-minus-flash.patch.xz
-	# hipFile is discovered but unused by PyTorch's CUDA-only CUFILE path; keep
-	# it optional until ROCm storage support exists. verified 2026-09-03
-	"${FILESDIR}"/${P}-rocm-hipfile-optional.patch.xz
+	# LoadHIP still requires hipFile although src_configure turns off the
+	# only feature that uses it. verified 2026-10-29
+	"${FILESDIR}"/${PN}-2.15.0-rocm-hipfile-optional.patch.xz
 	"${FILESDIR}"/${PN}-2.9.1-torch_cpu.patch.xz
-	# Rebased around the new adjacent perfetto section.
-	"${FILESDIR}"/${P}-gentoo.patch.xz
-	"${FILESDIR}"/${P}-mimalloc.patch.xz
+	"${FILESDIR}"/${PN}-2.15.0-gentoo.patch.xz
+	"${FILESDIR}"/${PN}-2.15.0-mimalloc.patch.xz
 	# Preserve 2.14's expanded activity list while guarding Kineto.
-	"${FILESDIR}"/${P}-removekineto-pr178960.patch.xz
+	"${FILESDIR}"/${PN}-2.15.0-removekineto-pr178960.patch.xz
+	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer.
+	"${FILESDIR}"/${PN}-2.14.1-flash-philox-state.patch.xz
 
 	# Skip the submodule check for tarballs with system/prestaged deps.
 	# verified 2026-07-18
@@ -210,6 +227,11 @@ PATCHES=(
 	# Remove MKL cluster libs from the public link interface and force GNU OpenMP
 	# so downstreams need neither Cluster Edition nor libiomp5. verified 2026-05-08
 	"${FILESDIR}"/${PN}-2.12.0-mkl-public-scrub.patch.xz
+
+	# 2.15 installs torch._C only for scikit-build-core; give the plain CMake
+	# build the 2.14 destination that src_install picks it up from.
+	# verified 2026-10-29
+	"${FILESDIR}"/${PN}-2.15.0-install-torch-C.patch.xz
 )
 
 src_prepare() {
@@ -247,17 +269,6 @@ src_prepare() {
 		cmake/ProtoBuf.cmake \
 		aten/src/ATen/CMakeLists.txt \
 		|| die
-
-	# Skip upstream's file mirroring. Outside a wheel build it installs
-	# torchgen data and two valgrind headers into the source tree, which lands
-	# under ${D}${S}; sci-ml/pytorch installs those files instead. With CUDA
-	# it also aborts on the cutlass submodule, which the tarball omits.
-	# verified 2026-10-08
-	[[ $(grep -c 'FileMirroring' CMakeLists.txt) -eq 1 ]] \
-		|| die "expected one FileMirroring include -- upstream moved it"
-	sed -i -e '/^include(cmake\/FileMirroring\.cmake)$/d' CMakeLists.txt || die
-	grep -q 'FileMirroring' CMakeLists.txt \
-		&& die "FileMirroring include survived"
 
 	# The bundled fmt targets do not exist with system libfmt.
 	# verified 2026-07-18
@@ -306,6 +317,15 @@ src_prepare() {
 			-e "s:lib/cmake:$(get_libdir)/cmake:g" \
 			-i cmake/public/LoadHIP.cmake || die
 
+		# Every find_package(Torch) consumer reads the installed LoadHIP,
+		# which otherwise falls back to an unslotted LLVM path when the
+		# consumer has no HIP_CLANG_PATH; default it to HIP's clang.
+		# verified 2026-10-01
+		sed -e "s:\${ROCM_PATH}/lib/llvm/bin:$(hipconfig -l):" \
+			-i cmake/public/LoadHIP.cmake || die
+		grep -qF "set(_hip_clang_dir \"$(hipconfig -l)\")" \
+			cmake/public/LoadHIP.cmake || die "LoadHIP clang default not rewritten"
+
 		# Drop when composable-kernel becomes a system dependency.
 		sed -e "s:third_party/composable_kernel:../composable_kernel-${CK_COMMIT}:g" \
 			-i aten/src/ATen/CMakeLists.txt || die
@@ -350,6 +370,12 @@ src_configure() {
 		-DTORCH_INSTALL_LIB_DIR="${EPREFIX}"/usr/$(get_libdir)
 		-DUSE_CCACHE=OFF
 		-DUSE_CUDA=$(usex cuda)
+		# cuDSS and MSLK are not packaged, and sys-cluster/rocSHMEM is not a
+		# declared dependency; each defaults on for some GPU builds.
+		# verified 2026-10-30
+		-DUSE_CUDSS=OFF
+		-DUSE_MSLK=OFF
+		-DUSE_NVSHMEM=OFF
 		-DUSE_DISTRIBUTED=$(usex distributed)
 		-DUSE_FBGEMM=$(usex fbgemm)
 		-DUSE_FLASH_ATTENTION=$(usex flash)
@@ -393,6 +419,14 @@ src_configure() {
 		-Wno-dev
 	)
 
+	# FindOpenMP searches omp before gomp, so GCC builds linked LLVM libomp
+	# next to libgomp and GNU-threaded MKL. verified 2026-12-18
+	if use openmp && tc-is-gcc; then
+		mycmakeargs+=(
+			-DOpenMP_libomp_LIBRARY="$($(tc-getCC) -print-file-name=libgomp.so)"
+		)
+	fi
+
 	if use mkl; then
 		mycmakeargs+=(-DBLAS=MKL)
 	elif use openblas; then
@@ -428,16 +462,21 @@ src_configure() {
 		# verified 2026-07-18
 		export HIP_CLANG_PATH="$(hipconfig -l)"
 
-		if use memefficient; then
+		if use flash; then
 			export AOTRITON_INSTALLED_PREFIX="${ESYSROOT}/usr"
 		fi
 
 		mycmakeargs+=(
+			# 2.15 enables cuFile on ROCm through hipFile, which would be
+			# linked automagically when sys-libs/hipFile is installed.
+			# verified 2026-10-29
+			-DUSE_CUFILE=OFF
 			-DUSE_NCCL=$(usex nccl)
 			-DUSE_SYSTEM_NCCL=ON
-			-DCMAKE_REQUIRE_FIND_PACKAGE_HIP=ON
 			-DCMAKE_DISABLE_FIND_PACKAGE_hipsparselt=$(usex !cusparselt) # disable automagic
-			-DUSE_ROCM_CK_SDPA=OFF # requires flash + aiter, works only on gfx90a/gfx942/gfx950
+			# CK SDPA needs flash + aiter and targets gfx942/gfx950, optionally
+			# gfx1200/gfx1201. verified 2026-10-29
+			-DUSE_ROCM_CK_SDPA=OFF
 		)
 
 		append-cxxflags -Wno-deprecated-declarations -Wno-unused-result -Wno-unused-value
@@ -451,6 +490,8 @@ src_configure() {
 		)
 	fi
 
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_configure
 }
 
@@ -471,14 +512,20 @@ python_install() {
 		"${D}"/$(python_get_sitedir)/torch/bin/torch_shm_manager || die
 	ln -s ../../../../../$(get_libdir)/libtorch_global_deps.so \
 		"${D}"/$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
+	# torch.utils.cmake_prefix_path points here. verified 2026-12-18
+	mkdir "${D}"$(python_get_sitedir)/torch/share || die
+	ln -s ../../../../../share/cmake \
+		"${D}"$(python_get_sitedir)/torch/share/cmake || die
 }
 
 src_install() {
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_install
 
 	# Drop the bundled /usr/lib aotriton copy; use the system libdir copy.
 	# verified 2026-07-18
-	if use rocm && use memefficient; then
+	if use rocm && use flash; then
 		rm -rf "${ED}"/usr/lib/libaotriton_v2* "${ED}"/usr/lib/aotriton.images || die
 	fi
 
@@ -506,12 +553,20 @@ src_install() {
 			-exec rm -rf {} + || die
 	fi
 
-	# pytorch reuses this configuration.
+	# Kept for inspection; pytorch stopped reading it in 2.14.
 	insinto "/var/lib/${PN}"
 	doins "${BUILD_DIR}"/CMakeCache.txt
 
 	rm -rf python || die
 	mkdir -p python/torch || die
 	cp torch/version.py python/torch/ || die
+	# The build generates these type stubs into the source tree; pytorch's
+	# sources lack them. verified 2026-12-18
+	local f
+	for f in _C/__init__.pyi _C/_VariableFunctions.pyi nn/functional.pyi \
+		utils/data/datapipes/datapipe.pyi; do
+		mkdir -p python/torch/${f%/*} || die
+		cp torch/${f} python/torch/${f} || die
+	done
 	python_install
 }
