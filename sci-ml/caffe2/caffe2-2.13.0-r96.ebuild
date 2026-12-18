@@ -281,7 +281,7 @@ src_prepare() {
 
 	cmake_src_prepare
 	# fmt::format requires its direct header with current system fmt.
-	eapply "${FILESDIR}/${P}-fmt-format-header.patch"
+	eapply "${T}/patches/${P}-fmt-format-header.patch"
 	pushd torch/csrc/jit/serialization > /dev/null || die
 	flatc --cpp --gen-mutable --scoped-enums mobile_bytecode.fbs || die
 	popd > /dev/null || die
