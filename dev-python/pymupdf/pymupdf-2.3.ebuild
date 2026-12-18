@@ -116,4 +116,6 @@ pkg_postinst() {
 	optfeature "OpenCV-based image and table-grid analysis in the layout module" \
 		media-libs/opencv[python]
 	optfeature "progress bars in pymupdf4llm" dev-python/tqdm
+	optfeature "chart-to-table conversion in pymupdf4llm (use_chart=True)" \
+		dev-python/pymupdf-chart
 }
