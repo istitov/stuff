@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_SINGLE_IMPL=1
 inherit distutils-r1
 
@@ -24,15 +24,16 @@ IUSE="test torch"
 # HTTP errors come from huggingface_hub.utils.httpx, which is httpx2 on the
 # 2.x releases 5.25.0 requires, so upstream's <3 bound holds. verified
 # 2026-12-02
-# Upstream lists kernels>=0.19.1,<0.20 as a base requirement since 5.25.0,
-# but every import of it sits behind TYPE_CHECKING or is_kernels_available()
-# and is reached only with use_kernels=True. kernels is not packaged, so it
-# is left out. verified 2026-12-08
+# Since 5.26.0, from_pretrained enables hub kernels unless USE_HUB_KERNELS
+# is off and fails when kernels is missing, so it is a hard dependency.
+# ::gentoo's kernels supports only Python 3.13 and 3.14. verified 2026-12-18
 RDEPEND="
 	>=sci-ml/huggingface_hub-2.4.0[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/huggingface_hub-3
 	>=sci-ml/tokenizers-0.23.1[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/tokenizers-0.24
+	>=sci-ml/kernels-0.19.1[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/kernels-0.20
 	$(python_gen_cond_dep '
 		dev-python/filelock[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.17[${PYTHON_USEDEP}]
