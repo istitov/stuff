@@ -37,11 +37,13 @@ REQUIRED_USE="
 	cusparselt? ( || ( cuda rocm ) )
 	flash? ( || ( cuda rocm ) )
 	memefficient? ( || ( cuda rocm ) )
-	nccl? ( rocm )
+	nccl? ( rocm distributed )
 "
 # Mirror unconditional Requires-Dist floors from wheel metadata. Most imports
 # are lazy (FX, Inductor, remote I/O, cpp_extension) but are not optional.
 # verified 2026-07-27
+# PyYAML is extra: the standalone torchgen installed here imports it.
+# verified 2026-12-18
 RDEPEND="
 	${PYTHON_DEPS}
 	~sci-ml/caffe2-${PV}[${PYTHON_SINGLE_USEDEP}]
@@ -70,6 +72,7 @@ RDEPEND="
 		>=dev-python/fsspec-0.8.5[${PYTHON_USEDEP}]
 		dev-python/jinja2[${PYTHON_USEDEP}]
 		>=dev-python/networkx-2.5.1[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-77.0.3[${PYTHON_USEDEP}]
 		>=dev-python/sympy-1.13.3[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
@@ -93,7 +96,10 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${P}-cpp-extension-multilib.patch
+	"${FILESDIR}"/${PN}-2.14.0-cpp-extension-multilib.patch
+	# The installed cpp_extension.py comes from here, not from caffe2.
+	# verified 2026-12-18
+	"${FILESDIR}"/${PN}-2.13.0-cuda-extension-arch.patch
 )
 
 src_prepare() {
