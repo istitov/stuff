@@ -206,10 +206,10 @@ src_install() {
 
 	if use openrc; then
 		newinitd "${FILESDIR}"/ollama.init "${PN}"
-		newconfd "${FILESDIR}"/ollama.confd "${PN}"
+		newconfd "${FILESDIR}"/ollama-igpu.confd "${PN}"
 	fi
 	if use systemd; then
-		systemd_dounit "${FILESDIR}"/ollama.service
+		systemd_newunit "${FILESDIR}"/ollama-igpu.service ollama.service
 	fi
 }
 

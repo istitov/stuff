@@ -1,0 +1,19 @@
+[Unit]
+Description=Ollama Service
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+Environment="PATH=$PATH"
+# Upstream uses an integrated GPU by default only on gfx1151 (Ryzen AI Max);
+# other APUs such as gfx1150 fall back to the CPU. Allow integrated GPUs.
+# Set 0 to use discrete GPUs only; remove the line for upstream's default.
+# verified 2026-12-18
+Environment="OLLAMA_IGPU_ENABLE=1"
+
+[Install]
+WantedBy=multi-user.target
