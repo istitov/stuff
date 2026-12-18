@@ -1,0 +1,31 @@
+Let the ebuild pass its own build_wxpy.py command and options (for
+--use_syswx and --jobs) through setup.py build.
+https://bugs.gentoo.org/909973
+
+--- a/setup.py
++++ b/setup.py
+@@ -68,6 +68,7 @@
+     """
+     user_options = [
+         ('skip-build', None, 'skip building the C/C++ code (assumes it has already been done)'),
++        ('buildpy-options=', None, 'string of commands and options passed to build_wxpy.py'),
+         ]
+     boolean_options = ['skip-build']
+ 
+@@ -75,6 +76,7 @@
+     def initialize_options(self):
+         orig_build.initialize_options(self)
+         self.skip_build = '--skip-build' in sys.argv
++        self.buildpy_options = 'build'
+ 
+     def finalize_options(self):
+         orig_build.finalize_options(self)
+@@ -90,7 +92,7 @@
+                 'message and the wxWidgets and Phoenix build steps in the future.\n')
+ 
+             # Use the same Python that is running this script.
+-            cmd = ['"{}"'.format(sys.executable), '-u', 'build_wxpy.py', 'build']
++            cmd = ['"{}"'.format(sys.executable), '-u', 'build_wxpy.py', self.buildpy_options]
+             cmd = ' '.join(cmd)
+             runcmd(cmd)
+ 
