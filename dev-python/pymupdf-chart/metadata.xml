@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription lang="en">
+    Optional chart engine for the pymupdf4llm Markdown converter shipped in
+    dev-python/pymupdf. detect_charts finds chart regions on a page image
+    with a bundled ONNX model on the CPU; chart_to_table reads the data
+    table behind a chart with a Hugging Face vision-language model on a
+    GPU.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">pymupdf/pymupdf-chart</remote-id>
+    <remote-id type="pypi">pymupdf-chart</remote-id>
+  </upstream>
+</pkgmetadata>
