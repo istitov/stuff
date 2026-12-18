@@ -112,6 +112,10 @@ multilib_src_configure() {
 
 		# Avoid a hard-coded wx-config libdir prefix.
 		--libdir='${prefix}'/$(get_libdir)
+
+		# The libraries would otherwise get a RUNPATH into the build tree,
+		# left for Portage to strip from the image. src_test names the path.
+		--disable-rpath
 	)
 
 	# Build the EGL backend next to GLX, as upstream does: wxGLCanvas needs it
@@ -175,6 +179,7 @@ multilib_src_test() {
 
 	emake
 	# Run the reliable non-network subset; GUI tests still need Xvfb.
+	local -x LD_LIBRARY_PATH="${BUILD_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 	edo ./test '~[.]~[net]'
 
 	popd >/dev/null || die
