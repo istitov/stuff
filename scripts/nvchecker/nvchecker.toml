@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (330) ---
+# --- pypi (329) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -993,10 +993,6 @@ pypi = "sidpy"
 ["dev-python/silx"]
 source = "pypi"
 pypi = "silx"
-
-["dev-python/sip"]
-source = "pypi"
-pypi = "sip"
 
 ["dev-python/sitka-spruce"]
 source = "pypi"
