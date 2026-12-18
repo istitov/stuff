@@ -19,6 +19,8 @@ HOMEPAGE="
 LICENSE="BSD"
 SLOT="0"
 # Retain arm64 support and the fix for spurious standard-deviation warnings.
+# PyPI yanked 3.2.4 for those warnings ("annoying FutureWarnings"); the patch
+# removes them, so 3.2.4 stays, as it does in ::gentoo. verified 2026-12-18
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 PATCHES=( "${FILESDIR}/${P}-std-dev-warnings.patch" )
