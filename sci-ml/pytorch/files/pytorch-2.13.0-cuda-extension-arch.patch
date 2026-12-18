@@ -1,0 +1,27 @@
+A host -march option in extra_compile_args must not suppress the device
+architecture flags. Match device options by name and skip arguments
+forwarded to the host compiler. Moved from caffe2, whose copy of
+cpp_extension.py is not installed.
+
+--- a/torch/utils/cpp_extension.py
++++ b/torch/utils/cpp_extension.py
+@@ -2655,10 +2655,16 @@
+     # If cflags is given, there may already be user-provided arch flags in it
+     # (from `extra_compile_args`)
+     if cflags is not None:
+-        for flag in cflags:
+-            if 'TORCH_EXTENSION_NAME' in flag:
++        args = iter(cflags)
++        for flag in args:
++            # Host -march options must not suppress device code generation.
++            if flag in ("-Xcompiler", "--compiler-options"):
++                next(args, None)
+                 continue
+-            if 'arch' in flag:
++            if flag.partition("=")[0] in (
++                "-arch", "--gpu-architecture", "-gencode", "--generate-code",
++                "-code", "--gpu-code", "--offload-arch", "--cuda-gpu-arch",
++            ):
+                 return []
+ 
+     # Note: keep combined names ("arch1+arch2") above single names, otherwise
