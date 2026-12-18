@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (329) ---
+# --- pypi (330) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -465,6 +465,10 @@ pypi = "jiter"
 ["dev-python/jupyter-server-proxy"]
 source = "pypi"
 pypi = "jupyter-server-proxy"
+
+["dev-python/jupytext"]
+source = "pypi"
+pypi = "jupytext"
 
 ["dev-python/kokoro"]
 source = "pypi"
