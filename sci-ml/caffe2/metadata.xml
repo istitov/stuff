@@ -11,7 +11,7 @@
     <flag name="fbgemm">Use <pkg>sci-ml/FBGEMM</pkg></flag>
     <flag name="flash">Enable flash attention</flag>
     <flag name="gloo">Use <pkg>sci-ml/gloo</pkg></flag>
-    <flag name="kineto">Use<pkg>sci-ml/kineto</pkg>profiling library</flag>
+    <flag name="kineto">Build the Kineto profiler backend (<pkg>sci-ml/kineto</pkg> before 2.16, the bundled copy since)</flag>
     <flag name="memefficient">Enable mem efficient attention</flag>
     <flag name="mimalloc">Use <pkg>dev-libs/mimalloc</pkg> as replacement for system malloc</flag>
     <flag name="mkl">Use <pkg>sci-libs/mkl</pkg> for blas, lapack and sparse blas routines</flag>
