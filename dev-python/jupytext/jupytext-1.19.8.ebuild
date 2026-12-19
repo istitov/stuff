@@ -44,8 +44,30 @@ EPYTEST_XDIST=1
 # tests/external is upstream's test-external group: it needs black, isort,
 # flake8, autopep8, gitpython, pre-commit and marimo. The rest passes.
 # verified 2026-12-18
-EPYTEST_IGNORE=( tests/external )
+# The contents-manager sync check also imports black at module level.
+# verified 2026-12-19
+EPYTEST_IGNORE=(
+	tests/external
+	tests/functional/contents_manager/test_async_and_sync_contents_manager_are_in_sync.py
+)
 distutils_enable_tests pytest
+
+src_prepare() {
+	distutils-r1_src_prepare
+
+	# Some tests chdir into their tmp dir and never return. Portage's
+	# epytest removes the tmp dirs of passing tests, which leaves later
+	# tests in a deleted cwd, failing os.getcwd() in their own chdir.
+	# verified 2026-12-19
+	cat >> tests/conftest.py <<-EOF || die
+
+		@pytest.fixture(autouse=True)
+		def _gentoo_restore_cwd():
+		    cwd = os.getcwd()
+		    yield
+		    os.chdir(cwd)
+	EOF
+}
 
 src_install() {
 	distutils-r1_src_install
