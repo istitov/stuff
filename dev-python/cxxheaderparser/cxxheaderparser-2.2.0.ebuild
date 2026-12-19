@@ -19,7 +19,7 @@ SRC_URI="https://github.com/robotpy/${PN}/archive/refs/tags/${PV}.tar.gz
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64"
 
 BDEPEND="dev-python/hatch-vcs[${PYTHON_USEDEP}]"
 
