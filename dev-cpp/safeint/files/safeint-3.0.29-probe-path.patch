@@ -1,0 +1,36 @@
+Both test directories pass the C++98 probe source to try_compile as
+../cxx98_probe.cpp relative to themselves. CMake records each spelling
+as a regeneration dependency, ninja normalizes them to one path, and
+then rejects build.ninja because that path is defined as an output
+twice. Normalize the path first so both directories record the same one.
+
+--- a/Test/ClangTest/CMakeLists.txt
++++ b/Test/ClangTest/CMakeLists.txt
+@@ -177,9 +177,11 @@
+     # c++98 mode; clang on Linux uses libstdc++ by default, so it inherits
+     # this restriction.
+     if(NOT DEFINED SAFEINT_CLANG_HAS_CPP98)
++        get_filename_component(SAFEINT_CXX98_PROBE
++            ${CMAKE_CURRENT_SOURCE_DIR}/../cxx98_probe.cpp ABSOLUTE)
+         try_compile(SAFEINT_CLANG_HAS_CPP98
+             ${CMAKE_CURRENT_BINARY_DIR}/cxx98_probe
+-            ${CMAKE_CURRENT_SOURCE_DIR}/../cxx98_probe.cpp
++            ${SAFEINT_CXX98_PROBE}
+             COMPILE_DEFINITIONS -std=c++98)
+     endif()
+ 
+--- a/Test/GccTest/CMakeLists.txt
++++ b/Test/GccTest/CMakeLists.txt
+@@ -160,9 +160,11 @@
+     # under c++98 mode (#error in <bits/c++0x_warning.h>), so the c++98
+     # CompileTest target is unbuildable on those toolchains.
+     if(NOT DEFINED SAFEINT_GCC_HAS_CPP98)
++        get_filename_component(SAFEINT_CXX98_PROBE
++            ${CMAKE_CURRENT_SOURCE_DIR}/../cxx98_probe.cpp ABSOLUTE)
+         try_compile(SAFEINT_GCC_HAS_CPP98
+             ${CMAKE_CURRENT_BINARY_DIR}/cxx98_probe
+-            ${CMAKE_CURRENT_SOURCE_DIR}/../cxx98_probe.cpp
++            ${SAFEINT_CXX98_PROBE}
+             COMPILE_DEFINITIONS -std=c++98)
+     endif()
+ 
