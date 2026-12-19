@@ -17,7 +17,7 @@ HOMEPAGE="
 # The bundled chart_finder.onnx detector is Apache-2.0.
 LICENSE="AGPL-3 Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
