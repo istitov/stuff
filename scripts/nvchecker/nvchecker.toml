@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (330) ---
+# --- pypi (333) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -406,6 +406,10 @@ pypi = "hatch-sphinx"
 source = "pypi"
 pypi = "hdf5plugin"
 
+["dev-python/heatshrink2"]
+source = "pypi"
+pypi = "heatshrink2"
+
 ["dev-python/hf-transfer"]
 source = "pypi"
 pypi = "hf-transfer"
@@ -598,6 +602,10 @@ pypi = "mpire"
 source = "pypi"
 pypi = "mpld3"
 
+["dev-python/mslex"]
+source = "pypi"
+pypi = "mslex"
+
 ["dev-python/multiprocess"]
 source = "pypi"
 pypi = "multiprocess"
@@ -685,6 +693,10 @@ pypi = "orix"
 ["dev-python/orsopy"]
 source = "pypi"
 pypi = "orsopy"
+
+["dev-python/oslex"]
+source = "pypi"
+pypi = "oslex"
 
 ["dev-python/outlines-core"]
 source = "pypi"
@@ -1330,7 +1342,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (264) ---
+# --- github (265) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1701,6 +1713,12 @@ github = "NVIDIA/cuda-python"
 use_max_tag = true
 include_regex = '^cuda-pathfinder-v[0-9]+\.[0-9]+\.[0-9]+$'
 prefix = "cuda-pathfinder-v"
+
+["dev-python/cxxheaderparser"]
+source = "github"
+github = "robotpy/cxxheaderparser"
+use_max_tag = true
+prefix = "v"
 
 ["dev-python/dask"]
 source = "github"
