@@ -1,0 +1,20 @@
+With USE="rocm vulkan" every C++ source is compiled by hipcc as HIP. The
+Vulkan VAE tile table is a namespace-scope constant, which clang also
+emits into the device image, where the host-only launchers it points at
+do not exist, so the per-file device link fails. Guard it as upstream
+already does for the CUDA/HIP table in src/core/cuda/vae_tile.cu.
+
+--- a/src/core/vulkan/vae.cpp
++++ b/src/core/vulkan/vae.cpp
+@@ -92,7 +92,11 @@
+         return dispatch_tile(backend, pipeline, bindings, p, p.area / 4, frames);
+     }
+ 
++#if !defined(__HIP_DEVICE_COMPILE__)
++    // hipcc emits namespace-scope constants into the device image, but
++    // these Vulkan launchers are host-only.
+     const sd::VAETileOps vae_tile_ops{split, merge, finish};
++#endif
+ 
+     static bool bounded(const ggml_tensor* node, const ggml_ext_vulkan_device_info& info) {
+         return node && node->type == GGML_TYPE_F32 && ggml_is_contiguous(node) && ggml_nelements(node) > 0 &&
