@@ -1,0 +1,69 @@
+Build against the system dev-libs/heatshrink (its _dynalloc variant,
+which is what the bindings expect) instead of the bundled copy, which
+is byte-identical to heatshrink 0.4.1 apart from an author string.
+Also drop the MANIFEST.in entries for the removed bundled headers.
+
+verified 2026-12-19
+
+--- heatshrink2-0.15.0.orig/setup.py	2026-12-19 12:29:09.738226594 +0100
++++ heatshrink2-0.15.0/setup.py	2026-12-19 12:29:09.773388766 +0100
+@@ -21,13 +21,12 @@
+ EXT = '.pyx' if USE_CYTHON else '.c'
+ 
+ heatshrink_module = Extension('heatshrink2.core',
+-                              include_dirs=[
+-                                  'heatshrink2/_heatshrink'
++                              define_macros=[
++                                  ('HEATSHRINK_DYNAMIC_ALLOC', '1')
+                               ],
++                              libraries=['heatshrink_dynalloc'],
+                               sources=[
+-                                  'heatshrink2/core' + EXT,
+-                                  'heatshrink2/_heatshrink/heatshrink_encoder.c',
+-                                  'heatshrink2/_heatshrink/heatshrink_decoder.c'
++                                  'heatshrink2/core' + EXT
+                               ])
+ 
+ if USE_CYTHON:
+--- heatshrink2-0.15.0.orig/heatshrink2/_heatshrink.pxd	2026-12-19 12:29:09.737374378 +0100
++++ heatshrink2-0.15.0/heatshrink2/_heatshrink.pxd	2026-12-19 12:29:09.773320839 +0100
+@@ -1,14 +1,14 @@
+ from libc.stdint cimport uint8_t, uint16_t
+ 
+ 
+-cdef extern from "_heatshrink/heatshrink_common.h":
++cdef extern from "heatshrink/heatshrink_common.h":
+     cdef int HEATSHRINK_MIN_WINDOW_BITS
+     cdef int HEATSHRINK_MAX_WINDOW_BITS
+ 
+     cdef int HEATSHRINK_MIN_LOOKAHEAD_BITS
+ 
+ 
+-cdef extern from "_heatshrink/heatshrink_encoder.h":
++cdef extern from "heatshrink/heatshrink_encoder.h":
+     ctypedef struct heatshrink_encoder:
+         uint8_t window_sz2
+         uint8_t lookahead_sz2
+@@ -42,7 +42,7 @@
+     HSE_finish_res heatshrink_encoder_finish(heatshrink_encoder *hse)
+ 
+ 
+-cdef extern from "_heatshrink/heatshrink_decoder.h":
++cdef extern from "heatshrink/heatshrink_decoder.h":
+     ctypedef struct heatshrink_decoder:
+         uint8_t window_sz2
+         uint8_t lookahead_sz2
+--- heatshrink2-0.15.0.orig/MANIFEST.in	2026-12-19 12:29:09.737075869 +0100
++++ heatshrink2-0.15.0/MANIFEST.in	2026-12-19 12:37:01.803687234 +0100
+@@ -3,11 +3,5 @@
+ include tests/**
+ include tests/files/**
+ 
+-# Headers. For some reason, setuptools doesn't support this.
+-include heatshrink2/_heatshrink/LICENSE
+-include heatshrink2/_heatshrink/heatshrink_common.h
+-include heatshrink2/_heatshrink/heatshrink_config.h
+-include heatshrink2/_heatshrink/heatshrink_encoder.h
+-include heatshrink2/_heatshrink/heatshrink_decoder.h
+ include heatshrink2/core.pyx
+ include heatshrink2/_heatshrink.pxd
