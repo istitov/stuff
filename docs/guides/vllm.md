@@ -37,12 +37,18 @@ Ollama from the [llama setup](llama-setup.md), and check current keywording with
 ## Quickstart
 
 With the overlay enabled ([Setup](../setup.md)), choose exactly one backend in
-`/etc/portage/package.use/vllm`.
+`/etc/portage/package.use/vllm`. Every backend needs `sci-ml/caffe2` built with
+`distributed` and `gloo`, and the GPU backends need the same backend flag on
+the PyTorch packages vLLM depends on, plus a few non-default flags that
+`sci-ml/caffe2` requires; the blocks below include those lines. With the
+source-built `dev-python/triton` as the `virtual/triton` provider, also
+enable `dev-python/triton cuda` for NVIDIA.
 
 ### CPU
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cpu
+sci-ml/caffe2 distributed gloo
 ```
 
 ### NVIDIA CUDA
@@ -55,6 +61,14 @@ the latter builds PyTorch's CUDA core.
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cuda
+sci-ml/caffe2 cuda distributed gloo
+sci-ml/gloo cuda
+sci-ml/tensorpipe cuda
+sci-ml/torchvision cuda
+sci-ml/torchcodec cuda
+dev-python/xgrammar cuda
+dev-util/nvidia-cuda-toolkit profiler
+dev-libs/cutlass tools
 ```
 
 ### AMD ROCm
@@ -67,6 +81,11 @@ Then select the ROCm backend:
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm rocm
+sci-ml/caffe2 rocm distributed gloo
+sci-ml/gloo rocm
+sci-libs/hipBLAS rocsolver
+sci-ml/torchvision rocm
+dev-python/tilelang -cuda rocm
 ```
 
 ### Build and serve
@@ -82,6 +101,15 @@ Serve a Hugging Face model through the OpenAI-compatible API as a normal user:
 
 ```bash title="user $"
 vllm serve facebook/opt-125m --host 127.0.0.1 --port 8000
+```
+
+On a ROCm build, start it with `USE_LIBUV=0`. The overlay's ROCm PyTorch has
+no libuv support, and without the variable vLLM aborts at engine start with
+`DistStoreError: use_libuv was requested but PyTorch was built without libuv
+support`:
+
+```bash title="user $"
+USE_LIBUV=0 vllm serve facebook/opt-125m --host 127.0.0.1 --port 8000
 ```
 
 The API is then available at `http://127.0.0.1:8000`. Keep it on loopback
@@ -116,6 +144,14 @@ before building.
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cuda
+sci-ml/caffe2 cuda distributed gloo
+sci-ml/gloo cuda
+sci-ml/tensorpipe cuda
+sci-ml/torchvision cuda
+sci-ml/torchcodec cuda
+dev-python/xgrammar cuda
+dev-util/nvidia-cuda-toolkit profiler
+dev-libs/cutlass tools
 ```
 
 If the compiler is killed with exit code 9, reduce parallelism:
@@ -129,10 +165,10 @@ compiled on a system that only has the toolkit.
 
 ## AMD ROCm setup
 
-ROCm 10.1 comes from `::gentoo` together with the 10.1 packages `stuff` adds,
-all source-built under `/usr`; the overlay keeps 10.0 and 7.2.4 as rollback
-anchors. Enabling `vllm[rocm]` pulls the required HIP and PyTorch components
-from that stack.
+The overlay carries the ROCm 10.2 stack, ahead of `::gentoo`'s 10.1 and
+source-built under `/usr`; it retains selected 10.1 packages and forks, plus
+the 10.0 and 7.2.4 lines. Enabling
+`vllm[rocm]` pulls the required HIP and PyTorch components from that stack.
 
 ### Hardware and permissions
 
@@ -157,9 +193,10 @@ portability tradeoff in
 
 ### Build cost and hardware fit
 
-ROCm 10.1 from `::gentoo` builds with the system LLVM. Only the overlay's 10.0
-rollback pulls AMD's LLVM fork, whose ebuild requires at least **30 GiB** of
-free build space before compilation. vLLM then compiles its own HIP kernels,
+ROCm 10.2 pulls AMD's LLVM fork (`llvm-core/rocm-llvm`), whose ebuild requires
+at least **30 GiB** of free build space before compilation; the overlay's 10.0
+rollback pulls it too. ROCm 10.1 from `::gentoo` builds with the system LLVM.
+vLLM then compiles its own HIP kernels,
 whose template instantiations can each consume several GiB of RAM. Reduce
 `MAX_JOBS` before retrying an OOM-killed build.
 
@@ -202,6 +239,12 @@ Two non-backend USE flags expose more specialized paths:
 - **ROCm reports no device** — confirm `rocminfo` lists the GPU, `amdgpu` is
   loaded, `CONFIG_HSA_AMD_SVM` is enabled, and the user has `video` and
   `render` access.
+- **ROCm server aborts with `DistStoreError: use_libuv was requested`** —
+  start it with `USE_LIBUV=0 vllm serve …`, as in
+  [Build and serve](#build-and-serve).
+- **CUDA kernel compilation fails with `unsupported GNU version`** — use the
+  `NVCC_PREPEND_FLAGS` command printed after installation to select a
+  supported GCC for nvcc.
 - **ROCm REQUIRED_USE failure** — set at least one supported `AMDGPU_TARGETS`
   value in `make.conf`; the [hardware-version guide](hardware-targets.md)
   shows how to detect it.

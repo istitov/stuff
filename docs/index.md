@@ -15,8 +15,9 @@ unmanaged environment.
 AI & GPU compute** (AMD Ryzen-AI / NPU · AMD ROCm · NVIDIA CUDA, with LLM
 runtimes and the PyTorch / ONNX ecosystem) · **materials science** (SAXS / SANS
 / XAFS / XRD / Rietveld · electron microscopy · SPM · micromagnetism) ·
-**`pf-sources`** (curated pf-kernel patchset) · **DeaDBeeF** plugins · **TeX
-Live** · a **Qt5** revival mirror · a **Python 2** legacy preservation layer.
+**`pf-sources`** (the full pf-kernel patchset, plus a stable-tracking
+`pf-sources-extended` tier) · **DeaDBeeF** plugins · **TeX Live** · a **Qt5**
+revival mirror · a **Python 2** legacy preservation layer.
 
 For readers coming from other distributions, the advantage is that the overlay
 extends Gentoo's dependency graph instead of bypassing it. Source-capable
@@ -81,10 +82,10 @@ backend-agnostic local LLM serving (`llama.cpp`, `ollama`, `vllm`,
 `qdrant` vector database). Also included: a
 speech / audio ML stack (Whisper, sherpa-onnx, pyannote diarization); the
 surrounding PyTorch / ONNX ecosystem (Lightning, torchmetrics, onnxruntime,
-FAISS); source-built ROCm / HIP **10.1** packages that `::gentoo` lacks, with
-the 10.0 and 7.2.4 lines kept as rollback anchors; and
-NVIDIA CUDA, RAPIDS GPU dataframes, and a 3D-generative (Gaussian-splat / mesh)
-cluster. Start with the [AI / ML stack map](ai-stack.md), the
+FAISS); the source-built ROCm / HIP **10.2** stack, ahead of `::gentoo`'s
+10.1, with selected 10.1 packages and forks plus the 10.0 and 7.2.4 lines
+kept; and NVIDIA CUDA, RAPIDS GPU memory management and Dask-CUDA, and a
+3D-generative (Gaussian-splat / mesh) cluster. Start with the [AI / ML stack map](ai-stack.md), the
 [fine-tuning & RAG guide](guides/fine-tuning-rag.md), or the
 [ComfyUI + TRELLIS guide](guides/comfyui.md) for image-to-3D.
 

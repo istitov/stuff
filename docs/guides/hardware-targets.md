@@ -33,9 +33,15 @@ Gentoo's ROCm ebuilds expect. Put that token in `/etc/portage/make.conf`:
 AMDGPU_TARGETS="gfx1150"
 ```
 
+`dev-util/hip` also requires exactly one of `video_cards_amdgpu` and
+`video_cards_nvidia`. For an AMD GPU it needs `video_cards_amdgpu` without
+`video_cards_nvidia`, set through `VIDEO_CARDS` in `make.conf` or for that
+package in `package.use`.
+
 For multiple AMD architectures, use a space-separated list such as
 `AMDGPU_TARGETS="gfx1100 gfx1150"`. Each additional target increases build
-time and disk use. If `rocminfo` does not expose a usable GPU agent, do not
+time and disk use. The prebuilt `dev-util/therock-bin` is the exception: it
+accepts exactly one target. If `rocminfo` does not expose a usable GPU agent, do not
 guess a nearby target; use a Vulkan backend where the application provides
 one, or check the ROCm support status for that GPU.
 
@@ -54,7 +60,7 @@ that value in several forms:
 |---|---|---|
 | CMake CUDA builds, including llama.cpp and Ollama | `CUDAARCHS` | `CUDAARCHS="86"` |
 | PyTorch / LibTorch (`sci-ml/caffe2`) and PyTorch-based CUDA extensions | `TORCH_CUDA_ARCH_LIST` | `TORCH_CUDA_ARCH_LIST="8.6"` |
-| CuPy 13.x and 14.x | `NVPTX_TARGETS` | `NVPTX_TARGETS="sm_86"` |
+| CuPy 14.x | `NVPTX_TARGETS` | `NVPTX_TARGETS="sm_86"` |
 
 ### Apply the environment to the packages that compile CUDA code
 
@@ -123,8 +129,8 @@ the CUDA wheel components described in the [ComfyUI guide](comfyui.md#gpu-backen
 
 ### Package-specific exceptions
 
-CuPy 13.x uses `NVPTX_TARGETS`. The overlay's CuPy 14.x ebuilds prefer that
-variable too, but fall back to `CUDAARCHS` when it is unset. For an explicit
+The overlay's CuPy 14.x ebuilds prefer `NVPTX_TARGETS`, but fall back to
+`CUDAARCHS` when it is unset. For an explicit
 target list, the 14.x build checks `nvcc --list-gpu-code` and fails if none
 are supported. A stale `NVPTX_TARGETS` value therefore takes precedence over a
 new `CUDAARCHS` value.

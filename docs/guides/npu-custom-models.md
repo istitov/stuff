@@ -29,10 +29,9 @@ model. A model that FastFlowLM does not ship cannot be added this way.
 Two paths were verified by the maintainer on a Ryzen AI 9 HX 370 with
 FastFlowLM 1.0.7: Qwen3.5-2B and Qwen3.6-35B-A3B. The converter has
 configurations for more families (Qwen2.5, Qwen3, Gemma 3, Gemma 4, Llama,
-LFM2, Phi-4, GPT-OSS and others); those were not tested here. Upstream has
-none for Qwen3.8-27B; the package adds one by local patches. The published
-Qwen3.8-27B conversion below was made with the same converter commit and the
-patch included in its repository.
+LFM2, Phi-4, GPT-OSS and others); those were not tested here. The package
+carries no patch for Qwen3.8-27B; for the published Qwen3.8-27B conversion
+below, see the conversion steps on its model card.
 
 FastFlowLM's Llama and GPT-OSS files use Q4_1 blocks (Llama for every
 projection, GPT-OSS for attention and the output layer), which this guide
@@ -304,7 +303,9 @@ reports it. To bring it back:
 ## See also
 
 - [Ryzen AI NPU](ryzen-ai-npu.md) — the NPU stack this builds on
+- [ROCm/FastFlowLM](https://github.com/ROCm/FastFlowLM) — carries the
+  converter the package builds, in its `flm-dev-kit/`
 - [ROCm/FLM_Q4NX_Converter](https://github.com/ROCm/FLM_Q4NX_Converter) — the
-  converter upstream
+  converter's separate repository
 - [Fine-tuning, Unsloth and RAG](fine-tuning-rag.md) — producing the fine-tune
 - [llama.cpp setup](llama-setup.md) — running the same GGUF on the GPU

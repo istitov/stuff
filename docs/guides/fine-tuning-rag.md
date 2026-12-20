@@ -19,10 +19,16 @@ as regular Portage packages on top of the system PyTorch stack.
     With the overlay enabled ([Setup](../setup.md)), install the training
     stack, as root. On an AMD GPU, enable the ROCm backend for `bitsandbytes`
     first (it compiles HIP kernels for the arch set in `AMDGPU_TARGETS` — see
-    the [ROCm setup](vllm.md#amd-rocm-setup)); without the flag the build is CPU-only:
+    the [ROCm setup](vllm.md#amd-rocm-setup)); without a backend flag the
+    build is CPU-only. `trl` needs PyTorch built with `distributed`. The
+    example uses AMD; for NVIDIA, replace `rocm` with `cuda` on `bitsandbytes`
+    and add `cuda` to the `caffe2` line; for CPU, omit the `bitsandbytes`
+    line:
 
     ```bash title="root #"
     echo "sci-ml/bitsandbytes rocm" >> /etc/portage/package.use/finetune
+    echo "sci-ml/pytorch distributed" >> /etc/portage/package.use/finetune
+    echo "sci-ml/caffe2 distributed" >> /etc/portage/package.use/finetune
     emerge -av sci-ml/trl sci-ml/peft sci-ml/bitsandbytes
     ```
 
@@ -31,10 +37,11 @@ as regular Portage packages on top of the system PyTorch stack.
 
 ## Backends and expectations
 
-- The packaged `bitsandbytes` builds its **CPU** backend by default and its
-  **ROCm/HIP** backend with `USE=rocm` (via `hipBLAS` / `rocBLAS`, keyed off
-  `AMDGPU_TARGETS`). A CUDA-wired build is not currently provided by the
-  overlay.
+- The packaged `bitsandbytes` builds its **CPU** backend by default, its
+  **CUDA** backend with `USE=cuda` (from 0.50.2-r1, against the system CUDA
+  toolkit and `sci-ml/caffe2[cuda]`) and its **ROCm/HIP** backend with `USE=rocm` (via
+  `hipBLAS` / `rocBLAS`, keyed off `AMDGPU_TARGETS`). The two flags are
+  mutually exclusive.
 - LoRA / QLoRA on a **small model** is feasible on an integrated GPU or CPU for
   experimentation; anything larger wants a discrete GPU and real VRAM. The
   stack is build-verified on Strix Point (`gfx1150`); the training recipe below
@@ -60,14 +67,16 @@ unsloth-studio
 
 This launcher runs the UI and API in-process against portage-managed packages;
 it does not create `~/.unsloth/studio`, download a private Python, or install a
-second PyTorch. The separately packaged `sci-ml/unsloth-desktop-bin` remains
-masked because that vendor GUI does bootstrap such a private runtime.
+second PyTorch. `sci-ml/unsloth-desktop` builds the desktop UI from source on
+top of `sci-ml/unsloth[studio]`. The separately packaged
+`sci-ml/unsloth-desktop-bin` remains masked because that vendor GUI does
+bootstrap such a private runtime.
 
-!!! warning "Unsloth and the newest vLLM currently require mutually exclusive PyTorch lines"
-    The current Unsloth ebuild caps PyTorch below 2.12 and TRL at 0.24, while
-    vLLM 0.27/0.28 pins PyTorch 2.13. They cannot share those newest versions in
-    one root. Keep the training and serving environments on compatible pinned
-    package versions (vLLM 0.26 is the retained PyTorch-2.11 line), or use
+!!! warning "Unsloth Studio conflicts with vLLM 0.34 and 0.35"
+    `USE=studio` needs `sci-ml/huggingface_hub` from 1.32 and below 2, while
+    vLLM 0.34 and 0.35 need 2.0 or later, so they cannot share one root. The
+    vLLM 0.33 bounds overlap with Unsloth's (PyTorch 2.14.0, `huggingface_hub`
+    from 1.31), but dependency resolution remains unverified. Otherwise use
     separate Gentoo prefixes/containers until the upstream constraints meet.
 
 ## Fine-tune: QLoRA in a few lines
@@ -114,10 +123,13 @@ surface.
 ## RAG: a local vector store with Qdrant
 
 [Qdrant](https://qdrant.tech/) is the retrieval half: a vector database that
-stores embeddings and answers similarity queries. Install and start it, as
+stores embeddings and answers similarity queries. Its service files come with
+the `openrc` or `systemd` USE flag; enable the one for the init system in use
+(the systemd profiles already enable `systemd`). Install and start it, as
 root:
 
 ```bash title="root #"
+echo "app-misc/qdrant openrc" >> /etc/portage/package.use/qdrant   # or: systemd
 emerge -av app-misc/qdrant
 rc-service qdrant start          # OpenRC; or: systemctl start qdrant
 rc-update add qdrant default

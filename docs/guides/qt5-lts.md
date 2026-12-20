@@ -53,7 +53,7 @@ keep building. It's a deliberate
    ```
    or scope it to just the Qt5 pieces:
    ```text title="/etc/portage/package.accept_keywords/stuff"
-   dev-qt/*::stuff       ~amd64
+   dev-qt/*:5::stuff     ~amd64
    dev-python/pyqt5      ~amd64
    dev-python/pyqt5-sip  ~amd64
    x11-libs/qscintilla   ~amd64

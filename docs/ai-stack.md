@@ -15,7 +15,7 @@ packaging.
 | Hardware | Accelerator | Runtimes | Guide |
 |---|---|---|---|
 | AMD Ryzen AI system (supported XDNA 2 family) | NPU (`amdxdna`) | `fastflowlm`, `openflowlm`, `lemonade` | [Ryzen AI NPU](guides/ryzen-ai-npu.md) |
-| AMD GPU (RDNA / CDNA) | ROCm 10.1 | `llama.cpp[rocm]`, `vllm[rocm]` (CDNA-first) | [vLLM](guides/vllm.md) · [llama setup](guides/llama-setup.md) |
+| AMD GPU (RDNA / CDNA) | ROCm 10.2 | `llama.cpp[rocm]`, `vllm[rocm]` (CDNA-first) | [vLLM](guides/vllm.md) · [llama setup](guides/llama-setup.md) |
 | NVIDIA GPU | CUDA | `llama.cpp[cuda]`, `vllm[cuda]` | [vLLM](guides/vllm.md) · [llama setup](guides/llama-setup.md) |
 | Vulkan-capable GPU | Vulkan | `llama.cpp[vulkan]`, `ollama[vulkan]`, `koboldcpp[vulkan]` | [llama setup](guides/llama-setup.md) |
 | No discrete GPU | CPU | `llama.cpp` (OpenBLAS / BLIS), `vllm[cpu]` | [vLLM](guides/vllm.md) · [llama setup](guides/llama-setup.md) |
@@ -46,18 +46,20 @@ Each study records its hardware, workload, and software snapshot.
 - **NPU** — `dev-libs/xdna-driver` (the `amdxdna` module + firmware),
   `dev-util/xrt`, `dev-libs/xrt-xdna`. Full setup in the
   [Ryzen AI NPU guide](guides/ryzen-ai-npu.md).
-- **AMD GPU — ROCm 10.1** — `::gentoo` carries the shared ROCm 10.1 stack
+- **AMD GPU — ROCm 10.2** — `::gentoo` carries the shared ROCm 10.1 stack
   (`dev-util/hip`, `dev-libs/rocr-runtime`, rocBLAS, `sci-libs/miopen`, …).
-  `stuff` adds 10.1 packages that `::gentoo` lacks, such as `sci-libs/hipTensor`,
+  `stuff` carries the source-built 10.2 stack ahead of it, together with AMD's
+  LLVM fork (`llvm-core/rocm-llvm`), which 10.2 requires. It keeps 10.1 for the
+  packages `::gentoo` lacks, such as `sci-libs/hipTensor`,
   `sci-libs/rocALUTION`, `sys-cluster/rocSHMEM`, `media-libs/rocDecode` and
-  `app-admin/rdc`, and `-r90` forks of `composable-kernel` (for hipTensor),
-  `hipSOLVER` and `rocSPARSE`. Its complete source-built 10.0 cohort, with AMD's matching
-  `llvm-core/rocm-llvm` fork, and the final 7.x release, 7.2.4, remain
+  `app-admin/rdc`, and for its forks of `composable-kernel` (for hipTensor)
+  and `rocSPARSE` (`-r90`) and `hipSOLVER` (`-r91`). The complete 10.0 cohort,
+  with its own `llvm-core/rocm-llvm`, and the source-built 7.2.4 line remain
   available as rollback anchors.
   `dev-util/therock-bin` installs
-  AMD's prebuilt ROCm SDK under `/opt` for a per-host `AMDGPU_TARGETS` — note
-  these are **pre-built AMD binaries** (the ebuild sets the matching
-  `RESTRICT`); for production, prefer the source-built `/usr` stack.
+  AMD's **prebuilt** ROCm SDK under `/opt` for exactly one `AMDGPU_TARGETS`
+  value (the ebuild sets `RESTRICT="bindist mirror strip"`); for production,
+  prefer the source-built `/usr` stack.
 - **NVIDIA GPU — CUDA** — `dev-util/nvidia-cuda-toolkit`,
   `dev-python/cuda-python` / `cuda-bindings`, `dev-python/cupy`,
   `dev-python/pycuda`.
@@ -109,7 +111,8 @@ Each study records its hardware, workload, and software snapshot.
 - **Speaker diarization** — `sci-ml/pyannote-audio` and the
   `pyannote-{core,pipeline,metrics,database}` chain, plus
   `sci-ml/pyannoteai-sdk`.
-- **TTS** — `sci-ml/kokoros` (Kokoro-82M server, Rust, OpenAI-compatible API).
+- **TTS** — `sci-ml/kokoros` (Kokoro-82M server, Rust, OpenAI-compatible API;
+  live ebuild).
 - **Audio DSP** — `sci-ml/torch-audiomentations`, `torch-pitch-shift`, `julius`,
   `asteroid-filterbanks`.
 
@@ -118,10 +121,11 @@ Each study records its hardware, workload, and software snapshot.
 `::gentoo` and `stuff` both package PyTorch, but arrange its C++ and Python
 halves differently. Currently:
 
-- **`::gentoo`** carries `sci-ml/pytorch` 2.14 and 2.15 as complete Python +
-  C++ builds with CPU, CUDA, and ROCm USE paths, built against its ROCm 10.1.
+- **`::gentoo`** carries `sci-ml/pytorch` 2.13 to 2.15 as complete Python +
+  C++ builds with CPU, CUDA, and ROCm USE paths; its 2.14 and 2.15 ebuilds
+  accept its ROCm 10.1.
   Its separately useful `sci-ml/caffe2` (LibTorch/C++) remains at 2.12.
-- **`stuff`** carries a matched 2.14 and 2.15 split. `sci-ml/caffe2` builds
+- **`stuff`** carries matched 2.13 to 2.16 splits. `sci-ml/caffe2` builds
   LibTorch, `torch._C`, and the selected CPU/CUDA/ROCm backend; `sci-ml/pytorch`
   packages the Python trees and exact-depends on the matching `caffe2`. This
   avoids building LibTorch twice.
@@ -145,7 +149,8 @@ generation. See the
 walkthrough:
 
 - **Fine-tuning** — `sci-ml/bitsandbytes` (k-bit quantization for QLoRA, 8-bit
-  optimizers; CPU by default, ROCm/HIP with `USE=rocm`), `sci-ml/peft`
+  optimizers; CPU by default, CUDA with `USE=cuda` from 0.50.2-r1 or
+  ROCm/HIP with `USE=rocm`), `sci-ml/peft`
   (LoRA / QLoRA adapters), `sci-ml/trl` (SFT / DPO / GRPO trainers), on the
   `sci-ml/transformers` + `datasets` + `accelerate` substrate.
 - **Guided training** — `sci-ml/unsloth` plus `dev-python/unsloth-zoo`; optional

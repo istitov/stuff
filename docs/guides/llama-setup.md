@@ -74,7 +74,8 @@ sci-ml/ollama rocm
 
 The kernel needs `CONFIG_HSA_AMD_SVM`, and the serving user needs access to the
 `video` and `render` groups. The [vLLM ROCm section](vllm.md#amd-rocm-setup)
-contains the shared ROCm host setup and example `gfx` tokens.
+contains the shared ROCm host setup; the hardware guide above covers the `gfx`
+tokens.
 
 ### NVIDIA CUDA
 
@@ -130,8 +131,8 @@ llama-server -hf ggml-org/Qwen3.5-0.8B-GGUF \
 ```
 
 The server provides an OpenAI-compatible API. With `USE=webui`, it also embeds
-the upstream browser interface; that USE flag permits the upstream UI asset
-fetch during the build.
+the upstream browser interface. Release ebuilds take the UI from a distfile;
+only the live ebuild fetches it during the build.
 
 From another terminal, confirm that the API is ready:
 

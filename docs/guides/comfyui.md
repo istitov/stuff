@@ -22,8 +22,23 @@ and `emerge` drives every packaged upgrade.
 ## Quickstart
 
 !!! tip "Quickstart"
-    With the overlay enabled ([Setup](../setup.md)), install ComfyUI with the
-    CUDA backend (the default), as root:
+    With the overlay enabled ([Setup](../setup.md)), select a GPU backend —
+    neither `cuda` nor `rocm` is enabled by default. For NVIDIA, the flag
+    must also be set on the PyTorch packages and the two Comfy wheel packages,
+    and `sci-ml/caffe2[cuda]` needs two more non-default flags:
+
+    ```text title="/etc/portage/package.use/comfyui"
+    media-gfx/comfyui cuda
+    sci-ml/caffe2 cuda
+    sci-ml/pytorch cuda
+    dev-python/comfy-kitchen-bin cuda
+    dev-python/comfy-aimdo-bin cuda
+    dev-util/nvidia-cuda-toolkit profiler
+    dev-libs/cutlass tools
+    ```
+
+    For AMD, use `media-gfx/comfyui rocm`, `sci-ml/caffe2 rocm` and
+    `sci-libs/hipBLAS rocsolver` instead. Then install ComfyUI, as root:
 
     ```bash title="root #"
     emerge -av media-gfx/comfyui
@@ -43,13 +58,14 @@ and `emerge` drives every packaged upgrade.
 ### GPU backend
 
 ComfyUI builds against one accelerator backend, set by USE flag (`cuda` and
-`rocm` are mutually exclusive; neither = CPU, which is slow):
+`rocm` are mutually exclusive and both off by default; with neither, the
+Comfy wheels use their Python fallbacks, which are slow):
 
 | USE | Backend | Notes |
 |---|---|---|
-| `cuda` (default) | NVIDIA | needs a CUDA 12.8+ runtime; the `comfy_aimdo` VRAM allocator + `comfy_kitchen` kernels use their CUDA wheels |
-| `rocm` | AMD | builds `caffe2[rocm]`; `comfy_kitchen.apply_rope` runs on `dev-python/triton-bin`'s AMD Triton backend |
-| neither | CPU | pure-Python fallbacks, no GPU offload — slow |
+| `cuda` | NVIDIA | needs a CUDA 12.8+ runtime; the `comfy_aimdo` VRAM allocator + `comfy_kitchen` kernels use their CUDA wheels |
+| `rocm` | AMD | builds `caffe2[rocm]`; `comfy_kitchen.apply_rope` runs on `virtual/triton`'s AMD Triton backend |
+| neither | fallbacks | pure-Python fallbacks, no GPU offload — slow; the flags do not select the runtime device, so run `comfyui --cpu` for CPU execution |
 
 Before emerging an accelerated build, follow
 [Check the GPU hardware version](hardware-targets.md): set `AMDGPU_TARGETS` for
@@ -76,20 +92,22 @@ Per-user writable state lives under **`COMFYUI_BASE`** (default
 
 ## Installing ComfyUI
 
-The default `USE=cuda` build is in the Quickstart above. The USE flags:
+The `USE=cuda` build is in the Quickstart above. The USE flags:
 
 | USE | Effect |
 |---|---|
-| `+cuda` | NVIDIA/CUDA torch backend (default) |
+| `cuda` | NVIDIA/CUDA torch backend (mutually exclusive with `rocm`) |
 | `rocm` | AMD/ROCm backend (mutually exclusive with `cuda`) |
-| `compile` | pull `dev-python/triton-bin` for `torch.compile` / inductor nodes |
+| `compile` | pull `virtual/triton` for `torch.compile` / inductor nodes |
 | `+templates` | bundled example-workflow gallery (~330 MiB of preview assets) |
 | `extra` | `spandrel` (upscalers) + `kornia` (CV nodes) |
 | `opengl` | `comfy-angle` + `pyopengl` for GLSL shader nodes |
-| `audio` | `torchaudio` for the audio nodes (must match the installed PyTorch) |
 
 !!! tip "Faster sampling with `USE=compile`"
-    `USE=compile` pulls `dev-python/triton-bin`, enabling `torch.compile` /
+    `USE=compile` pulls `virtual/triton` (the source-built `dev-python/triton`
+    or the `dev-python/triton-bin` wheel; for NVIDIA, enable
+    `dev-python/triton cuda` when using the source provider), enabling
+    `torch.compile` /
     Inductor custom nodes and `comfy_kitchen`'s Triton kernel backend — worth it
     on a capable GPU for repeated workflows.
 
@@ -117,8 +135,8 @@ git clone https://github.com/city96/ComfyUI-GGUF \
 ```
 
 This manually cloned node is outside portage and must be updated or removed by
-the user. (`dev-python/gguf` is packaged, so GGUF-quantized checkpoints load once
-the `ComfyUI-GGUF` node is present.)
+the user. (`dev-python/gguf` is packaged but is not a dependency of
+`media-gfx/comfyui`; emerge it for the `ComfyUI-GGUF` node.)
 
 ### Models
 
@@ -159,11 +177,11 @@ emerge -av media-gfx/comfyui-if-trellis
 
 The node installs to `/usr/share/comfyui/custom_nodes/ComfyUI-IF_Trellis`. Its
 pretrained weights are **not** bundled — download `microsoft/TRELLIS-image-large`
-(its `pipeline.json` + `ckpts/`) into the models tree with `huggingface-cli`
-(from `dev-python/huggingface-hub`), as a normal user:
+(its `pipeline.json` + `ckpts/`) into the models tree with `hf`
+(from `sci-ml/huggingface_hub` 2.x), as a normal user:
 
 ```bash title="user $"
-huggingface-cli download microsoft/TRELLIS-image-large \
+hf download microsoft/TRELLIS-image-large \
   --local-dir ~/.local/share/comfyui/models/checkpoints/TRELLIS-image-large
 ```
 
@@ -174,7 +192,7 @@ workflow shipped with the node loads an image and produces a `.ply`.
     The Gaussian-splat (`.ply`) export path works with the default build. Textured
     **mesh** (`.glb`) export needs the post-processing deps — rebuild with
     `USE=mesh`, which pulls `dev-python/xatlas`, `dev-python/pyvista`,
-    `dev-python/python-igraph`, and `dev-python/pymeshfix` (note `pyvista` drags
+    `dev-python/igraph`, and `dev-python/pymeshfix` (note `pyvista` drags
     in the heavy `sci-libs/vtk`):
 
     ```bash title="root #"
@@ -189,7 +207,8 @@ workflow shipped with the node loads an image and produces a `.ply`.
   `USE=cuda` needs an NVIDIA CUDA 12.8+ runtime, `USE=rocm` needs the ROCm stack
   (see the [vLLM ROCm setup](vllm.md#amd-rocm-setup)), and verify the configured
   target with the [hardware-version guide](hardware-targets.md). A
-  `-cuda -rocm` build is CPU-only.
+  build with both flags off uses the Comfy wheels' Python fallbacks; run
+  `comfyui --cpu` for CPU execution.
 - **TRELLIS nodes missing after install** — restart ComfyUI so it re-scans
   `/usr/share/comfyui/custom_nodes`, and confirm `media-gfx/comfyui-if-trellis`
   is installed (the node ships there, not under `$COMFYUI_BASE`).
@@ -197,9 +216,6 @@ workflow shipped with the node loads an image and produces a `.ply`.
   `$COMFYUI_BASE/models/checkpoints/TRELLIS-image-large/` with `pipeline.json`
   and `ckpts/` present; TRELLIS weights are `spconv`-format, which is why
   `dev-python/spconv-cu126` is a hard dependency.
-- **`media-gfx/comfyui` won't emerge with `USE=audio`** — `sci-ml/torchaudio`
-  must match the installed `sci-ml/pytorch`; it can lag the current stack, so
-  leave `audio` off until it resolves.
 
 ## See also
 

@@ -15,6 +15,7 @@ packages, fonts, or fixes keep building.
 
     ```bash title="root #"
     echo "app-text/texlive xetex luatex" >> /etc/portage/package.use/texlive
+    echo "app-text/texlive-core xetex" >> /etc/portage/package.use/texlive
     emerge -av app-text/texlive
     ```
 
@@ -41,8 +42,12 @@ flags for the collections that are wanted, then emerge the meta. As root:
 ```bash title="root #"
 echo "app-text/texlive xetex luatex context science publishers" \
   >> /etc/portage/package.use/texlive
+echo "app-text/texlive-core xetex" >> /etc/portage/package.use/texlive
 emerge -av app-text/texlive
 ```
+
+The `xetex` flag is needed on `app-text/texlive-core` as well, because the
+XeTeX collection depends on `texlive-core[xetex]`.
 
 Representative flags: `xetex`, `luatex`, `context` (engines / formats);
 `science`, `publishers`, `humanities`, `music`, `games` (subject collections);
@@ -117,9 +122,10 @@ no database rebuild is needed; files added to a *system* tree
 ## Caveats
 
 !!! warning "Testing keywords"
-    The overlay's TeX Live is `~amd64`. On stable amd64 the `package.accept_keywords`
-    entry above is required; expect the usual testing-branch caveats and pin
-    versions for reproducibility.
+    The overlay's TeX Live is `~amd64` and `~arm64`. On a stable system the
+    `package.accept_keywords` entry from [Setup](../setup.md) is required;
+    expect the usual testing-branch caveats and pin versions for
+    reproducibility.
 
 - **Coexistence with `::gentoo`.** The overlay's `app-text/texlive` meta has
   the same USE flags as `::gentoo`'s, so an existing TeX Live setup upgrades in
