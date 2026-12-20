@@ -1,0 +1,23 @@
+Upstream installs the library, the C header and the Fortran modules,
+but no pkg-config file. Add one so consumers such as dev-python/odrpack
+can find the installed library.
+
+--- a/meson.build
++++ b/meson.build
+@@ -171,6 +171,16 @@
+   endif
+ endif
+ 
++# Install a pkg-config file, so consumers such as dev-python/odrpack can
++# find the installed shared library.
++if not meson.is_subproject()
++  pkg = import('pkgconfig')
++  pkg.generate(
++    odrpack_lib,
++    description: 'Weighted orthogonal distance regression (ODR) library',
++  )
++endif
++
+ odrpack_dep = declare_dependency(
+   include_directories: [incdir],
+   link_with: [odrpack_lib]
