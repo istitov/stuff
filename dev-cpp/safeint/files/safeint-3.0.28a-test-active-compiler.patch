@@ -1,0 +1,30 @@
+Build only the test directory for the configured compilers. Each
+directory looks up its own compiler on PATH and switches to it, but
+keeps the user's CFLAGS and CXXFLAGS, so on a GCC system with clang
+installed GCC-only flags reach clang++, and vice versa. Pick the
+directory by compiler ID instead, MSVC's included. The Clang
+directory's C targets use Clang-only warnings, so require both
+languages to match.
+https://github.com/istitov/stuff/issues/322
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,9 +25,15 @@
+ include(CTest)
+ 
+ if (BUILD_TESTING)
+-    add_subdirectory(Test/ClangTest)
+-    add_subdirectory(Test/GccTest)
+-    add_subdirectory(Test/MsvcTest)
++    if(CMAKE_C_COMPILER_ID MATCHES "Clang" AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
++        add_subdirectory(Test/ClangTest)
++    elseif(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++        add_subdirectory(Test/GccTest)
++    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
++        add_subdirectory(Test/MsvcTest)
++    else()
++        message(STATUS "No SafeInt test suite for C ${CMAKE_C_COMPILER_ID} with C++ ${CMAKE_CXX_COMPILER_ID}")
++    endif()
+ endif()
+ 
+ add_library(SafeInt INTERFACE)

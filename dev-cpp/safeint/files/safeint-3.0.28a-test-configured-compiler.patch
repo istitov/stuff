@@ -1,0 +1,27 @@
+Build the selected test directory with the configured compiler instead
+of whichever bare clang++ or g++ is first on PATH, which can be another
+version or lack a CHOST-prefixed name the flags were chosen for.
+https://github.com/istitov/stuff/issues/322
+
+--- a/Test/ClangTest/CMakeLists.txt
++++ b/Test/ClangTest/CMakeLists.txt
+@@ -16,7 +16,7 @@
+ # - compile without exceptions
+ 
+ # test for clang++
+-find_program(CLANG_PLUS_PLUS "clang++")
++set(CLANG_PLUS_PLUS "${CMAKE_CXX_COMPILER}")
+ 
+ if(NOT CLANG_PLUS_PLUS)
+     message(STATUS "Clang compiler not available, skipping")
+--- a/Test/GccTest/CMakeLists.txt
++++ b/Test/GccTest/CMakeLists.txt
+@@ -23,7 +23,7 @@
+ # other compilers on a best effort
+ 
+ # test for g++
+-find_program(GCC_PLUS_PLUS "g++")
++set(GCC_PLUS_PLUS "${CMAKE_CXX_COMPILER}")
+ 
+ if(NOT GCC_PLUS_PLUS)
+     message(STATUS "Skipping g++ testing")

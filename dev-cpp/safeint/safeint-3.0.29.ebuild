@@ -19,13 +19,18 @@ RESTRICT="!test? ( test )"
 
 # 3.0.29 installs the headers, makes the tests optional, probes for usable
 # C++98 headers before adding the C++98 targets, and fixes the C++17 move
-# regression, so only the -O3 and Clang test patches remain. Its C++98
-# probe breaks the Ninja test build, which the probe-path patch fixes.
+# regression, so only the -O3 patch remains from 3.0.28a. Its C++98 probe
+# breaks the Ninja test build, which the probe-path patch fixes.
 # verified 2026-12-19
+# Each test directory switches to its own compiler but keeps the user's
+# flags, so only the suite matching the configured C and C++ compilers is
+# built, and with those compilers; Clang's C targets then need no C++-only
+# warning filtering (#322). verified 2026-12-20
 PATCHES=(
 	"${FILESDIR}/${PN}-3.0.28a-strip-O3.patch"
-	"${FILESDIR}/${PN}-3.0.28a-clang-test-languages.patch"
 	"${FILESDIR}/${PN}-3.0.29-probe-path.patch"
+	"${FILESDIR}/${PN}-3.0.29-test-active-compiler.patch"
+	"${FILESDIR}/${PN}-3.0.28a-test-configured-compiler.patch"
 )
 
 src_configure() {

@@ -24,7 +24,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-3.0.28a-strip-O3.patch"
 	"${FILESDIR}/${PN}-3.0.28a-move-regression-scope.patch"
 	"${FILESDIR}/${PN}-3.0.28a-exclude-clang98.patch"
-	"${FILESDIR}/${PN}-3.0.28a-clang-test-languages.patch"
+	"${FILESDIR}/${PN}-3.0.28a-test-active-compiler.patch"
+	"${FILESDIR}/${PN}-3.0.28a-test-configured-compiler.patch"
 )
 
 src_configure() {
