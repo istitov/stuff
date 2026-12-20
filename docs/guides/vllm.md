@@ -44,11 +44,22 @@ the PyTorch packages vLLM depends on, plus a few non-default flags that
 source-built `dev-python/triton` as the `virtual/triton` provider, also
 enable `dev-python/triton cuda` for NVIDIA.
 
+vLLM needs the overlay's `sci-ml/transformers`, which matches the overlay's
+single-implementation `sci-ml/tokenizers`. The `::gentoo` copy asks for the
+`::gentoo` tokenizers instead and the two cannot be installed together, so mask
+it:
+
+```text title="/etc/portage/package.mask/vllm"
+sci-ml/transformers::gentoo
+```
+
 ### CPU
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cpu
 sci-ml/caffe2 distributed gloo
+dev-python/mistral-common image
+media-libs/opencv python
 ```
 
 ### NVIDIA CUDA
@@ -69,6 +80,9 @@ sci-ml/torchcodec cuda
 dev-python/xgrammar cuda
 dev-util/nvidia-cuda-toolkit profiler
 dev-libs/cutlass tools
+dev-python/mistral-common image
+media-libs/opencv python
+sci-mathematics/z3 python
 ```
 
 ### AMD ROCm
@@ -86,6 +100,9 @@ sci-ml/gloo rocm
 sci-libs/hipBLAS rocsolver
 sci-ml/torchvision rocm
 dev-python/tilelang -cuda rocm
+dev-python/mistral-common image
+media-libs/opencv python
+sci-mathematics/z3 python
 ```
 
 ### Build and serve
@@ -152,6 +169,9 @@ sci-ml/torchcodec cuda
 dev-python/xgrammar cuda
 dev-util/nvidia-cuda-toolkit profiler
 dev-libs/cutlass tools
+dev-python/mistral-common image
+media-libs/opencv python
+sci-mathematics/z3 python
 ```
 
 If the compiler is killed with exit code 9, reduce parallelism:
