@@ -21,13 +21,17 @@ LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 
-# 0.3.26a rebuilds the filter for pandoc 3.13 with no functional change and
-# the same JSON interface (pandoc-types 1.23.1.2). The filter only warns on
-# pandoc version mismatch. A lower bound keeps pandoc-bin viable after bumps;
-# an exact pin instead makes Portage select the source pandoc/GHC stack.
-# Verified 2026-10-30 against the release notes.
+# 0.3.26b rebuilds the filter for pandoc 3.14 from the same 0.3.26 commit
+# with the same JSON interface (pandoc-types 1.23.1.2). The filter only warns
+# on a pandoc version mismatch, but rejects JSON with another
+# pandoc-api-version, so pandoc-bin 3.15 (API 1.24) fails with "Incompatible
+# API versions". A range keeps pandoc-bin viable; an exact pin instead makes
+# Portage select the source pandoc/GHC stack. verified 2026-12-20
 RDEPEND="
-|| ( >=app-text/pandoc-bin-3.10.1 >=app-text/pandoc-3 )
+	|| (
+		( >=app-text/pandoc-bin-3.10.1 <app-text/pandoc-bin-3.15 )
+		>=app-text/pandoc-3
+	)
 "
 
 src_install() {
