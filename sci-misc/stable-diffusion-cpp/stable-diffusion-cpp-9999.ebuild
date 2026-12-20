@@ -39,12 +39,16 @@ PATCHES=(
 	"${FILESDIR}/${PN}-embed-version.patch"
 	# ROCm 10.1's stock LLVM 23 rejects __bf16 vectors for the bf16 MFMA
 	# builtins in the bundled ggml, whose pin already carries the WMMA half
-	# of the fix; same patch as sci-misc/llama-cpp. verified 2026-11-16 at
-	# ggml eeda9ec4
+	# of the fix; same patch as sci-misc/llama-cpp. verified 2026-12-20 at
+	# ggml a40bdf15
 	"${FILESDIR}/${PN}-0_pre1104-hip-bf16-mfma.patch"
-	# Built without an architecture, the CUTLASS kernels crash on an
-	# RTX A4500 (sm_86). verified 2026-11-02
-	"${FILESDIR}/${PN}-0_pre1039-cuda-architectures.patch"
+	# With USE="rocm vulkan", hipcc emits the host-only Vulkan VAE tile
+	# table into the device image and the device link fails. verified
+	# 2026-12-20
+	"${FILESDIR}/${PN}-0_pre1263-vulkan-vae-hipcc.patch"
+	# With USE="rocm -hipblaslt", the HIP host-upload source cannot find
+	# the public header. verified 2026-12-20
+	"${FILESDIR}/${PN}-0_pre1278-hip-include-dir.patch"
 )
 
 # Bundled Oniguruma is BSD-2; utf8proc is MIT with Unicode data; darts-clone
