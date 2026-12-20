@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (333) ---
+# --- pypi (334) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -858,6 +858,10 @@ pypi = "pyopencl"
 source = "pypi"
 pypi = "pyopengl-accelerate"
 
+["dev-python/pyovf"]
+source = "pypi"
+pypi = "pyovf"
+
 ["dev-python/pypdfium2"]
 source = "pypi"
 pypi = "pypdfium2"
@@ -1342,7 +1346,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (265) ---
+# --- github (266) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -3029,6 +3033,12 @@ prefix = "v"
 ["sci-physics/mumax"]
 source = "github"
 github = "mumax/3"
+use_max_tag = true
+prefix = "v"
+
+["sci-physics/mumaxplus"]
+source = "github"
+github = "mumax/plus"
 use_max_tag = true
 prefix = "v"
 
