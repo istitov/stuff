@@ -38,6 +38,62 @@ pick a guide below. The Gentoo Wiki
 [Overlay:Stuff](https://wiki.gentoo.org/wiki/Overlay:Stuff) page is the neutral
 enable reference.
 
+## Start here: Ryzen AI
+
+On a Ryzen AI laptop or mini-PC (Strix Point, Krackan Point, Strix Halo) this
+route ends with a language model answering prompts on the NPU. It needs an
+XDNA 2 NPU ([supported parts](guides/ryzen-ai-npu.md#hardware); Ryzen 7040 /
+8040 are not) and a kernel with `CONFIG_DRM_ACCEL` and `CONFIG_AMD_IOMMU`.
+`ulimit -l` must print `unlimited`; if not, create the
+[locked-memory](guides/ryzen-ai-npu.md#locked-memory-required) limits file and
+log in again. Then enable the overlay, as root:
+
+```bash title="root #"
+emerge --ask app-eselect/eselect-repository
+eselect repository enable stuff
+emerge --sync stuff
+```
+
+Accept the testing keyword for the four overlay packages in the chain and the
+three licenses that cover the NPU firmware and binary kernels, then install the
+runtime and load the kernel module:
+
+```text title="/etc/portage/package.accept_keywords/stuff"
+sci-ml/fastflowlm ~amd64
+dev-libs/xdna-driver ~amd64
+dev-util/xrt ~amd64
+dev-libs/xrt-xdna ~amd64
+```
+
+```text title="/etc/portage/package.license/stuff"
+sci-ml/fastflowlm FastFlowLM-NPU-Binary
+dev-libs/xdna-driver linux-fw-redistributable
+dev-libs/xrt-xdna AMD-Binary-Only
+```
+
+```bash title="root #"
+emerge -av sci-ml/fastflowlm
+modprobe amdxdna
+```
+
+As a normal user, `lsmod` should then show the module and `xrt-smi examine`
+list the NPU and its firmware; `flm run` opens a chat, and an answer to a typed
+prompt is the model running on the NPU:
+
+```bash title="user $"
+lsmod | grep amdxdna
+xrt-smi examine
+flm validate
+flm pull llama3.2:3b
+flm run llama3.2:3b
+```
+
+**Integrated GPU instead:** `sci-misc/llama-cpp` with `USE=vulkan` runs models
+on the Radeon iGPU without the NPU stack; follow
+[llama.cpp, Ollama & llama-swap](guides/llama-setup.md#vulkan). Everything
+else: the [Ryzen AI NPU guide](guides/ryzen-ai-npu.md), [Setup](setup.md) and
+the [AI / ML stack map](ai-stack.md).
+
 ## Guides
 
 Step-by-step walkthroughs for the overlay's headline stacks:
