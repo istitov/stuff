@@ -1,0 +1,74 @@
+Make setup.py fit a distribution build. verified 2026-12-20
+
+- Drop the distutils import, gone from Python 3.12; it only served a
+  Windows CMake version check that CMakeLists.txt already enforces.
+- MUMAXPLUS_BUILD_TYPE overrides the hard-coded Release build type,
+  under which pybind11 strips the modules and CMake adds -O3.
+- Drop the hard-coded -j2; CMAKE_BUILD_PARALLEL_LEVEL sets the jobs.
+- Build only the Python modules, not the install target, which also
+  builds the demo executable and installs it to $CONDA_PREFIX/bin.
+- Drop the install/develop hooks that run pre-commit install.
+
+--- a/setup.py
++++ b/setup.py
+@@ -1,4 +1,3 @@
+-from distutils.version import LooseVersion
+ import os
+ from pathlib import Path
+ import platform
+@@ -21,20 +20,13 @@
+ class CMakeBuild(build_ext):
+     def run(self):
+         try:
+-            out = subprocess.check_output(["cmake", "--version"])
++            subprocess.check_output(["cmake", "--version"])
+         except OSError:
+             raise RuntimeError(
+                 "CMake must be installed to build the following extensions: "
+                 + ", ".join(e.name for e in self.extensions)
+             )
+ 
+-        if platform.system() == "Windows":
+-            cmake_version = LooseVersion(
+-                re.search(r"version\s*([\d.]+)", out.decode()).group(1)
+-            )
+-            if cmake_version < "3.1.0":
+-                raise RuntimeError("CMake >= 3.1.0 is required on Windows")
+-
+         for ext in self.extensions:
+             self.build_extension(ext)
+ 
+@@ -45,7 +37,7 @@
+             "-DPYTHON_EXECUTABLE=" + sys.executable,
+         ]
+ 
+-        cfg = "Debug" if self.debug else "Release"
++        cfg = "Debug" if self.debug else os.environ.get("MUMAXPLUS_BUILD_TYPE", "Release")
+         build_args = ["--config", cfg]
+ 
+         if platform.system() == "Windows":
+@@ -57,7 +49,6 @@
+             build_args += ["--", "/m"]
+         else:
+             cmake_args += ["-DCMAKE_BUILD_TYPE=" + cfg]
+-            build_args += ["--", "-j2"]
+ 
+         env = os.environ.copy()
+         env["CXXFLAGS"] = '{} -DVERSION_INFO=\\"{}\\"'.format(
+@@ -93,7 +84,6 @@
+                     ".",
+                     "--target",
+                     f"_mumaxpluscpp_{precision.lower()}",
+-                    "install",
+                 ]
+                 + build_args,
+                 cwd=build_temp,
+@@ -149,8 +139,6 @@
+     ],
+     cmdclass=dict(
+         build_ext=CMakeBuild,
+-        install=InstallWithPreCommit,
+-        develop=DevelopWithPreCommit,
+     ),
+     zip_safe=False,
+ )

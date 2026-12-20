@@ -1,0 +1,15 @@
+Build against the system pybind11 instead of the pybind11 git
+submodule (2.13.6 upstream), absent from the release tarball.
+verified 2026-12-20
+
+--- a/src/bindings/CMakeLists.txt
++++ b/src/bindings/CMakeLists.txt
+@@ -4,7 +4,7 @@
+ # https://github.com/pybind/pybind11/issues/4825
+ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION OFF)
+ 
+-add_subdirectory(pybind11)
++find_package(pybind11 CONFIG REQUIRED)
+ 
+ pybind11_add_module(${MUMAX_MODULE_NAME}
+     cast.hpp

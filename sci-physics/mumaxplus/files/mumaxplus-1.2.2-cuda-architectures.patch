@@ -1,0 +1,20 @@
+Build for the architectures in CUDAARCHS when it is non-empty.
+Upstream hard-codes CMAKE_CUDA_ARCHITECTURES=native, which needs a GPU
+at build time and ignores the standard CUDAARCHS variable. Native stays
+the fallback. verified 2026-12-20
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -15,7 +15,11 @@
+     set(CMAKE_CUDA_RESOLVE_DEVICE_SYMBOLS TRUE)
+ endif()
+ 
+-set(CMAKE_CUDA_ARCHITECTURES native)
++# Let CUDAARCHS (read by CMake at project()) choose the architectures,
++# keeping upstream's native detection as the fallback.
++if("$ENV{CUDAARCHS}" STREQUAL "")
++    set(CMAKE_CUDA_ARCHITECTURES native)
++endif()
+ 
+ set(FP_PRECISION "SINGLE" CACHE STRING "Floating point precision (SINGLE or DOUBLE)")
+ add_definitions(-DFP_PRECISION=${FP_PRECISION})
