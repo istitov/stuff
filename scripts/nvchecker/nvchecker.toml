@@ -1346,7 +1346,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (266) ---
+# --- github (267) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1483,6 +1483,12 @@ use_max_tag = true
 include_regex = '^therock-[0-9]+\.[0-9]+$'
 from_pattern = '^therock-([0-9]+\.[0-9]+)$'
 to_pattern = '\1.0'
+
+["dev-embedded/qflipper"]
+source = "github"
+github = "flipperdevices/qFlipper"
+use_max_tag = true
+prefix = "v"
 
 ["dev-lang/tcc"]
 source = "github"
@@ -3510,6 +3516,7 @@ prefix = "v"
 # ["dev-qt/qtprintsupport"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtquickcontrols"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtquickcontrols2"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
+# ["dev-qt/qtserialport"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtsql"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtsvg"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qttest"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
