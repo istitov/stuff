@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <use>
+    <flag name="qt5">Build against Qt5 from the overlay's 5.15.19 mirror</flag>
+    <flag name="qt6">Build against Qt6</flag>
+  </use>
+  <upstream>
+    <bugs-to>https://github.com/flipperdevices/qFlipper/issues</bugs-to>
+    <remote-id type="github">flipperdevices/qFlipper</remote-id>
+  </upstream>
+</pkgmetadata>
