@@ -51,10 +51,11 @@ RDEPEND="
 	)
 "
 
-# Match the upstream Cython >=3.1,<3.3 build constraint.
+# Upstream caps Cython below 3.3; 3.1.3 lifted that cap with a pin-only
+# change (silx PR #4731), and this version builds with Cython 3.3.2.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/cython-3.1[${PYTHON_USEDEP}]
-	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 "
 
 DEPEND="${BDEPEND}
