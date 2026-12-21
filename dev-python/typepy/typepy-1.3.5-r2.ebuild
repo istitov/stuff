@@ -19,11 +19,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 # Include the commonly required datetime extra.
+# Upstream caps python-dateutil below 3.0.0; the full test suite passes
+# against 3.0.0 and 4.0.0, so the cap is dropped. verified 2026-12-21
 RDEPEND="
 	>=dev-python/mbstrdecoder-1.0.0[${PYTHON_USEDEP}]
 	<dev-python/mbstrdecoder-2[${PYTHON_USEDEP}]
 	>=dev-python/python-dateutil-2.8.0[${PYTHON_USEDEP}]
-	<dev-python/python-dateutil-3.0.0[${PYTHON_USEDEP}]
 	>=dev-python/pytz-2018.9[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 "
