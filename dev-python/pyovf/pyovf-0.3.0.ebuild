@@ -11,7 +11,7 @@ inherit distutils-r1 flag-o-matic multiprocessing pypi
 
 DESCRIPTION="Read and write OVF (OOMMF Vector Field) files"
 HOMEPAGE="
-	https://gitlab.flavio.be/flavio/pyovf
+	https://gitlab.neng.be/flavio/pyovf
 	https://pypi.org/project/pyovf/
 "
 
