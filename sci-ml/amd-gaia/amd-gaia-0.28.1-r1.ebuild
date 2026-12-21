@@ -53,7 +53,12 @@ RESTRICT="test"
 # opentelemetry-api below 1.46, because 1.46.0 made get_logger's optional
 # arguments keyword-only and FastAPI passes them positionally; 1.46.1
 # accepts them positionally again and 1.46.0 was never packaged here, so
-# the cap is omitted. verified 2026-12-05
+# the cap is omitted. 0.28.1 raises the beautifulsoup4 floor to 4.10 for
+# telling script and style text apart from page text. verified 2026-12-20
+# Upstream caps watchdog below 7 because 7.0.0 starves change delivery
+# on Windows (its DirectoryChangeReader). The Linux observer is not
+# affected, and the file-watcher tests pass against watchdog 7.1.1, so
+# the cap is dropped. verified 2026-12-21
 RDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_cond_dep '
@@ -62,7 +67,7 @@ RDEPEND="
 		<dev-python/anthropic-3[${PYTHON_USEDEP}]
 		>=dev-python/apscheduler-3.10.0[${PYTHON_USEDEP}]
 		<dev-python/apscheduler-4.0[${PYTHON_USEDEP}]
-		dev-python/beautifulsoup4[${PYTHON_USEDEP}]
+		>=dev-python/beautifulsoup4-4.10[${PYTHON_USEDEP}]
 		>=dev-python/charset-normalizer-3.0[${PYTHON_USEDEP}]
 		>=dev-python/cryptography-49.0.0[${PYTHON_USEDEP}]
 		>=dev-python/discord-py-2.7[${PYTHON_USEDEP}]
@@ -87,7 +92,6 @@ RDEPEND="
 		>=dev-python/truststore-0.10.3[${PYTHON_USEDEP}]
 		>=dev-python/tzlocal-4.0[${PYTHON_USEDEP}]
 		>=dev-python/watchdog-2.1.0[${PYTHON_USEDEP}]
-		<dev-python/watchdog-7[${PYTHON_USEDEP}]
 		api? (
 			>=dev-python/fastapi-0.115.0[${PYTHON_USEDEP}]
 			>=dev-python/python-multipart-0.0.9[${PYTHON_USEDEP}]
