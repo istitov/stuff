@@ -1,0 +1,96 @@
+Support nanobind 3
+
+Backport of upstream commit 97c808222 ("support nanobind 3", gemmi
+master, 2026-09-22), trimmed to the CMake version check and the four
+binding sources. The released pyproject already leaves nanobind
+unbounded; the CI files and the new split-mode and free-threaded
+options are left out.
+
+https://github.com/project-gemmi/gemmi/commit/97c808222
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -470,7 +470,10 @@
+       COMMAND "${Python_EXECUTABLE}" -m nanobind --cmake_dir
+       OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE nb_cmake_dir)
+     list(APPEND CMAKE_PREFIX_PATH "${nb_cmake_dir}")
+-    find_package(nanobind 2.4.0 CONFIG REQUIRED)
++    find_package(nanobind CONFIG REQUIRED)
++    if (nanobind_VERSION VERSION_LESS "2.4.0" OR nanobind_VERSION VERSION_GREATER_EQUAL "4.0.0")
++      message(FATAL_ERROR "nanobind version must be >= 2.4.0 and < 4.0.0 (found ${nanobind_VERSION})")
++    endif()
+     message(STATUS "Found nanobind ${nanobind_VERSION}: ${NB_DIR}")
+   endif()
+   nanobind_add_module(gemmi_py NOMINSIZE
+diff --git a/python/hkl.cpp b/python/hkl.cpp
+--- a/python/hkl.cpp
++++ b/python/hkl.cpp
+@@ -318,7 +318,7 @@
+         self.add_if_valid({h(i, 0), h(i, 1), h(i, 2)}, 0, 0, v(i), s(i));
+       self.type = DataType::Unmerged;
+       self.switch_to_asu_indices();
+-    }, nb::arg("cell"), nb::arg("sg").none(false),
++    }, nb::arg("cell"), nb::arg("sg"),
+        nb::arg("miller_array"), nb::arg("value_array"), nb::arg("sigma_array"))
+     ;
+ 
+diff --git a/python/make_iterator.h b/python/make_iterator.h
+--- a/python/make_iterator.h
++++ b/python/make_iterator.h
+@@ -4,7 +4,18 @@
+ // This wrapper simplifies the call to nb::make_iterator (by assuming
+ // the name "iterator") and changes the default rv_policy to what it was
+ // in pybind11 and nanobind<2.0.
+-template<nb::rv_policy Policy = nb::rv_policy::reference_internal, typename S, typename T>
++#if defined(NB_VERSION_MAJOR) && NB_VERSION_MAJOR >= 3
++template <typename S, typename T>
++auto usual_iterator(const S&, T& value) {
++  return nb::make_iterator<nb::rv_policy::reference_internal>(nb::type<S>(), "iterator", value);
++}
++template <auto Policy, typename S, typename T>
++auto usual_iterator(const S&, T& value) {
++  return nb::make_iterator<Policy>(nb::type<S>(), "iterator", value);
++}
++#else
++template <nb::rv_policy Policy = nb::rv_policy::reference_internal, typename S, typename T>
+ auto usual_iterator(const S&, T& value) {
+   return nb::make_iterator<Policy>(nb::type<S>(), "iterator", value);
+ }
++#endif
+diff --git a/python/mol.cpp b/python/mol.cpp
+--- a/python/mol.cpp
++++ b/python/mol.cpp
+@@ -34,7 +34,11 @@
+     if (!nb::isinstance<nb::sequence>(ret))
+       throw std::runtime_error("return value should be a sequence");
+     for (nb::handle nurse : ret)
++#if defined(NB_VERSION_MAJOR) && NB_VERSION_MAJOR >= 3
++      nb::keep_alive_obj(nurse, args[0]);
++#else
+       nb::detail::keep_alive(nurse.ptr(), args[0]);
++#endif
+   }
+ };
+ 
+diff --git a/python/scaling.cpp b/python/scaling.cpp
+--- a/python/scaling.cpp
++++ b/python/scaling.cpp
+@@ -22,7 +22,7 @@
+     .def_prop_rw("parameters", &Scaling::get_parameters,
+                   (void (Scaling::*)(const std::vector<double>&)) &Scaling::set_parameters)
+     .def("prepare_points", &Scaling::prepare_points,
+-         nb::arg("calc"), nb::arg("obs"), nb::arg("mask")=static_cast<FPhiData*>(nullptr))
++         nb::arg("calc"), nb::arg("obs"), nb::arg("mask")=nb::none())
+     .def("fit_isotropic_b_approximately", &Scaling::fit_isotropic_b_approximately)
+     .def("fit_b_star_approximately", &Scaling::fit_b_star_approximately)
+     .def("fit_parameters", &Scaling::fit_parameters)
+@@ -36,7 +36,7 @@
+     })
+     .def("get_solvent_scale", &Scaling::get_solvent_scale, nb::arg("stol2"))
+     .def("scale_data", &Scaling::scale_data,
+-         nb::arg("asu_data"), nb::arg("mask_data")=static_cast<FPhiData*>(nullptr))
++         nb::arg("asu_data"), nb::arg("mask_data")=nb::none())
+     .def("scale_value", &Scaling::scale_value,
+          nb::arg("hkl"), nb::arg("f_value"), nb::arg("mask_value"))
+     ;
