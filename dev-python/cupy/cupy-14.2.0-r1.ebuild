@@ -40,12 +40,17 @@ DEPEND="
 	<dev-python/cuda-pathfinder-2[${PYTHON_USEDEP}]
 "
 RDEPEND="${DEPEND}"
+# Upstream pins Cython below 3.3 without a stated reason. Built with
+# Cython 3.3.2, the core, creation, math, manipulation, linalg, random
+# and fft tests pass on a CUDA GPU apart from two TakeTypeMismatch cases
+# (failing the same way on a Cython 3.2 build) and test expectations that
+# NumPy 2.5 outdated and 14.3.0 updated, so the cap is dropped.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-77[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2[${PYTHON_USEDEP}]
-	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 "
 
 EPYTEST_PLUGINS=()
