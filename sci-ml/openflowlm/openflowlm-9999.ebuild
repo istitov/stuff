@@ -23,7 +23,8 @@ LICENSE="MIT Apache-2.0 FastFlowLM-Terms"
 SLOT="0"
 
 # The kernel toolchain (mlir-aie and Peano wheels) is pip-installed into a
-# build-time venv, and tokenizers-cpp fetches Rust crates.
+# build-time venv, the kernel export clones mlir-aie for its toolchain
+# metadata, and tokenizers-cpp fetches Rust crates. verified 2026-12-21
 PROPERTIES="live"
 RESTRICT="bindist network-sandbox"
 
@@ -58,15 +59,18 @@ DEPEND="
 CMAKE_USE_DIR="${S}/src"
 
 # Every engine library is a FastFlowLM prebuilt; only bin/oflm is compiled.
-QA_PREBUILT="opt/openflowlm/lib*/lib*.so"
+# The diffusion kernels are AIE ELF images for the NPU, which the QA check
+# does not recognise; src_install keeps strip off them. verified 2026-12-21
+QA_PREBUILT="
+	opt/openflowlm/lib*/lib*.so
+	opt/openflowlm/share/oflm/xclbins/*/open_kernels/*.elf
+"
 
 src_prepare() {
 	# Link XRT's aiebu, not the prebuilt copy upstream ships.
 	rm "${S}"/src/lib/xrt/{libaiebu.a,aiebu_static.lib} || die
 	rm -r "${S}"/src/include/aiebu || die
-	# test/ names its sources as ${CMAKE_SOURCE_DIR}/src/..., which assumes a
-	# repo-root configure; from src/ it resolves to src/src/ and cmake fails.
-	# Nothing here runs the tests. verified 2026-11-02
+	# Nothing here runs the tests, so test/ stays unbuilt. verified 2026-12-21
 	cmake_comment_add_subdirectory -f src test
 	cmake_src_prepare
 }
@@ -102,23 +106,19 @@ print(next(c["cacheVariables"]["OFLM_VERSION"] for c in p["configurePresets"]
 src_compile() {
 	cmake_src_compile
 
-	# The open LLM kernels compile without a device. The BERT embedding sets
-	# allocate buffers on the NPU itself during export, and a package build
-	# should not depend on the device, so they are skipped.
-	#
-	# granite42-3b and phi4-mini-4b fail upstream: their attention pv kernels
-	# have an odd number of 256-row blocks (M=1280, M=768), which
-	# gemm_pretiled.py cannot split into its row-block pairs ("tensor does not
-	# divide evenly into tile groups"). verified 2026-10-06
+	# The open LLM and diffusion kernels compile without a device. The BERT
+	# embedding sets allocate buffers on the NPU itself during export, and a
+	# package build should not depend on the device, so they are skipped.
 	local -x OFLM_VENV_DIR="${T}/ironvenv"
 	local -x PIP_CACHE_DIR="${T}/pip-cache"
 	"${EPYTHON}" utilities/export-kernels.py --skip-bert \
-		--skip-specs granite42-3b,phi4-mini-4b \
 		--jobs "$(makeopts_jobs)" || die "kernel export failed"
 }
 
 src_install() {
 	cmake_src_install
+	# NPU kernel images, not host code; strip cannot read them.
+	dostrip -x /opt/openflowlm/share/oflm/xclbins
 
 	local oflm_libdir="/opt/openflowlm/$(get_libdir)"
 
