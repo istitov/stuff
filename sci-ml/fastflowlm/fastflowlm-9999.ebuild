@@ -16,11 +16,9 @@ HOMEPAGE="
 EGIT_REPO_URI="https://github.com/ROCm/FastFlowLM.git"
 EGIT_SUBMODULES=( '*' )
 
-# The CLI is MIT. Since 1.0.9 the bundled NPU kernels and engine libraries
-# are under upstream's LICENSE_BINARY.txt, which replaced TERMS.md: closed
-# source, free for any use, redistributable unmodified with the licence.
-# verified 2026-10-16
-LICENSE="MIT FastFlowLM-NPU-Binary"
+# From 1.0.17 all of FastFlowLM is MIT, the bundled NPU kernels and engine
+# libraries included; LICENSE_BINARY.txt is gone. verified 2026-12-21
+LICENSE="MIT"
 SLOT="0"
 IUSE="gemma4e-source hrx openrc systemd"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
