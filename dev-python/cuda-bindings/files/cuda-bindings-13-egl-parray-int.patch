@@ -1,0 +1,31 @@
+Accept plain ints in the EGL frame pArray setters
+
+Cython 3.3 checks declared list item types at runtime, so the
+list[CUarray] / list[cudaArray_t] annotation makes the setters reject
+the plain ints they convert anyway. Widen the annotation as upstream's
+generator does from 13.5.1 on (see NVIDIA/cuda-python#2771).
+
+diff --git a/cuda/bindings/driver.pyx b/cuda/bindings/driver.pyx
+--- a/cuda/bindings/driver.pyx
++++ b/cuda/bindings/driver.pyx
+@@ -26277,7 +26277,7 @@
+     def pArray(self):
+         return [CUarray(init_value=<void_ptr>_pArray) for _pArray in self._pvt_ptr[0].frame.pArray]
+     @pArray.setter
+-    def pArray(self, pArray : list[CUarray]):
++    def pArray(self, pArray : list[CUarray | int]):
+         if len(pArray) != 3:
+             raise IndexError('not enough values found during array assignment, expected 3, got', len(pArray))
+         pArray = [int(_pArray) for _pArray in pArray]
+diff --git a/cuda/bindings/runtime.pyx b/cuda/bindings/runtime.pyx
+--- a/cuda/bindings/runtime.pyx
++++ b/cuda/bindings/runtime.pyx
+@@ -20219,7 +20219,7 @@
+     def pArray(self):
+         return [cudaArray_t(init_value=<void_ptr>_pArray) for _pArray in self._pvt_ptr[0].frame.pArray]
+     @pArray.setter
+-    def pArray(self, pArray : list[cudaArray_t]):
++    def pArray(self, pArray : list[cudaArray_t | int]):
+         if len(pArray) != 3:
+             raise IndexError('not enough values found during array assignment, expected 3, got', len(pArray))
+         pArray = [int(_pArray) for _pArray in pArray]
