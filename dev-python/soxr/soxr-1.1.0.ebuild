@@ -21,10 +21,12 @@ RDEPEND="
 	${DEPEND}
 	dev-python/numpy[${PYTHON_USEDEP}]
 "
+# 1.1.0 caps nanobind below 3; it builds against 3.1.0 unchanged and its
+# tests pass, and 1.2.0 allows <4, so take that bound. verified 2026-12-21
 BDEPEND="
 	>=dev-python/scikit-build-core-0.11[${PYTHON_USEDEP}]
 	>=dev-python/nanobind-2[${PYTHON_USEDEP}]
-	<dev-python/nanobind-3[${PYTHON_USEDEP}]
+	<dev-python/nanobind-4[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
 "
