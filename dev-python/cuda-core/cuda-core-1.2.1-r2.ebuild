@@ -49,15 +49,14 @@ DEPEND="${RDEPEND}"
 # narrowed critical sections that 3.3 warns about, which warning_errors
 # makes fatal; that change is backported and the cap dropped.
 # verified 2026-12-21
+# Upstream asks for setuptools-scm >=8,!=10.1; with only 10.3.4 left in
+# ::gentoo that is just >=10.1.1, which these releases build with.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
 	dev-python/cuda-bindings[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
-	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
-	|| (
-		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
-		>=dev-python/setuptools-scm-10.1.1[${PYTHON_USEDEP}]
-	)
+	>=dev-python/setuptools-scm-10.1.1[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
 
