@@ -1,0 +1,164 @@
+Build with Cython 3.3
+
+Backport of the cuda_core part of upstream PR #2771 ("Bump Cython to
+>=3.3,<3.4", merged 2026-11-30). Cython 3.3 warns about calls made
+inside a critical section, and cuda_core builds with warning_errors, so
+narrow the critical sections to the cdef attribute check-and-set, and
+give WorkqueueResourceOptions a hand-written __init__ in place of the
+dataclass-generated one that 3.3 wraps in a critical section. The
+torch tensor type cache hunk is left out: that code postdates these
+releases.
+
+https://github.com/NVIDIA/cuda-python/pull/2771
+diff --git a/cuda/core/_device_resources.pyi b/cuda/core/_device_resources.pyi
+--- a/cuda/core/_device_resources.pyi
++++ b/cuda/core/_device_resources.pyi
+@@ -40,7 +40,7 @@
+     preferred_coscheduled_sm_count: int | SequenceABC[int] | None = None
+     backfill: bool | SequenceABC[bool] = False
+ 
+-@dataclass
++@dataclass(init=False)
+ class WorkqueueResourceOptions:
+     """Customizable :obj:`WorkqueueResource.configure` options.
+ 
+@@ -60,7 +60,7 @@
+     sharing_scope: WorkqueueSharingScopeType | str | None = None
+     concurrency_limit: int | None = None
+ 
+-    def __post_init__(self): ...
++    def __init__(self, sharing_scope: WorkqueueSharingScopeType | str | None=None, concurrency_limit: int | None=None): ...
+ 
+ class SMResource:
+     """Represent an SM (streaming multiprocessor) resource partition.
+diff --git a/cuda/core/_device_resources.pyx b/cuda/core/_device_resources.pyx
+--- a/cuda/core/_device_resources.pyx
++++ b/cuda/core/_device_resources.pyx
+@@ -110,7 +110,7 @@
+     backfill: bool | SequenceABC[bool] = False
+ 
+ 
+-@dataclass
++@dataclass(init=False)
+ cdef class WorkqueueResourceOptions:
+     """Customizable :obj:`WorkqueueResource.configure` options.
+ 
+@@ -131,13 +131,19 @@
+     sharing_scope: WorkqueueSharingScopeType | str | None = None
+     concurrency_limit: int | None = None
+ 
+-    def __post_init__(self):
++    def __init__(
++        self,
++        sharing_scope: WorkqueueSharingScopeType | str | None = None,
++        concurrency_limit: int | None = None,
++    ):
+         from cuda.core.typing import WorkqueueSharingScopeType
+-        check_str_enum(self.sharing_scope, WorkqueueSharingScopeType, allow_none=True)
+-        if self.concurrency_limit is not None and self.concurrency_limit < 1:
++        check_str_enum(sharing_scope, WorkqueueSharingScopeType, allow_none=True)
++        if concurrency_limit is not None and concurrency_limit < 1:
+             raise ValueError(
+-                f"concurrency_limit must be >= 1, got {self.concurrency_limit}"
++                f"concurrency_limit must be >= 1, got {concurrency_limit}"
+             )
++        self.sharing_scope = sharing_scope
++        self.concurrency_limit = concurrency_limit
+ 
+ 
+ cdef inline int _validate_split_field_length(
+diff --git a/cuda/core/_memory/_buffer.pyx b/cuda/core/_memory/_buffer.pyx
+--- a/cuda/core/_memory/_buffer.pyx
++++ b/cuda/core/_memory/_buffer.pyx
+@@ -439,7 +439,6 @@
+         return _ipc.Buffer_from_ipc_descriptor(cls, mr, ipc_descriptor, stream)
+ 
+     @property
+-    @cython.critical_section
+     def ipc_descriptor(self) -> IPCBufferDescriptor:
+         """Descriptor for sharing this buffer with other processes.
+ 
+@@ -448,11 +447,16 @@
+         """
+         Buffer_check_open(self)
+         cdef object ipc_data
+-        if self._ipc_data is None:
++        with cython.critical_section(self):
++            ipc_data = self._ipc_data
++        if ipc_data is None:
+             ipc_data = IPCDataForBuffer(_ipc.Buffer_get_ipc_descriptor(self), False)
+-            if self._ipc_data is None:
+-                self._ipc_data = ipc_data
+-        return self._ipc_data.ipc_descriptor
++            with cython.critical_section(self):
++                if self._ipc_data is None:
++                    self._ipc_data = ipc_data
++                else:
++                    ipc_data = self._ipc_data
++        return ipc_data.ipc_descriptor
+ 
+     def close(self, stream: Stream | GraphBuilder | None = None) -> None:
+         """Deallocate this buffer asynchronously on the given stream.
+diff --git a/cuda/core/_memoryview.pyx b/cuda/core/_memoryview.pyx
+--- a/cuda/core/_memoryview.pyx
++++ b/cuda/core/_memoryview.pyx
+@@ -565,7 +565,6 @@
+                 self._layout = layout
+         return self._layout
+ 
+-    @cython.critical_section
+     cdef inline object get_buffer(self):
+         """
+         Returns Buffer instance with the underlying data.
+@@ -574,7 +573,9 @@
+         Otherwise, it will create a new instance with owner set to the exporting object.
+         """
+         cdef object buffer
+-        if self._buffer is None:
++        with cython.critical_section(self):
++            buffer = self._buffer
++        if buffer is None:
+             if isinstance(self.exporting_obj, Buffer):
+                 buffer = self.exporting_obj
+             elif self.dl_tensor != NULL:
+@@ -584,15 +585,18 @@
+                 return Buffer.from_handle(self.ptr, 0, owner=self)
+             else:
+                 buffer = Buffer.from_handle(self.ptr, 0, owner=self.exporting_obj)
+-            if self._buffer is None:
+-                self._buffer = buffer
+-        return self._buffer
++            with cython.critical_section(self):
++                if self._buffer is None:
++                    self._buffer = buffer
++                else:
++                    buffer = self._buffer
++        return buffer
+ 
+-    @cython.critical_section
+     cdef inline object get_dtype(self):
+         cdef object dtype
+-        if self._dtype is None:
+-            dtype = None
++        with cython.critical_section(self):
++            dtype = self._dtype
++        if dtype is None:
+             if self.dl_tensor != NULL:
+                 dtype = dtype_dlpack_to_numpy(&self.dl_tensor.dtype)
+             elif isinstance(self.metadata, int):
+@@ -601,9 +605,12 @@
+                     self.metadata)
+             elif self.metadata is not None:
+                 dtype = _typestr2dtype(self.metadata["typestr"])
+-            if self._dtype is None:
+-                self._dtype = dtype
+-        return self._dtype
++            with cython.critical_section(self):
++                if self._dtype is None:
++                    self._dtype = dtype
++                else:
++                    dtype = self._dtype
++        return dtype
+ 
+ 
+ cdef void _smv_pycapsule_deleter(object capsule) noexcept:

@@ -45,11 +45,14 @@ RDEPEND="
 	dev-util/nvidia-cuda-toolkit:=
 "
 DEPEND="${RDEPEND}"
+# Upstream pins Cython below 3.3. Its 3.3 bump (NVIDIA/cuda-python#2771)
+# narrowed critical sections that 3.3 warns about, which warning_errors
+# makes fatal; that change is backported and the cap dropped.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
 	dev-python/cuda-bindings[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
-	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 	|| (
 		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
@@ -58,7 +61,10 @@ BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 "
 
-PATCHES=( "${FILESDIR}/${PN}-1.2.2-no-forced-strip.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-1.2.2-no-forced-strip.patch"
+	"${FILESDIR}/${PN}-1.2-cython-3.3.patch"
+)
 
 # build_hooks.py requires CUDA_HOME to locate cuda.h.
 export CUDA_HOME=/opt/cuda

@@ -56,12 +56,15 @@ RDEPEND="
 	dev-util/nvidia-cuda-toolkit:=
 "
 DEPEND="${RDEPEND}"
+# Upstream pins Cython below 3.3. Its 3.3 bump (NVIDIA/cuda-python#2771)
+# narrowed critical sections that 3.3 warns about, which warning_errors
+# makes fatal; that change is backported and the cap dropped.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
 	>=dev-python/cuda-bindings-13.5.0[${PYTHON_USEDEP}]
 	<dev-python/cuda-bindings-14[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
-	<dev-python/cython-3.3[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-8[${PYTHON_USEDEP}]
 	|| (
 		<dev-python/setuptools-scm-10.1[${PYTHON_USEDEP}]
@@ -83,6 +86,10 @@ src_unpack() {
 	[[ -f ${dest}/libcudacxx/include/cuda/tma ]] ||
 		die "pinned CCCL lacks <cuda/tma>; build_hooks.py would reject it"
 }
+
+PATCHES=(
+	"${FILESDIR}/${PN}-1.3-cython-3.3.patch"
+)
 
 src_prepare() {
 	# ${S}/_build_shared.py is a link into cuda_bindings_13, outside ${S}.
