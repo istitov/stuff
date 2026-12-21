@@ -23,9 +23,12 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+# 4.4.1 caps uv-build below 0.13; uv_build 0.13 only warns about that and
+# builds a working package, and 4.4.2 allows <1, so take that bound.
+# verified 2026-12-21
 BDEPEND="
 	>=dev-python/uv-build-0.11[${PYTHON_USEDEP}]
-	<dev-python/uv-build-0.13[${PYTHON_USEDEP}]
+	<dev-python/uv-build-1[${PYTHON_USEDEP}]
 	test? (
 		>=dev-python/fakeredis-2.31.0[${PYTHON_USEDEP}]
 		>=dev-python/redis-5.0[${PYTHON_USEDEP}]
