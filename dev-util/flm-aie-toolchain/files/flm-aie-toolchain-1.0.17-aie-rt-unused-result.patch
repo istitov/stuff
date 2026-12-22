@@ -1,0 +1,12 @@
+The top-level CMakeLists.txt adds -Werror=unused, and aie-rt's
+xaie_amdair.c ignores the results of write() and read(), so keep that
+one file's unused-result warnings from failing the build.
+
+--- a/runtime_lib/CMakeLists.txt
++++ b/runtime_lib/CMakeLists.txt
+@@ -154,3 +154,5 @@
+         ${CMAKE_INSTALL_PREFIX}/include
+ )
+ 
++set_source_files_properties("${XAIE_SOURCE_DIR}/io_backend/ext/xaie_amdair.c"
++  PROPERTIES COMPILE_OPTIONS "-Wno-error=unused-result")

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription lang="en">
+    Build FastFlowLM kernels for AMD XDNA 2 using the MLIR-AIE fork and
+    Peano compiler selected for the corresponding FastFlowLM release.
+    Run flm-aie make bitstream from a kernel project in FLM_Xclbin.
+    The tools are optional for users of the prebuilt FastFlowLM kernels.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">ngdxzy/mlir-aie</remote-id>
+    <remote-id type="pypi">nanobind</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,19 @@
+_is_decl() compares a function's bytecode with a hardcoded empty body for
+each Python minor and raises NotImplementedError on 3.14. For 3.14, compare
+with the bytecode and constants of an empty lambda instead.
+
+--- a/python/helpers/dialects/ext/func.py
++++ b/python/helpers/dialects/ext/func.py
+@@ -199,7 +199,11 @@
+ 
+     def _is_decl(self):
+         # magic constant found from looking at the code for an empty fn
+-        if sys.version_info.minor == 13:
++        if sys.version_info.minor == 14:
++            code = self.body_builder.__code__
++            empty = (lambda: None).__code__
++            return code.co_code == empty.co_code and code.co_consts == empty.co_consts
++        elif sys.version_info.minor == 13:
+             return self.body_builder.__code__.co_code == b"\x95\x00g\x00"
+         elif sys.version_info.minor == 12:
+             return self.body_builder.__code__.co_code == b"\x97\x00y\x00"

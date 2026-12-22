@@ -1,0 +1,15 @@
+#!/bin/bash
+# Keep the release-specific compiler and Python bindings private to this command.
+set -eu
+if (( $# == 0 )); then
+	echo "Usage: flm-aie COMMAND [ARG ...]" >&2
+	exit 2
+fi
+root=$(realpath "$(dirname "$0")/../../opt/flm-aie-toolchain")
+export MLIR_AIE_DIR=$root
+export MLIR_AIE_INSTALL_DIR=$root/install
+export PEANO_INSTALL_DIR=$root/llvm-aie
+export PATH="$MLIR_AIE_INSTALL_DIR/bin:$PATH"
+export PYTHONPATH="$MLIR_AIE_INSTALL_DIR/python${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONNOUSERSITE=1
+exec "$@"
