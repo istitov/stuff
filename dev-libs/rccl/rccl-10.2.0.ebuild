@@ -39,6 +39,7 @@ REQUIRED_USE="${ROCM_REQUIRED_USE}"
 # backtrace is off by default, so neither libfmt nor binutils-libs is used.
 # verified 2026-11-19
 RDEPEND="
+	dev-libs/rocprofiler-register:${SLOT}
 	dev-util/hip:${SLOT}
 	dev-util/amdsmi:${SLOT}
 	roctracer? ( dev-util/roctracer:${SLOT} )
