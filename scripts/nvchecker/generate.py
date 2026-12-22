@@ -565,6 +565,11 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "sci-ml/flm-q4nx-converter": {
         "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
     },
+    # The toolchain is versioned after the FastFlowLM release whose pins it
+    # carries; its source fork has no matching tags. verified 2026-12-22
+    "dev-util/flm-aie-toolchain": {
+        "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$",
+    },
     # ROCm/FlyDSL tags releases `vX.Y.Z` and fix-ups `vX.Y.Z.W` (v0.3.4.1),
     # plus `vX.Y.Z.devN` snapshots; none of them follow the org-wide
     # therock-X.Y line, which would match nothing here. Keep releases only.
@@ -602,6 +607,9 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
 # wrong repo". Conflating them would mean restating the whole filter per
 # package.
 GITHUB_REPO_OVERRIDES: dict[str, str] = {
+    # Fetched from the ngdxzy/mlir-aie fork, but a new version follows a
+    # FastFlowLM release that changes the pins. verified 2026-12-22
+    "dev-util/flm-aie-toolchain": "ROCm/FastFlowLM",
     # rccl, rocRAND, rocSOLVER, rocSPARSE and rocThrust were folded into AMD's
     # two ROCm monorepos. Their standalone ROCm/* repos are NOT archived and
     # still take commits (all pushed within the last two weeks as of
