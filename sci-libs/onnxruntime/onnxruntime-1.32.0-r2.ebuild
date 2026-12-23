@@ -58,16 +58,19 @@ RESTRICT="!test? ( test )"
 # translation units shadowed them with a patched copy of one exact release and
 # the dependency was pinned to it; the toolkit floor is what keeps both gone.
 # verified 2026-09-26
-# The system-libraries patch makes ONNX a required find_package, so its floor
-# lives here; upstream's tensor element-type tables now cover the float6
-# formats ONNX 1.23 added, which puts that floor at 1.23.0. verified
-# 2026-11-14
+# The system-libraries patch makes ONNX a required find_package with no
+# version check, so the bounds live here. Upstream pins ONNX 1.23.2 (opset
+# 28). Against ONNX 1.24 (opset 29), seven tests fail: opset-29 models lose
+# the transpose optimizer and attention fusion, and ONNX's own checks pre-empt
+# several of ORT's. Models using ops new in opset 29 also fail to load. The
+# floor is 1.23.2-r2 for its LayerNorm axis fix. verified 2026-12-23
 RDEPEND="
 	dev-cpp/abseil-cpp:=
 	dev-libs/cpuinfo
 	dev-libs/protobuf:=
 	dev-libs/re2:=
-	>=sci-ml/onnx-1.23.0[disableStaticReg]
+	>=sci-ml/onnx-1.23.2-r2[disableStaticReg]
+	<sci-ml/onnx-1.24
 	cuda? (
 		dev-libs/cudnn:=
 		>=dev-util/nvidia-cuda-toolkit-13.4:=
@@ -75,7 +78,8 @@ RDEPEND="
 
 	python? (
 		${PYTHON_DEPS}
-		>=sci-ml/onnx-1.23.0[${PYTHON_USEDEP}]
+		>=sci-ml/onnx-1.23.2-r2[${PYTHON_USEDEP}]
+		<sci-ml/onnx-1.24
 		dev-python/flatbuffers[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.21.6[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
