@@ -1350,7 +1350,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (268) ---
+# --- github (269) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2984,6 +2984,12 @@ prefix = "v"
 ["sci-ml/sherpa-onnx"]
 source = "github"
 github = "k2-fsa/sherpa-onnx"
+use_max_tag = true
+prefix = "v"
+
+["sci-ml/strixite"]
+source = "github"
+github = "shawnshekari/strixite"
 use_max_tag = true
 prefix = "v"
 
