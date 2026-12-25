@@ -46,6 +46,9 @@ RESTRICT="test studio? ( network-sandbox )"
 # requirements (<=1.20.0). Verified 2026-12-10. 2026.12.10 raised the
 # transformers ceiling from 5.18.0 to 5.27.1 and the datasets one from <5.0.0
 # to <=5.2.0. verified 2026-12-17
+# Studio's huggingface_hub<2 cap forbids transformers >=5.25.0 (which
+# requires huggingface_hub >=2.4.0), so the studio branch additionally caps
+# transformers below 5.25. verified 2026-12-24
 # usearch (HNSW search over large RAG scopes) left the studio extra; Studio
 # now pip-installs it on demand, which the system-hnsw patch turns off.
 # core/rag/vec_ann.py falls back to exact search, and usearch is not
@@ -109,6 +112,7 @@ RDEPEND="
 	studio? (
 		>=sci-ml/huggingface_hub-1.32[${PYTHON_SINGLE_USEDEP}]
 		<sci-ml/huggingface_hub-2[${PYTHON_SINGLE_USEDEP}]
+		<sci-ml/transformers-5.25[${PYTHON_SINGLE_USEDEP}]
 		dev-python/spandrel[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			dev-python/fastapi[${PYTHON_USEDEP}]
