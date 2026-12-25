@@ -244,6 +244,31 @@ python_test() {
 
 src_test() {
 	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign"
+
+	if use cuda; then
+		# src_configure's cuda_add_sandbox opens only the /dev/nvidia* nodes
+		# present then. nvidia-uvm and nvidia-caps can appear later, on first
+		# CUDA use; where a sandbox.d file lists them for prediction, writes
+		# to them are then refused without a violation report, a likely cause
+		# of "no CUDA-capable device" in the tests. Write entries override
+		# prediction and may name nodes that do not exist yet; each path is
+		# matched separately. verified 2026-12-25
+		if [[ ! -e /dev/nvidiactl ]]; then
+			eerror "/dev/nvidiactl does not exist: the CUDA tests need a GPU with"
+			eerror "the NVIDIA driver loaded. Test without USE=cuda otherwise."
+			die "No NVIDIA GPU available for the CUDA tests"
+		fi
+		if ! SANDBOX_WRITE=/dev/nvidiactl test -w /dev/nvidiactl; then
+			eerror "User $(id -nu) can't write /dev/nvidiactl, which the CUDA tests"
+			eerror "need. The device is usually in group \"video\"; is the user too?"
+			die "No write access to the GPU for the CUDA tests"
+		fi
+		cuda_add_sandbox -w
+		addwrite /dev/nvidia-caps
+		addwrite /dev/nvidia-uvm
+		addwrite /dev/nvidia-uvm-tools
+	fi
+
 	cmake_src_test
 
 	if use python ; then
