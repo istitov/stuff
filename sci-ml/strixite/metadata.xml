@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription lang="en">
+    strixite is an LLM inference engine written from scratch in HIP, with
+    hand-written kernels and no llama.cpp, ggml or vendor libraries
+    underneath. It serves Qwen4-35B-A3B and Qwen3.8-Flash-Next from
+    upstream's own strixw weight format through an OpenAI-compatible API
+    (chat completions and Responses), with tool calls, structured output,
+    image input, multi-token prediction and a RAM and disk prompt cache.
+
+    It targets one chip, the AMD Strix Halo iGPU (gfx1151), and upstream
+    tests it on a 128 GB machine. Upstream builds it with a TheRock ROCm
+    tarball; this package uses the system ROCm and its rocm-llvm clang.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">shawnshekari/strixite</remote-id>
+    <bugs-to>https://github.com/shawnshekari/strixite/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

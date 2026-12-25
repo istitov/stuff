@@ -1,0 +1,38 @@
+Use the system libwebp instead of the bundled decoder subset. That subset
+leaves out the AVX2 sources, so the build fails to link when CFLAGS
+enable AVX2; the server calls only the public decode API.
+
+diff -ru a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -266,13 +266,11 @@
+ set_source_files_properties(third_party/stb_impl/stb_impl.cpp PROPERTIES COMPILE_OPTIONS
+     "-Wno-missing-field-initializers")  # the vendored headers' own designated-init style (unmodified)
+ 
+-# The vendored libwebp decoder (third_party/libwebp/README.strix.md): exactly the decoder subset of libwebp 1.6.0's
+-# own makefile.unix lists, x86 only, unmodified, built as C11.
+-file(GLOB strix_webp_sources CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/third_party/libwebp/src/*/*.c")
+-add_library(strix_webp STATIC ${strix_webp_sources})
+-target_include_directories(strix_webp SYSTEM PUBLIC "${CMAKE_SOURCE_DIR}/third_party/libwebp")
+-set_target_properties(strix_webp PROPERTIES C_STANDARD 11 C_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
+-target_compile_options(strix_webp PRIVATE -O2 -w)  # third-party code kept unmodified, warnings included
++# The system libwebp's decoder.
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(WEBP REQUIRED IMPORTED_TARGET libwebp)
++add_library(strix_webp INTERFACE)
++target_link_libraries(strix_webp INTERFACE PkgConfig::WEBP)
+ 
+ # The server on the real model (HIP runtime via strix_model).
+ add_library(strix_serve_model STATIC models/qwen4/qwen4exp_backend.cpp)
+diff -ru a/serve/vision_preprocess.cpp b/serve/vision_preprocess.cpp
+--- a/serve/vision_preprocess.cpp
++++ b/serve/vision_preprocess.cpp
+@@ -6,7 +6,7 @@
+ 
+ #include "common/check.hpp"
+ 
+-#include <src/webp/decode.h>  // third_party/libwebp (the vendored decoder)
++#include <webp/decode.h>
+ #include <stb_image.h>  // third_party/stb (declarations; the impl is in third_party/stb_impl)
+ 
+ #include <algorithm>

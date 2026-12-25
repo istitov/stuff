@@ -1,0 +1,20 @@
+Find libamdhip64 in a system ROCm, which keeps it in lib64, and drop the
+rpath into the ROCm prefix: the system linker path already covers /usr.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -109,13 +109,12 @@
+                         "${CMAKE_BINARY_DIR}/CMakeFiles/CMakeConfigureLog.yaml.")
+ endif()
+ 
+-find_library(STRIX_HIP_LIB amdhip64 PATHS "${STRIX_ROCM_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
++find_library(STRIX_HIP_LIB amdhip64 PATHS "${STRIX_ROCM_ROOT}/lib64" "${STRIX_ROCM_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+ 
+ add_library(strix_rocm INTERFACE)
+ target_include_directories(strix_rocm SYSTEM INTERFACE "${STRIX_ROCM_ROOT}/include")
+ target_compile_definitions(strix_rocm INTERFACE __HIP_PLATFORM_AMD__)
+ target_link_libraries(strix_rocm INTERFACE "${STRIX_HIP_LIB}")
+-target_link_options(strix_rocm INTERFACE "-Wl,-rpath,${STRIX_ROCM_ROOT}/lib")
+ 
+ # Mark a target's .hip sources for device compilation.
+ function(strix_hip_sources target)
