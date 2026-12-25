@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (334) ---
+# --- pypi (335) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -141,6 +141,10 @@ pypi = "comfyui-workflow-templates-media-assets-02"
 ["dev-python/comfyui-workflow-templates-media-assets03"]
 source = "pypi"
 pypi = "comfyui-workflow-templates-media-assets-03"
+
+["dev-python/comfyui-workflow-templates-media-assets04"]
+source = "pypi"
+pypi = "comfyui-workflow-templates-media-assets-04"
 
 ["dev-python/comfyui-workflow-templates-media-image"]
 source = "pypi"
@@ -876,7 +880,7 @@ pypi = "pyqode-python"
 
 ["dev-python/pyqt5"]
 source = "pypi"
-pypi = "PyQt5"
+pypi = "pyqt5"
 
 ["dev-python/pyqt5-sip"]
 source = "pypi"
