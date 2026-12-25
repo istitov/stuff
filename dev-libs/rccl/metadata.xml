@@ -23,6 +23,7 @@
     <remote-id type="github">ROCm/rccl</remote-id>
   </upstream>
   <use>
+    <flag name="rocprofiler">Register RCCL's API table with <pkg>dev-libs/rocprofiler-register</pkg>, so that rocprofiler-sdk tools can trace collective calls</flag>
     <flag name="roctracer">Enable roctracer (roctx) marker</flag>
   </use>
 </pkgmetadata>
