@@ -252,8 +252,8 @@ pkg_postinst() {
 	# video. verified 2026-11-05
 	optfeature "video input to the d3 decision models" media-video/ffmpeg
 
-	elog "Open a new login shell and run 'flm validate'."
-	elog "For interactive use, check that 'ulimit -l' reports 'unlimited'."
+	elog "In a new login shell, check that 'ulimit -l' reports 'unlimited'."
+	elog "Then run 'flm validate' to check the NPU."
 	if use hrx; then
 		elog "HRX is a preview. Rebuild with USE=-hrx to return to XRT."
 	fi
@@ -264,6 +264,6 @@ pkg_postinst() {
 		elog "Start fastflowlm@<user>.service with the account that owns the models."
 	fi
 	elog "If you use converted models, rerun flm-custom-sync and restart the service."
-	ewarn "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
+	elog "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
 	elog "NPU and service setup: https://istitov.github.io/stuff/guides/ryzen-ai-npu/"
 }

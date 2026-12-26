@@ -347,41 +347,29 @@ pkg_postinst() {
 	# video. verified 2026-11-05
 	# A USE=-audio build leaves the FFmpeg loader out as well.
 	# verified 2026-12-12
-	use audio && optfeature "video input to the d3 decision models" media-video/ffmpeg
+	use audio && optfeature "video decoding for supported models" media-video/ffmpeg
 
 	# From the 1.0.16 and 1.0.17 release notes, "Before You Upgrade". The
 	# 1.0.17 note on the oga-hipep GPU preview is left out: that backend is
 	# not built. verified 2026-12-21
-	local v
+	local v oldest=
 	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 1.0.17; then
-			elog ""
-			elog "Upgrading from ${v}:"
-			elog "- POST /v1/completions no longer applies the chat template; it"
-			elog "  sends the prompt to the model as is. Send chat messages to"
-			elog "  /v1/chat/completions. Decision and transcription models now get"
-			elog "  HTTP 400 on /v1/completions."
-			elog "- qwen3vl-flash:4b answers forced tool calls with HTTP 400; use"
-			elog "  qwen3vl-it:4b for tool calls."
-			elog "- A video_url part now gets HTTP 400 on every model except the"
-			elog "  Muse Glimmer tags, instead of being dropped."
+		if [[ -z ${oldest} ]] || ver_test "${v}" -lt "${oldest}"; then
+			oldest=${v}
 		fi
-		if ver_test "${v}" -lt 1.0.16; then
-			elog "- Gemma 4 models pulled earlier show as outdated in 'flm list'."
-			elog "  The next flm pull, run, serve or bench fetches only the changed"
-			elog "  config and tokenizer files (about 32 MB); the weights stay."
-			elog "- Gemma 4 and Nemotron 3.5 Bolt models now reject malformed"
-			elog "  tool-call arguments with HTTP 400 instead of 500. On gemma4-it"
-			elog "  tags, send arguments as a JSON object string such as \"{}\","
-			elog "  not as a string that holds one."
-			elog "- whisper-v3:turbo now decodes long audio like openai-whisper,"
-			elog "  so transcripts of long recordings will differ."
-		fi
-		ver_test "${v}" -lt 1.0.17 && break
 	done
+	if [[ -n ${oldest} ]] && ver_test "${oldest}" -lt 1.0.17; then
+		elog "Upgrading from ${oldest}:"
+		elog "Send chat to /v1/chat/completions. /v1/completions now takes raw prompts."
+		elog "Use qwen3vl-it:4b for forced tool calls and Muse Glimmer for video_url."
+	fi
+	if [[ -n ${oldest} ]] && ver_test "${oldest}" -lt 1.0.16; then
+		elog "Refresh cached Gemma 4 models with 'flm pull MODEL'."
+		elog "For gemma4-it tool calls, JSON-encode the arguments object only once."
+	fi
 
-	elog "Open a new login shell and run 'flm validate'."
-	elog "For interactive use, check that 'ulimit -l' reports 'unlimited'."
+	elog "In a new login shell, check that 'ulimit -l' reports 'unlimited'."
+	elog "Then run 'flm validate' to check the NPU."
 	if use hrx; then
 		elog "HRX is a preview. Rebuild with USE=-hrx to return to XRT."
 	fi
@@ -392,6 +380,6 @@ pkg_postinst() {
 		elog "Start fastflowlm@<user>.service with the account that owns the models."
 	fi
 	elog "If you use converted models, rerun flm-custom-sync and restart the service."
-	ewarn "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
+	elog "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
 	elog "NPU and service setup: https://istitov.github.io/stuff/guides/ryzen-ai-npu/"
 }

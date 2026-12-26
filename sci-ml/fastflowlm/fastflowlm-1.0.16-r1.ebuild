@@ -358,21 +358,14 @@ pkg_postinst() {
 		if ver_test "${v}" -lt 1.0.16; then
 			elog ""
 			elog "Upgrading from ${v}:"
-			elog "- Gemma 4 models pulled earlier show as outdated in 'flm list'."
-			elog "  The next flm pull, run, serve or bench fetches only the changed"
-			elog "  config and tokenizer files (about 32 MB); the weights stay."
-			elog "- Gemma 4 and Nemotron 3.5 Bolt models now reject malformed"
-			elog "  tool-call arguments with HTTP 400 instead of 500. On gemma4-it"
-			elog "  tags, send arguments as a JSON object string such as \"{}\","
-			elog "  not as a string that holds one."
-			elog "- whisper-v3:turbo now decodes long audio like openai-whisper,"
-			elog "  so transcripts of long recordings will differ."
+			elog "Refresh cached Gemma 4 models with 'flm pull MODEL'."
+			elog "For gemma4-it tool calls, JSON-encode the arguments object only once."
 			break
 		fi
 	done
 
-	elog "Open a new login shell and run 'flm validate'."
-	elog "For interactive use, check that 'ulimit -l' reports 'unlimited'."
+	elog "In a new login shell, check that 'ulimit -l' reports 'unlimited'."
+	elog "Then run 'flm validate' to check the NPU."
 	if use hrx; then
 		elog "HRX is a preview. Rebuild with USE=-hrx to return to XRT."
 	fi
@@ -383,6 +376,6 @@ pkg_postinst() {
 		elog "Start fastflowlm@<user>.service with the account that owns the models."
 	fi
 	elog "If you use converted models, rerun flm-custom-sync and restart the service."
-	ewarn "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
+	elog "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
 	elog "NPU and service setup: https://istitov.github.io/stuff/guides/ryzen-ai-npu/"
 }
