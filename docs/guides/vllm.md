@@ -114,18 +114,17 @@ ebuild defaults their build to `MAX_JOBS=4`. Lower it when memory is tight.
 emerge -av dev-python/vllm
 ```
 
-Run the server as your regular user. If your ROCm build of PyTorch lacks
-libuv, set `USE_LIBUV=0` for this command. The first run downloads the
-model unless it is already cached.
+Run the server as your regular user. The first run downloads the model
+unless it is already cached.
 
 ```bash title="user $"
 vllm serve facebook/opt-125m --host 127.0.0.1 --port 8000
 ```
 
-On a ROCm build, start it with `USE_LIBUV=0`. The overlay's ROCm PyTorch has
-no libuv support, and without the variable vLLM aborts at engine start with
-`DistStoreError: use_libuv was requested but PyTorch was built without libuv
-support`:
+On a ROCm build, start it with `USE_LIBUV=0` instead. The PyTorch 2.14 that
+vLLM pins is built without libuv on ROCm, and without the variable vLLM aborts
+at engine start with `DistStoreError: use_libuv was requested but PyTorch was
+built without libuv support`:
 
 ```bash title="user $"
 USE_LIBUV=0 vllm serve facebook/opt-125m --host 127.0.0.1 --port 8000
@@ -194,10 +193,10 @@ the 10.0 and 7.2.4 lines. Enabling
 
 ### Hardware and permissions
 
-The kernel needs `CONFIG_DRM_AMDGPU`, `CONFIG_HSA_AMD` (the ROCm packages check
-for it when they build) and `CONFIG_HSA_AMD_SVM`. The user running
-vLLM must be able to access `/dev/kfd` and `/dev/dri`, normally through the
-`video` and `render` groups.
+The kernel needs `CONFIG_DRM_AMDGPU`, `CONFIG_HSA_AMD` (it provides
+`/dev/kfd`; `amdsmi` and `rocm-smi` warn when it is missing) and
+`CONFIG_HSA_AMD_SVM`. The user running vLLM must be able to access `/dev/kfd`
+and `/dev/dri`, normally through the `video` and `render` groups.
 
 Check device permissions as the account running vLLM.
 
@@ -264,9 +263,10 @@ Two non-backend USE flags expose more specialized paths:
   on the first request. Use the compiler path printed by the ebuild for
   your toolkit, for example
   `NVCC_PREPEND_FLAGS="-ccbin /path/to/supported/g++" vllm serve MODEL --host 127.0.0.1`.
-- **ROCm fails with a libuv DistStoreError** — even a single GPU uses
-  PyTorch's TCPStore. For builds without libuv, run
-  `USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1` to select the legacy socket backend.
+- **ROCm fails with `DistStoreError: use_libuv was requested`** — even a
+  single GPU uses PyTorch's TCPStore. Run
+  `USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1` to select the legacy socket
+  backend, as in [Build and serve](#build-and-serve).
 - **No model loads after a default build** — enable exactly one of `cpu`,
   `cuda`, or `rocm`; the no-flag build is the empty target.
 - **Build runs out of memory** — lower `MAX_JOBS`, especially for CUDA or
@@ -274,12 +274,6 @@ Two non-backend USE flags expose more specialized paths:
 - **ROCm reports no device** — confirm `rocminfo` lists the GPU, `amdgpu` is
   loaded, `CONFIG_HSA_AMD` and `CONFIG_HSA_AMD_SVM` are enabled, and the user
   has `video` and `render` access.
-- **ROCm server aborts with `DistStoreError: use_libuv was requested`** —
-  start it with `USE_LIBUV=0 vllm serve …`, as in
-  [Build and serve](#build-and-serve).
-- **CUDA kernel compilation fails with `unsupported GNU version`** — use the
-  `NVCC_PREPEND_FLAGS` command printed after installation to select a
-  supported GCC for nvcc.
 - **ROCm REQUIRED_USE failure** — set at least one supported `AMDGPU_TARGETS`
   value in `make.conf`; the [hardware-version guide](hardware-targets.md)
   shows how to detect it.
