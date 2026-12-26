@@ -16,19 +16,34 @@ as regular Portage packages on top of the system PyTorch stack.
 ## Quickstart
 
 !!! tip "Quickstart"
-    With the overlay enabled ([Setup](../setup.md)), install the training
-    stack, as root. On an AMD GPU, enable the ROCm backend for `bitsandbytes`
-    first (it compiles HIP kernels for the arch set in `AMDGPU_TARGETS` — see
-    the [ROCm setup](vllm.md#amd-rocm-setup)); without a backend flag the
-    build is CPU-only. `trl` needs PyTorch built with `distributed`. The
-    example uses AMD; for NVIDIA, replace `rocm` with `cuda` on `bitsandbytes`
-    and add `cuda` to the `caffe2` line; for CPU, omit the `bitsandbytes`
-    line:
+    With the overlay enabled ([Setup](../setup.md)), pick the backend for
+    `bitsandbytes` and PyTorch; without one the build is CPU-only. `trl`
+    needs PyTorch built with `distributed`. On an AMD GPU, set
+    `AMDGPU_TARGETS` first (see the [ROCm setup](vllm.md#amd-rocm-setup));
+    `bitsandbytes` compiles HIP kernels for it:
+
+    ```text title="/etc/portage/package.use/finetune"
+    sci-ml/bitsandbytes rocm
+    sci-ml/pytorch distributed
+    sci-ml/caffe2 rocm distributed
+    sci-libs/hipBLAS rocsolver
+    ```
+
+    For NVIDIA, use instead:
+
+    ```text title="/etc/portage/package.use/finetune"
+    sci-ml/bitsandbytes cuda
+    sci-ml/pytorch distributed
+    sci-ml/caffe2 cuda distributed
+    sci-ml/tensorpipe cuda
+    dev-util/nvidia-cuda-toolkit profiler
+    dev-libs/cutlass tools
+    ```
+
+    For CPU only, keep just the `sci-ml/pytorch` and `sci-ml/caffe2 distributed`
+    lines. Then install the training stack, as root:
 
     ```bash title="root #"
-    echo "sci-ml/bitsandbytes rocm" >> /etc/portage/package.use/finetune
-    echo "sci-ml/pytorch distributed" >> /etc/portage/package.use/finetune
-    echo "sci-ml/caffe2 distributed" >> /etc/portage/package.use/finetune
     emerge -av sci-ml/trl sci-ml/peft sci-ml/bitsandbytes
     ```
 
