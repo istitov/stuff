@@ -1107,39 +1107,15 @@ python_install() {
 
 pkg_postinst() {
 	if use cuda; then
-		elog "vllm's CUDA path pulls dev-python/flashinfer-python, which"
-		elog "JIT-compiles GPU kernels with nvcc on first inference."
-		elog "The supported gcc range depends on the installed CUDA toolkit."
-		elog "An unsupported host compiler can make kernel JIT compilation fail"
-		elog "with an 'unsupported GNU version' error."
-		elog ""
-		elog "Pin nvcc's host compiler to a CUDA-supported gcc when launching vllm:"
-		elog ""
-		elog "  NVCC_PREPEND_FLAGS=\"-ccbin $(cuda_gccdir)/g++\" vllm serve ..."
-		elog ""
-		elog "or switch the system compiler via 'eselect gcc'."
+		elog "If FlashInfer reports an unsupported GNU version, run:"
+		elog "  NVCC_PREPEND_FLAGS=\"-ccbin $(cuda_gccdir)/g++\" vllm serve MODEL"
+		if ! use humming; then
+			elog "Humming-quantized models require USE=humming."
+		fi
+	elif use rocm; then
+		elog "For PyTorch without libuv, run USE_LIBUV=0 vllm serve MODEL."
+	else
+		return 0
 	fi
-
-	if use cuda && ! use humming; then
-		elog ""
-		elog "The optional 'humming' MXFP4 quantization backend is off by"
-		elog "default. Enable USE=humming to pull dev-python/humming-kernels"
-		elog "if you serve humming-quantized models."
-	fi
-
-	if use rocm; then
-		elog "vllm initializes a torch.distributed process group at engine"
-		elog "start (a TCPStore rendezvous) even for single-GPU inference."
-		elog "Since torch 2.4 the TCPStore defaults to the libuv backend,"
-		elog "but sci-ml/pytorch's ROCm build ships no libuv -- it rides in"
-		elog "via tensorpipe, which is disabled for ROCm. Without it vllm"
-		elog "aborts at engine init with:"
-		elog ""
-		elog "  DistStoreError: use_libuv was requested but PyTorch was"
-		elog "  built without libuv support"
-		elog ""
-		elog "Launch vllm with USE_LIBUV=0 to use the legacy socket store:"
-		elog ""
-		elog "  USE_LIBUV=0 vllm serve ..."
-	fi
+	elog "Setup and troubleshooting: https://istitov.github.io/stuff/guides/vllm/"
 }
