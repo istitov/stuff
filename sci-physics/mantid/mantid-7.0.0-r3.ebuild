@@ -292,42 +292,8 @@ pkg_postinst() {
 	xdg_pkg_postinst
 	optfeature "SavePlot1D plotly output" dev-python/plotly
 
-	elog "Mantid is installed under ${MY_PREFIX} rather than /usr."
-	elog "Rationale: upstream's CMake install drops data into top-level"
-	elog "/usr children (instrument/, plugins/, scripts/) instead of the"
-	elog "FHS-compliant /usr/{lib64,share}/mantid/..., and the project is"
-	elog "distributed monolithically. A single /opt prefix matches that"
-	elog "shape and avoids a substantial path-rewriting patch set."
-	elog
-	elog "PATH and LDPATH are wired up via /etc/env.d/99mantid; run"
-	elog "'env-update && source /etc/profile' or start a new shell first."
-	elog "PYTHONPATH is deliberately NOT exported globally (it would leak"
-	elog "into other packages' builds). For 'import mantid' in your own"
-	elog "scripts, use the mantidpython wrapper -- system Python with"
-	elog "Mantid importable, scoped to that process:"
-	elog
-	elog "    mantidpython yourscript.py       # or: mantidpython  (REPL)"
-	elog
-	elog "This build links Qt6 and its Python layer binds pyqt6."
-	elog "qtpy does not pick the newest binding available - it reads"
-	elog "QT_API and falls back to pyqt5 - so the launcher below exports"
-	elog "QT_API=pyqt6 for you. Use it, or the \"Mantid Workbench\" menu"
-	elog "entry, rather than invoking the workbench directly:"
-	elog
-	elog "    mantidworkbench"
-	elog "    (a link to ${MY_PREFIX}/bin/launch_mantidworkbench.standalone)"
-	elog
-	elog "Calling ${MY_PREFIX}/bin/workbench by hand needs QT_API set"
-	elog "explicitly, or mantidqt looks for the extension of whichever"
-	elog "toolkit qtpy picked and aborts with a ModuleNotFoundError for"
-	elog "mantidqt._commonqt5 - only _commonqt6 is built:"
-	elog
-	elog "    env LD_PRELOAD=/usr/lib64/libtbbmalloc_proxy.so.2 \\"
-	elog "        QT_API=pyqt6 \\"
-	elog "        PYTHONPATH=${MY_PREFIX}/lib/${EPYTHON}/site-packages:${MY_PREFIX}/bin:${MY_PREFIX}/plugins \\"
-	elog "        ${MY_PREFIX}/bin/workbench"
-	elog
-	elog "(LD_PRELOAD of libtbbmalloc_proxy is a perf optimisation; the"
-	elog "shipped launcher ${MY_PREFIX}/bin/launch_mantidworkbench.standalone"
-	elog "sets it for you and is the recommended entry point.)"
+	elog "Open a new login shell to pick up ${MY_PREFIX} paths."
+	elog "Run mantidworkbench for Workbench."
+	elog "Use mantidpython yourscript.py for Python scripts."
+	elog "Launchers and Python: https://istitov.github.io/stuff/guides/mantid/"
 }
