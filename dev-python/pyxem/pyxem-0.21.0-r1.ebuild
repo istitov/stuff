@@ -17,6 +17,11 @@ HOMEPAGE="
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+# zarr is only imported by the pyxem.data example loaders, which open
+# .zspy archives. Upstream lists it unconditionally; it is a flag here
+# because zarr 2 holds numcodecs below 0.16, short of the 0.18.0
+# decoder fixes. verified 2026-12-26
+IUSE="zspy"
 
 RDEPEND="
 	dev-python/dask[${PYTHON_USEDEP}]
@@ -38,6 +43,9 @@ RDEPEND="
 	dev-python/transforms3d[${PYTHON_USEDEP}]
 	dev-python/tqdm[${PYTHON_USEDEP}]
 	dev-python/traits[${PYTHON_USEDEP}]
-	<dev-python/zarr-3[${PYTHON_USEDEP}]
 	dev-python/ipywidgets[${PYTHON_USEDEP}]
+	zspy? (
+		dev-python/rosettasciio[zspy,${PYTHON_USEDEP}]
+		<dev-python/zarr-3[${PYTHON_USEDEP}]
+	)
 "

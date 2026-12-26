@@ -4,6 +4,9 @@
   <maintainer type="person">
     <email>lebedev.vasya@gmail.com</email>
   </maintainer>
+  <use>
+    <flag name="zspy">Enable the pyxem.data example loaders, which open downloaded .zspy (Zarr v2) datasets through <pkg>dev-python/zarr</pkg> and <pkg>dev-python/rosettasciio</pkg></flag>
+  </use>
   <upstream>
     <remote-id type="pypi">pyxem</remote-id>
     <remote-id type="github">pyxem/pyxem</remote-id>
