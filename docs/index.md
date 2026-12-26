@@ -40,7 +40,8 @@ enable reference.
 
 ## Start here: Ryzen AI
 
-On a Ryzen AI laptop or mini-PC (Strix Point, Krackan Point, Strix Halo) this
+On a Ryzen AI laptop or mini-PC (such as Strix Point, Krackan Point, Strix Halo
+or Gorgon Point) this
 route ends with a language model answering prompts on the NPU. It needs an
 XDNA 2 NPU ([supported parts](guides/ryzen-ai-npu.md#hardware); Ryzen 7040 /
 8040 are not) and a kernel with `CONFIG_DRM_ACCEL` and `CONFIG_AMD_IOMMU`.
@@ -55,7 +56,7 @@ emerge --sync stuff
 ```
 
 Accept the testing keyword for the four overlay packages in the chain and the
-three licenses that cover the NPU firmware and binary kernels, then install the
+two licenses for the NPU firmware and the XRT driver plugin, then install the
 runtime and load the kernel module:
 
 ```text title="/etc/portage/package.accept_keywords/stuff"
@@ -66,7 +67,6 @@ dev-libs/xrt-xdna ~amd64
 ```
 
 ```text title="/etc/portage/package.license/stuff"
-sci-ml/fastflowlm FastFlowLM-NPU-Binary
 dev-libs/xdna-driver linux-fw-redistributable
 dev-libs/xrt-xdna AMD-Binary-Only
 ```
@@ -75,6 +75,11 @@ dev-libs/xrt-xdna AMD-Binary-Only
 emerge -av sci-ml/fastflowlm
 modprobe amdxdna
 ```
+
+If the kernel's own `amdxdna` module was already loaded, reboot instead of
+running `modprobe`: switching to the packaged out-of-tree module needs a reboot.
+FastFlowLM 1.0.16 and older also need `sci-ml/fastflowlm FastFlowLM-NPU-Binary`
+in the license file; from 1.0.17 it is MIT.
 
 As a normal user, `lsmod` should then show the module and `xrt-smi examine`
 list the NPU and its firmware; `flm run` opens a chat, and an answer to a typed

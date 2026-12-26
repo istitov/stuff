@@ -291,7 +291,7 @@ reports it. To bring it back:
 
 ## Limits
 
-- The NPU kernels stay FastFlowLM's proprietary binaries. Conversion changes
+- The NPU kernels stay FastFlowLM's prebuilt binaries. Conversion changes
   weights only.
 - Converted models ran at about the speed of the official ones in the
   maintainer's measurements: Qwen3.6-35B-A3B at the same speed, GPT-OSS-20B

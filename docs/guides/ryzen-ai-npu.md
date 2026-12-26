@@ -16,14 +16,25 @@ This guide covers the `amdxdna` kernel driver, the default XRT runtime and
 **Requires a supported XDNA 2 NPU** (see [Hardware](#hardware)); XDNA 1
 parts (Ryzen 7040 / 8040) are not supported.
 
-With the overlay enabled ([Setup](../setup.md)), install the NPU LLM runtime
-— which pulls the `amdxdna` driver (plus firmware) and the XRT runtime in as
-dependencies — and load the kernel module, as root:
+With the overlay enabled ([Setup](../setup.md)), accept the licenses for the
+NPU firmware and the XRT driver plugin, which a default profile does not:
+
+```text title="/etc/portage/package.license/stuff"
+dev-libs/xdna-driver linux-fw-redistributable
+dev-libs/xrt-xdna AMD-Binary-Only
+```
+
+Then install the NPU LLM runtime — which pulls the `amdxdna` driver (plus
+firmware) and the XRT runtime in as dependencies — and load the kernel module,
+as root:
 
 ```bash title="root #"
 emerge -av sci-ml/fastflowlm
 modprobe amdxdna
 ```
+
+If the kernel's own `amdxdna` module was already loaded, reboot instead of
+running `modprobe`; switching to the packaged module needs a reboot.
 
 Check [locked memory](#locked-memory-required) before loading a model.
 If you changed the limit, log out and back in first.
@@ -195,8 +206,8 @@ The default API base URL is `http://127.0.0.1:13305/api/v1`.
 ## Upgrading FastFlowLM
 
 If you use [converted models](npu-custom-models.md), run `flm-custom-sync`
-as each user who maintains a registry. Restart any service using that
-registry. It includes a copy of the packaged model list.
+as each user who maintains a registry; the registry includes a copy of the
+packaged model list. Then restart any service using that registry.
 
 ### Client changes in 1.0.17
 
@@ -227,6 +238,8 @@ incompatible with the Q4_K versions.
 If you enabled the HRX preview and want to switch back to XRT, rebuild
 with `USE=-hrx`.
 
+### Through Lemonade
+
 For service and download settings when using FastFlowLM through Lemonade,
 see [Lemonade and AMD GAIA](lemonade.md).
 
@@ -237,14 +250,17 @@ Both listen on `127.0.0.1` by default. Check `FLM_HOST` if you previously
 changed the listener. Stop any foreground server using the same port first.
 
 **OpenRC** — enable `USE=openrc` and set `FLM_USER` in
-`/etc/conf.d/fastflowlm` to the account that owns the models. As root, run
+`/etc/conf.d/fastflowlm` to the account that owns the models. The service runs
+as `FLM_USER:FLM_USER`, so that account needs a group of the same name. As
+root, run
 
 ```bash title="root #"
 rc-service fastflowlm start
 rc-update add fastflowlm default
 ```
 
-**systemd** — enable `USE=systemd`. The system unit runs as the named user. Override `FLM_MODEL` / `FLM_HOST`
+**systemd** — enable `USE=systemd`. The system unit runs as the named user
+and a group of the same name. Override `FLM_MODEL` / `FLM_HOST`
 / `FLM_PORT` / `FLM_PMODE` / `FLM_ASR` / `FLM_EMBED` / `FLM_EXTRA_OPTS` in
 `/etc/default/fastflowlm@alice` (replacing `alice` with the serving user) if
 the defaults don't fit, then enable it, as root:
@@ -322,9 +338,9 @@ OpenAI-compatible server in the foreground.
 
 - **`flm` fails immediately / the NPU isn't found** — check that `ulimit -l`
   reports `unlimited` (see above) and that `lsmod | grep amdxdna` shows the
-  module loaded. To confirm XRT sees the NPU device directly, run
-  `xrt-smi examine`; the NPU should be listed. The kernel-side driver probe
-  shows in `journalctl -kg xdna`.
+  module loaded. On an XRT build (`USE=-hrx`), confirm XRT sees the NPU
+  device directly with `xrt-smi examine`; the NPU should be listed. The
+  kernel-side driver probe shows in `journalctl -kg xdna`.
 - **The module won't load after a kernel change** — rebuild it
   (`emerge --oneshot dev-libs/xdna-driver`) and reload with
   `modprobe -r amdxdna && modprobe amdxdna`. Switching between the in-tree and
@@ -332,7 +348,8 @@ OpenAI-compatible server in the foreground.
 - **`xrt-smi validate` sees the device but every test fails** — the system is
   probably on the stock in-tree module and/or stock firmware. Confirm
   `dev-libs/xdna-driver` is installed (it ships the newer module plus the
-  `npu.dev.sbin` firmware the tools expect) and reload the module.
+  `npu.dev.sbin` firmware the tools expect), then reboot so the packaged
+  module replaces the in-tree one.
 - **`emerge --sync stuff` reports nothing to do** — make sure the overlay was
   added first with `eselect repository enable stuff` (which needs
   `app-eselect/eselect-repository` installed).
