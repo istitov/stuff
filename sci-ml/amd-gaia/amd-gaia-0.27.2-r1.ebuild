@@ -132,7 +132,8 @@ DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
 
 pkg_postinst() {
-	elog "The default local Lemonade endpoint is http://localhost:13305/api/v1."
-	elog "Set LEMONADE_BASE_URL to use another server."
+	elog "By default GAIA downloads and runs its own private Lemonade under ~/.gaia."
+	elog "To use sci-ml/lemonade instead, set LEMONADE_BASE_URL, even for the"
+	elog "standard address http://localhost:13305/api/v1."
 	elog "GAIA setup: https://istitov.github.io/stuff/guides/lemonade/#connect-amd-gaia"
 }
