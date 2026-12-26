@@ -53,3 +53,22 @@ sci-ml/unsloth-desktop-bin
 # instead. Both packages install /usr/lib64/deadbeef/opus.so.
 # Removal on 2027-01-10.
 media-plugins/deadbeef-opus
+
+# Ivan S. Titov <iohann.s.titov@gmail.com> (2026-12-26)
+# numcodecs 0.15.2, the only version kept below 0.18.0, is open to
+# seven decoder advisories fixed so far only in 0.18.0, two of them
+# critical: crafted Zarr data can write or read out of bounds
+# (GHSA-gxfm-xm57-rggc, GHSA-mh9h-v2h2-xr8x, GHSA-gj8p-prv4-94gp,
+# GHSA-mrj2-gf9j-m6gh) or force huge allocations (GHSA-fh4v-v99r-xmc4,
+# GHSA-w8f8-qx83-v52p, GHSA-229j-r499-mxcw). Upstream plans a 0.15.3
+# backport. zarr 2 caps numcodecs below 0.16, and zarr-python has no
+# fixed 2.x release for its own GHSA-8fw9-fwqh-wx3g and
+# GHSA-879f-949f-g974, so zarr 2 stays masked either way. This hits
+# rosettasciio[zspy] and pyxem[zspy]. Unmask both atoms only to read
+# trusted .zspy data. When 0.15.3 is out, replace 0.15.2 with it and
+# take numcodecs off this entry. Once rosettasciio supports zarr 3
+# (hyperspy/rosettasciio PR 539) and pyxem follows, remove zarr 2,
+# numcodecs 0.15.x, dev-python/asciitree (used only by zarr 2) and the
+# zspy zarr pins, then this entry.
+<dev-python/numcodecs-0.18
+<dev-python/zarr-3
