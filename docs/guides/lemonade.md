@@ -1,3 +1,10 @@
+---
+tags:
+  - LLM inference
+  - NPU
+  - ROCm
+---
+
 # Lemonade and AMD GAIA
 
 Use `sci-ml/lemonade` to serve models on your machine. The default HTTP
@@ -13,8 +20,8 @@ address is `127.0.0.1:13305`.
 
 ## Start a local session
 
-Start one server as your regular user. Use `lemond --no-broadcast` on
-2026.51.5 and 2026.52.0 to keep discovery off, or `lemond` for the defaults.
+Start one server as your regular user. Use `lemond --no-broadcast` on 11.9
+and later to keep discovery off, or `lemond` for the defaults.
 In a second terminal, run `lemonade list`
 and choose a model name from the output. Substitute that name for `MODEL`
 in `lemonade chat MODEL`. The first run may download model files.
@@ -29,7 +36,7 @@ is unencrypted.
 ## Find the active configuration
 
 Check the **Config dir** line in the server startup log. The following
-defaults apply to 2026.51.5 and 2026.52.0. OpenRC passes a cache directory
+defaults apply to 11.9 and the 2026 releases. OpenRC passes a cache directory
 on the command line, which also selects the configuration directory.
 
 | Launch method | Default configuration file |
@@ -39,17 +46,23 @@ on the command line, which also selects the configuration directory.
 | systemd system unit | `/var/lib/lemonade/config.json` |
 
 The system unit stores its cache in `/var/cache/lemonade`. A foreground
-session normally uses `~/.cache/lemonade`. Older versions can also keep
-`config.json` there.
+session normally uses `~/.cache/lemonade`. 10.10 keeps `config.json` in the
+cache directory and logs only a **Cache dir** line.
 
 ## Run a service
 
-Choose one instance. Stop the foreground server first to free the port.
+The service files are installed only with `USE=openrc` or `USE=systemd`;
+systemd profiles enable `systemd` by default. Choose one instance and stop the
+foreground server first to free the port. The service commands and edits under
+`/etc` run as root; `systemctl --user` runs as your account.
 
 - **OpenRC** — set `LEMONADE_USER` in `/etc/conf.d/lemonade` to the user who
-  owns the cache and has device access. To disable discovery before first
-  start on 2026.51.5 and 2026.52.0, add `--no-broadcast` to
-  `LEMONADE_EXTRA_OPTS`. Run `rc-service lemonade start`.
+  owns the cache and has device access. The init script runs the server as
+  `LEMONADE_USER:LEMONADE_USER`, so that account needs a group of the same
+  name. To disable discovery before first start on 11.9 and later, add
+  `--no-broadcast` to `LEMONADE_EXTRA_OPTS`. The service binds to
+  `LEMONADE_HOST` (127.0.0.1 by default), which overrides `host` in
+  `config.json`. Run `rc-service lemonade start`.
   To start at boot, run `rc-update add lemonade default`.
 - **systemd** — run `systemctl enable --now lemond` for the system service
   or `systemctl --user enable --now lemond` for your account. The system
@@ -58,8 +71,9 @@ Choose one instance. Stop the foreground server first to free the port.
   `HF_TOKEN` and `LEMONADE_API_KEY` from `/etc/default/lemond` on 11.9 and
   the 2026 releases, or `/etc/lemonade/conf.d/*.conf` on 10.10.
 
-For the systemd user unit on 2026.52.0, the environment file defaults to
-`~/.config/lemonade/lemond.conf`. Restrict access to any file containing keys.
+For the systemd user unit on 11.9 and the 2026 releases, the environment
+file defaults to `~/.config/lemonade/lemond.conf`. Restrict access to any file
+containing keys.
 
 For container backends on the 2026 releases, rootless Podman needs
 `crun` and subordinate IDs. For the system service, check that `lemonade`
@@ -82,7 +96,7 @@ after removing its package, update the configured path before loading a model.
 
 For example, to point an existing configuration at a Vulkan llama.cpp build, run
 
-```sh
+```bash title="user $"
 lemonade config set llamacpp.backend=vulkan llamacpp.vulkan_bin=/usr/bin/llama-server
 ```
 
@@ -117,14 +131,17 @@ own copy. Reusing ROCm still allows smaller backend downloads.
 
 ## Connect AMD GAIA
 
-To connect `sci-ml/amd-gaia` to a running Lemonade instance, set
-`LEMONADE_BASE_URL` before starting GAIA. For the standard local address, use
+To connect `sci-ml/amd-gaia` to the packaged Lemonade, set
+`LEMONADE_BASE_URL` before starting GAIA, even for the standard local address:
 
-```sh
+```bash title="user $"
 export LEMONADE_BASE_URL=http://localhost:13305/api/v1
 ```
 
-GAIA 0.28.1 can also use its own embedded server on a different port.
+Without it, GAIA 0.27.2 and later default to their own private Lemonade on a
+separate port, downloaded and unpacked under `~/.gaia` with its own backends.
+First-run setup offers a server it finds running on port 13305 instead; the
+choice is saved in `~/.gaia/config.json`.
 
 Lemonade runs the speech and model backends. GAIA's `talk` flag provides
 microphone and speaker support, `image` adds terminal images and `ui`
