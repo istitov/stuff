@@ -14,8 +14,8 @@ SRC_URI="$(pypi_sdist_url "${PN^}" "${PV}")"
 
 LICENSE="MIT"
 SLOT="0"
-# msgspec, a hard dependency of zarr 3.4, carries no x86 keyword.
-# verified 2026-11-09
+# msgspec, a hard dependency of zarr 3, carries no x86 keyword.
+# verified 2026-12-26
 KEYWORDS="~amd64 ~arm64"
 
 # Upstream requires numcodecs 0.18.0 for its decoding memory-safety fixes.
