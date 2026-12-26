@@ -61,4 +61,11 @@ python_test() {
 
 pkg_postinst() {
 	optfeature "compile CUDA code" dev-util/nvidia-cuda-toolkit
+
+	elog "numba-9999 builds upstream main and expects an equally current"
+	elog "dev-python/llvmlite-9999. Portage does not rebuild llvmlite when"
+	elog "numba is updated, so update both together, for example:"
+	elog "  emerge --oneshot dev-python/llvmlite dev-python/numba"
+	elog "app-portage/smart-live-rebuild (emerge @smart-live-rebuild) rebuilds"
+	elog "every live package whose upstream has moved."
 }
