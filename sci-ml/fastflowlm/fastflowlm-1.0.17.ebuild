@@ -381,7 +381,7 @@ pkg_postinst() {
 	done
 
 	elog "Open a new login shell and run 'flm validate'."
-	elog "Interactive use requires unlimited memlock. Check with 'ulimit -l'."
+	elog "For interactive use, check that 'ulimit -l' reports 'unlimited'."
 	if use hrx; then
 		elog "HRX is a preview. Rebuild with USE=-hrx to return to XRT."
 	fi
@@ -389,9 +389,9 @@ pkg_postinst() {
 		elog "Set FLM_USER in /etc/conf.d/fastflowlm before starting the service."
 	fi
 	if use systemd; then
-		elog "Use fastflowlm@<user>.service for the chosen account."
+		elog "Start fastflowlm@<user>.service with the account that owns the models."
 	fi
-	elog "For converted models, rerun flm-custom-sync after upgrades and restart the service."
-	ewarn "Re-pull any Qwen3.5 or Qwen3.6-MoE weights cached before 1.0.3 with 'flm pull MODEL'."
+	elog "If you use converted models, rerun flm-custom-sync and restart the service."
+	ewarn "For Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3, run 'flm pull MODEL'."
 	elog "NPU and service setup: https://istitov.github.io/stuff/guides/ryzen-ai-npu/"
 }
