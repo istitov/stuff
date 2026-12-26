@@ -14,7 +14,10 @@ HOMEPAGE="https://hyperspy.org/rosettasciio/"
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="+hdf5 +image +speed +tiff +zspy"
+# zspy needs zarr 2, which caps numcodecs below 0.16 and so misses the
+# decoder fixes only 0.18.0 has. Off by default until upstream supports
+# zarr 3 (hyperspy/rosettasciio PR 539). verified 2026-12-26
+IUSE="+hdf5 +image +speed +tiff zspy"
 
 # Preserve upstream's python-box and tifffile exclusions even when those
 # releases are absent from repository history.
