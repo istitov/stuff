@@ -222,37 +222,37 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "Start lemond on 127.0.0.1:13305. Use an SSH tunnel for remote access."
-	ewarn "Even on loopback, lemond broadcasts its presence on the LAN."
-	ewarn "To disable this, set broadcast to false in ~/.cache/lemonade/config.json."
+	elog "Run lemond to start the server. The default address is 127.0.0.1:13305."
+	ewarn "By default, lemond announces itself on the LAN even on loopback."
+	ewarn "To opt out, set broadcast to false in the server's config.json."
 	if use openrc; then
 		elog "Set LEMONADE_USER in /etc/conf.d/lemonade before starting the service."
 	fi
 	if use systemd; then
-		elog "Use lemond.service. Set LEMONADE_API_KEY in /etc/default/lemond for the system service."
+		elog "Start lemond.service as a system service or a user service."
 	fi
 	if use system-rocm || use system-therock; then
 		local _rp=/usr
 		use system-therock && _rp=/opt/therock-bin
-		elog "For manual launches, export ROCM_PATH=${_rp} as the service does."
+		elog "For a manual launch, run ROCM_PATH=${_rp} lemond."
 		if use system-therock; then
-			ewarn "A mismatched TheRock version triggers a runtime download."
+			ewarn "If TheRock versions differ, lemond may download another copy."
 		fi
 	else
 		ewarn "AMD image or audio backends may fetch TheRock (~3 GB, over 7 GB unpacked)."
-		ewarn "With system ROCm, export ROCM_PATH=/usr. OpenRC defaults to this path."
+		elog "To reuse system ROCm, export ROCM_PATH=/usr before running lemond."
 	fi
 	if use system-llamacpp || use system-whispercpp || use system-sdcpp; then
-		elog "Check existing backend paths. GPU selection depends on the packaged binary."
+		elog "For Vulkan, check the backend USE flags. CUDA or HIP may take priority."
 	fi
 	if use system-sdcpp; then
-		ewarn "On Ryzen AI with XRT, build stable-diffusion-cpp with -opencl to avoid a startup crash."
+		ewarn "On Ryzen AI with XRT, use -opencl for stable-diffusion-cpp to avoid a startup crash."
 	fi
 	if use system-fastflowlm; then
-		elog "Run 'flm validate'. For existing configs, run:"
+		elog "Run 'flm validate'. If lemond cannot find the installed runtime, run:"
 		elog "  lemonade config set flm.npu_bin=/usr/bin/flm"
 	else
-		ewarn "First NPU use may download FastFlowLM. Enable USE=system-fastflowlm to reuse it."
+		ewarn "First NPU use may download FastFlowLM. USE=system-fastflowlm selects /usr/bin/flm."
 	fi
 
 	# Container backends (ds4, rocmfpx, halogen, gufo, ...) pull pinned images
@@ -265,8 +265,8 @@ pkg_postinst() {
 	# IDs past every existing range; acct-user allocates none.
 	# verified 2026-11-13
 	if use systemd; then
-		elog "For rootless Podman, allocate non-overlapping ranges for the lemonade"
-		elog "account in /etc/subuid and /etc/subgid."
+		elog "For rootless Podman, check that the lemonade account has its own"
+		elog "ranges in /etc/subuid and /etc/subgid."
 	fi
 	elog "Services and backends: https://istitov.github.io/stuff/guides/lemonade/"
 }
