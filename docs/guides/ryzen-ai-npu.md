@@ -127,12 +127,14 @@ Two optional layers sit on top:
 
 ## Locked memory (required)
 
-The NPU runtime pins memory, so the `memlock` limit must be unlimited or `flm`
-fails at load. As root, create a limits file:
+For interactive use, run `ulimit -l` as the account that will run `flm`.
+If it already reports `unlimited`, skip this step. Otherwise, on systems
+using PAM limits, set the limit for that account. Replace `alice` with
+the login name.
 
 ```text title="/etc/security/limits.d/99-amdxdna.conf"
-*  soft  memlock  unlimited
-*  hard  memlock  unlimited
+alice  soft  memlock  unlimited
+alice  hard  memlock  unlimited
 ```
 
 Log out and back in for it to take effect (check with `ulimit -l`). The
@@ -216,8 +218,10 @@ packaged model list. See [custom models](npu-custom-models.md).
 
 If you still have Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3,
 run `flm pull MODEL` for each affected tag. The old Q4_1 weights are
-incompatible with the Q4_K versions. For the preview HRX runtime, rebuild
-with `USE=-hrx` to switch back to XRT.
+incompatible with the Q4_K versions.
+
+If you enabled the HRX preview and want to switch back to XRT, rebuild
+with `USE=-hrx`.
 
 For service and download settings when using FastFlowLM through Lemonade,
 see [Lemonade and AMD GAIA](lemonade.md).
@@ -237,7 +241,7 @@ rc-service fastflowlm start
 rc-update add fastflowlm default
 ```
 
-**systemd** — the unit is a per-user template; override `FLM_MODEL` / `FLM_HOST`
+**systemd** — the system unit runs as the named user. Override `FLM_MODEL` / `FLM_HOST`
 / `FLM_PORT` / `FLM_PMODE` / `FLM_ASR` / `FLM_EMBED` / `FLM_EXTRA_OPTS` in
 `/etc/default/fastflowlm@alice` (replacing `alice` with the serving user) if
 the defaults don't fit, then enable it, as root:

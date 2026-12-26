@@ -86,13 +86,14 @@ settings cannot retarget the prebuilt CUDA wheel components listed above.
 ### Layout
 
 `media-gfx/comfyui` installs the application **read-only under `/opt/comfyui`**.
-Per-user writable state lives under **`COMFYUI_BASE`** (default
-`~/.local/share/comfyui`): `models/`, `custom_nodes/`, `input/`, `output/`,
-`user/`, `temp/`. Export `COMFYUI_BASE` to relocate it (e.g. to a larger disk).
+The launcher creates `models/`, `custom_nodes/`, `input/`, `output/`, `user/`
+and `temp/` under `$XDG_DATA_HOME/comfyui`, normally `~/.local/share/comfyui`.
+Set `COMFYUI_BASE` to choose another directory. The launcher leaves existing
+files in place. Adjust the example paths below if you use a custom location.
 
 ## Installing ComfyUI
 
-The `USE=cuda` build is in the Quickstart above. The USE flags:
+Choose the USE flags for the nodes and backends you plan to use.
 
 | USE | Effect |
 |---|---|
