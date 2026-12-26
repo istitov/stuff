@@ -15,14 +15,17 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+# Upstream accepts numcodecs >=0.10.0; 0.15.2 is the first release below
+# 0.16 that refuses to decode pickled data by default (GHSA-jqc8-qjfv-5m6r),
+# which zarr-python's GHSA-6vgp-j5w5-j5cw names as the fix for zarr 2.
+# The floor also covers upstream's 0.14.0/0.14.1 exclusions.
+# verified 2026-12-26
 RDEPEND="
 	dev-python/asciitree[${PYTHON_USEDEP}]
 	dev-python/fasteners[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.24[${PYTHON_USEDEP}]
-	>=dev-python/numcodecs-0.10.0[${PYTHON_USEDEP}]
+	>=dev-python/numcodecs-0.15.2[${PYTHON_USEDEP}]
 	<dev-python/numcodecs-0.16[${PYTHON_USEDEP}]
-	!~dev-python/numcodecs-0.14.0
-	!~dev-python/numcodecs-0.14.1
 "
 # The version comes from setuptools-scm.
 BDEPEND="
