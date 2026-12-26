@@ -124,7 +124,7 @@ pkg_postinst() {
 	elog "Models and custom nodes use \$XDG_DATA_HOME/${PN} (usually ~/.local/share/${PN})."
 	elog "Set COMFYUI_BASE to use another directory."
 	if use cuda; then
-		elog "The CUDA wheels require an NVIDIA GPU and CUDA 12.8 or newer."
+		elog "The CUDA wheels require an NVIDIA GPU and a CUDA 12.8 or newer runtime."
 	elif use rocm; then
 		elog "On ROCm, comfy_aimdo VRAM offload is unavailable."
 	fi
