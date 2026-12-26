@@ -6,11 +6,13 @@ releases with `cargo update -p <crate>@<version>`:
   parquet 59.2.0 -> 59.3.3 (RUSTSEC-2026-0595)
   pulldown-cmark 0.13.3 -> 0.13.6 (RUSTSEC-2026-0414, -0433)
   rustix 1.1.4 -> 1.1.6 (RUSTSEC-2026-0486)
+  serde_json 1.0.149 -> 1.0.157 (RUSTSEC-2026-0649, -0650, -0659)
   url 2.5.8 -> 2.5.9 (RUSTSEC-2026-0592)
   zstd 0.13.3 -> 0.13.6 (RUSTSEC-2026-0391)
   zstd-safe 7.2.4 -> 7.4.2 (RUSTSEC-2026-0395 to -0406)
   zstd-sys 2.0.16 -> 2.2.0 (RUSTSEC-2026-0410)
-cargo also moved form_urlencoded 1.2.2 -> 1.2.3 alongside url.
+cargo also moved form_urlencoded 1.2.2 -> 1.2.3 alongside url, and
+added foldhash 0.2.0 for serde_json.
 
 Not covered: rustls and rustls-webpki, which the vllm-rs build
 (native-tls-vendored) does not compile; scc 2.4 (RUSTSEC-2026-0205), which
@@ -52,7 +54,20 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -1411,9 +1411,9 @@
+@@ -1395,6 +1395,12 @@
+ checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+ 
+ [[package]]
++name = "foldhash"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
++
++[[package]]
+ name = "foreign-types"
+ version = "0.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1411,9 +1417,9 @@
  
  [[package]]
  name = "form_urlencoded"
@@ -64,7 +79,7 @@ scc 3.8.8).
  dependencies = [
   "percent-encoding",
  ]
-@@ -1602,9 +1602,9 @@
+@@ -1602,9 +1608,9 @@
  
  [[package]]
  name = "h2"
@@ -76,7 +91,16 @@ scc 3.8.8).
  dependencies = [
   "atomic-waker",
   "bytes",
-@@ -2104,7 +2104,7 @@
+@@ -1653,7 +1659,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+ dependencies = [
+- "foldhash",
++ "foldhash 0.1.5",
+ ]
+ 
+ [[package]]
+@@ -2104,7 +2110,7 @@
  dependencies = [
   "hermit-abi",
   "libc",
@@ -85,7 +109,7 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -2158,7 +2158,7 @@
+@@ -2158,7 +2164,7 @@
   "portable-atomic",
   "portable-atomic-util",
   "serde_core",
@@ -94,7 +118,7 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -2973,9 +2973,9 @@
+@@ -2973,9 +2979,9 @@
  
  [[package]]
  name = "parquet"
@@ -106,7 +130,7 @@ scc 3.8.8).
  dependencies = [
   "ahash",
   "base64 0.23.1",
-@@ -3379,9 +3379,9 @@
+@@ -3379,9 +3385,9 @@
  
  [[package]]
  name = "pulldown-cmark"
@@ -118,7 +142,7 @@ scc 3.8.8).
  dependencies = [
   "bitflags",
   "memchr",
-@@ -3827,15 +3827,15 @@
+@@ -3827,15 +3833,15 @@
  
  [[package]]
  name = "rustix"
@@ -137,7 +161,21 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -4757,7 +4757,7 @@
+@@ -4173,10 +4179,11 @@
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.149"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
++ "foldhash 0.2.0",
+  "indexmap 2.13.0",
+  "itoa",
+  "memchr",
+@@ -4757,7 +4764,7 @@
   "getrandom 0.4.2",
   "once_cell",
   "rustix",
@@ -146,7 +184,7 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -5526,9 +5526,9 @@
+@@ -5526,9 +5533,9 @@
  
  [[package]]
  name = "url"
@@ -158,7 +196,7 @@ scc 3.8.8).
  dependencies = [
   "form_urlencoded",
   "idna",
-@@ -6312,7 +6312,7 @@
+@@ -6312,7 +6319,7 @@
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
  dependencies = [
@@ -167,7 +205,7 @@ scc 3.8.8).
  ]
  
  [[package]]
-@@ -6730,27 +6730,27 @@
+@@ -6730,27 +6737,27 @@
  
  [[package]]
  name = "zstd"
