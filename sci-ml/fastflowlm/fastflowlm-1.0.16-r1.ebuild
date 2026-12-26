@@ -371,64 +371,18 @@ pkg_postinst() {
 		fi
 	done
 
-	elog ""
-	elog "FastFlowLM ${PV} installed to /opt/fastflowlm."
-	elog ""
+	elog "Open a new login shell and run 'flm validate'."
+	elog "Interactive use requires unlimited memlock. Check with 'ulimit -l'."
 	if use hrx; then
-		elog "Built on the HRX NPU runtime instead of XRT. Upstream calls its"
-		elog "HRX builds a preview; rebuild with USE=-hrx to return to XRT."
-		elog ""
+		elog "HRX is a preview. Rebuild with USE=-hrx to return to XRT."
 	fi
-	elog "Quick start (manual):"
-	elog "  flm validate          # verify NPU stack"
-	elog "  flm pull llama3.2:3b  # download a model"
-	elog "  flm run llama3.2:3b   # chat with it"
-	elog ""
 	if use openrc; then
-		elog "OpenRC service (supervise-daemon; rlimit_memlock=unlimited set):"
-		elog "  edit /etc/conf.d/fastflowlm and set FLM_USER (required)"
-		elog "  other tunables (model, sidecars, port) have safe defaults"
-		elog "  rc-service fastflowlm start"
-		elog "  rc-update add fastflowlm default     # auto-start at boot"
-		elog ""
+		elog "Set FLM_USER in /etc/conf.d/fastflowlm before starting the service."
 	fi
 	if use systemd; then
-		elog "systemd template service (one instance per user, mlock unlimited):"
-		elog "  optionally create /etc/default/fastflowlm@<user> to override"
-		elog "    FLM_MODEL / FLM_HOST / FLM_PORT / FLM_PMODE / FLM_ASR /"
-		elog "    FLM_EMBED / FLM_EXTRA_OPTS"
-		elog "  systemctl enable --now fastflowlm@<user>.service"
-		elog ""
+		elog "Use fastflowlm@<user>.service for the chosen account."
 	fi
-	elog "Models stored in ~/.config/flm/ (override: FLM_MODEL_PATH)."
-	elog ""
-	elog "Converted fine-tunes are registered per user with flm-custom-sync"
-	elog "(see flm-custom-sync --help). FastFlowLM uses that registry when"
-	elog "FLM_CONFIG_PATH and FLM_XCLBIN_PATH name it."
-	if use openrc; then
-		elog "The OpenRC service takes both from /etc/conf.d/fastflowlm."
-	fi
-	if use systemd; then
-		elog "The systemd service takes both from /etc/default/fastflowlm@<user>."
-	fi
-	elog "Run flm-custom-sync again after every upgrade and restart the"
-	elog "service: its model list is a copy of the packaged one."
-	elog ""
-	elog "Ensure memlock is unlimited for INTERACTIVE 'flm run' use too."
-	if use openrc || use systemd; then
-		elog "(The installed service unit already sets memlock to unlimited.)"
-	fi
-	elog "If 'ulimit -l' is not 'unlimited' in your shell, add to"
-	elog "/etc/security/limits.d/99-amdxdna.conf:"
-	elog "  *  soft  memlock  unlimited"
-	elog "  *  hard  memlock  unlimited"
-	elog ""
-	ewarn ""
-	ewarn "1.0.3 requantised the Qwen3.5 family and Qwen3.6-MoE from Q4_1 to"
-	ewarn "Q4_K. Weights pulled by an earlier FastFlowLM are NOT compatible."
-	ewarn "Re-pull any of these you have cached:"
-	ewarn "    flm pull qwen3.5:0.8b   qwen3.5:2b   qwen3.5:4b"
-	ewarn "    flm pull qwen3.5:9b     qwen3.6-moe:35b-a3b"
-	ewarn ""
-	elog "Run 'env-update && source /etc/profile' to pick up paths."
+	elog "For converted models, rerun flm-custom-sync after upgrades and restart the service."
+	ewarn "Re-pull any Qwen3.5 or Qwen3.6-MoE weights cached before 1.0.3 with 'flm pull MODEL'."
+	elog "NPU and service setup: https://istitov.github.io/stuff/guides/ryzen-ai-npu/"
 }
