@@ -9,7 +9,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 inherit distutils-r1 pypi
 
 # The PDFium build pypdfium2 pins (autorelease/record.json).
-PDFIUM_BUILD=8138
+PDFIUM_BUILD=8218
 
 DESCRIPTION="Python bindings to PDFium"
 HOMEPAGE="
@@ -29,9 +29,12 @@ SRC_URI+="
 LICENSE="|| ( Apache-2.0 BSD )"
 # libpdfium.so and the libraries built into it, from the tarball's licenses/:
 # pdfium, abseil, highway, dragonbox, fast_float, freetype, harfbuzz, icu,
-# lcms, libjpeg-turbo, openjpeg, libpng, simdutf, zlib, llvm-libc,
-# pdfium-binaries (MIT) and AGG 2.3, whose notice-only grant is closest to
-# HPND. verified 2026-11-17
+# lcms, libjpeg-turbo, openjpeg, simdutf, zlib, llvm-libc, brotli (MIT),
+# libyuv (BSD), pdfium-binaries (MIT) and AGG 2.3, whose notice-only grant
+# is closest to HPND. Build 8218 drops libpng's notice and adds the Rust
+# toolchain's (rust-library.html), but no Rust code shows in the binary;
+# libpng2 stays until the binary is shown to be free of it.
+# verified 2026-12-26
 LICENSE+="
 	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0
 	|| ( FTL GPL-2+ ) HPND IJG ISC MIT Old-MIT Unicode-3.0 ZLIB libpng2
