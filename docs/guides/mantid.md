@@ -1,9 +1,8 @@
 # Mantid Workbench and Python
 
 The overlay installs `sci-physics/mantid` under `/opt/mantid` so its
-instruments, plugins and scripts stay together. After installation, run
-`env-update` as root and open a fresh login shell to pick up
-`/etc/env.d/99mantid`.
+instruments, plugins and scripts stay together. After installation, start
+a new login shell to load the paths from `/etc/env.d/99mantid`.
 
 ## Start Workbench
 
@@ -28,5 +27,6 @@ interactive session. To check which installation Python sees, run
 mantidpython -c 'import mantid; print(mantid.__file__)'
 ```
 
-The wrapper uses the system interpreter and adds Mantid's modules for that
-process. A global `PYTHONPATH` entry can also affect unrelated package builds.
+The wrapper adds Mantid's modules to the system interpreter for that
+process only. Use it instead of exporting `PYTHONPATH` globally, which can
+affect unrelated Python programs and package builds.

@@ -5,45 +5,37 @@ tags:
   - speech-to-text
 ---
 
-# Running LLMs on the AMD Ryzen AI NPU (Gentoo way)
+# Run FastFlowLM on an AMD Ryzen AI NPU
 
-AMD's **Ryzen AI** APUs ship an on-die **NPU** (Neural Processing Unit, AMD's
-**XDNA** / XDNA 2 architecture) that can run LLM inference at low power. On
-Linux the driver (`amdxdna`), the XRT runtime, and an NPU-first LLM runtime are
-**not in `::gentoo`** — the [**stuff**](https://github.com/istitov/stuff)
-overlay packages the whole chain, so a single `emerge` brings it up.
-
-This guide covers bringing the NPU stack up from a stock Gentoo install through
-running a model on it.
+This guide covers the `amdxdna` kernel driver, the default XRT runtime and
+`sci-ml/fastflowlm`. Check [hardware support](#hardware) and
+[kernel configuration](#kernel) before installing the packages.
 
 ## Quickstart
 
-!!! tip "Quickstart"
-    **Requires a supported XDNA 2 NPU** (see [Hardware](#hardware)); XDNA 1
-    parts (Ryzen 7040 / 8040) are not supported.
+**Requires a supported XDNA 2 NPU** (see [Hardware](#hardware)); XDNA 1
+parts (Ryzen 7040 / 8040) are not supported.
 
-    With the overlay enabled ([Setup](../setup.md)), install the NPU LLM runtime
-    — which pulls the `amdxdna` driver (plus firmware) and the XRT runtime in as
-    dependencies — and load the kernel module, as root:
+With the overlay enabled ([Setup](../setup.md)), install the NPU LLM runtime
+— which pulls the `amdxdna` driver (plus firmware) and the XRT runtime in as
+dependencies — and load the kernel module, as root:
 
-    ```bash title="root #"
-    emerge -av sci-ml/fastflowlm
-    modprobe amdxdna
-    ```
+```bash title="root #"
+emerge -av sci-ml/fastflowlm
+modprobe amdxdna
+```
 
-    `flm` needs the locked-memory limit raised — and a re-login for it to take
-    effect — or it fails at model load: see
-    [Locked memory](#locked-memory-required) below before running the next
-    block.
+Check [locked memory](#locked-memory-required) before loading a model.
+If you changed the limit, log out and back in first.
 
-    Then validate the stack, pull a model, and run it on the NPU, as a normal
-    user:
+Then validate the stack, pull a model, and run it on the NPU, as a normal
+user:
 
-    ```bash title="user $"
-    flm validate
-    flm pull llama3.2:3b
-    flm run llama3.2:3b
-    ```
+```bash title="user $"
+flm validate
+flm pull llama3.2:3b
+flm run llama3.2:3b
+```
 
 ## Prerequisites
 
@@ -152,17 +144,16 @@ flm pull llama3.2:3b
 flm run llama3.2:3b
 ```
 
-Below fastflowlm, the NPU can be inspected at the driver/runtime layer with
-XRT's `xrt-smi` — `examine` lists the device and firmware, `validate` runs basic
-NPU tests:
+With the default XRT runtime, use `xrt-smi` to list the device and firmware
+and run the basic NPU tests. Skip these XRT checks on an HRX build.
 
 ```bash title="user $"
 xrt-smi examine
 xrt-smi validate
 ```
 
-For speech-to-text, pull the Whisper model and start the server with ASR
-enabled alongside the chat model:
+For speech recognition, use a build with audio support (`USE=audio` on
+1.0.16 and 1.0.17). To serve Whisper alongside the chat model, run
 
 ```bash title="user $"
 flm pull whisper-v3:turbo
@@ -173,32 +164,23 @@ In the maintainer's measurements this path was slower and less accurate than
 whisper.cpp on the Radeon 890M of the same laptop, especially for Russian; see
 [Whisper accuracy and speed on FLEURS](../benchmarks/whisper-on-fleurs.md).
 
-To serve models over an OpenAI-compatible API instead of chatting directly,
-install lemonade with its packaged-fastflowlm integration as root:
+### Use FastFlowLM through Lemonade
 
-```bash title="root #"
-echo "sci-ml/lemonade system-fastflowlm" \
-  >> /etc/portage/package.use/lemonade
-emerge -av sci-ml/lemonade
+For the OpenAI-compatible API, add this line to your package USE settings.
+
+```text title="/etc/portage/package.use/lemonade"
+sci-ml/lemonade system-fastflowlm
 ```
 
-Then start the server and use its CLI client, as a normal user:
+Install `sci-ml/lemonade` as root with `emerge -av sci-ml/lemonade`.
+Check the [LAN discovery settings](lemonade.md) before starting the server.
+If you already use Lemonade, check the
+[configured FastFlowLM executable](lemonade.md#use-packaged-backends).
 
-```bash title="user $"
-lemond
-lemonade list
-lemonade chat MODEL_FROM_LEMONADE_LIST
-```
-
-`lemond` starts the server on port 13305. For OpenAI clients, use
-`http://127.0.0.1:13305/api/v1` as the base URL (`/v1` is also accepted).
-`lemonade list` shows lemonade's own model catalog; `lemonade chat` opens a chat
-REPL in the terminal, while `lemonade run` loads a model and opens the web app
-in a browser — use a name from `lemonade list` with either.
-
-Lemonade uses its own model catalog, so its model names differ from
-fastflowlm's `flm` names. Treat the live output of `lemonade list` as
-authoritative rather than copying a model count or ID from this guide.
+Run `lemond` as your regular user. Leave it running and open a second
+terminal. Run `lemonade list` and choose a model from **Lemonade's** catalog
+for `lemonade chat MODEL`. Names can differ from those in `flm list`.
+The default API base URL is `http://127.0.0.1:13305/api/v1`.
 
 !!! note "NPU versus the integrated GPU"
     In the [NPU versus Radeon 890M study](../benchmarks/npu-vs-890m.md) on a
@@ -212,13 +194,35 @@ authoritative rather than copying a model count or ID from this guide.
 
 ## Upgrading FastFlowLM
 
-After upgrading, rerun `flm-custom-sync` for each user with converted
-fine-tunes and restart the service. Its registry includes a copy of the
-packaged model list. See [custom models](npu-custom-models.md).
+If you use [converted models](npu-custom-models.md), run `flm-custom-sync`
+as each user who maintains a registry. Restart any service using that
+registry. It includes a copy of the packaged model list.
+
+### Client changes in 1.0.17
+
+- Use `/v1/chat/completions` for chat. The `/v1/completions` endpoint
+  now passes prompts through unchanged and returns HTTP 400 for decision
+  and transcription models.
+- For forced tool calls, switch from `qwen3vl-flash:4b` to `qwen3vl-it:4b`.
+- Only Muse Glimmer tags accept `video_url`. Other models now return
+  HTTP 400 for that input.
+
+### Model changes in 1.0.16
+
+- Gemma 4 models may appear outdated in `flm list`. The next pull or run
+  updates the configuration and tokenizer, about 32 MB, and keeps the weights.
+- Gemma 4 and Nemotron 3.5 Bolt reject malformed tool arguments with HTTP 400.
+  For `gemma4-it`, encode the arguments object as a JSON string once.
+- `whisper-v3:turbo` changed its long-audio decoder. Transcripts of long
+  recordings can differ from earlier versions.
+
+### Older model caches
 
 If you still have Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3,
 run `flm pull MODEL` for each affected tag. The old Q4_1 weights are
 incompatible with the Q4_K versions.
+
+### Switching runtimes
 
 If you enabled the HRX preview and want to switch back to XRT, rebuild
 with `USE=-hrx`.
@@ -228,20 +232,19 @@ see [Lemonade and AMD GAIA](lemonade.md).
 
 ## Running as a service
 
-`fastflowlm` ships service units (`USE=openrc` / `USE=systemd`) so the NPU
-endpoint comes up on boot with `memlock` already raised for the daemon (the
-interactive limits file then only matters for manual `flm run`).
+The OpenRC and systemd services set the locked-memory limit for the daemon.
+Both listen on `127.0.0.1` by default. Check `FLM_HOST` if you previously
+changed the listener. Stop any foreground server using the same port first.
 
-**OpenRC** — set `FLM_USER` in `/etc/conf.d/fastflowlm` (required; model, port,
-and sidecar options have safe defaults), then start and enable the service, as
-root:
+**OpenRC** — enable `USE=openrc` and set `FLM_USER` in
+`/etc/conf.d/fastflowlm` to the account that owns the models. As root, run
 
 ```bash title="root #"
 rc-service fastflowlm start
 rc-update add fastflowlm default
 ```
 
-**systemd** — the system unit runs as the named user. Override `FLM_MODEL` / `FLM_HOST`
+**systemd** — enable `USE=systemd`. The system unit runs as the named user. Override `FLM_MODEL` / `FLM_HOST`
 / `FLM_PORT` / `FLM_PMODE` / `FLM_ASR` / `FLM_EMBED` / `FLM_EXTRA_OPTS` in
 `/etc/default/fastflowlm@alice` (replacing `alice` with the serving user) if
 the defaults don't fit, then enable it, as root:

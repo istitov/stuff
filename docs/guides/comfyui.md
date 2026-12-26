@@ -5,19 +5,12 @@ tags:
   - image and 3D
 ---
 
-# ComfyUI + TRELLIS image-to-3D (Gentoo)
+# ComfyUI and TRELLIS on Gentoo
 
-[**ComfyUI**](https://www.comfy.org/) is a node-based diffusion / generative-AI
-workflow GUI and inference engine. `stuff` packages it as `media-gfx/comfyui`
-(CUDA or ROCm backend, built on the overlay's PyTorch stack), together with its
-flagship custom node — **TRELLIS** image-to-3D
-([`media-gfx/comfyui-if-trellis`](https://github.com/if-ai/ComfyUI-IF_Trellis))
-— and the whole CUDA extension cluster TRELLIS needs. Neither is in `::gentoo`.
-Packaging it keeps the application and dependency graph under portage; some
-extensions build against the system PyTorch / CUDA stack, while explicitly
-named packages such as `spconv-cu126` and the Comfy CUDA wheels remain prebuilt.
-There is no private `pip` virtualenv or Docker image to keep in sync by hand,
-and `emerge` drives every packaged upgrade.
+[ComfyUI](https://www.comfy.org/) runs image workflows on CPU, CUDA or ROCm.
+The optional [TRELLIS node](#trellis-image-to-3d) turns an image into a 3D
+asset and requires an NVIDIA GPU. The overlay uses prebuilt wheels for
+some CUDA components, including `spconv-cu126`.
 
 ## Quickstart
 
@@ -75,13 +68,10 @@ the relevant source-built CUDA extensions, not only to `media-gfx/comfyui`.
 The guide also covers `CUDAARCHS` for CMake-built CUDA extensions; these
 settings cannot retarget the prebuilt CUDA wheel components listed above.
 
-!!! warning "TRELLIS is CUDA-only"
-    The image-to-3D pipeline below requires an **NVIDIA / CUDA** GPU — its
-    renderers (`spconv`, `nvdiffrast`, `diff-gaussian-rasterization`) are CUDA
-    extensions. Base ComfyUI runs on AMD via `USE=rocm`, but TRELLIS does not.
-    AMD users still get the full node-based image workflow on ROCm — only the
-    3D-generative (Gaussian-splat / mesh) pipeline stays CUDA-bound until its
-    renderers grow HIP ports upstream.
+!!! warning "TRELLIS requires CUDA"
+    You can run ComfyUI on AMD with `USE=rocm`. The packaged TRELLIS node
+    requires CUDA extensions including `nvdiffrast` and
+    `diff-gaussian-rasterization`.
 
 ### Layout
 
@@ -113,26 +103,28 @@ Choose the USE flags for the nodes and backends you plan to use.
     on a capable GPU for repeated workflows.
 
 The launcher passes ComfyUI's own flags straight through — for example, to
-listen on all interfaces and a custom port:
+use a custom port:
 
 ```bash title="user $"
-comfyui --listen --port 8189
+comfyui --port 8189
 ```
 
-`--listen` exposes ComfyUI to other hosts. Use it only on a trusted network or
-behind an authenticated reverse proxy and firewall; the loopback default is the
-safe choice for a workstation.
+Open <http://127.0.0.1:8189/>. Adding a bare `--listen` would expose the
+interface to other hosts.
 
 ### Custom nodes
 
-ComfyUI auto-loads nodes from two directories: per-user
-`$COMFYUI_BASE/custom_nodes` (git-cloned by the user) and the system-wide
-`/usr/share/comfyui/custom_nodes` (where overlay-packaged nodes are installed).
-A node from upstream is added per-user, as a normal user:
+ComfyUI loads packaged nodes from `/usr/share/comfyui/custom_nodes` and
+personal nodes from the `custom_nodes` directory under your data directory.
+Nodes run Python code as your user. Review their source and dependencies
+before installing them. Check for packaged dependencies in Portage first.
+
+For example, to install ComfyUI-GGUF for your account, run the following
+in the same environment you use to launch ComfyUI.
 
 ```bash title="user $"
-git clone https://github.com/city96/ComfyUI-GGUF \
-  ~/.local/share/comfyui/custom_nodes/ComfyUI-GGUF
+base=${COMFYUI_BASE:-${XDG_DATA_HOME:-$HOME/.local/share}/comfyui}
+git clone https://github.com/city96/ComfyUI-GGUF "$base/custom_nodes/ComfyUI-GGUF"
 ```
 
 This manually cloned node is outside portage and must be updated or removed by
@@ -141,6 +133,7 @@ the user. (`dev-python/gguf` is packaged but is not a dependency of
 
 ### Models
 
+Choose checkpoints from trusted sources and prefer `.safetensors` when available.
 ComfyUI loads models from per-type subdirectories of `$COMFYUI_BASE/models` —
 `checkpoints/`, `loras/`, `vae/`, `clip/`, `controlnet/`, `upscale_models/`, and
 so on. Drop a checkpoint in `~/.local/share/comfyui/models/checkpoints/` and it
@@ -186,8 +179,8 @@ hf download microsoft/TRELLIS-image-large \
   --local-dir ~/.local/share/comfyui/models/checkpoints/TRELLIS-image-large
 ```
 
-Restart ComfyUI; the IF_Trellis nodes appear in the node menu, and the example
-workflow shipped with the node loads an image and produces a `.ply`.
+Restart ComfyUI and open the example workflow supplied with the node.
+Load an image and run the workflow to produce a `.ply` file.
 
 !!! note "Gaussian `.ply` works out of the box; mesh `.glb` needs `USE=mesh`"
     The Gaussian-splat (`.ply`) export path works with the default build. Textured

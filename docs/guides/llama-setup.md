@@ -217,33 +217,24 @@ starts an interactive session.
 
 ## llama-swap: one endpoint for many models
 
-llama-swap is a proxy and process manager. It does not execute a model itself;
-its configuration defines backend commands for llama.cpp, vLLM, or another
-compatible server. It starts the requested backend on demand, stops idle ones,
-and exposes one endpoint to clients.
+llama-swap starts a backend when a client requests a model. The example
+below uses `llama-server` from `sci-misc/llama-cpp` and a local GGUF model.
+Install that backend first and check that the account running the proxy can
+read the model.
 
-Install it with optional service and UI support:
-
-```text title="/etc/portage/package.use/llama-swap"
-sci-misc/llama-swap systemd ui
-```
-
-`USE=ui` builds the embedded Svelte interface and requires a network-enabled
-npm build. Leave it disabled when the API alone is sufficient.
+For a foreground proxy, the default build is sufficient. To run it as a
+service, select `openrc` or `systemd` in your package USE settings. Add `ui`
+if you want the web interface. With `USE=ui`, the ebuild allows network access for `npm ci` to
+fetch the dependencies in the upstream lockfile. Leave the global Portage
+sandbox settings unchanged.
 
 ```bash title="root #"
 emerge -av sci-misc/llama-swap
 ```
 
-The packaged example is a complete configuration reference. Keep a copy beside
-the shorter working configuration below:
-
-```bash title="user $"
-mkdir -p ~/.config
-cp /usr/share/llama-swap/config.example.yaml \
-  ~/.config/llama-swap.reference.yaml
-${EDITOR:-vi} ~/.config/llama-swap.yaml
-```
+Create `~/.config/llama-swap.yaml` as the account that will run the proxy.
+Keep `${PORT}` as written. llama-swap substitutes the backend port at
+startup. For more options see `/usr/share/llama-swap/config.example.yaml`.
 
 ```yaml title="~/.config/llama-swap.yaml"
 models:
@@ -270,12 +261,17 @@ From another terminal, check the model registry exposed by the proxy:
 curl -fsS http://127.0.0.1:8080/v1/models
 ```
 
+If you want the proxy to start at boot, stop the foreground process with
+Ctrl+C first. Both packaged services listen on `127.0.0.1:8080` by default.
+Choose one of the following options.
+
 With `USE=systemd`, the ebuild installs a system-level `llama-swap@.service`
 template whose instance runs as the named user. For example, an instance for
 the user `alice` reads `/etc/default/llama-swap@alice`:
 
 ```text title="/etc/default/llama-swap@alice"
 LLAMA_SWAP_CONFIG=/home/alice/.config/llama-swap.yaml
+LLAMA_SWAP_LISTEN=127.0.0.1:8080
 ```
 
 ```bash title="root #"

@@ -5,16 +5,17 @@ address is `127.0.0.1:13305`.
 
 !!! warning "LAN discovery is on by default"
     Even when the HTTP server listens only on loopback, `lemond` sends UDP
-    announcements on private networks. To start without announcing the server
-    on 2026.51.5 and 2026.52.0, run `lemond --no-broadcast`.
-
-    For a persistent setting, put `"broadcast": false` in the active
-    `config.json` on 11.7 and later. Older versions use `"no_broadcast": true`.
+    announcements on private networks. To disable discovery permanently,
+    edit the [active configuration file](#find-the-active-configuration).
+    Use `"broadcast": false` on 11.7 and later or `"no_broadcast": true`
+    on older versions.
     Restart the server after editing the file.
 
 ## Start a local session
 
-Run `lemond` as your regular user. In a second terminal, run `lemonade list`
+Start one server as your regular user. Use `lemond --no-broadcast` on
+2026.51.5 and 2026.52.0 to keep discovery off, or `lemond` for the defaults.
+In a second terminal, run `lemonade list`
 and choose a model name from the output. Substitute that name for `MODEL`
 in `lemonade chat MODEL`. The first run may download model files.
 
@@ -46,11 +47,13 @@ session normally uses `~/.cache/lemonade`. Older versions can also keep
 Choose one instance. Stop the foreground server first to free the port.
 
 - **OpenRC** — set `LEMONADE_USER` in `/etc/conf.d/lemonade` to the user who
-  owns the cache and has device access. Run `rc-service lemonade start`.
+  owns the cache and has device access. To disable discovery before first
+  start on 2026.51.5 and 2026.52.0, add `--no-broadcast` to
+  `LEMONADE_EXTRA_OPTS`. Run `rc-service lemonade start`.
   To start at boot, run `rc-update add lemonade default`.
 - **systemd** — run `systemctl enable --now lemond` for the system service
   or `systemctl --user enable --now lemond` for your account. The system
-  service runs as `lemonade`. Set the host and port in the active
+  service runs as `lemonade`. If needed, set the host and port in the active
   `config.json`. The system unit reads environment variables such as
   `HF_TOKEN` and `LEMONADE_API_KEY` from `/etc/default/lemond` on 11.9 and
   the 2026 releases, or `/etc/lemonade/conf.d/*.conf` on 10.10.

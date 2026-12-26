@@ -5,7 +5,7 @@ tags:
   - LLM inference
 ---
 
-# Serving LLMs with vLLM (Gentoo way)
+# Serve models with vLLM on Gentoo
 
 [vLLM](https://docs.vllm.ai/) is the high-throughput serving option in `stuff`:
 continuous batching, concurrent requests, a Python API, and an
@@ -111,10 +111,12 @@ Install vLLM as root. CUDA and ROCm compile large accelerator extensions; the
 ebuild defaults their build to `MAX_JOBS=4`. Lower it when memory is tight.
 
 ```bash title="root #"
-MAX_JOBS=4 emerge -av dev-python/vllm
+emerge -av dev-python/vllm
 ```
 
-Serve a Hugging Face model through the OpenAI-compatible API as a normal user:
+Run the server as your regular user. If your ROCm build of PyTorch lacks
+libuv, set `USE_LIBUV=0` for this command. The first run downloads the
+model unless it is already cached.
 
 ```bash title="user $"
 vllm serve facebook/opt-125m --host 127.0.0.1 --port 8000
@@ -174,7 +176,7 @@ media-libs/opencv python
 sci-mathematics/z3 python
 ```
 
-If the compiler is killed with exit code 9, reduce parallelism:
+If the build runs out of memory, reduce parallelism and retry.
 
 ```bash title="root #"
 MAX_JOBS=2 emerge -av dev-python/vllm
@@ -195,15 +197,20 @@ the 10.0 and 7.2.4 lines. Enabling
 The kernel needs `CONFIG_DRM_AMDGPU`, `CONFIG_HSA_AMD` (the ROCm packages check
 for it when they build) and `CONFIG_HSA_AMD_SVM`. The user running
 vLLM must be able to access `/dev/kfd` and `/dev/dri`, normally through the
-`video` and `render` groups:
+`video` and `render` groups.
 
-```bash title="root #"
-local_user="alice"  # replace with the login that will run vLLM
-gpasswd -a "${local_user}" video
-gpasswd -a "${local_user}" render
+Check device permissions as the account running vLLM.
+
+```bash title="user $"
+ls -l /dev/kfd /dev/dri/renderD*
+id
+rocminfo
 ```
 
-Re-login after changing group membership.
+If access is denied, check which group owns the affected device. For
+example, if it belongs to `render`, an administrator can run
+`gpasswd -a alice render` with the correct login name. Log out and back
+in after changing group membership.
 
 ### `AMDGPU_TARGETS`
 
@@ -262,7 +269,7 @@ Two non-backend USE flags expose more specialized paths:
   `USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1` to select the legacy socket backend.
 - **No model loads after a default build** — enable exactly one of `cpu`,
   `cuda`, or `rocm`; the no-flag build is the empty target.
-- **Build killed with exit code 9** — lower `MAX_JOBS`, especially for CUDA or
+- **Build runs out of memory** — lower `MAX_JOBS`, especially for CUDA or
   ROCm builds.
 - **ROCm reports no device** — confirm `rocminfo` lists the GPU, `amdgpu` is
   loaded, `CONFIG_HSA_AMD` and `CONFIG_HSA_AMD_SVM` are enabled, and the user
