@@ -120,8 +120,9 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "Run comfyui to start, or comfyui --cpu for CPU execution."
-	elog "Models and custom_nodes live under \${COMFYUI_BASE:-~/.local/share/${PN}}."
+	elog "Run 'comfyui' to start the web interface or 'comfyui --cpu' to use the CPU."
+	elog "Models and custom nodes use \$XDG_DATA_HOME/${PN} (usually ~/.local/share/${PN})."
+	elog "Set COMFYUI_BASE to use another directory."
 	if use cuda; then
 		elog "The CUDA wheels require an NVIDIA GPU and CUDA 12.8 or newer."
 	elif use rocm; then
