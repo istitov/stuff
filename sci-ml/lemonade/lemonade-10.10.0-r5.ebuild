@@ -165,22 +165,23 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "Run lemond to start the server. The default address is 127.0.0.1:13305."
-	ewarn "By default, lemond announces itself on the LAN even on loopback."
-	ewarn "To opt out, set no_broadcast to true in the server's config.json."
+	elog "The default lemond address is 127.0.0.1:13305."
+	ewarn "By default, lemond sends LAN announcements even when listening only on 127.0.0.1."
+	ewarn "To disable them, set no_broadcast to true in the server's config.json."
 	if use openrc; then
 		elog "Set LEMONADE_USER in /etc/conf.d/lemonade before starting the service."
 	fi
 	if use systemd; then
-		elog "Start lemond.service as a system service or a user service."
+		elog "Choose one lemond.service instance, either system-wide or per user."
 	fi
 	ewarn "AMD image or audio backends may fetch TheRock (~3 GB, over 7 GB unpacked)."
-	elog "To reuse system ROCm, export ROCM_PATH=/usr before running lemond."
+	elog "If ROCm is installed under /usr, run ROCM_PATH=/usr lemond."
 	if use system-llamacpp || use system-whispercpp || use system-sdcpp; then
 		elog "For Vulkan, check the backend USE flags. CUDA or HIP may take priority."
 	fi
 	if use system-sdcpp; then
-		ewarn "On Ryzen AI with XRT, use -opencl for stable-diffusion-cpp to avoid a startup crash."
+		ewarn "If sd-server aborts on Ryzen AI with XRT, rebuild"
+		ewarn "sci-misc/stable-diffusion-cpp with USE=-opencl."
 	fi
 	if use fastflowlm; then
 		elog "Run 'flm validate' before using the NPU."

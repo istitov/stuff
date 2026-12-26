@@ -227,37 +227,39 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "Run lemond to start the server. The default address is 127.0.0.1:13305."
-	ewarn "By default, lemond announces itself on the LAN even on loopback."
-	ewarn "To opt out, set broadcast to false in the server's config.json."
+	elog "The default lemond address is 127.0.0.1:13305."
+	ewarn "By default, lemond sends LAN announcements even when listening only on 127.0.0.1."
+	ewarn "To disable them, set broadcast to false in the server's config.json."
 	if use openrc; then
 		elog "Set LEMONADE_USER in /etc/conf.d/lemonade before starting the service."
 	fi
 	if use systemd; then
-		elog "Start lemond.service as a system service or a user service."
+		elog "Choose one lemond.service instance, either system-wide or per user."
 	fi
 	if use system-rocm || use system-therock; then
 		local _rp=/usr
 		use system-therock && _rp=/opt/therock-bin
 		elog "For a manual launch, run ROCM_PATH=${_rp} lemond."
 		if use system-therock; then
-			ewarn "If TheRock versions differ, lemond may download another copy."
+			ewarn "If the installed TheRock major or minor version differs from the one"
+			ewarn "lemond expects, it may download another copy."
 		fi
 	else
 		ewarn "AMD image or audio backends may fetch TheRock (~3 GB, over 7 GB unpacked)."
-		elog "To reuse system ROCm, export ROCM_PATH=/usr before running lemond."
+		elog "To reuse a packaged runtime, enable USE=system-rocm or USE=system-therock."
 	fi
 	if use system-llamacpp || use system-whispercpp || use system-sdcpp; then
 		elog "For Vulkan, check the backend USE flags. CUDA or HIP may take priority."
 	fi
 	if use system-sdcpp; then
-		ewarn "On Ryzen AI with XRT, use -opencl for stable-diffusion-cpp to avoid a startup crash."
+		ewarn "If sd-server aborts on Ryzen AI with XRT, rebuild"
+		ewarn "sci-misc/stable-diffusion-cpp with USE=-opencl."
 	fi
 	if use system-fastflowlm; then
-		elog "Run 'flm validate'. If lemond cannot find the installed runtime, run:"
+		elog "Run 'flm validate'. To update an existing Lemonade configuration, run:"
 		elog "  lemonade config set flm.npu_bin=/usr/bin/flm"
 	else
-		ewarn "First NPU use may download FastFlowLM. USE=system-fastflowlm selects /usr/bin/flm."
+		elog "First NPU use may download FastFlowLM. USE=system-fastflowlm selects /usr/bin/flm."
 	fi
 	elog "Services and backends: https://istitov.github.io/stuff/guides/lemonade/"
 }
