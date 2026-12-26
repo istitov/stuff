@@ -80,6 +80,9 @@ src_install() {
 
 pkg_postinst() {
 	elog "Configure your models using /usr/share/${PN}/config.example.yaml as a reference."
+	if use openrc || use systemd; then
+		elog "The packaged service listens on 127.0.0.1:8080 by default."
+	fi
 	if use openrc; then
 		elog "Set LLAMA_SWAP_USER in /etc/conf.d/llama-swap."
 	fi
@@ -87,7 +90,7 @@ pkg_postinst() {
 		elog "Set LLAMA_SWAP_CONFIG in /etc/default/llama-swap@<user>."
 	fi
 	if ! use ui; then
-		elog "The API is available. Enable USE=ui for the web interface."
+		elog "Enable USE=ui for the web interface."
 	fi
 	elog "Setup: https://istitov.github.io/stuff/guides/llama-setup/#llama-swap-one-endpoint-for-many-models"
 }
