@@ -95,7 +95,7 @@ RDEPEND="
 	)
 	fbgemm? ( >=sci-ml/FBGEMM-1.4 <sci-ml/FBGEMM-1.5 )
 	gloo? ( >=sci-ml/gloo-2025.06.04[cuda?,rocm?] )
-	kineto? ( ~sci-ml/kineto-0.4.0_p20260323 )
+	kineto? ( ~sci-ml/kineto-0.4.0_p20260925[cuda?] )
 	mimalloc? ( dev-libs/mimalloc )
 	mpi? ( virtual/mpi )
 	nnpack? (
@@ -171,12 +171,12 @@ DEPEND="
 # Rebase against the post-sed source tree and keep shared patch names while
 # their context remains exact. All patches apply without fuzz. verified 2026-09-02
 PATCHES=(
-	"${FILESDIR}"/${P}-unbundle_fmt.patch.xz
-	"${FILESDIR}"/${P}-unbundle_kineto.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-unbundle_fmt.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-unbundle_kineto.patch.xz
 	# Rebased for the Torch_SOURCE_DIR rename.
-	"${FILESDIR}"/${P}-unbundle_pocketfft.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-unbundle_pocketfft.patch.xz
 	"${FILESDIR}"/${PN}-2.5.1-cudnn_include_fix.patch.xz
-	"${FILESDIR}"/${P}-cpp-httplib.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-cpp-httplib.patch.xz
 	# cpp-httplib 0.56 made Params an insertion-ordered map, which no longer
 	# converts to the multimap reference the interface returns.
 	# verified 2026-09-16
@@ -191,15 +191,14 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-2.8.0-rocm-minus-flash.patch.xz
 	# hipFile is discovered but unused by PyTorch's CUDA-only CUFILE path; keep
 	# it optional until ROCm storage support exists. verified 2026-09-03
-	"${FILESDIR}"/${P}-rocm-hipfile-optional.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-rocm-hipfile-optional.patch.xz
 	"${FILESDIR}"/${PN}-2.9.1-torch_cpu.patch.xz
 	# Rebased around the new adjacent perfetto section.
-	"${FILESDIR}"/${P}-gentoo.patch.xz
-	"${FILESDIR}"/${P}-mimalloc.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-gentoo.patch.xz
+	"${FILESDIR}"/${PN}-2.14.0-mimalloc.patch.xz
 	# Preserve 2.14's expanded activity list while guarding Kineto.
-	"${FILESDIR}"/${P}-removekineto-pr178960.patch.xz
-	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer;
-	# without this USE="cuda flash" fails to compile. verified 2026-12-18
+	"${FILESDIR}"/${PN}-2.14.0-removekineto-pr178960.patch.xz
+	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer.
 	"${FILESDIR}"/${PN}-2.14.1-flash-philox-state.patch.xz
 
 	# Skip the submodule check for tarballs with system/prestaged deps.
@@ -307,6 +306,15 @@ src_prepare() {
 		sed -e "s:/opt/rocm:/usr:" \
 			-e "s:lib/cmake:$(get_libdir)/cmake:g" \
 			-i cmake/public/LoadHIP.cmake || die
+
+		# Every find_package(Torch) consumer reads the installed LoadHIP,
+		# which otherwise falls back to an unslotted LLVM path when the
+		# consumer has no HIP_CLANG_PATH; default it to HIP's clang.
+		# verified 2026-10-01
+		sed -e "s:\${ROCM_PATH}/lib/llvm/bin:$(hipconfig -l):" \
+			-i cmake/public/LoadHIP.cmake || die
+		grep -qF "set(_hip_clang_dir \"$(hipconfig -l)\")" \
+			cmake/public/LoadHIP.cmake || die "LoadHIP clang default not rewritten"
 
 		# Drop when composable-kernel becomes a system dependency.
 		sed -e "s:third_party/composable_kernel:../composable_kernel-${CK_COMMIT}:g" \
@@ -461,6 +469,8 @@ src_configure() {
 		)
 	fi
 
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_configure
 }
 
@@ -481,13 +491,15 @@ python_install() {
 		"${D}"/$(python_get_sitedir)/torch/bin/torch_shm_manager || die
 	ln -s ../../../../../$(get_libdir)/libtorch_global_deps.so \
 		"${D}"/$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
-	# torch.utils.cmake_prefix_path points here. verified 2026-12-18
-	mkdir "${D}"$(python_get_sitedir)/torch/share || die
-	ln -s ../../../../../share/cmake \
-		"${D}"$(python_get_sitedir)/torch/share/cmake || die
+	# No torch/share/cmake link to /usr/share/cmake: Caffe2Targets.cmake
+	# derives its prefix from the path it was loaded through, so through
+	# the link it looks for libraries in torch/lib64. Without it,
+	# find_package(Torch) falls back to /usr/share/cmake. verified 2026-12-26
 }
 
 src_install() {
+	PYTORCH_BUILD_VERSION=${PV} \
+	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_install
 
 	# Drop the bundled /usr/lib aotriton copy; use the system libdir copy.

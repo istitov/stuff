@@ -20,7 +20,7 @@ MYPN=pytorch
 MYP=${MYPN}-${PV}
 
 # Build against upstream's pinned composable-kernel revision.
-CK_COMMIT=5a74dec07a894484b9489d0c0e00cd3b52652d18
+CK_COMMIT=c57609f165e9cbe2ba25685fbad5a6122c08eb7b
 CK_P=composable_kernel-${CK_COMMIT:0:8}
 
 FLASH_PV=2.7.4
@@ -48,8 +48,8 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="cuda cusparselt distributed fbgemm flash gloo kineto memefficient
-	mimalloc mkl mpi nccl nnpack +numpy onednn openblas openmp qnnpack
-	rocm xnnpack"
+	mimalloc mkl mpi nccl +numpy onednn openblas openmp qnnpack rocm
+	xnnpack"
 RESTRICT="test"
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
@@ -69,14 +69,16 @@ REQUIRED_USE="
 # The one-argument Quantize API works with FBGEMM 1.4 and 1.7, but 1.7's
 # new rounding path is untested; retain the build-verified 1.4 cap.
 # verified 2026-09-02
-# 2.15 pins aotriton 0.14.2b, whose varlen API 0.13 lacks, and includes it
-# on ROCm for flash as well as memefficient. verified 2026-10-29
+# 2.16 pins aotriton 0.15b and includes it on ROCm for flash as well as
+# memefficient. verified 2026-12-18
 # LoadHIP requires amd_smi for every ROCm >= 7.14 build since 2.15; it is
 # linked only into the distributed build. verified 2026-10-29
-# Kineto is vendored in-tree since 2.15 as the archived pytorch/kineto's
-# final commit, which sci-ml/kineto packages; only README.md differs.
-# sci-ml/kineto cannot build its ROCm backend yet, so ROCm builds get
-# CPU-only profiling. verified 2026-10-29
+# 2.16 moves Kineto into torch/csrc/profiler/kineto and extends its API
+# past the archived pytorch/kineto that sci-ml/kineto packages, so the
+# in-tree copy is built. Its headers, static library and CMake config
+# install to the same paths as sci-ml/kineto's. Its ROCm backend needs
+# the unpackaged rocprofiler-sdk, so ROCm builds get CPU-only profiling.
+# 2.16 also drops NNPACK, and TCPStore now links libuv. verified 2026-12-18
 # torch._C lives here; block older pytorch copies before merge.
 RDEPEND="
 	${PYTHON_DEPS}
@@ -98,13 +100,9 @@ RDEPEND="
 	)
 	fbgemm? ( >=sci-ml/FBGEMM-1.4 <sci-ml/FBGEMM-1.5 )
 	gloo? ( >=sci-ml/gloo-2025.06.04[cuda?,rocm?] )
-	kineto? ( ~sci-ml/kineto-0.4.0_p20260925[cuda?] )
+	kineto? ( !sci-ml/kineto )
 	mimalloc? ( dev-libs/mimalloc )
 	mpi? ( virtual/mpi )
-	nnpack? (
-		sci-ml/NNPACK
-		dev-libs/pthreadpool
-	)
 	numpy? ( $(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
 	') )
@@ -127,13 +125,14 @@ RDEPEND="
 		>=sci-libs/rocBLAS-6.3:=   <sci-libs/rocBLAS-11:=
 		>=sci-libs/rocRAND-6.3:=   <sci-libs/rocRAND-11:=
 		>=sci-libs/rocSOLVER-6.3:= <sci-libs/rocSOLVER-11:=
-		flash? ( >=sci-libs/aotriton-bin-0.14.2b:= <sci-libs/aotriton-bin-0.15:= )
+		flash? ( >=sci-libs/aotriton-bin-0.15b:= <sci-libs/aotriton-bin-0.16:= )
 		>=dev-util/amdsmi-6.3:= <dev-util/amdsmi-11:=
 		cusparselt? ( >=sci-libs/hipsparselt-6.3:= <sci-libs/hipsparselt-11:= )
 	)
 	distributed? (
 		!rocm? ( sci-ml/tensorpipe[cuda?] )
 		dev-cpp/cpp-httplib:=
+		dev-libs/libuv:=
 	)
 	xnnpack? (
 		>=sci-ml/XNNPACK-2024.11
@@ -172,24 +171,29 @@ DEPEND="
 	)
 	qnnpack? ( dev-libs/clog )
 "
-# torchgen runs at build time and needs typing-extensions 4.13 (pyproject's
-# build-system floor); flatc generates the mobile bytecode headers.
-# verified 2026-10-29
+# torchgen runs at build time and needs typing-extensions 4.15 (pyproject's
+# build-system floor); flatc generates the mobile bytecode headers. On
+# CUDA, configure generates the CUPTI stub module for torch.profiler._cuspy
+# with the clang Python bindings, and skips it with only a warning when
+# they are missing. verified 2026-12-18
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-libs/flatbuffers
+	virtual/pkgconfig
 	$(python_gen_cond_dep '
 		>=dev-python/packaging-24.2[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
-		>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
+		>=dev-python/typing-extensions-4.15.0[${PYTHON_USEDEP}]
 	')
+	cuda? ( $(python_gen_cond_dep '
+		dev-python/clang[${PYTHON_USEDEP}]
+	') )
 "
 
 # Rebase against the post-sed source tree and keep shared patch names while
-# their context remains exact. All patches apply without fuzz. verified 2026-10-29
+# their context remains exact. All patches apply without fuzz. verified 2026-12-18
 PATCHES=(
 	"${FILESDIR}"/${PN}-2.14.0-unbundle_fmt.patch.xz
-	"${FILESDIR}"/${PN}-2.15.0-unbundle_kineto.patch.xz
 	# Rebased for the Torch_SOURCE_DIR rename.
 	"${FILESDIR}"/${PN}-2.14.0-unbundle_pocketfft.patch.xz
 	"${FILESDIR}"/${PN}-2.5.1-cudnn_include_fix.patch.xz
@@ -209,11 +213,19 @@ PATCHES=(
 	# LoadHIP still requires hipFile although src_configure turns off the
 	# only feature that uses it. verified 2026-10-29
 	"${FILESDIR}"/${PN}-2.15.0-rocm-hipfile-optional.patch.xz
-	"${FILESDIR}"/${PN}-2.9.1-torch_cpu.patch.xz
-	"${FILESDIR}"/${PN}-2.15.0-gentoo.patch.xz
+	"${FILESDIR}"/${PN}-2.16.0-gentoo.patch.xz
+	# 2.16 takes TCPStore's libuv from the TensorPipe submodule, which
+	# release tarballs and system TensorPipe do not provide.
+	# verified 2026-12-18
+	"${FILESDIR}"/${PN}-2.16.0-system-libuv.patch.xz
+	# Forward the system cpp-httplib target to every library that uses it, so
+	# torch_python compiles WorkerServer.hpp with the same CPPHTTPLIB_*
+	# definitions as torch_cpu. verified 2026-12-18
+	"${FILESDIR}"/${PN}-2.16.0-system-httplib.patch.xz
 	"${FILESDIR}"/${PN}-2.15.0-mimalloc.patch.xz
-	# Preserve 2.14's expanded activity list while guarding Kineto.
-	"${FILESDIR}"/${PN}-2.15.0-removekineto-pr178960.patch.xz
+	# Guard Kineto includes and code so USE=-kineto builds and installs
+	# headers that compile without Kineto.
+	"${FILESDIR}"/${PN}-2.16.0-removekineto-pr178960.patch.xz
 	# FlashAttention 2.7.4 stores a typed Philox state, not an opaque buffer.
 	"${FILESDIR}"/${PN}-2.14.1-flash-philox-state.patch.xz
 
@@ -232,6 +244,12 @@ PATCHES=(
 	# build the 2.14 destination that src_install picks it up from.
 	# verified 2026-10-29
 	"${FILESDIR}"/${PN}-2.15.0-install-torch-C.patch.xz
+
+	# The in-tree Kineto takes fmt from the empty third_party/fmt submodule,
+	# and its ROCm backend needs the unpackaged rocprofiler-sdk.
+	# verified 2026-12-18
+	"${FILESDIR}"/${PN}-2.16.0-kineto-system-fmt.patch.xz
+	"${FILESDIR}"/${PN}-2.16.0-kineto-rocm-cpu.patch.xz
 )
 
 src_prepare() {
@@ -293,6 +311,9 @@ src_prepare() {
 	sed -i 's/-Wextra-semi//' cmake/public/utils.cmake || die
 
 	cmake_src_prepare
+	# In-tree Kineto adds -Werror to its own flags. verified 2026-12-18
+	sed -i 's/ -Werror")/")/' \
+		torch/csrc/profiler/kineto/libkineto/CMakeLists.txt || die
 	pushd torch/csrc/jit/serialization > /dev/null || die
 	flatc --cpp --gen-mutable --scoped-enums mobile_bytecode.fbs || die
 	popd > /dev/null || die
@@ -305,7 +326,6 @@ src_prepare() {
 		cmake/Modules/*.cmake \
 		cmake/Modules_CUDA_fix/FindCUDNN.cmake \
 		cmake/Modules_CUDA_fix/upstream/FindCUDA/make2cmake.cmake \
-		cmake/Modules_CUDA_fix/upstream/FindPackageHandleStandardArgs.cmake \
 		cmake/public/LoadHIP.cmake \
 		cmake/public/cuda.cmake \
 		cmake/Dependencies.cmake \
@@ -332,13 +352,13 @@ src_prepare() {
 
 		# Keep the remaining gfx101x ISA guard missing upstream. bug #959808;
 		# verified 2026-09-02
+		# 2.16 builds CK GEMM only for TORCH_CK_GEMM_ARCH_LIST (gfx90a, gfx942,
+		# gfx950), so the guard matters only if a user extends that list.
+		# verified 2026-12-18
 		pushd "${WORKDIR}/composable_kernel-${CK_COMMIT}" > /dev/null || die
+		# c57609f1 already carries the ROCm 10.1 ext_vector adaptation.
+		# verified 2026-12-18
 		eapply "${T}"/patches/composable-kernel-5a74dec0-expand-isa.patch
-		# The ROCm 10.1 compiler moved the AMDGPU builtins to ext_vector
-		# types; backport CK's adaptation for it. verified 2026-10-26
-		if has_version ">=dev-util/hip-10.1"; then
-			eapply "${T}"/patches/composable-kernel-5a74dec0-ext-vector.patch
-		fi
 		popd > /dev/null || die
 
 		# Work around LLVM issue https://github.com/llvm/llvm-project/issues/100802.
@@ -392,12 +412,10 @@ src_configure() {
 		-DUSE_MKLDNN=$(usex onednn)
 		-DUSE_MPI=$(usex mpi)
 		-DUSE_NCCL=OFF
-		-DUSE_NNPACK=$(usex nnpack)
 		-DUSE_NUMA=OFF
 		-DUSE_NUMPY=$(usex numpy)
 		-DUSE_OPENMP=$(usex openmp)
 		-DUSE_PYTORCH_QNNPACK=$(usex qnnpack)
-		-DUSE_PYTORCH_METAL=OFF
 		-DUSE_ROCM=$(usex rocm)
 		-DUSE_SYSTEM_CPUINFO=ON
 		-DUSE_SYSTEM_EIGEN_INSTALL=ON
@@ -450,6 +468,10 @@ src_configure() {
 
 		[[ -v CUDACXX ]] && export PYTORCH_NVCC="${CUDACXX}"
 
+		# The CUPTI stub codegen searches CUDA_HOME or /usr/local/cuda only.
+		# verified 2026-12-18
+		export CUPTI_INCLUDE_DIR="${ESYSROOT}"/opt/cuda/extras/CUPTI/include
+
 		if use flash; then
 			export FLASH_ATTENTION_FORCE_BUILD="TRUE"
 			export FLASH_ATTN_CUDA_ARCHS="${CUDAARCHS:-${TORCH_CUDA_ARCH_LIST:-7.5}}"
@@ -475,7 +497,7 @@ src_configure() {
 			-DUSE_SYSTEM_NCCL=ON
 			-DCMAKE_DISABLE_FIND_PACKAGE_hipsparselt=$(usex !cusparselt) # disable automagic
 			# CK SDPA needs flash + aiter and targets gfx942/gfx950, optionally
-			# gfx1200/gfx1201. verified 2026-10-29
+			# gfx1200/gfx1201 and, since 2.16, gfx11. verified 2026-12-18
 			-DUSE_ROCM_CK_SDPA=OFF
 		)
 
@@ -512,10 +534,10 @@ python_install() {
 		"${D}"/$(python_get_sitedir)/torch/bin/torch_shm_manager || die
 	ln -s ../../../../../$(get_libdir)/libtorch_global_deps.so \
 		"${D}"/$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
-	# torch.utils.cmake_prefix_path points here. verified 2026-12-18
-	mkdir "${D}"$(python_get_sitedir)/torch/share || die
-	ln -s ../../../../../share/cmake \
-		"${D}"$(python_get_sitedir)/torch/share/cmake || die
+	# No torch/share/cmake link to /usr/share/cmake: Caffe2Targets.cmake
+	# derives its prefix from the path it was loaded through, so through
+	# the link it looks for libraries in torch/lib64. Without it,
+	# find_package(Torch) falls back to /usr/share/cmake. verified 2026-12-26
 }
 
 src_install() {
@@ -529,9 +551,10 @@ src_install() {
 		rm -rf "${ED}"/usr/lib/libaotriton_v2* "${ED}"/usr/lib/aotriton.images || die
 	fi
 
-	# CMake leaks wheel-layout files into /usr; keep only torch._C in
-	# site-packages because pytorch supplies the pure-Python package.
-	# verified 2026-07-22
+	# CMake leaks wheel-layout files into /usr; move the generated pieces
+	# (torch._C, CUPTI stubs) to site-packages and drop the rest, because
+	# pytorch supplies the pure-Python package.
+	# verified 2026-12-18
 	# Require the extension glob to match: silently deleting torch._C would pass
 	# install yet break imports. Its destination has changed across releases.
 	local _c_ext=( "${ED}"/usr/_C.cpython-*.so )
@@ -539,6 +562,17 @@ src_install() {
 	local _torchdir="${D}$(python_get_sitedir)/torch"
 	mkdir -p "${_torchdir}" || die
 	cp -p "${_c_ext[0]}" "${_torchdir}/" || die
+	# The generated CUPTI stub module lands in /usr/profiler/_cuspy too;
+	# pytorch's sources lack it because it is generated. The codegen needs
+	# CUPTI 13.5 and skips itself on older toolkits. verified 2026-12-18
+	local _stubs="${ED}"/usr/profiler/_cuspy/_cupti_stubs.py
+	if use cuda && has_version -d ">=dev-util/nvidia-cuda-toolkit-13.5"; then
+		[[ -f ${_stubs} ]] || die "CUPTI stub codegen did not run; see the configure log"
+	fi
+	if [[ -f ${_stubs} ]]; then
+		mkdir -p "${_torchdir}"/profiler/_cuspy || die
+		cp -p "${_stubs}" "${_torchdir}"/profiler/_cuspy/ || die
+	fi
 	local d
 	for d in "${ED}"/usr/*; do
 		case ${d##*/} in

@@ -477,10 +477,10 @@ python_install() {
 		"${D}"/$(python_get_sitedir)/torch/bin/torch_shm_manager || die
 	ln -s ../../../../../$(get_libdir)/libtorch_global_deps.so \
 		"${D}"/$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
-	# torch.utils.cmake_prefix_path points here. verified 2026-12-18
-	mkdir "${D}"$(python_get_sitedir)/torch/share || die
-	ln -s ../../../../../share/cmake \
-		"${D}"$(python_get_sitedir)/torch/share/cmake || die
+	# No torch/share/cmake link to /usr/share/cmake: Caffe2Targets.cmake
+	# derives its prefix from the path it was loaded through, so through
+	# the link it looks for libraries in torch/lib64. Without it,
+	# find_package(Torch) falls back to /usr/share/cmake. verified 2026-12-26
 }
 
 src_install() {
