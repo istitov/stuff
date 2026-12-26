@@ -33,17 +33,21 @@ KEYWORDS="-* ~amd64"
 
 # Wheel-only optional quantizer used by vLLM's ROCm path.
 # The inclusive ONNX ceiling admits Gentoo revisions of upstream 1.22.0.
+# quark.torch imports onnxslim at import time; onnxscript serves the ONNX
+# export. verified 2026-12-26
 RDEPEND="
 	sci-ml/evaluate[${PYTHON_SINGLE_USEDEP}]
 	app-alternatives/ninja
 	$(python_gen_cond_dep '
 		dev-python/joblib[${PYTHON_USEDEP}]
-		dev-python/numpy[${PYTHON_USEDEP}]
+		>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
 		>=sci-ml/onnx-1.21.0[${PYTHON_USEDEP}]
 		|| (
 			<sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 			~sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 		)
+		dev-python/onnxscript[${PYTHON_USEDEP}]
+		>=dev-python/onnxslim-0.1.84[${PYTHON_USEDEP}]
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/plotly[${PYTHON_USEDEP}]
 		dev-python/protobuf[${PYTHON_USEDEP}]

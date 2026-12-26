@@ -22,7 +22,7 @@ HOMEPAGE="
 	https://pypi.org/project/amd-quark/
 "
 SRC_URI="
-	https://files.pythonhosted.org/packages/c0/16/73837a7cc2aa9a3cd482584c55df0d31f787a7485a27c42a2bdf79537411/${MY_WHEEL}
+	https://files.pythonhosted.org/packages/3a/5d/54164abc960cdc88df8a0ce2d35bd1b9bac6b467d5d4b06b4d4c6b55a53c/${MY_WHEEL}
 "
 S="${WORKDIR}"
 
@@ -32,6 +32,8 @@ KEYWORDS="-* ~amd64"
 
 # Wheel-only optional quantizer used by vLLM's ROCm path.
 # The inclusive ONNX ceiling admits Gentoo revisions of upstream 1.22.0.
+# quark.torch imports onnxslim at import time; onnxscript serves the ONNX
+# export. verified 2026-12-26
 RDEPEND="
 	sci-ml/evaluate[${PYTHON_SINGLE_USEDEP}]
 	app-alternatives/ninja
@@ -43,6 +45,8 @@ RDEPEND="
 			<sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 			~sci-ml/onnx-1.22.0[${PYTHON_USEDEP}]
 		)
+		dev-python/onnxscript[${PYTHON_USEDEP}]
+		>=dev-python/onnxslim-0.1.84[${PYTHON_USEDEP}]
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/plotly[${PYTHON_USEDEP}]
 		dev-python/protobuf[${PYTHON_USEDEP}]
