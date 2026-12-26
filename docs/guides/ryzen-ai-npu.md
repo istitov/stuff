@@ -208,6 +208,20 @@ authoritative rather than copying a model count or ID from this guide.
     formats quickly, so benchmark the installed version instead of treating
     those results as a hardware constant.
 
+## Upgrading FastFlowLM
+
+After upgrading, rerun `flm-custom-sync` for each user with converted
+fine-tunes and restart the service. Its registry includes a copy of the
+packaged model list. See [custom models](npu-custom-models.md).
+
+If you still have Qwen3.5 or Qwen3.6-MoE weights from before 1.0.3,
+run `flm pull MODEL` for each affected tag. The old Q4_1 weights are
+incompatible with the Q4_K versions. For the preview HRX runtime, rebuild
+with `USE=-hrx` to switch back to XRT.
+
+For service and download settings when using FastFlowLM through Lemonade,
+see [Lemonade and AMD GAIA](lemonade.md).
+
 ## Running as a service
 
 `fastflowlm` ships service units (`USE=openrc` / `USE=systemd`) so the NPU

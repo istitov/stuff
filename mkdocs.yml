@@ -55,6 +55,8 @@ nav:
   - AI stack: ai-stack.md
   - Guides:
       - Check GPU hardware: guides/hardware-targets.md
+      - Mantid: guides/mantid.md
+      - Lemonade and AMD GAIA: guides/lemonade.md
       - Ryzen AI NPU: guides/ryzen-ai-npu.md
       - Fine-tunes on the NPU: guides/npu-custom-models.md
       - vLLM: guides/vllm.md

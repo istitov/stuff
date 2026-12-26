@@ -253,6 +253,15 @@ Two non-backend USE flags expose more specialized paths:
 
 ## Troubleshooting
 
+- **FlashInfer reports “unsupported GNU version”** — CUDA can compile kernels
+  on the first request. Use the compiler path printed by the ebuild for
+  your toolkit, for example
+  `NVCC_PREPEND_FLAGS="-ccbin /path/to/supported/g++" vllm serve MODEL`.
+- **ROCm fails with a libuv DistStoreError** — even a single GPU uses
+  PyTorch's TCPStore. For builds without libuv, run
+  `USE_LIBUV=0 vllm serve MODEL` to select the legacy socket backend.
+
+
 - **No model loads after a default build** — enable exactly one of `cpu`,
   `cuda`, or `rocm`; the no-flag build is the empty target.
 - **Build killed with exit code 9** — lower `MAX_JOBS`, especially for CUDA or

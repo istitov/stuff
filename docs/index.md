@@ -103,6 +103,9 @@ Step-by-step walkthroughs for the overlay's headline stacks:
 - [**Check the GPU hardware version**](guides/hardware-targets.md) — detect the
   AMD `gfx*` target or NVIDIA compute capability and configure Portage's build
   variables.
+- [**Mantid**](guides/mantid.md) — launch Workbench and run Python scripts.
+- [**Lemonade and AMD GAIA**](guides/lemonade.md) — configure services,
+  network visibility and packaged inference backends.
 - [**AMD Ryzen AI NPU**](guides/ryzen-ai-npu.md) — the XDNA driver plus an
   NPU-first LLM runtime; from a stock install to a model running on the NPU.
 - [**Fine-tunes on the NPU**](guides/npu-custom-models.md) — convert your own
