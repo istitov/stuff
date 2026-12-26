@@ -1117,10 +1117,11 @@ pkg_postinst() {
 			elog "Humming-quantized models require USE=humming."
 		fi
 	elif use rocm; then
-		elog "If PyTorch lacks libuv, start vLLM with:"
+		elog "If startup fails with a libuv DistStoreError, retry with:"
 		elog "  USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1"
-	else
-		return 0
+	elif ! use cpu; then
+		ewarn "This build cannot load models. For inference, enable one USE flag:"
+		ewarn "cpu, cuda or rocm."
 	fi
 	elog "Setup and troubleshooting: https://istitov.github.io/stuff/guides/vllm/"
 }
