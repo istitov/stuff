@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (336) ---
+# --- pypi (338) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -665,6 +665,14 @@ pypi = "odrpack"
 ["dev-python/omegaconf"]
 source = "pypi"
 pypi = "omegaconf"
+
+["dev-python/onnx-ir"]
+source = "pypi"
+pypi = "onnx-ir"
+
+["dev-python/onnxscript"]
+source = "pypi"
+pypi = "onnxscript"
 
 ["dev-python/onnxslim"]
 source = "pypi"
