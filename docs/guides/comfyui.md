@@ -162,8 +162,15 @@ a1111:
 [TRELLIS](https://github.com/microsoft/TRELLIS) turns a single image into a 3D
 asset (a Gaussian-splat `.ply`, optionally a textured `.glb` mesh). The overlay
 ships it as a packaged custom node plus its CUDA dependency cluster
-(`spconv-cu126`, `nvdiffrast`, `diff-gaussian-rasterization`, …). Install it as
-root:
+(`spconv-cu126`, `nvdiffrast`, `diff-gaussian-rasterization`, …).
+
+TRELLIS is amd64-only and needs Python 3.13, because `spconv-cu126` ships only
+a cp313 wheel. ComfyUI and its PyTorch stack are single-target packages, so
+they must be built for Python 3.13 as well, while the default target is 3.14.
+Set `PYTHON_SINGLE_TARGET: -* python3_13` in `package.use` for each
+single-target package `emerge` reports, and `PYTHON_TARGETS: python3_13` for
+the multi-target ones. The node also needs `media-libs/opencv python`. Then
+install the node as root:
 
 ```bash title="root #"
 emerge -av media-gfx/comfyui-if-trellis
@@ -180,7 +187,10 @@ hf download microsoft/TRELLIS-image-large \
 ```
 
 Restart ComfyUI and open the example workflow supplied with the node.
-Load an image and run the workflow to produce a `.ply` file.
+Load an image with an alpha channel (a cut-out subject on a transparent
+background) and run the workflow to produce a `.ply` file. Automatic
+background removal for ordinary RGB images needs `rembg`, which is not
+packaged.
 
 !!! note "Gaussian `.ply` works out of the box; mesh `.glb` needs `USE=mesh`"
     The Gaussian-splat (`.ply`) export path works with the default build. Textured
