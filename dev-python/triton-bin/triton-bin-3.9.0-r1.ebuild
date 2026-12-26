@@ -43,7 +43,8 @@ RESTRICT="bindist mirror strip"
 #
 # Pairing verified from release tarballs 2026-09-09 (2.12 on 2026-08-29); 2.14
 # and 2.15 read from .ci/docker/triton_version.txt at their tags 2026-11-04.
-# vllm 0.33.0 is the torch 2.14 consumer; ComfyUI leaves Triton unversioned.
+# vllm 0.34.0 to 0.36.0 are the torch 2.14 consumers; ComfyUI leaves Triton
+# unversioned.
 # Bump together with dev-python/triton and the matching virtual/triton.
 # Select the Triton version required by the consuming Torch and vLLM
 # releases; standalone kernel support does not establish stack compatibility.
