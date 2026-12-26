@@ -72,8 +72,8 @@ sci-misc/llama-cpp rocm webui
 sci-ml/ollama rocm
 ```
 
-The kernel needs `CONFIG_HSA_AMD_SVM`, and the serving user needs access to the
-`video` and `render` groups. The [vLLM ROCm section](vllm.md#amd-rocm-setup)
+The kernel needs `CONFIG_HSA_AMD` and `CONFIG_HSA_AMD_SVM`, and the serving user
+needs access to the `video` and `render` groups. The [vLLM ROCm section](vllm.md#amd-rocm-setup)
 contains the shared ROCm host setup; the hardware guide above covers the `gfx`
 tokens.
 

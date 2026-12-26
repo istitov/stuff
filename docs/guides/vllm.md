@@ -172,7 +172,8 @@ the 10.0 and 7.2.4 lines. Enabling
 
 ### Hardware and permissions
 
-The kernel needs `CONFIG_DRM_AMDGPU` and `CONFIG_HSA_AMD_SVM`. The user running
+The kernel needs `CONFIG_DRM_AMDGPU`, `CONFIG_HSA_AMD` (the ROCm packages check
+for it when they build) and `CONFIG_HSA_AMD_SVM`. The user running
 vLLM must be able to access `/dev/kfd` and `/dev/dri`, normally through the
 `video` and `render` groups:
 
@@ -237,8 +238,8 @@ Two non-backend USE flags expose more specialized paths:
 - **Build killed with exit code 9** — lower `MAX_JOBS`, especially for CUDA or
   ROCm builds.
 - **ROCm reports no device** — confirm `rocminfo` lists the GPU, `amdgpu` is
-  loaded, `CONFIG_HSA_AMD_SVM` is enabled, and the user has `video` and
-  `render` access.
+  loaded, `CONFIG_HSA_AMD` and `CONFIG_HSA_AMD_SVM` are enabled, and the user
+  has `video` and `render` access.
 - **ROCm server aborts with `DistStoreError: use_libuv was requested`** —
   start it with `USE_LIBUV=0 vllm serve …`, as in
   [Build and serve](#build-and-serve).

@@ -178,7 +178,7 @@ emerge -av media-gfx/comfyui-if-trellis
 The node installs to `/usr/share/comfyui/custom_nodes/ComfyUI-IF_Trellis`. Its
 pretrained weights are **not** bundled — download `microsoft/TRELLIS-image-large`
 (its `pipeline.json` + `ckpts/`) into the models tree with `hf`
-(from `sci-ml/huggingface_hub` 2.x), as a normal user:
+(from `sci-ml/huggingface_hub`), as a normal user:
 
 ```bash title="user $"
 hf download microsoft/TRELLIS-image-large \
