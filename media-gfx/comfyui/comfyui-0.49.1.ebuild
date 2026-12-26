@@ -120,34 +120,12 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "Launch ComfyUI with:  comfyui"
-	elog "Code is installed read-only under ${EPREFIX}/opt/${PN}."
-	elog "Per-user models/custom_nodes/input/output/user live under"
-	elog "  \${COMFYUI_BASE:-~/.local/share/${PN}}  (export COMFYUI_BASE to relocate)."
-	elog "ComfyUI's own flags pass straight through, e.g.:  comfyui --listen --port 8189"
-	elog ""
-	elog "Custom nodes: git-clone into \${COMFYUI_BASE:-~/.local/share/${PN}}/custom_nodes"
-	elog "(per-user) or ${EPREFIX}/usr/share/${PN}/custom_nodes (system-wide). E.g. for"
-	elog "GGUF models (dev-python/gguf is already packaged):"
-	elog "  git clone https://github.com/city96/ComfyUI-GGUF \\"
-	elog "    ${EPREFIX}/usr/share/${PN}/custom_nodes/ComfyUI-GGUF"
-	elog ""
+	elog "Run comfyui to start, or comfyui --cpu for CPU execution."
+	elog "Models and custom_nodes live under \${COMFYUI_BASE:-~/.local/share/${PN}}."
 	if use cuda; then
-		elog "USE=cuda: the comfy_aimdo VRAM allocator + comfy_kitchen kernels use"
-		elog "their CUDA wheels -- an NVIDIA GPU with a CUDA 12.8+ runtime is needed."
+		elog "The CUDA wheels require an NVIDIA GPU and CUDA 12.8 or newer."
 	elif use rocm; then
-		elog "USE=rocm: built against caffe2[rocm]. comfy_aimdo/comfy_kitchen install"
-		elog "their py3-none-any fallbacks; comfy_kitchen.apply_rope (needed by the"
-		elog "flux/lumina/z-image families) runs on virtual/triton's AMD Triton"
-		elog "backend. comfy_aimdo's VRAM offload is a no-op on ROCm."
-	else
-		elog "USE=-cuda -rocm: comfy_aimdo/comfy_kitchen install their pure-python"
-		elog "fallbacks (no GPU offload, eager kernels). These USE flags do not"
-		elog "select ComfyUI's runtime device. For CPU execution, run: comfyui --cpu"
+		elog "On ROCm, comfy_aimdo VRAM offload is unavailable."
 	fi
-	if use compile; then
-		elog ""
-		elog "USE=compile pulled virtual/triton for torch.compile / inductor"
-		elog "custom nodes and comfy_kitchen's Triton backend."
-	fi
+	elog "Models and custom nodes: https://istitov.github.io/stuff/guides/comfyui/"
 }
