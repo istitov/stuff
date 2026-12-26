@@ -23,8 +23,8 @@ SRC_URI="
 LICENSE="BSD"
 SLOT="0"
 # Same-version copy of ::gentoo's 0.21.1, carried only for ~arm64, which
-# ::gentoo lacks; zarr 3.4, abtem and sitka-spruce need it there. Drop it
-# once ::gentoo keywords arm64. verified 2026-11-09
+# ::gentoo lacks; zarr 3, abtem and sitka-spruce need it there. Drop it
+# once ::gentoo keywords arm64. verified 2026-12-26
 KEYWORDS="~alpha amd64 ~arm64"
 
 BDEPEND="
