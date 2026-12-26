@@ -1155,13 +1155,14 @@ python_install() {
 
 pkg_postinst() {
 	if use cuda; then
-		elog "If FlashInfer reports an unsupported GNU version, run:"
-		elog "  NVCC_PREPEND_FLAGS=\"-ccbin $(cuda_gccdir)/g++\" vllm serve MODEL"
+		elog "If FlashInfer reports an unsupported GNU version, retry with:"
+		elog "  NVCC_PREPEND_FLAGS=\"-ccbin $(cuda_gccdir)/g++\" vllm serve MODEL --host 127.0.0.1"
 		if ! use humming; then
 			elog "Humming-quantized models require USE=humming."
 		fi
 	elif use rocm; then
-		elog "For PyTorch without libuv, run USE_LIBUV=0 vllm serve MODEL."
+		elog "If PyTorch lacks libuv, start vLLM with:"
+		elog "  USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1"
 	else
 		return 0
 	fi
