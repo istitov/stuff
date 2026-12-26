@@ -79,33 +79,15 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog ""
-	elog "llama-swap ${PV} installed."
-	elog ""
-	elog "Quick start (manual):"
-	elog "  cp /usr/share/${PN}/config.example.yaml ~/.config/llama-swap.yaml"
-	elog "  edit ~/.config/llama-swap.yaml to register your local llm servers"
-	elog "  llama-swap --config ~/.config/llama-swap.yaml --listen :8080"
-	elog ""
+	elog "Configure your models using /usr/share/${PN}/config.example.yaml as a reference."
 	if use openrc; then
-		elog "OpenRC service (supervise-daemon; auto-restart on crash):"
-		elog "  edit /etc/conf.d/llama-swap and set LLAMA_SWAP_USER (required)"
-		elog "  rc-service llama-swap start"
-		elog "  rc-update add llama-swap default      # auto-start at boot"
-		elog ""
+		elog "Set LLAMA_SWAP_USER in /etc/conf.d/llama-swap."
 	fi
 	if use systemd; then
-		elog "systemd template service (one instance per user):"
-		elog "  create /etc/default/llama-swap@<user> with at least"
-		elog "    LLAMA_SWAP_CONFIG=/path/to/llama-swap.yaml"
-		elog "  (LLAMA_SWAP_LISTEN / LLAMA_SWAP_EXTRA_OPTS are optional)"
-		elog "  systemctl enable --now llama-swap@<user>.service"
-		elog ""
+		elog "Set LLAMA_SWAP_CONFIG in /etc/default/llama-swap@<user>."
 	fi
 	if ! use ui; then
-		elog "Web UI disabled (USE=-ui). API still works; emerge with"
-		elog "USE=ui to enable the embedded Svelte interface (pulls in"
-		elog "net-libs/nodejs and runs npm at build time)."
-		elog ""
+		elog "The API is available. Enable USE=ui for the web interface."
 	fi
+	elog "Setup: https://istitov.github.io/stuff/guides/llama-setup/#llama-swap-one-endpoint-for-many-models"
 }
