@@ -128,6 +128,14 @@ src_install() {
 	dosym libcusparse.so "${zdir}/libcusparse.so.11"
 	dosym libcusparse.so "${zdir}/libcusparse.so.12"
 
+	# 7_pre28 added cuSOLVER as a stub that answers every call with
+	# NOT_SUPPORTED; ship it with its aliases, as the upstream release does.
+	# verified 2026-12-27
+	doins target/release/libcusolver.so
+	dosym libcusolver.so "${zdir}/libcusolver.so.10"
+	dosym libcusolver.so "${zdir}/libcusolver.so.11"
+	dosym libcusolver.so "${zdir}/libcusolver.so.12"
+
 	dodoc README.md
 }
 
