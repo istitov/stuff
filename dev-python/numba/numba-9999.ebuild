@@ -38,6 +38,15 @@ PATCHES=( "${FILESDIR}/${PN}-0.68.0-gentoo-cuda-path.patch" )
 distutils_enable_tests unittest
 
 pkg_setup() {
+	# Shown before the build too, so it is in the build log of users whose
+	# test phase or first import fails on a stale llvmlite-9999; numba
+	# checks the llvmlite version at import, not while compiling.
+	# verified 2026-12-28
+	ewarn "numba-9999 builds upstream main and needs an equally current"
+	ewarn "dev-python/llvmlite-9999; with an older one numba fails at import"
+	ewarn "or in its tests. Update both together:"
+	ewarn "  emerge --oneshot dev-python/llvmlite dev-python/numba"
+
 	if ! use openmp; then
 		export NUMBA_DISABLE_OPENMP=1
 	else
