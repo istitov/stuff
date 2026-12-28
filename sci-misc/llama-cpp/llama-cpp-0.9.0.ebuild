@@ -11,8 +11,6 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake cuda flag-o-matic rocm linux-info python-any-r1 toolchain-funcs
 
-TINY_LLAMAS_COMMIT="99dd1a73db5a37100bd4ae633f4cfce6560e1567"
-
 DESCRIPTION="Port of Facebook's LLaMA model in C/C++"
 HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 
@@ -42,13 +40,6 @@ else
 		)
 	"
 fi
-
-SRC_URI+="
-	examples? (
-		https://huggingface.co/ggml-org/tiny-llamas/resolve/${TINY_LLAMAS_COMMIT}/stories15M-q4_0.gguf
-			-> ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf
-	)
-"
 
 LICENSE="MIT"
 SLOT="0"
@@ -137,11 +128,6 @@ PATCHES=(
 src_prepare() {
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
-	if use examples; then
-		mkdir -p "${BUILD_DIR}/tinyllamas" || die
-		cp "${DISTDIR}/ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf" \
-			"${BUILD_DIR}/tinyllamas/stories15M-q4_0.gguf" || die
-	fi
 	# Assets in tools/ui/dist take priority over the npm build and the
 	# Hugging Face download, bug #979245.
 	if use webui && [[ ${PV} != *9999* ]]; then

@@ -11,8 +11,6 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake cuda flag-o-matic rocm linux-info python-any-r1 toolchain-funcs
 
-TINY_LLAMAS_COMMIT="99dd1a73db5a37100bd4ae633f4cfce6560e1567"
-
 DESCRIPTION="Port of Facebook's LLaMA model in C/C++"
 HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 
@@ -42,13 +40,6 @@ else
 		)
 	"
 fi
-
-SRC_URI+="
-	examples? (
-		https://huggingface.co/ggml-org/tiny-llamas/resolve/${TINY_LLAMAS_COMMIT}/stories15M-q4_0.gguf
-			-> ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf
-	)
-"
 
 PATCHES=(
 	# Upstream fetches and builds a private Shaderc at configure time.
@@ -174,11 +165,6 @@ pkg_setup() {
 src_prepare() {
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
-	if use examples; then
-		mkdir -p "${BUILD_DIR}/tinyllamas" || die
-		cp "${DISTDIR}/ggml-org_models_tinyllamas_stories15M-q4_0-${TINY_LLAMAS_COMMIT}.gguf" \
-			"${BUILD_DIR}/tinyllamas/stories15M-q4_0.gguf" || die
-	fi
 	# Assets in ui/apps/chat/dist (tools/ui/dist before b12451) take priority
 	# over the npm build and the Hugging Face download, bug #979245.
 	# verified 2026-11-17
@@ -360,8 +346,12 @@ src_compile() {
 src_install() {
 	cmake_src_install
 
-	# Both projects install conflicting ggml headers.
-	rm -r "${ED}/usr/include" || die
+	# Both projects install conflicting ggml headers. Without them the
+	# private pkg-config and CMake files only point at missing headers.
+	# verified 2026-12-28
+	rm -r "${ED}/usr/include" \
+		"${ED}/usr/$(get_libdir)/llama.cpp/cmake" \
+		"${ED}/usr/$(get_libdir)/llama.cpp/pkgconfig" || die
 
 	# The SYCL runtime's Level Zero adapter finds libumf only through the
 	# loader path (its RUNPATH is $ORIGIN, which overrides our RPATH);
