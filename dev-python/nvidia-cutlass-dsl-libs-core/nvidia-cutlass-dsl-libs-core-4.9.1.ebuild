@@ -31,7 +31,8 @@ RESTRICT="bindist mirror"
 # 4.9.0 drops protobuf and imports packaging for version parsing. Upstream
 # probes the CUDA Toolkit for nvdisasm itself (root from nvcc on PATH,
 # CUDA_HOME/CUDA_PATH, or /usr/local/cuda*) and sets only a floor, the
-# CUDA version the DSL was built with. verified 2026-12-02
+# CUDA version the DSL was built with: 13.4 for the 4.9.1 cu13 backend
+# (its "sass" extra asks for nvdisasm >= 13.4). verified 2026-12-28
 # cuda-bindings, which upstream requires in place of cuda-python, comes in
 # through dev-python/cuda-python. verified 2026-12-03
 RDEPEND="
@@ -39,7 +40,7 @@ RDEPEND="
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.10.0[${PYTHON_USEDEP}]
-	>=dev-util/nvidia-cuda-toolkit-13.3
+	>=dev-util/nvidia-cuda-toolkit-13.4
 	<dev-util/nvidia-cuda-toolkit-14
 "
 
