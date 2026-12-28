@@ -1,0 +1,23 @@
+Drop the PDL doc-index hook added in 2.38.
+
+Makefile.PL loads PDL::Core::Dev when PDL is installed and calls
+pdldoc_add(), which only exists from PDL 2.105. With an older PDL the
+configure step dies on an undefined subroutine. The hook it adds exits
+when DESTDIR is set, so it never runs under portage anyway.
+
+--- a/Makefile.PL
++++ b/Makefile.PL
+@@ -4,7 +4,6 @@
+ use Config;
+ use Devel::CheckLib qw(check_lib);
+ use ExtUtils::F77; # need imports else doesn't work
+-my $got_PDL = eval { require PDL::Core::Dev; PDL::Core::Dev->import; 1 };
+ 
+ # Examples of how to explicitly override default automatic choice
+ # of OS and compiler (currently commented out):
+@@ -352,4 +351,4 @@
+ 	
+ }
+ 
+-sub MY::postamble { $got_PDL ? pdldoc_add() : '' }
++sub MY::postamble { '' }
