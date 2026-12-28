@@ -3,7 +3,12 @@
 
 EAPI=8
 
-ROCM_VERSION="7.0"
+# Selects rocm.eclass's 10.x target list, the first with gfx1152/gfx1153,
+# as in sci-misc/llama-cpp. The ROCm floor stays at 7.0 below: ROCM_USEDEP
+# already requires hipBLAS and rocBLAS (linked by ggml's HIP backend) built
+# for every enabled target. hipBLASLt keeps its own, narrower GPU list, so
+# it takes no ROCM_USEDEP. verified 2026-12-28
+ROCM_VERSION="10.0"
 PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake cuda flag-o-matic rocm linux-info python-any-r1 toolchain-funcs
@@ -69,6 +74,8 @@ REQUIRED_USE="
 		webp
 	)
 	hipblaslt? ( rocm )
+	?? ( cuda rocm )
+	rocm? ( ${ROCM_REQUIRED_USE} )
 "
 
 CDEPEND="
@@ -76,10 +83,11 @@ CDEPEND="
 	blis? ( sci-libs/blis:= )
 	flexiblas? ( sci-libs/flexiblas:= )
 	rocm? (
-		>=dev-util/hip-${ROCM_VERSION}:=
-		>=sci-libs/hipBLAS-${ROCM_VERSION}:=
+		>=dev-util/hip-7.0:=
+		>=sci-libs/hipBLAS-7.0:=[${ROCM_USEDEP}]
+		>=sci-libs/rocBLAS-7.0:=[${ROCM_USEDEP}]
 		openmp? ( llvm-runtimes/openmp:= )
-		hipblaslt? ( >=sci-libs/hipBLASLt-${ROCM_VERSION}:= )
+		hipblaslt? ( >=sci-libs/hipBLASLt-7.0:= )
 	)
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	ssl? ( >=dev-libs/openssl-3:= )
