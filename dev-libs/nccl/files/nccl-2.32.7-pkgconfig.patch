@@ -1,0 +1,22 @@
+The pkg-config template still carries the Makefile build's
+${nccl:...} placeholders, which configure_file(@ONLY) leaves as they
+are, so the installed nccl.pc names no usable prefix. Use the CMake
+install variables instead.
+
+--- a/src/nccl.pc.in
++++ b/src/nccl.pc.in
+@@ -1,10 +1,10 @@
+-prefix=${nccl:Prefix}
++prefix=@CMAKE_INSTALL_PREFIX@
+ exec_prefix=${prefix}
+-libdir=${exec_prefix}/lib
+-includedir=${prefix}/include
++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+ 
+ Name: nccl
+ Description: Optimized primitives for collective multi-GPU communication
+-Version: ${nccl:Major}.${nccl:Minor}.${nccl:Patch}
++Version: @PROJECT_VERSION@
+ Libs: -L${libdir} -lnccl
+ Cflags: -I${includedir}

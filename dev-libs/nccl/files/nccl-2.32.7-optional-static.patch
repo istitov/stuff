@@ -1,0 +1,22 @@
+Make libnccl_static.a optional, for USE=static-libs. Leaving it out
+of the install also drops it from the exported NCCLTargets.cmake, whose
+import would otherwise fail on the missing file.
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -372,7 +372,14 @@
+ target_link_options(nccl PRIVATE ${OS_LINK_OPTIONS})
+ target_link_options(nccl_static INTERFACE ${OS_LINK_OPTIONS})
+ 
+-install(TARGETS nccl nccl_static
++option(NCCL_INSTALL_STATIC "Build and install libnccl_static.a" ON)
++if(NCCL_INSTALL_STATIC)
++  set(_nccl_install_targets nccl nccl_static)
++else()
++  set_target_properties(nccl_static PROPERTIES EXCLUDE_FROM_ALL ON)
++  set(_nccl_install_targets nccl)
++endif()
++install(TARGETS ${_nccl_install_targets}
+   EXPORT NCCLTargets
+   RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+   LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"

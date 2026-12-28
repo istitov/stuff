@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>iohann.s.titov@gmail.com</email>
+    <name>Ivan S. Titov</name>
+  </maintainer>
+  <longdescription>
+    NCCL implements collective operations (all-reduce, all-gather,
+    broadcast, reduce-scatter, send/receive) between NVIDIA GPUs over
+    PCIe, NVLink and the network. It is a separate library, not part
+    of the CUDA toolkit. Set CUDAARCHS to the GPU architectures to
+    build for; otherwise every architecture the toolkit supports is
+    built, which takes much longer.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">NVIDIA/nccl</remote-id>
+  </upstream>
+</pkgmetadata>
