@@ -7,3 +7,10 @@
 # only as an unkeyworded live ebuild. system-kokoro is off by default, and
 # enabling it means accepting that live package. accepted 2026-10-03
 sci-ml/lemonade sci-ml/kokoros
+
+# zarr 2 is masked for its unfixed GHSAs (profiles/package.mask entry of
+# 2026-12-26), so the zspy dependency of rosettasciio and pyxem has no
+# solution. zspy is optional, and the mask entry says how to unmask it for
+# trusted data. Remove both lines with that mask. accepted 2026-12-28
+dev-python/rosettasciio <dev-python/zarr-3
+dev-python/pyxem <dev-python/zarr-3
