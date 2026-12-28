@@ -37,18 +37,14 @@ fi
 # Let tarballs inject version metadata; live builds retain git describe.
 PATCHES=(
 	"${FILESDIR}/${PN}-embed-version.patch"
-	# ROCm 10.1's stock LLVM 23 rejects __bf16 vectors for the bf16 MFMA
-	# builtins in the bundled ggml, whose pin already carries the WMMA half
-	# of the fix; same patch as sci-misc/llama-cpp. verified 2026-12-20 at
-	# ggml a40bdf15
-	"${FILESDIR}/${PN}-0_pre1104-hip-bf16-mfma.patch"
 	# With USE="rocm vulkan", hipcc emits the host-only Vulkan VAE tile
 	# table into the device image and the device link fails. verified
 	# 2026-12-20
 	"${FILESDIR}/${PN}-0_pre1263-vulkan-vae-hipcc.patch"
-	# With USE="rocm -hipblaslt", the HIP host-upload source cannot find
-	# the public header. verified 2026-12-20
-	"${FILESDIR}/${PN}-0_pre1278-hip-include-dir.patch"
+	# Since ggml 1b15aef8 the Vulkan backend fetches and builds a private
+	# Shaderc at configure time; same patch as sci-misc/llama-cpp.
+	# verified 2026-12-28
+	"${FILESDIR}/${PN}-0_pre1352-vulkan-system-shaderc.patch"
 )
 
 # Bundled Oniguruma is BSD-2; utf8proc is MIT with Unicode data; darts-clone
@@ -88,7 +84,14 @@ CDEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	ssl? ( >=dev-libs/openssl-3:= )
 	webp? ( media-libs/libwebp:= )
-	webm? ( media-libs/libwebm:= )
+	webm? (
+		media-libs/libwebm:=
+		media-libs/opus
+	)
+	vulkan? (
+		>=media-libs/shaderc-2026.4
+		dev-util/spirv-tools
+	)
 "
 DEPEND="${CDEPEND}
 	cuda? ( dev-libs/cutlass )
@@ -168,6 +171,7 @@ BDEPEND+="
 	flexiblas? ( virtual/pkgconfig )
 	openblas? ( virtual/pkgconfig )
 	webp? ( virtual/pkgconfig )
+	vulkan? ( virtual/pkgconfig )
 "
 
 src_configure() {
@@ -211,6 +215,11 @@ src_configure() {
 		-DSD_USE_SYSTEM_WEBP=$(usex webp)
 		-DSD_WEBM=$(usex webm)
 		-DSD_USE_SYSTEM_WEBM=$(usex webm)
+		# Opus audio tracks in WebM video output, new in 0_pre1352. The
+		# thirdparty/opus submodule is not fetched; use the system library.
+		# verified 2026-12-28
+		-DSD_OPUS=$(usex webm)
+		-DSD_USE_SYSTEM_OPUS=$(usex webm)
 
 		# A private libdir keeps the static build's leftovers apart from the
 		# system's; src_install removes it.
