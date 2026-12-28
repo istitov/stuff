@@ -26,6 +26,9 @@
     <flag name="rocm">Build a HIP (ROCm) backend</flag>
     <flag name="openblas">Build an OpenBLAS backend</flag>
     <flag name="opencl">Build an OpenCL backend, so far only works on Adreno and Intel GPUs</flag>
+    <flag name="nccl">Use <pkg>dev-libs/nccl</pkg> for the all-reduce
+    between GPUs when the CUDA backend splits a model across several
+    NVIDIA GPUs</flag>
     <flag name="openssl">Use openssl to support HTTPS</flag>
     <flag name="sycl">Build the SYCL backend for Intel GPUs (Arc, Xe iGPUs,
     Data Center). Needs Intel oneAPI's DPC++/C++ compiler, oneMKL and

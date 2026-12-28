@@ -56,7 +56,7 @@ CPU_FLAGS_X86=(
 	avx512vbmi avx_vnni bmi2 f16c fma3 sse4_2
 )
 
-IUSE="debug openblas +openmp blis rocm cuda opencl +openssl vulkan flexiblas examples +webui sycl"
+IUSE="debug openblas +openmp blis rocm cuda nccl opencl +openssl vulkan flexiblas examples +webui sycl"
 IUSE+=" ${CPU_FLAGS_X86[@]/#/cpu_flags_x86_}"
 
 # HIP builds the CUDA backend sources, and ggml registers that backend once.
@@ -69,6 +69,7 @@ REQUIRED_USE="
 		flexiblas
 	)
 	?? ( cuda rocm sycl )
+	nccl? ( cuda )
 	rocm? ( ${ROCM_REQUIRED_USE} )
 "
 
@@ -89,7 +90,10 @@ CDEPEND="
 		>=sci-libs/hipBLAS-7.0:=[${ROCM_USEDEP}]
 		>=sci-libs/rocBLAS-7.0:=[${ROCM_USEDEP}]
 	)
-	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	cuda? (
+		dev-util/nvidia-cuda-toolkit:=
+		nccl? ( dev-libs/nccl )
+	)
 	openssl? ( dev-libs/openssl:= )
 	opencl? ( dev-libs/opencl-icd-loader )
 	vulkan? (
@@ -219,7 +223,7 @@ src_configure() {
 		-DLLAMA_OPENSSL=$(usex openssl)
 		-DGENTOO_REMOVE_CMAKE_BLAS_HACK=ON
 		-DGGML_CUDA=$(usex cuda)
-		-DGGML_CUDA_NCCL=OFF
+		-DGGML_CUDA_NCCL=$(usex nccl)
 		-DGGML_OPENCL=$(usex opencl)
 		# ggml accepts only Adreno and Intel GPUs, and its Adreno kernels reject
 		# every other device, so they are enabled only where Adreno exists.
