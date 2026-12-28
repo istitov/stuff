@@ -1,0 +1,48 @@
+Compile the HarfBuzz shaper only when ENABLE_HARFBUZZ is on, so a GUI
+build without HarfBuzz no longer needs hb.h.
+
+Backport of upstream commit 9b38f284466dd15aee88835bb3ddba3ad934e6e7
+(https://github.com/fontforge/fontforge/pull/5901), adapted to the
+fontforgeexe/ layout of 20251009, which has no ENABLE_HARFBUZZ_RESULT.
+
+--- a/fontforgeexe/shapers/CMakeLists.txt
++++ b/fontforgeexe/shapers/CMakeLists.txt
+@@ -1,14 +1,23 @@
+ # Distributed under the original FontForge BSD 3-clause license
+ 
+-add_library(shapers OBJECT
++set(shapers_sources
+   builtin.hpp
+   builtin.cpp
+-  harfbuzz.hpp
+-  harfbuzz.cpp
+   shaper_shim.hpp
+   shaper_shim.cpp
+ )
+ 
++if(ENABLE_HARFBUZZ)
++  list(APPEND shapers_sources
++    harfbuzz.hpp
++    harfbuzz.cpp
++  )
++endif()
++
++add_library(shapers OBJECT
++  ${shapers_sources}
++)
++
+ target_link_libraries(shapers PRIVATE
+   fontforge_common_headers
+   fontforge
+--- a/fontforgeexe/shapers/shaper_shim.cpp
++++ b/fontforgeexe/shapers/shaper_shim.cpp
+@@ -28,7 +28,9 @@
+ 
+ #include "intl.h"
+ #include "builtin.hpp"
++#ifdef ENABLE_HARFBUZZ
+ #include "harfbuzz.hpp"
++#endif
+ 
+ using ff::Tag;
+ 
