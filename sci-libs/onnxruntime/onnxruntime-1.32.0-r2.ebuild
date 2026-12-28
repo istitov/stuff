@@ -235,7 +235,7 @@ src_compile() {
 # Adapted from `run_onnxruntime_tests` in `tools/ci_build/build.py`
 python_test() {
 	cd "${S}/cmake_build" || die
-	epytest --pyargs \
+	epytest --pyargs "${ort_pytest_args[@]}" \
 		onnxruntime_test_python.py \
 		onnxruntime_test_python_backend.py \
 		onnxruntime_test_python_mlops.py \
@@ -244,8 +244,9 @@ python_test() {
 
 src_test() {
 	local -x GTEST_FILTER="*:-ActivationOpNoInfTest.Softsign"
+	local ort_pytest_args=()
 
-	if use cuda; then
+	if use cuda && SANDBOX_WRITE=/dev/nvidiactl test -w /dev/nvidiactl; then
 		# src_configure's cuda_add_sandbox opens only the /dev/nvidia* nodes
 		# present then. nvidia-uvm and nvidia-caps can appear later, on first
 		# CUDA use; where a sandbox.d file lists them for prediction, writes
@@ -253,20 +254,48 @@ src_test() {
 		# of "no CUDA-capable device" in the tests. Write entries override
 		# prediction and may name nodes that do not exist yet; each path is
 		# matched separately. verified 2026-12-25
-		if [[ ! -e /dev/nvidiactl ]]; then
-			eerror "/dev/nvidiactl does not exist: the CUDA tests need a GPU with"
-			eerror "the NVIDIA driver loaded. Test without USE=cuda otherwise."
-			die "No NVIDIA GPU available for the CUDA tests"
-		fi
-		if ! SANDBOX_WRITE=/dev/nvidiactl test -w /dev/nvidiactl; then
-			eerror "User $(id -nu) can't write /dev/nvidiactl, which the CUDA tests"
-			eerror "need. The device is usually in group \"video\"; is the user too?"
-			die "No write access to the GPU for the CUDA tests"
-		fi
 		cuda_add_sandbox -w
 		addwrite /dev/nvidia-caps
 		addwrite /dev/nvidia-uvm
 		addwrite /dev/nvidia-uvm-tools
+	elif use cuda; then
+		ewarn "User $(id -nu) can't open the GPU (/dev/nvidiactl is missing or"
+		ewarn "not writable), so the tests that need it are skipped. To run them,"
+		ewarn "add the build user to group video: set"
+		ewarn "  ACCT_USER_PORTAGE_GROUPS_ADD=\"video\""
+		ewarn "in make.conf and re-emerge acct-user/portage. See"
+		ewarn "https://bugs.gentoo.org/955859."
+		# Hide the GPU so that partial access fails the same way as none.
+		# These programs and Python tests fail without a device; the first
+		# dies on its first CUDA op test (SIGTRAP), and the shared-library
+		# test aborts. The rest pass. verified 2026-12-28 on 1.32.0 with
+		# CUDA_VISIBLE_DEVICES set empty.
+		local -x CUDA_VISIBLE_DEVICES=
+		local CMAKE_SKIP_TESTS=(
+			'^onnxruntime_provider_test$'
+			'^onnxruntime_shared_lib_test$'
+			'^onnxruntime_test_all$'
+			'^onnxruntime_global_thread_pools_test$'
+			'^onnxruntime_autoep_test$'
+		)
+		# pytest's rootdir is ${S}, and --deselect compares node IDs from there.
+		local t=cmake_build/onnxruntime_test_python.py::TestInferenceSession
+		local EPYTEST_DESELECT=(
+			"${t}"::test_get_and_set_tuning_results
+			"${t}"::test_memory_arena_shrinkage
+			"${t}"::test_ort_value_gh_issue9799
+			"${t}"::test_set_providers
+			"${t}"::test_set_providers_with_options
+			"${t}"::test_sparse_tensor_coo_format
+			"${t}"::test_sparse_tensor_csr_format
+		)
+		# --deselect matches by prefix and would also drop the passing
+		# test_ort_value_* tests, so exclude test_ort_value alone here.
+		ort_pytest_args=( -k "not (test_ort_value and not test_ort_value_)" )
+		cuda_add_sandbox
+		addpredict /dev/nvidia-caps
+		addpredict /dev/nvidia-uvm
+		addpredict /dev/nvidia-uvm-tools
 	fi
 
 	cmake_src_test
