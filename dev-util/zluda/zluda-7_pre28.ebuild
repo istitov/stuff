@@ -46,11 +46,12 @@ BDEPEND="
 # verified 2026-11-18
 
 # Installed cdylibs directly link HIP, rocm-smi, hipFFT, rocBLAS, hipBLASLt,
-# and rocSPARSE; := forces rebuilds across ROCm SONAME changes. cuFFT went from
-# a stub to hipFFT in 7_pre11, and amd-comgr is no longer linked.
-# verified 2026-10-05
+# rocSPARSE, and (the cuDNN replacements) MIOpen; := forces rebuilds across
+# ROCm SONAME changes. cuFFT went from a stub to hipFFT in 7_pre11, and
+# amd-comgr is no longer linked. verified 2026-12-28
 RDEPEND="
 	dev-util/hip:=
+	sci-libs/miopen:=
 	dev-util/rocm-smi:=
 	sci-libs/hipFFT:=
 	sci-libs/rocBLAS:=
@@ -60,13 +61,7 @@ RDEPEND="
 	system-sqlite? ( dev-db/sqlite:3 )
 	system-zstd? ( app-arch/zstd:= )
 "
-# cuda_types links miopen-sys into every cdylib, so -lMIOpen must resolve at
-# link time; --as-needed then drops it from every installed library.
-# verified 2026-11-18
-DEPEND="
-	${RDEPEND}
-	sci-libs/miopen
-"
+DEPEND="${RDEPEND}"
 
 src_prepare() {
 	use system-highs && eapply "${FILESDIR}/${PN}-6-system-highs.patch"
@@ -83,13 +78,9 @@ src_compile() {
 	# Build default members and their declared Linux CUDA symlinks.
 	cargo xtask --release || die "cargo xtask --release failed"
 
-	# xtask omits math replacements; build them explicitly. No cuRAND replacement
-	# exists, so those applications still fall through or fail.
-	local extra_pkgs=( zluda_fft zluda_blas zluda_blaslt zluda_sparse )
-	local p
-	for p in "${extra_pkgs[@]}"; do
-		cargo build --release --package "${p}" || die "cargo build ${p} failed"
-	done
+	# xtask builds every package that carries ZLUDA metadata, the math and
+	# cuDNN replacements included. No cuRAND replacement exists, so those
+	# applications still fall through or fail. verified 2026-12-28
 }
 
 src_install() {
@@ -141,6 +132,14 @@ src_install() {
 	dosym libcusolver.so "${zdir}/libcusolver.so.10"
 	dosym libcusolver.so "${zdir}/libcusolver.so.11"
 	dosym libcusolver.so "${zdir}/libcusolver.so.12"
+
+	# cuDNN 8 and 9 replacements with the aliases upstream's release ships;
+	# zluda_ld redirects these names. verified 2026-12-28
+	doins target/release/libcudnn64_8.so
+	dosym libcudnn64_8.so "${zdir}/libcudnn.so.8"
+	doins target/release/libcudnn64_9.so
+	dosym libcudnn64_9.so "${zdir}/libcudnn.so"
+	dosym libcudnn64_9.so "${zdir}/libcudnn.so.9"
 
 	dodoc README.md
 }
