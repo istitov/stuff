@@ -43,4 +43,18 @@ src_unpack() {
 
 python_install() {
 	${EPYTHON} -m installer --destdir="${D}" "${S}/wheel/${MY_WHEEL}" || die
+
+	# Match the metadata to the packaged backend: require libs-cu13, not the
+	# unpackaged libs-cu12, so that pip check is clean. RECORD may leave the
+	# hash of the edited file empty. verified 2026-12-28
+	local di="${D}$(python_get_sitedir)/${PN//-/_}-${PV}.dist-info"
+	sed -i \
+		-e "s/^Requires-Dist: nvidia-cutlass-dsl-libs-cu12==${PV};.*/Requires-Dist: nvidia-cutlass-dsl-libs-cu13==${PV}/" \
+		-e '/^Requires-Dist: nvidia-cutlass-dsl-libs-cu13==.*extra == "cu13"/d' \
+		"${di}/METADATA" || die
+	sed -i -e "s|^\(${PN//-/_}-${PV}\.dist-info/METADATA\),.*|\1,,|" \
+		"${di}/RECORD" || die
+	if grep -q "^Requires-Dist: nvidia-cutlass-dsl-libs-cu12" "${di}/METADATA"; then
+		die "libs-cu12 still required"
+	fi
 }
