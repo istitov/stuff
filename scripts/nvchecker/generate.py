@@ -594,6 +594,13 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
         "from_pattern": r"^v([0-9]+\.[0-9]+\.[0-9]+)-beta$",
         "to_pattern": r"\1_beta",
     },
+    # NVIDIA tags NCCL releases vX.Y.Z-N, N being a packaging revision that
+    # the ebuild keeps in MY_PV; compare X.Y.Z only. verified 2026-12-28.
+    "dev-libs/nccl": {
+        "include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$",
+        "from_pattern": r"^v([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+$",
+        "to_pattern": r"\1",
+    },
 }
 
 
