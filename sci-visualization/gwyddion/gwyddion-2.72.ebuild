@@ -42,10 +42,10 @@ RDEPEND="
 		dev-python/pygtk:2
 		dev-python/pygobject:2
 		dev-python/pycairo-python2
+		sourceview? ( x11-libs/gtksourceview:2.0 )
 	)
 	ruby? ( dev-ruby/narray )
 	unique? ( dev-libs/libunique:1 )
-	sourceview? ( x11-libs/gtksourceview:2.0 )
 	xml? ( dev-libs/libxml2:2= )
 	zlib? ( virtual/zlib:= )
 "

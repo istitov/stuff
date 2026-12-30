@@ -15,8 +15,8 @@ SLOT="0"
 IUSE="bzip2 doc fits jansson hdf5 nls openexr openmp perl python ruby sourceview unique xml X zlib"
 
 # pygwy requires Python 2.7 and system PyGTK runtime bindings; bundled
-# pygtk-embed supplies only build headers/codegen. Its GTK 2 console also
-# requires GtkSourceView 2 rather than ABI-incompatible 3.
+# pygtk-embed supplies only build headers/codegen. Only the pygwy console
+# uses GtkSourceView 2 for optional highlighting. Verified 2026-12-31.
 RDEPEND="
 	>=dev-libs/glib-2.32
 	dev-libs/libzip
@@ -39,10 +39,10 @@ RDEPEND="
 		dev-python/pygtk:2
 		dev-python/pygobject:2
 		dev-python/pycairo-python2
+		sourceview? ( x11-libs/gtksourceview:2.0 )
 	)
 	ruby? ( dev-ruby/narray )
 	unique? ( dev-libs/libunique:1 )
-	sourceview? ( x11-libs/gtksourceview:2.0 )
 	xml? ( dev-libs/libxml2:2= )
 	zlib? ( virtual/zlib:= )
 "
