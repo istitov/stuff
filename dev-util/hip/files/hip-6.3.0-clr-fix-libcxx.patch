@@ -1,7 +1,7 @@
 Fix compilation with libc++ (ROCM/clr part)
 --- a/hipamd/include/hip/amd_detail/amd_hip_runtime.h
 +++ b/hipamd/include/hip/amd_detail/amd_hip_runtime.h
-@@ -386,15 +386,26 @@ hc_get_workitem_absolute_id(int dim)
+@@ -371,15 +371,26 @@ hc_get_workitem_absolute_id(int dim)
  #pragma push_macro("__CUDA__")
  #define __CUDA__
  #include <__clang_cuda_math_forward_declares.h>
@@ -27,4 +27,4 @@ Fix compilation with libc++ (ROCM/clr part)
 +
  #undef __CUDA__
  #pragma pop_macro("__CUDA__")
- #endif // !_OPENMP || __HIP_ENABLE_CUDA_WRAPPER_FOR_OPENMP__
+ #endif  // !_OPENMP || __HIP_ENABLE_CUDA_WRAPPER_FOR_OPENMP__
