@@ -129,9 +129,6 @@ RDEPEND="
 	')
 "
 
-DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
-
 pkg_postinst() {
 	elog "By default GAIA downloads and runs its own private Lemonade under ~/.gaia."
 	elog "To use sci-ml/lemonade instead, set LEMONADE_BASE_URL, even for the"
