@@ -106,6 +106,8 @@ PATCHES=(
 	"${FILESDIR}"/gtkfilechooserdefault.c.patch
 	"${FILESDIR}"/gtkfilesystemmodel.c.patch
 	"${FILESDIR}"/gtkpathbar.c.patch
+	# Stop looking for modules in the current working directory.
+	"${FILESDIR}"/${P}-CVE-2024-6655.patch
 )
 
 strip_builddir() {
