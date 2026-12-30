@@ -72,3 +72,8 @@ media-plugins/deadbeef-opus
 # zspy zarr pins, then this entry.
 <dev-python/numcodecs-0.18
 <dev-python/zarr-3
+
+# Ivan S. Titov <iohann.s.titov@gmail.com> (2026-12-30)
+# CVE-2026-23528 affects the dashboard with Jupyter proxying.
+# Use a matching Dask and Distributed pair from 2026.1.0 or later.
+=dev-python/distributed-2025.9.2-r2
