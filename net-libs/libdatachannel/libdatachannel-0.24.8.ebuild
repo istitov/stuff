@@ -26,8 +26,8 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="media test websocket"
 
 # The suite connects peers through public STUN servers.
-PROPERTIES="test_network"
-RESTRICT="!test? ( test )"
+PROPERTIES="test? ( test_network )"
+RESTRICT="test"
 
 RDEPEND="
 	dev-libs/openssl:=
