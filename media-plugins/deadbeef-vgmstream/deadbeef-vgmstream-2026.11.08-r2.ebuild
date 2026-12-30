@@ -33,7 +33,11 @@ RDEPEND="${DEPEND_COMMON}"
 DEPEND="${DEPEND_COMMON}"
 BDEPEND="virtual/pkgconfig"
 
-PATCHES=( "${FILESDIR}/deadbeef-vgmstream-2026.06.22-free-stream-name.patch" )
+PATCHES=(
+	"${FILESDIR}/${PN}-2026.06.22-free-stream-name.patch"
+	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-92881.patch"
+	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-154419.patch"
+)
 
 src_unpack() {
 	default
@@ -58,7 +62,7 @@ src_compile() {
 	# Upstream's ?= defaults do not append codec flags to Portage's flags.
 	# Bundled sources require -fPIC for the shared-object link. Verified 2026-07-06.
 	emake CC="${CC}" CFLAGS="${CFLAGS} -fPIC ${pc_cflags}" \
-		LDFLAGS="${LDFLAGS} ${pc_libs}"
+		LDFLAGS="${LDFLAGS} ${pc_libs} -lm"
 }
 
 src_install() {
