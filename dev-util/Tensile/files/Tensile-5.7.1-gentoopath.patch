@@ -2,7 +2,7 @@ Fix incorrect path in scripts and CMakeLists, in order to build tensile_client
 
 --- a/HostLibraryTests/CMakeLists.txt
 +++ b/HostLibraryTests/CMakeLists.txt
-@@ -139,7 +139,7 @@ set(test_sources ${test_sources}
+@@ -136,7 +136,7 @@ set(test_sources ${test_sources}
  )
  
  if(TENSILE_USE_LLVM)
@@ -24,9 +24,9 @@ Fix incorrect path in scripts and CMakeLists, in order to build tensile_client
      callCreateLibraryCmd += ["--merge-files"]
 --- a/Tensile/Common.py
 +++ b/Tensile/Common.py
-@@ -2108,7 +2108,7 @@ def assignGlobalParameters( config ):
-     else:
-       print2(" %24s: %8s (unspecified)" % (key, defaultValue))
+@@ -2535,7 +2535,7 @@ def assignGlobalParameters( config ):
+   if "KeepBuildTmp" in config:
+     globalParameters["KeepBuildTmp"] = config["KeepBuildTmp"]
  
 -  globalParameters["ROCmPath"] = "/opt/rocm"
 +  globalParameters["ROCmPath"] = "@GENTOO_PORTAGE_EPREFIX@/usr"
@@ -35,15 +35,15 @@ Fix incorrect path in scripts and CMakeLists, in order to build tensile_client
    if "TENSILE_ROCM_PATH" in os.environ:
 --- a/Tensile/GenerateSummations.py
 +++ b/Tensile/GenerateSummations.py
-@@ -59,7 +59,7 @@ def createLibraryForBenchmark(logicPath, libraryPath, currentPath):
+@@ -60,7 +60,7 @@ def createLibraryForBenchmark(logicPath, libraryPath, currentPath):
      Selection.
      """
  
 -    pythonExePath = os.path.join(os.path.dirname(os.path.realpath(__file__)), "bin", "TensileCreateLibrary")
 +    pythonExePath = "TensileCreateLibrary"
      args = [pythonExePath, \
-         "--merge-files", "--new-client-only", "--no-short-file-names", "--no-library-print-debug", \
-         "--architecture=all", "--cxx-compiler=hipcc", "--library-format=yaml", \
+         "--merge-files", "--new-client-only", "--no-short-file-names", \
+         "--architecture=all", "--cxx-compiler="+globalParameters["CxxCompiler"], "--library-format=yaml", \
 --- a/Tensile/Source/lib/CMakeLists.txt
 +++ b/Tensile/Source/lib/CMakeLists.txt
 @@ -52,7 +52,7 @@ set(tensile_sources  ${tensile_sources}
