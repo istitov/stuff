@@ -34,6 +34,20 @@ RDEPEND="
 	')
 "
 DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
+BDEPEND="
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+		dev-python/wheel[${PYTHON_USEDEP}]
+	')
+"
 
 PATCHES=( "${FILESDIR}/${P}-numpy-2.5-loss.patch" )
+
+python_prepare_all() {
+	# Match the Python 3.14 target used by Misaki. Verified with the English
+	# pipeline and eager transformer tests on 2026-12-30.
+	grep -Fxq 'python_requires = >=3.9,<3.14' setup.cfg ||
+		die "unexpected upstream Python requirement"
+	sed -i '/^python_requires = /s/<3\.14$/<3.15/' setup.cfg || die
+	distutils-r1_python_prepare_all
+}
