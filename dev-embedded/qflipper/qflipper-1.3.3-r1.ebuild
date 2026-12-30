@@ -58,13 +58,13 @@ BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
 	"${FILESDIR}/${P}-qt6-operator-eq.patch"
+	"${FILESDIR}/${P}-nanopb-CVE-2024-53984.patch"
 )
 
 src_prepare() {
-	default
-
 	rmdir 3rdparty/nanopb || die
 	mv "${WORKDIR}/nanopb-${NANOPB_COMMIT}" 3rdparty/nanopb || die
+	default
 
 	# The version, commit and timestamp come from git, absent in a tarball.
 	sed -i \
