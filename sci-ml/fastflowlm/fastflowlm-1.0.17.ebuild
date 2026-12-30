@@ -255,6 +255,8 @@ src_configure() {
 		-DCMAKE_INSTALL_PREFIX="/opt/fastflowlm"
 		-DCMAKE_XCLBIN_PREFIX="/opt/fastflowlm/share/flm"
 		-DFLM_VERSION="${PV}"
+		# Keep the optional Boost X3 parser disabled (CVE-2026-135168, CVE-2026-135169).
+		-DMSGPACK_USE_X3_PARSE=OFF
 		-DNPU_VERSION="32.0.203.304"
 		-DFLM_USE_HRX=$(usex hrx)
 		-DFLM_ENABLE_CORE=OFF
