@@ -15,8 +15,8 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="test"
 
 # The suite gathers candidates from public STUN/TURN servers.
-PROPERTIES="test_network"
-RESTRICT="!test? ( test )"
+PROPERTIES="test? ( test_network )"
+RESTRICT="test"
 
 PATCHES=(
 	# The Smack LSM rejects an AF_INET destination on a dual-stack socket,
