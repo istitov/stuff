@@ -1,0 +1,36 @@
+Validate dotted Python 2 namespace names and check the resolved
+destination of each legacy wheel namespace directory.
+
+Backported for Python 2.7 from
+https://github.com/pypa/setuptools/commit/6d07b8d17890dda58d944ac51e58f54af92d52af
+
+--- a/setuptools/wheel.py
++++ b/setuptools/wheel.py
+@@ -55,6 +55,18 @@
+     for dirpath, dirnames, filenames in os.walk(src_dir, topdown=True):
+         assert not filenames
+         os.rmdir(dirpath)
++
++
++def _resolve_namespace_dir(destination_eggdir, mod):
++    # Python 2 has ASCII identifiers and no str.isidentifier().
++    parts = mod.split('.')
++    if not all(re.match(r'[A-Za-z_][A-Za-z0-9_]*\Z', part) for part in parts):
++        raise ValueError("Invalid namespace package name")
++    dest = os.path.join(destination_eggdir, *parts)
++    root = os.path.join(os.path.realpath(destination_eggdir), '')
++    if not os.path.realpath(dest).startswith(root):
++        raise ValueError("Invalid namespace package directory")
++    return dest
+ 
+ 
+ class Wheel:
+@@ -212,7 +224,7 @@
+             with open(namespace_packages) as fp:
+                 namespace_packages = fp.read().split()
+             for mod in namespace_packages:
+-                mod_dir = os.path.join(destination_eggdir, *mod.split('.'))
++                mod_dir = _resolve_namespace_dir(destination_eggdir, mod)
+                 mod_init = os.path.join(mod_dir, '__init__.py')
+                 if not os.path.exists(mod_dir):
+                     os.mkdir(mod_dir)

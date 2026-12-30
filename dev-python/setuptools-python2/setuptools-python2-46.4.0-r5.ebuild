@@ -35,6 +35,14 @@ PDEPEND="
 	>=dev-python/certifi-python2-2016.9.26[${PYTHON_USEDEP}]
 	dev-python/setuptools_scm-python2[${PYTHON_USEDEP}]"
 
+PATCHES=(
+	"${FILESDIR}/${P}-CVE-2022-40897.patch"
+	"${FILESDIR}/${P}-CVE-2024-6345.patch"
+	"${FILESDIR}/${P}-CVE-2025-47273.patch"
+	"${FILESDIR}/${P}-CVE-2026-59890.patch"
+	"${FILESDIR}/${P}-GHSA-xmj3-9gf7-h52w.patch"
+)
+
 # Force in-source build because build system modifies sources.
 DISTUTILS_IN_SOURCE_BUILD=1
 DOCS=( {CHANGES,README}.rst docs/{easy_install.txt,pkg_resources.txt,setuptools.txt} )
