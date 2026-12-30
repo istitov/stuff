@@ -35,7 +35,7 @@ KEYWORDS="~amd64 ~arm64"
 # No CUDA sources or build integration exist.
 IUSE="qt5 +qt6 test"
 # The unit tests download about a thousand data files from Mantid's servers.
-PROPERTIES="test_network"
+PROPERTIES="test? ( test_network )"
 RESTRICT="test"
 
 # Mantid reads HDF5 from several threads at once, which upstream's thread-safe
