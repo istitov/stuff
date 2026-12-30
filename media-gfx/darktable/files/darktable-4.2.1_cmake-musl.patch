@@ -1,8 +1,8 @@
 --- a/src/external/rawspeed/cmake/Modules/cpu-cache-line-size.cmake
 +++ b/src/external/rawspeed/cmake/Modules/cpu-cache-line-size.cmake
-@@ -2,7 +2,7 @@
+@@ -4,7 +4,7 @@
  
- unset(RAWSPEED_CACHELINESIZE)
+ message(STATUS "Trying to query CPU L1d cache line size")
  
 -if(BINARY_PACKAGE_BUILD)
 +if(BINARY_PACKAGE_BUILD OR RAWSPEED_MUSL_SYSTEM)
@@ -12,7 +12,7 @@
 --- a/src/external/rawspeed/cmake/Modules/cpu-page-size.cpp
 +++ b/src/external/rawspeed/cmake/Modules/cpu-page-size.cpp
 @@ -4,7 +4,7 @@
- #include <unistd.h> // for _POSIX_C_SOURCE, sysconf, _SC_PAGESIZE
+ #include <unistd.h>
  #endif
  
 -#if (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 1) || defined(__APPLE__)
