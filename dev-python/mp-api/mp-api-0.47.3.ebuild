@@ -48,7 +48,7 @@ BDEPEND="
 PATCHES=(
 	# orjson is masked in ::gentoo (bug 988247); use its fork meteorjson,
 	# as vllm upstream did. verified 2026-12-12
-	"${FILESDIR}/${PN}-0.47.2-meteorjson.patch"
+	"${FILESDIR}/${P}-meteorjson.patch"
 )
 
 # The sdist carries no git metadata for uv-dynamic-versioning to read.
