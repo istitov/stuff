@@ -49,7 +49,7 @@ IUSE="
 	abi$((OPENVDB_ABI - 2))-compat
 
 	${CPU_FEATURES[*]%:*}
-	alembic cuda doc examples jpeg +nanovdb openexr pdal png python static-libs test utils +zlib +zstd
+	alembic +blosc cuda doc examples jpeg +nanovdb openexr pdal png python static-libs test utils +zlib
 "
 
 if [[ "${PV}" == *9999* ]] ; then
@@ -66,6 +66,12 @@ REQUIRED_USE="
 	)
 	cpu_flags_x86_avx? ( cpu_flags_x86_sse4_2 )
 	python? ( ${PYTHON_REQUIRED_USE} )
+	blosc? ( zlib )
+	test? (
+		nanovdb? (
+			blosc
+		)
+	)
 "
 
 # OPTDEPEND=(
@@ -73,23 +79,27 @@ REQUIRED_USE="
 # )
 
 RDEPEND="
-	>=dev-cpp/tbb-2021:=
+	>=dev-cpp/tbb-2020.3:=
 	dev-libs/jemalloc:=
+	blosc? (
+		>=dev-libs/c-blosc-1.17.0:=
+	)
 	nanovdb? (
 		cuda? (
 			dev-util/nvidia-cuda-toolkit
 		)
 		python? ( ${PYTHON_DEPS}
 			$(python_gen_cond_dep '
-				>=dev-python/nanobind-2.5.0[${PYTHON_USEDEP}]
+				dev-python/nanobind[${PYTHON_USEDEP}]
 			')
 		)
 	)
-	openexr? ( >=media-libs/openexr-3.3:= )
+	openexr? ( >=media-libs/openexr-3.2:= )
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep '
-			>=dev-python/nanobind-2.5.0[${PYTHON_USEDEP}]
+			dev-python/nanobind[${PYTHON_USEDEP}]
+			dev-python/numpy[${PYTHON_USEDEP}]
 		')
 	)
 	utils? (
@@ -99,14 +109,11 @@ RDEPEND="
 		jpeg? ( media-libs/libjpeg-turbo:= )
 		pdal? ( sci-libs/pdal:= )
 		png? ( media-libs/libpng:= )
-		openexr? ( >=media-libs/openexr-3.3:= )
+		openexr? ( >=media-libs/openexr-3.2:= )
 		media-libs/libglvnd[X]
 	)
 	zlib? (
 		virtual/zlib:=
-	)
-	zstd? (
-		>=app-arch/zstd-1.5.2:=
 	)
 "
 
@@ -117,7 +124,14 @@ RDEPEND+="
 			llvm-core/llvm:${LLVM_SLOT}=
 		')
 	)
+	!ax? (
+		>=dev-libs/log4cplus-2.0:=
+	)
 "
+else
+	RDEPEND+="
+		>=dev-libs/log4cplus-2.0:=
+	"
 fi
 
 DEPEND="${RDEPEND}
@@ -138,7 +152,7 @@ BDEPEND="
 		dev-texlive/texlive-latexextra
 	)
 	test? (
-		>=dev-cpp/gtest-1.12
+		>=dev-cpp/gtest-1.10
 		python? (
 			$(python_gen_cond_dep '
 				dev-python/numpy[${PYTHON_USEDEP}]
@@ -152,13 +166,12 @@ PATCHES=(
 
 	"${FILESDIR}/${PN}-12.1.1-pthread.patch"
 
-	"${FILESDIR}/${PN}-14.0.0-cmake-integration.patch"
-	"${FILESDIR}/${PN}-14.0.0-system-cccl.patch"
+	"${FILESDIR}/${PN}-10.0.1-log4cplus-version.patch"
+
+	"${FILESDIR}/${PN}-13.2.0-cmake-integration.patch"
+	"${FILESDIR}/${PN}-13.2.0-system-cccl.patch"
 	"${FILESDIR}/${PN}-13.2.0-mesh-to-grid-cuda-half.patch"
 	"${FILESDIR}/${PN}-13.2.0-imath-half-namespace.patch"
-	# Blender 5.0 still calls io::File::setCopyMaxBytes(), which 14.0
-	# removed. verified 2026-12-10
-	"${FILESDIR}/${PN}-14.0.0-set-copy-max-bytes.patch"
 
 	"${FILESDIR}/${PN}-12.0.0-loosen-float-equality-tolerances.patch"
 )
@@ -331,9 +344,9 @@ src_configure() {
 		# -DOPENVDB_BUILD_HOUDINI_ABITESTS="$(usex houdini "$(usex test)"))"
 
 		# for nanovdb
+		-DUSE_BLOSC="$(usex blosc)"
 		-DUSE_TBB="yes"
 		-DUSE_ZLIB="$(usex zlib)"
-		-DUSE_ZSTD="$(usex zstd)"
 
 		"-DOPENVDB_USE_FUTURE_ABI_$(( version + 1 ))=$(usex "abi$(( version + 1 ))-compat")"
 		"-DOPENVDB_USE_DEPRECATED_ABI_$(( version - 1 ))=$(usex "abi$(( version - 1 ))-compat")"
@@ -343,6 +356,7 @@ src_configure() {
 	if [[ "${PV}" == *9999* ]] ; then
 	mycmakeargs+=(
 		-DOPENVDB_BUILD_AX="$(usex ax)"
+		-DUSE_LOG4CPLUS="$(usex !ax)"
 	)
 	if use ax; then
 	# NOTE Certain tests expect bit equality and don't set tolerance violating the C standard
@@ -371,6 +385,7 @@ src_configure() {
 	# https://github.com/AcademySoftwareFoundation/openvdb/issues/1804
 	mycmakeargs+=(
 		-DOPENVDB_BUILD_AX="no"
+		-DUSE_LOG4CPLUS="yes"
 	)
 	fi
 
@@ -390,6 +405,7 @@ src_configure() {
 			-DNANOVDB_BUILD_EXAMPLES="$(usex examples)"
 			-DNANOVDB_BUILD_TOOLS="$(usex utils)"
 			-DNANOVDB_BUILD_UNITTESTS="$(usex test)"
+			-DNANOVDB_USE_BLOSC="$(usex blosc)"
 			-DNANOVDB_USE_CUDA="$(usex cuda)"
 			-DNANOVDB_USE_ZLIB="$(usex zlib)"
 
@@ -479,8 +495,7 @@ src_configure() {
 			-DOPENVDB_BUILD_VDB_TOOL_UNITTESTS="$(usex test)"
 
 			-DOPENVDB_TOOL_USE_NANO="$(usex nanovdb)"
-			# NanoVDB always carries its private Blosc copy since 14.0.
-			-DOPENVDB_TOOL_NANO_USE_BLOSC="$(usex nanovdb)"
+			-DOPENVDB_TOOL_NANO_USE_BLOSC="$(usex nanovdb "$(usex blosc)")"
 			-DOPENVDB_TOOL_NANO_USE_ZIP="$(usex nanovdb "$(usex zlib)")"
 
 			-DOPENVDB_TOOL_USE_ABC="$(usex alembic)"
