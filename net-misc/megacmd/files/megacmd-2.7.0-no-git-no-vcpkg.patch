@@ -10,8 +10,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 index d368673..caab827 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1,13 +1,7 @@
- # CMakeLists.txt file to build the MEGAcmd
+@@ -2,11 +2,5 @@
  cmake_minimum_required(VERSION 3.16)
  
 -find_package(Git REQUIRED)
@@ -24,7 +23,6 @@ index d368673..caab827 100644
 +set(SDK_COMMIT_HASH "" CACHE STRING "Short commit hash of the bundled SDK")
  
  set(MEGACMD_MAJOR_VERSION 2)
- set(MEGACMD_MINOR_VERSION 7)
 @@ -26,7 +20,7 @@ set(QT_CREATOR_SKIP_VCPKG_SETUP TRUE CACHE BOOL "")
  list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/build/cmake/modules) # Modules from MEGAcmd
  list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/sdk/cmake/modules) # Modules from MEGAsdk
