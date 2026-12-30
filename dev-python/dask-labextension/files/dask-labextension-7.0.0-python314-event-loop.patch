@@ -1,0 +1,23 @@
+Python 3.14 no longer creates a default event loop for Future().
+Initialize Tornado's loop first so the module-level cluster manager
+can be imported before Jupyter starts its event loop.
+
+--- a/dask_labextension/manager.py
++++ b/dask_labextension/manager.py
+@@ -61,6 +61,7 @@
+         self._cluster_names: Dict[str, str] = dict()
+         self._n_clusters = 0
+ 
++        loop = IOLoop.current()
+         self.initialized = Future()
+ 
+         async def start_clusters():
+@@ -68,7 +69,7 @@
+                 await self.start_cluster(configuration=model)
+             self.initialized.set_result(self)
+ 
+-        IOLoop.current().add_callback(start_clusters)
++        loop.add_callback(start_clusters)
+ 
+     async def start_cluster(
+         self, cluster_id: str = "", configuration: dict = {}

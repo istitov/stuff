@@ -6,8 +6,7 @@ EAPI=8
 PYPI_PN=${PN/-/_}
 PYPI_NO_NORMALIZE=0
 DISTUTILS_USE_PEP517=hatchling
-# Match jupyter-server-proxy's Python targets.
-PYTHON_COMPAT=( python3_{12..13} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
@@ -17,7 +16,7 @@ HOMEPAGE="https://github.com/dask/dask-labextension"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-# Tests start JupyterLab and communicate over HTTP.
+# The cluster manager tests open local network sockets.
 RESTRICT="test"
 
 RDEPEND="
@@ -37,6 +36,8 @@ BDEPEND="
 	>=dev-python/jupyterlab-4.0.0[${PYTHON_USEDEP}]
 	<dev-python/jupyterlab-5.0.0[${PYTHON_USEDEP}]
 "
+
+PATCHES=( "${FILESDIR}/${P}-python314-event-loop.patch" )
 
 python_install_all() {
 	distutils-r1_python_install_all
