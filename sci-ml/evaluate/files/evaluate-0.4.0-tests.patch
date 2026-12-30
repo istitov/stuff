@@ -6,10 +6,10 @@
  from unittest import TestCase, mock
 +from unittest import skip
  
+ import numpy as np
  from datasets import ClassLabel, Dataset, Features, Sequence, Value
- from PIL import Image
-@@ -128,6 +128,7 @@
-         return [{"text": "Lorem ipsum"} for _ in inputs]
+@@ -138,6 +139,7 @@
+         return [[{"score": 0.9, "label": "yes"}, {"score": 0.1, "label": "no"}] for i, _ in enumerate(audio)]
  
  
 +@skip("require network")
