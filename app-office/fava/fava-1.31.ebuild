@@ -46,15 +46,13 @@ RDEPEND="
 	>=dev-python/werkzeug-3.1[${PYTHON_USEDEP}]
 	<dev-python/werkzeug-4[${PYTHON_USEDEP}]
 "
+# Upstream excludes 1.32.3. Gentoo no longer ships older releases.
+# Verified with 1.33.0 on 2026-12-30.
 BDEPEND="
 	>=dev-python/babel-2.7[${PYTHON_USEDEP}]
 	<dev-python/babel-3[${PYTHON_USEDEP}]
 	>=dev-python/hatch-vcs-0.4[${PYTHON_USEDEP}]
-	>=dev-python/hatchling-1.28[${PYTHON_USEDEP}]
-	|| (
-		<dev-python/hatchling-1.32.3[${PYTHON_USEDEP}]
-		>=dev-python/hatchling-1.32.3_p0[${PYTHON_USEDEP}]
-	)
+	>=dev-python/hatchling-1.32.3_p0[${PYTHON_USEDEP}]
 	test? ( >=dev-python/pytest-8[${PYTHON_USEDEP}] )
 "
 
