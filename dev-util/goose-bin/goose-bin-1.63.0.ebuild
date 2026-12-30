@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 DESCRIPTION="Extensible open-source AI agent for the terminal (prebuilt CLI)"
 HOMEPAGE="https://goose-docs.ai https://github.com/aaif-goose/goose"
