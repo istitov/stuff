@@ -15,7 +15,7 @@ LICENSE="LGPL-2.1+ GPL-2+ CC-BY-SA-4.0"
 # Reflects the ABI of libgpiod.so
 SLOT="0/3"
 KEYWORDS="~amd64 ~arm ~arm64 ~riscv ~x86"
-IUSE="cxx dbus introspection glib python static-libs +tools test"
+IUSE="cxx dbus introspection +glib python static-libs +tools test"
 REQUIRED_USE="introspection? ( glib ) python? ( ${PYTHON_REQUIRED_USE} )"
 RESTRICT="!test? ( test )"
 
