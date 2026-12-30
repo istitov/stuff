@@ -6,11 +6,11 @@ EAPI=8
 DISTUTILS_EXT=1
 DISTUTILS_OPTIONAL=1
 DISTUTILS_USE_PEP517=scikit-build-core
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 FORTRAN_NEEDED=fortran
 inherit cmake distutils-r1 fortran-2 toolchain-funcs
 
-DESCRIPTION="Spglib is a C library for finding and handling crystal symmetries"
+DESCRIPTION="C library for finding and handling crystal symmetries"
 HOMEPAGE="https://github.com/spglib/spglib/"
 SRC_URI="https://github.com/spglib/spglib/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
@@ -29,7 +29,7 @@ RDEPEND="
 		dev-python/ruamel-yaml[${PYTHON_USEDEP}]
 		$(python_gen_cond_dep '
 			>=dev-python/typing-extensions-4.9.0[${PYTHON_USEDEP}]
-		' 3.11 3.12)
+		' 3.12)
 	)
 "
 DEPEND="
