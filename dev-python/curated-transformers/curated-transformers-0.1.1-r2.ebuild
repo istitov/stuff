@@ -34,3 +34,7 @@ BDEPEND="
 		dev-python/wheel[${PYTHON_USEDEP}]
 	')
 "
+
+PATCHES=(
+	"${FILESDIR}/${P}-optional-torchscript.patch"
+)

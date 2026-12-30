@@ -1,0 +1,23 @@
+PyTorch 2.16 lacks torch.jit.script. Unconditional registration breaks
+imports of the eager encoders and spaCy's curated_transformer factory,
+including model loading in Misaki. Keep registration where available.
+
+--- a/curated_transformers/models/output.py
++++ b/curated_transformers/models/output.py
+@@ -6,7 +6,6 @@
+ from ..errors import Errors
+ 
+ 
+-@torch.jit.script
+ class PyTorchTransformerOutput:
+     """Padded output of the PyTorch Transformer encoders."""
+ 
+@@ -42,3 +41,8 @@
+     @property
+     def all_hidden_layer_states(self) -> List[Tensor]:
+         return self.all_outputs[1:]
++
++
++# Register the class only on PyTorch versions that still ship TorchScript.
++if hasattr(torch.jit, "script"):
++    PyTorchTransformerOutput = torch.jit.script(PyTorchTransformerOutput)
