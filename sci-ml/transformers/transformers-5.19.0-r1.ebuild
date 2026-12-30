@@ -21,9 +21,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="test torch"
 
-# Kept as the newest release under sci-ml/unsloth[studio]'s <5.25 cap.
-# Without it the solver takes ::gentoo's 5.23.0, whose multi-impl tokenizers
-# dependency conflicts with our single-impl one. verified 2026-12-25
+PATCHES=( "${FILESDIR}/${PN}-5.19.0-CVE-2026-145808.patch" )
+
 # HTTP errors come from huggingface_hub.utils.httpx, which is httpx on 1.31+
 # and httpx2 on 2.x, so upstream's <3 bound holds. verified 2026-10-01
 RDEPEND="
@@ -44,7 +43,7 @@ RDEPEND="
 	torch? (
 		>=sci-ml/accelerate-1.1.0[${PYTHON_SINGLE_USEDEP}]
 		sci-ml/caffe2[${PYTHON_SINGLE_USEDEP}]
-		>=sci-ml/pytorch-2.6[${PYTHON_SINGLE_USEDEP}]
+		>=sci-ml/pytorch-2.5[${PYTHON_SINGLE_USEDEP}]
 	)
 "
 # The model tests load with device_map, which needs accelerate even when
