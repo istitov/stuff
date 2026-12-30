@@ -30,12 +30,18 @@ PATCHES=(
 	"${WORKDIR}/debian/patches/0014-FTBFS-fix-for-pointer-type-mismatch.patch"
 	"${WORKDIR}/debian/patches/0015-FTBFS-fix-for-function-prototype-error.patch"
 	"${FILESDIR}/${PN}-1.1-build-integration.patch"
+	"${FILESDIR}/${PN}-1.1-CVE-2024-58407.patch"
+	"${FILESDIR}/${PN}-1.1-CVE-2024-58408.patch"
+	"${FILESDIR}/${PN}-1.1-CVE-2026-129857.patch"
+	"${FILESDIR}/${PN}-1.1-CVE-2026-129858.patch"
+	"${FILESDIR}/${PN}-1.1-CVE-2026-129859.patch"
 )
 
 src_prepare() {
 	cmake_src_prepare
-	# The reference encoder source has CRLF line endings.
-	sed -i 's/\r$//' jxrencoderdecoder/JxrEncApp.c || die
+	# Normalize CRLF after Debian's patches to JXRGlueJxr.c.
+	sed -i 's/\r$//' jxrencoderdecoder/JxrEncApp.c jxrgluelib/JXRGlueJxr.c || die
+	eapply "${FILESDIR}/${PN}-1.1-CVE-2026-129860.patch"
 	eapply "${FILESDIR}/${PN}-1.1-encoder-factory.patch"
 }
 
