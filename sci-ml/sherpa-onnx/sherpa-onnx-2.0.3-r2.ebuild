@@ -7,6 +7,10 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cmake python-single-r1
 
+# Upstream fixes for CVE-2025-34297 and CVE-2026-41445. Use the same
+# sources for each kaldi-native-fbank version. Verified 2026-12-31.
+KISSFFT_COMMIT="8a8e66e33d692bad1376fe7904d87d767730537f"
+
 DESCRIPTION="Speech-to-text, TTS, speaker diarization etc. using onnxruntime"
 HOMEPAGE="
 	https://k2-fsa.github.io/sherpa/onnx/
@@ -14,9 +18,7 @@ HOMEPAGE="
 "
 
 # FetchContent searches CMAKE_SOURCE_DIR for exact archive names, including
-# transitive kissfft and kaldifst; prefetch and stage them to keep builds offline.
-# Keep kissfft as ZIP despite TarballAvailable: kaldi-native-fbank verifies that
-# filename and archive hash, so GitHub's tarball fails. Verified 2026-09-02.
+# transitive kaldifst. Point it at the unpacked KissFFT tree separately.
 # 2.0.0 drops espeak-ng, piper-phonemize and cargs and adds utf8proc for
 # Unicode handling; TTS no longer needs extra archives. Verified 2026-10-24.
 # 2.0.2 adds kaldi_native_io and kaldi-hmm-gmm, both included unconditionally.
@@ -41,8 +43,8 @@ SRC_URI="
 		-> openfst-1.8.5-2026-07-09.tar.gz
 	https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz
 		-> simple-sentencepiece-0.7.tar.gz
-	https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
-		-> kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+	https://github.com/mborgerding/kissfft/archive/${KISSFFT_COMMIT}.tar.gz
+		-> kissfft-${KISSFFT_COMMIT}.tar.gz
 	https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.9.0.tar.gz
 		-> kaldifst-1.9.0.tar.gz
 	https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz
@@ -101,12 +103,12 @@ QA_PREBUILT="opt/sherpa-onnx/lib/*"
 
 src_unpack() {
 	# Leave dependency archives intact for FetchContent's source-directory lookup.
-	unpack "${P}.gh.tar.gz"
+	unpack "${P}.gh.tar.gz" "kissfft-${KISSFFT_COMMIT}.tar.gz"
 
 	# A is a space-separated string of distfile names (not an array).
 	local f
 	for f in ${A}; do
-		[[ ${f} == "${P}.gh.tar.gz" ]] && continue
+		[[ ${f} == "${P}.gh.tar.gz" || ${f} == "kissfft-${KISSFFT_COMMIT}.tar.gz" ]] && continue
 		cp -- "${DISTDIR}/${f}" "${S}/" || die
 	done
 }
@@ -119,6 +121,7 @@ src_configure() {
 	use python && python_setup
 
 	local mycmakeargs=(
+		-DFETCHCONTENT_SOURCE_DIR_KISSFFT="${WORKDIR}/kissfft-${KISSFFT_COMMIT}"
 		# Isolate the many CLI tools and vendored libraries under /opt.
 		-DCMAKE_INSTALL_PREFIX="${EPREFIX}/opt/sherpa-onnx"
 		-DBUILD_SHARED_LIBS=ON

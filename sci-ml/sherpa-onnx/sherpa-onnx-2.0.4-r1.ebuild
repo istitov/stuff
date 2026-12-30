@@ -7,6 +7,10 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cmake python-single-r1
 
+# Upstream fixes for CVE-2025-34297 and CVE-2026-41445. Use the same
+# sources for each kaldi-native-fbank version. Verified 2026-12-31.
+KISSFFT_COMMIT="8a8e66e33d692bad1376fe7904d87d767730537f"
+
 DESCRIPTION="Speech-to-text, TTS, speaker diarization etc. using onnxruntime"
 HOMEPAGE="
 	https://k2-fsa.github.io/sherpa/onnx/
@@ -14,9 +18,7 @@ HOMEPAGE="
 "
 
 # FetchContent searches CMAKE_SOURCE_DIR for exact archive names, including
-# transitive kissfft and kaldifst; prefetch and stage them to keep builds offline.
-# Keep kissfft as ZIP despite TarballAvailable: kaldi-native-fbank verifies that
-# filename and archive hash, so GitHub's tarball fails. Verified 2026-09-02.
+# transitive kaldifst. Point it at the unpacked KissFFT tree separately.
 # 2.0.0 drops espeak-ng, piper-phonemize and cargs and adds utf8proc for
 # Unicode handling; TTS no longer needs extra archives. Verified 2026-10-24.
 # 2.0.2 adds kaldi_native_io and kaldi-hmm-gmm, both included unconditionally.
@@ -29,22 +31,22 @@ SRC_URI="
 		-> hclust-cpp-2026-02-25.tar.gz
 	https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
 		-> json-3.12.0.tar.gz
-	https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.4.0.tar.gz
-		-> kaldi-decoder-0.4.0.tar.gz
-	https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.23.1.tar.gz
-		-> kaldi-native-fbank-1.23.1.tar.gz
+	https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.6.5.tar.gz
+		-> kaldi-decoder-0.6.5.tar.gz
+	https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.23.3.tar.gz
+		-> kaldi-native-fbank-1.23.3.tar.gz
 	https://github.com/csukuangfj/kaldi_native_io/archive/refs/tags/v1.23.2.tar.gz
 		-> kaldi_native_io-1.23.2.tar.gz
-	https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.2.1.tar.gz
-		-> kaldi-hmm-gmm-1.2.1.tar.gz
-	https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-07-09.tar.gz
-		-> openfst-1.8.5-2026-07-09.tar.gz
+	https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.4.0.tar.gz
+		-> kaldi-hmm-gmm-1.4.0.tar.gz
+	https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-11-21.tar.gz
+		-> openfst-1.8.5-2026-11-21.tar.gz
 	https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz
 		-> simple-sentencepiece-0.7.tar.gz
-	https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
-		-> kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
-	https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.9.0.tar.gz
-		-> kaldifst-1.9.0.tar.gz
+	https://github.com/mborgerding/kissfft/archive/${KISSFFT_COMMIT}.tar.gz
+		-> kissfft-${KISSFFT_COMMIT}.tar.gz
+	https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.9.2.tar.gz
+		-> kaldifst-1.9.2.tar.gz
 	https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz
 		-> utf8proc-2.12.0.tar.gz
 	portaudio? (
@@ -101,12 +103,12 @@ QA_PREBUILT="opt/sherpa-onnx/lib/*"
 
 src_unpack() {
 	# Leave dependency archives intact for FetchContent's source-directory lookup.
-	unpack "${P}.gh.tar.gz"
+	unpack "${P}.gh.tar.gz" "kissfft-${KISSFFT_COMMIT}.tar.gz"
 
 	# A is a space-separated string of distfile names (not an array).
 	local f
 	for f in ${A}; do
-		[[ ${f} == "${P}.gh.tar.gz" ]] && continue
+		[[ ${f} == "${P}.gh.tar.gz" || ${f} == "kissfft-${KISSFFT_COMMIT}.tar.gz" ]] && continue
 		cp -- "${DISTDIR}/${f}" "${S}/" || die
 	done
 }
@@ -119,6 +121,7 @@ src_configure() {
 	use python && python_setup
 
 	local mycmakeargs=(
+		-DFETCHCONTENT_SOURCE_DIR_KISSFFT="${WORKDIR}/kissfft-${KISSFFT_COMMIT}"
 		# Isolate the many CLI tools and vendored libraries under /opt.
 		-DCMAKE_INSTALL_PREFIX="${EPREFIX}/opt/sherpa-onnx"
 		-DBUILD_SHARED_LIBS=ON
@@ -153,8 +156,6 @@ src_install() {
 		# Put bindings in site-packages; their private libraries resolve via LDPATH.
 		local opt_pylib="${ED}/opt/sherpa-onnx/lib"
 		local pylib_dst_rel="$(python_get_sitedir)/sherpa_onnx/lib"
-		# dodir and ED add EPREFIX; python_get_sitedir already includes it.
-		pylib_dst_rel=${pylib_dst_rel#"${EPREFIX}"}
 
 		dodir "${pylib_dst_rel}"
 		local so
