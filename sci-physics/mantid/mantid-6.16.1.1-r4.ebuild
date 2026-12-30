@@ -106,15 +106,12 @@ RDEPEND="
 	')
 "
 
-# CMake runs versioningit against the git-r3 checkout. Revisit if last-rited.
-# Verified 2026-08-31.
 BDEPEND="
 	dev-build/cmake
 	dev-build/ninja
 	$(python_gen_cond_dep '
 		dev-python/pip[${PYTHON_USEDEP}]
 		dev-python/setuptools[${PYTHON_USEDEP}]
-		dev-python/versioningit[${PYTHON_USEDEP}]
 	')
 "
 
@@ -263,9 +260,8 @@ src_prepare() {
 
 src_configure() {
 	python_setup
-	# src_prepare leaves the git checkout modified, so versioningit would
-	# report ${PV}+uncommitted; upstream's VersionNumber.cmake takes
-	# PKG_VERSION as given. verified 2026-11-28
+	# VersionNumber.cmake takes PKG_VERSION directly, bypassing versioningit
+	# and the +uncommitted suffix from src_prepare. Verified 2026-12-31.
 	export PKG_VERSION=${PV/_/}
 	# Upstream's Release builds define NDEBUG, and Mantid's asserts are
 	# developer checks: FunctionModel::checkIndex's, meant to be ignored for
