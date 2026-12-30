@@ -77,3 +77,8 @@ media-plugins/deadbeef-opus
 # CVE-2026-23528 affects the dashboard with Jupyter proxying.
 # Use a matching Dask and Distributed pair from 2026.1.0 or later.
 =dev-python/distributed-2025.9.2-r2
+
+# Ivan S. Titov <iohann.s.titov@gmail.com> (2026-12-30)
+# The 4.x rollback lacks multiple upstream fixes, including
+# CVE-2026-4372 and CVE-2026-5241. Use a current 5.x release.
+=sci-ml/transformers-4.57.6
