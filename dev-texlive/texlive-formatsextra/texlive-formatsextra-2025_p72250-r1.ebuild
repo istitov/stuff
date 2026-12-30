@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 TEXLIVE_MODULE_CONTENTS="
 	collection-formatsextra.r72250
@@ -68,3 +68,15 @@ DEPEND="
 	>=dev-texlive/texlive-latexrecommended-2025
 	>=dev-texlive/texlive-plaingeneric-2025
 "
+
+src_prepare() {
+	default
+
+	# HiTeX cannot build hilatex with the Unicode tables in l3kernel.
+	# Follow hitex.r77830, which keeps hilatex.ini but registers only
+	# the hitex format. Verified with TeX Live 2025 and 2026 LaTeX files
+	# on 2026-12-30.
+	local obj=tlpkg/tlpobj/hitex.tlpobj
+	grep -q '^execute AddFormat name=hilatex ' "${obj}" || die
+	sed -i '/^execute AddFormat name=hilatex /d' "${obj}" || die
+}
