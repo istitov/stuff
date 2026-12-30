@@ -5,4 +5,11 @@
     <email>iohann.s.titov@gmail.com</email>
     <name>Ivan S. Titov</name>
   </maintainer>
+  <use>
+    <flag name="facedetect">Build the facebl0r and facedetect filters with <pkg>media-libs/opencv</pkg></flag>
+    <flag name="scale0tilt">Build rgbparade, scale0tilt and vectorscope with <pkg>media-libs/gavl</pkg></flag>
+  </use>
+  <upstream>
+    <remote-id type="github">dyne/frei0r</remote-id>
+  </upstream>
 </pkgmetadata>
