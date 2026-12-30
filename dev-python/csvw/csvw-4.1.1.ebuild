@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -21,7 +21,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 # Upstream's rfc3986<2 cap is unsatisfiable in ::gentoo; 2.0 works.
-# Verified 2026-07-06.
+# Verified with Python 3.15 on 2026-12-30.
 RDEPEND="
 	${PYTHON_DEPS}
 	dev-python/babel[${PYTHON_USEDEP}]
