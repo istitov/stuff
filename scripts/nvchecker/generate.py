@@ -186,11 +186,6 @@ GITHUB_TAG_FILTERS_BY_PKG: dict[str, dict] = {
     "dev-python/astral": {
         "prefix": "",
     },
-    # The overlay keeps the 1.x line for pymatgen-core (bibtexparser>=1,<2);
-    # ::gentoo carries 2.x. Track 1.x releases only.
-    "dev-python/bibtexparser": {
-        "include_regex": r"^v1\.[0-9]+\.[0-9]+$",
-    },
     # goose's tags include v2 and v2.0.0 release candidates that the max
     # tag would rank above the v1 releases. Track plain X.Y.Z only.
     # verified 2026-12-16
