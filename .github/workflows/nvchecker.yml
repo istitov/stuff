@@ -5,24 +5,18 @@ on:
   schedule:
     # Weekly: Mondays at 06:00 UTC.
     - cron: "0 6 * * 1"
-  # PR / push: only the config-drift job below runs (cheap, ~10 s);
-  # the upstream-fetch drift-scan stays gated to schedule/dispatch.
-  # Path filter scopes the trigger to changes that can plausibly
-  # invalidate nvchecker.toml — ebuild adds/drops, generator rule
-  # edits, the generated config itself, and this workflow file.
+  # Only offline tests and config regeneration run on PRs and pushes.
   push:
     branches: [master]
     paths:
       - '*/**.ebuild'
-      - 'scripts/nvchecker/generate.py'
-      - 'scripts/nvchecker/nvchecker.toml'
+      - 'scripts/nvchecker/**'
       - '.github/workflows/nvchecker.yml'
   pull_request:
     branches: [master]
     paths:
       - '*/**.ebuild'
-      - 'scripts/nvchecker/generate.py'
-      - 'scripts/nvchecker/nvchecker.toml'
+      - 'scripts/nvchecker/**'
       - '.github/workflows/nvchecker.yml'
 
 # Scope serialization by event_name + ref so a Monday-morning PR
@@ -60,6 +54,9 @@ jobs:
       # verified 2026-12-14
       - name: Install generator requirements
         run: pip install --user -r scripts/nvchecker/requirements.txt
+
+      - name: Test release selection
+        run: python3 -m unittest discover -s scripts/nvchecker/tests
 
       - name: Regenerate nvchecker.toml and verify no drift
         run: |
@@ -233,12 +230,20 @@ jobs:
             echo "All tracked tree entries returned an upstream version."
           fi
 
+      - name: Check maintained release lines and withdrawn versions
+        run: |
+          python3 scripts/nvchecker/release_audit.py \
+            --gentoo "$RUNNER_TEMP/gentoo" --newver "$RUNNER_TEMP/new_ver.json" \
+            --json "$RUNNER_TEMP/releases.json" > "$RUNNER_TEMP/releases.txt"
+
       - uses: actions/upload-artifact@v7
         with:
           name: nvchecker-drift-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/drift.txt
             ${{ runner.temp }}/silent.txt
+            ${{ runner.temp }}/releases.json
+            ${{ runner.temp }}/releases.txt
             ${{ runner.temp }}/new_ver.json
             ${{ runner.temp }}/old_ver.json
           retention-days: 30
@@ -246,8 +251,7 @@ jobs:
       # Surface drift as a rolling GH issue. The artifact above has the
       # raw data, but a maintainer has to remember to fetch it — a
       # rolling issue lands in the watch feed for free, mirroring the
-      # dusty-packages pattern in dusty.yml. Open / append on non-empty
-      # drift OR non-empty silent set; auto-close when both are zero.
+      # dusty-packages pattern in dusty.yml. Close only when all checks clear.
       # Ordered after the artifact upload so a transient GH-API error
       # in these steps doesn't lose the week's drift data.
       - name: Summarize drift and compose report body
@@ -272,6 +276,7 @@ jobs:
 
             const driftLines = readLines(path.join(process.env.RUNTEMP, 'drift.txt'));
             const silentLines = readLines(path.join(process.env.RUNTEMP, 'silent.txt'));
+            const releases = fs.readFileSync(path.join(process.env.RUNTEMP, 'releases.txt'), 'utf8').trim();
 
             // Parse version comparisons from nvcmp's stdout.
             // nvcmp orders versions with PEP 440,
@@ -287,19 +292,19 @@ jobs:
               .map(m => ({ atom: m[1], old: m[2], next: m[4] }));
 
             core.setOutput('when', when);
-            core.setOutput('drift_count', String(driftRows.length));
-            core.setOutput('silent_count', String(silentLines.length));
-
-            // Both lists empty → close path takes over; emit the closing
-            // comment and stop.
-            if (driftRows.length === 0 && silentLines.length === 0) {
+            const clean = driftRows.length === 0 && silentLines.length === 0 && !releases;
+            core.setOutput('clean', String(clean));
+            if (clean) {
               core.setOutput('close_comment',
-                `Weekly scan reports zero drift and zero silent entries: ${runUrl}\n\nAuto-closing.`);
+                `Weekly scan found no outstanding alerts. ${runUrl}\n\nAuto-closing.`);
               return;
             }
 
             // Compose the report body.
             const parts = [`Weekly upstream-drift report for ${when}.`, ``];
+            if (releases) {
+              parts.push('### Retained releases', '', '```text', releases, '```', '');
+            }
             if (driftRows.length > 0) {
               parts.push(`### Version drift (${driftRows.length})`, ``);
               parts.push(`| Package | Current | Upstream |`);
@@ -328,14 +333,14 @@ jobs:
             core.setOutput('body', parts.join('\n'));
 
       - name: Auto-close drift issue when all clear
-        if: steps.summary.outputs.drift_count == '0' && steps.summary.outputs.silent_count == '0'
+        if: steps.summary.outputs.clean == 'true'
         uses: ./.github/actions/rolling-issue-close
         with:
           label: nvchecker-drift
           comment: ${{ steps.summary.outputs.close_comment }}
 
       - name: Upsert rolling drift issue
-        if: steps.summary.outputs.drift_count != '0' || steps.summary.outputs.silent_count != '0'
+        if: steps.summary.outputs.clean == 'false'
         uses: ./.github/actions/rolling-issue-upsert
         with:
           label: nvchecker-drift

@@ -14,12 +14,16 @@ is delivered via local mail — so clean runs stay quiet. An entry that returns
 no version for two consecutive runs is reported alongside ordinary version
 drift so a stale filter does not remain silently invisible.
 
+The same run checks for patches on retained release lines and withdrawn
+PyPI releases. These checks use the shipped ebuilds as their baseline.
+
 State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 `~/.local/state/stuff-nvchecker/`), outside this repo.
 
 ## Requirements
 
 - `dev-util/nvchecker` (installs `nvchecker` and `nvcmp` into `$PATH`)
+- Python 3.11 or newer with `packaging`, and `curl` for public release histories
 - A working `cron` delivery (for the notification channel)
 
 ## Files
@@ -30,6 +34,7 @@ State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 | `nvchecker.toml` | Generated config: one entry per trackable package, skip comments for untrackable ones |
 | `run.sh` | Cron-friendly runner: executes `nvchecker`, diffs against last run via `nvcmp`, prints drift |
 | `silent_entries.py` | Reports tracked entries missing from two consecutive local-run result sets |
+| `release_audit.py` | Checks each retained numeric release line and every shipped version of PyPI entries |
 | `tree_baseline.py` | Emits an nvchecker `oldver` baseline from current ebuild PVs, optionally raised to ::gentoo's (`--gentoo DIR`; the CI "what does upstream have that we don't ship?" framing) |
 | `nvtemplate_audit.py` | Audits per-package version-template *correctness* — detects templates that have gone stale vs upstream's current scheme (silent omission) |
 | `requirements.txt` | Pins the nvchecker version installed by the CI runner |
@@ -121,6 +126,66 @@ Hand-edits to `nvchecker.toml` are overwritten on the next
 `generate.py` run. To pin a non-obvious upstream, add the detection
 rule to `generate.py` so the classification survives regeneration.
 
+## Maintenance patches and withdrawn releases
+
+A single upstream maximum can hide a patch. For example, an overlay carrying
+both 0.12.10 and 1.0.1 needs to see 0.12.12 if another package still requires
+`<0.13`. Both the weekly workflow and `run.sh` run this additional check.
+To check a few packages directly, without changing cron state, run
+
+```sh
+python3 scripts/nvchecker/release_audit.py \
+    --gentoo "$(portageq get_repo_path / gentoo)" \
+    --only dev-python/caio,dev-python/curated-tokenizers,dev-python/av \
+    --details --json /tmp/stuff-releases.json
+```
+
+Omit `--only` for the whole generated config. The script uses public HTTPS
+feeds without a keyfile. `--jobs` limits concurrent requests (default 6).
+The local runner uses `portageq` when available. Set
+`STUFF_NVCHECKER_GENTOO` to select another Gentoo checkout.
+
+The short report has three independent sections.
+
+- **Withdrawn PyPI releases** checks every shipped revision against the
+  project release list, including versions older than the newest patch.
+  A release qualifies when all its published files are yanked. The arrow
+  gives the newest available stable version on that line, which may
+  already be packaged. Check the linked reason and any local fixes.
+- **Maintenance updates** compares the highest shipped version per
+  `X.Y` with stable releases on that line. Gentoo can cover a patch only
+  on the same line. A newer line in Gentoo cannot hide the update.
+  Both runners pass `--newver` to avoid repeating an ordinary upstream
+  update already covered by nvchecker.
+- **Release history fetch failures** lists lookups that need a retry.
+  One unavailable source does not discard other results.
+
+Older lines with a consumer that excludes the newest shipped line get
+the newest patch within the consumer's bounds. A pin that prevents
+replacement puts the result under `pinned`. Other older lines default to
+`rollback`. Use `--details` to see these and gaps in coverage. These are
+review hints. The scanner reads literal numeric dependency atoms and
+`${PV}` from ebuild text. It cannot resolve arbitrary shell variables,
+USE conditions, disjunctions or runtime requirements. Check consumers
+before replacing a version. No ebuilds are modified.
+
+The audit supports PyPI project histories, public GitHub, GitLab and Gitea
+tags, GitHub published releases for release-only entries, and configured
+regex feeds. The latter can only expose versions still on the page.
+GitHub release pagination stops after finding the retained line heads,
+exhausting the feed or reaching 30 pages. Hitting the limit reports a
+failed lookup. The comparison handles two to four numeric components
+and post-releases. CPAN, Bitbucket and special version schemes without
+a comparable line appear as `unsupported`. A missing shipped version in
+a feed appears as `unverified`. Only PyPI-source entries get yank checks.
+
+The JSON inventory records the package, status, current version, target
+and supporting detail. It includes `current`, `gentoo` and `latest` rows
+alongside the categories above. Local runs save it as `releases.json`
+beside `old_ver.json` and print only new or changed alerts, including on
+the first run. CI publishes the inventory and the short report with the
+usual drift artifact. Outstanding alerts keep the rolling issue open.
+
 ## Auditing template staleness
 
 The drift report tells you when upstream *moves*. It cannot tell you when a
@@ -171,7 +236,7 @@ one entry. The report is a point-in-time worklist (default `/tmp`), not committe
 
 ## Output shape
 
-Clean run (no drift and no persistently silent entries): silent.
+Clean runs with no changes or new alerts stay silent.
 
 Drift run: stdout looks roughly like
 
@@ -210,10 +275,10 @@ follows from it:
 
 The two can coexist — the local runner's state lives in
 `$XDG_STATE_HOME` outside the repo and doesn't touch CI in any way.
-CI uploads the drift data and missing-version list as a 30-day workflow
-artifact. It also maintains a rolling GitHub issue: a non-empty drift or
-missing-version set opens or updates the issue, and a later clean run closes
-it. Because CI is stateless, an entry missing from one weekly result is only a
+CI uploads drift data, missing versions and the release audit as a 30-day
+workflow artifact. Any drift, missing entry or release alert opens or updates
+the rolling GitHub issue. A clean run closes it.
+Because CI is stateless, an entry missing from one weekly result is only a
 warning there; the local runner requires the miss to persist across two runs.
 
 ## Design notes

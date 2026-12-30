@@ -23,6 +23,7 @@ STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/stuff-nvchecker"
 OLD="$STATE_DIR/old_ver.json"
 NEW="$STATE_DIR/new_ver.json"
 RUN_CFG="$STATE_DIR/nvchecker-run.toml"
+RELEASES="$STATE_DIR/releases.json"
 
 command -v nvchecker >/dev/null || {
     echo "error: nvchecker not found in PATH — install dev-util/nvchecker" >&2
@@ -123,5 +124,19 @@ else
     # Silent when clean — cron only mails when stdout is non-empty.
 fi
 
-# Rotate: new becomes the next run's baseline.
+# Compare retained ebuilds with their own upstream lines, even on the first
+# run. The local companion may contain branch watches, so use the committed
+# config for this check. Rotate neither baseline on a comparison error.
+gentoo=${STUFF_NVCHECKER_GENTOO:-}
+if [[ -z "$gentoo" ]] && command -v portageq >/dev/null; then
+    gentoo=$(portageq get_repo_path / gentoo)
+fi
+args=()
+if [[ -n "$gentoo" ]]; then
+    args+=(--gentoo "$gentoo")
+fi
+python3 "$HERE/release_audit.py" "${args[@]}" --newver "$NEW" \
+    --previous "$RELEASES" --json "$RELEASES.tmp"
+
+mv -f "$RELEASES.tmp" "$RELEASES"
 mv -f "$NEW" "$OLD"
