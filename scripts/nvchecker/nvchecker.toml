@@ -8,7 +8,7 @@
 # packages with no detectable upstream). To track a skipped
 # package, update generate.py's source rules and regenerate this file.
 
-# --- pypi (338) ---
+# --- pypi (337) ---
 
 ["app-office/beancount"]
 source = "pypi"
@@ -529,10 +529,6 @@ pypi = "lmfit"
 ["dev-python/logging-journald"]
 source = "pypi"
 pypi = "logging-journald"
-
-["dev-python/marisa-trie"]
-source = "pypi"
-pypi = "marisa-trie"
 
 ["dev-python/math-verify"]
 source = "pypi"
