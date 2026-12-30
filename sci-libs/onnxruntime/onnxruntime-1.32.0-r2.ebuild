@@ -124,7 +124,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.22.2-relax-the-dependency-on-flatbuffers.patch"
 	"${FILESDIR}/${PN}-1.24.4-no-werror.patch"
 	"${FILESDIR}/${PN}-1.31.0-use-system-libraries.patch"
-	"${FILESDIR}/${PN}-1.31.0-fix-cuda-test-linking.patch"
+	"${FILESDIR}/${PN}-1.32.0-fix-cuda-test-linking.patch"
 	"${FILESDIR}/${PN}-1.31.0-cuda-dynamic-sparse-attention-cstdint.patch"
 	"${FILESDIR}/${PN}-1.31.1-nhwc-binary-fixture.patch"
 	"${FILESDIR}/${PN}-1.31.1-qdq-binary-fixture.patch"
