@@ -22,6 +22,8 @@ DEPEND="${RDEPEND}"
 # Upstream tests download unpinned external codestream fixtures (2026-11-01).
 RESTRICT="test"
 
+PATCHES=( "${FILESDIR}/${PN}-0.32.0-CVE-2026-111151.patch" )
+
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_SHARED_LIBS=ON
