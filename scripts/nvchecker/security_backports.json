@@ -1,0 +1,9 @@
+[
+  {
+    "id": "GHSA-p9cj-vqc4-6qf6",
+    "package": "sci-ml/transformers",
+    "versions": ["5.19.0-r1", "5.24.1-r1"],
+    "patch": "transformers-5.19.0-CVE-2026-145808.patch",
+    "sha256": "2ca7cbdf25c7d5c8293bcd6058c0901cc813091554444d6a9f3d6fa1086bfda2"
+  }
+]

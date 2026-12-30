@@ -55,7 +55,7 @@ jobs:
       - name: Install generator requirements
         run: pip install --user -r scripts/nvchecker/requirements.txt
 
-      - name: Test release selection
+      - name: Test release selection and advisory matching
         run: python3 -m unittest discover -s scripts/nvchecker/tests
 
       - name: Regenerate nvchecker.toml and verify no drift
@@ -68,6 +68,38 @@ jobs:
             exit 1
           fi
           echo "scripts/nvchecker/nvchecker.toml is up-to-date with generate.py."
+
+  security-scan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/nvchecker/requirements.txt
+      - run: pip install --user -r scripts/nvchecker/requirements.txt
+      - name: Fetch Gentoo security advisories
+        run: |
+          git clone --quiet --depth 1 https://anongit.gentoo.org/git/data/glsa.git \
+            "$RUNNER_TEMP/gentoo/metadata/glsa"
+      - name: Check published OSV and Gentoo advisories
+        run: |
+          set -euo pipefail
+          python3 scripts/nvchecker/security_audit.py --gentoo "$RUNNER_TEMP/gentoo" \
+            --json "$RUNNER_TEMP/advisories.json" --fail-on-unmasked \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: security-advisories
+          path: ${{ runner.temp }}/advisories.json
+          if-no-files-found: error
 
   drift-scan:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

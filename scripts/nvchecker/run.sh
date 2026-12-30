@@ -24,6 +24,7 @@ OLD="$STATE_DIR/old_ver.json"
 NEW="$STATE_DIR/new_ver.json"
 RUN_CFG="$STATE_DIR/nvchecker-run.toml"
 RELEASES="$STATE_DIR/releases.json"
+SECURITY="$STATE_DIR/advisories.json"
 
 command -v nvchecker >/dev/null || {
     echo "error: nvchecker not found in PATH — install dev-util/nvchecker" >&2
@@ -140,3 +141,11 @@ python3 "$HERE/release_audit.py" "${args[@]}" --newver "$NEW" \
 
 mv -f "$RELEASES.tmp" "$RELEASES"
 mv -f "$NEW" "$OLD"
+
+# Advisories feed neither baseline, so an OSV or network failure must not
+# hold back their rotation. Still fail the run so cron mails it.
+if ! python3 "$HERE/security_audit.py" "${args[@]}" --quiet --json "$SECURITY.tmp"; then
+    echo "error: advisory check failed; ${SECURITY} kept from the last run" >&2
+    exit 1
+fi
+mv -f "$SECURITY.tmp" "$SECURITY"

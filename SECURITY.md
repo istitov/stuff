@@ -55,6 +55,14 @@ ebuild notes in `sys-kernel/pf-sources*/` — those carry the explicit
 CVE-patch curation policy that differs from the upstream pf-kernel
 cadence.
 
+## Monitoring published advisories
+
+The [advisory checker](scripts/nvchecker/README.md#security-advisories)
+compares released ebuilds with Gentoo GLSAs and public OSV records for
+mapped PyPI releases. The weekly version workflow reports matches for
+review. Maintainers verify applicability, consumer constraints and the
+packaged fix before recording a backport or masking a vulnerable release.
+
 ## Response expectations
 
 This is a small overlay maintained by one or two people in their

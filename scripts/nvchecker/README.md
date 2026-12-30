@@ -24,6 +24,7 @@ State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 
 - `dev-util/nvchecker` (installs `nvchecker` and `nvcmp` into `$PATH`)
 - Python 3.11 or newer with `packaging`, and `curl` for public release histories
+- Portage's Python module for advisory version and mask matching
 - A working `cron` delivery (for the notification channel)
 
 ## Files
@@ -35,6 +36,8 @@ State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 | `run.sh` | Cron-friendly runner: executes `nvchecker`, diffs against last run via `nvcmp`, prints drift |
 | `silent_entries.py` | Reports tracked entries missing from two consecutive local-run result sets |
 | `release_audit.py` | Checks each retained numeric release line and every shipped version of PyPI entries |
+| `security_audit.py` | Matches released ebuilds against published OSV and Gentoo advisories |
+| `security_backports.json` | Records reviewed patch checksums for exact package revisions and advisory IDs |
 | `tree_baseline.py` | Emits an nvchecker `oldver` baseline from current ebuild PVs, optionally raised to ::gentoo's (`--gentoo DIR`; the CI "what does upstream have that we don't ship?" framing) |
 | `nvtemplate_audit.py` | Audits per-package version-template *correctness* — detects templates that have gone stale vs upstream's current scheme (silent omission) |
 | `requirements.txt` | Pins the nvchecker version installed by the CI runner |
@@ -185,6 +188,48 @@ alongside the categories above. Local runs save it as `releases.json`
 beside `old_ver.json` and print only new or changed alerts, including on
 the first run. CI publishes the inventory and the short report with the
 usual drift artifact. Outstanding alerts keep the rolling issue open.
+
+## Security advisories
+
+Run the check independently from the repository root with
+
+```sh
+python3 scripts/nvchecker/security_audit.py \
+    --gentoo "$(portageq get_repo_path / gentoo)" \
+    --json /tmp/stuff-advisories.json --fail-on-unmasked
+```
+
+The weekly and manually dispatched workflow runs a separate read-only
+job. It publishes the full JSON artifact and fails if a feed fails or an
+unmasked match lacks a reviewed backport. The local `run.sh` stores
+`advisories.json` in the state directory and prints unresolved matches
+on each run until addressed. A feed failure there exits nonzero but
+still rotates the version baselines. Without a Gentoo checkout only
+OSV runs.
+
+The checker reads ebuild names and metadata without executing recipes.
+It checks released versions, including rollback versions, against
+[Gentoo GLSAs](https://security.gentoo.org/glsa/) by package name and
+Gentoo version range. Check the indicated architectures, slot and local
+patches before acting. An unresolved slot can trigger a review.
+
+For [OSV](https://osv.dev/), the checker sends public PyPI names and
+upstream versions without Gentoo revisions or credentials. It uses
+nvchecker's explicit PyPI mappings and matching PyPI project homepages.
+The JSON lists releases outside that mapping. A record may have aliases
+or fixes on multiple branches. Check the upstream advisory for the right
+branch. Feeds can lag upstream or omit reports. The separate withdrawal
+check still matters. Live ebuilds and vendored dependencies need separate
+review.
+
+Use the [security policy](../../SECURITY.md) for triage. Prefer a fixed
+release. When a consumer cap requires an older line, review the upstream
+fix, apply it in a revision bump and verify the resulting package. For a
+reviewed backport, record the exact revision, advisory ID, patch filename
+and SHA-256 in `security_backports.json`. The check recognizes a literal
+single-patch `PATCHES` array. Changing the patch, removing the reference
+or bumping the revision reopens review. Matches for masked and patched
+versions remain visible in the JSON report.
 
 ## Auditing template staleness
 
