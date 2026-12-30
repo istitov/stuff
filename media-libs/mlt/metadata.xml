@@ -7,8 +7,12 @@
   </maintainer>
   <use>
     <flag name="frei0r">Build the module for <pkg>media-plugins/frei0r-plugins</pkg></flag>
+    <flag name="gpl">Enable GPL-licensed modules and filters</flag>
+    <flag name="ladspa">Build the LADSPA and VST2 plugin host, optionally integrated with JACK</flag>
     <flag name="libplacebo">Enable GPU-accelerated video rendering with <pkg>media-libs/libplacebo</pkg></flag>
+    <flag name="lv2">Enable LV2 plugins via <pkg>media-libs/lilv</pkg></flag>
     <flag name="opencv">Enable image processing via <pkg>media-libs/opencv</pkg></flag>
+    <flag name="openfx">Build the OpenFX video plugin host</flag>
     <flag name="python">Build SWIG bindings for Python</flag>
     <flag name="rtaudio">Builds rtaudio consumer for native audio support on multiple platforms.</flag>
     <flag name="rnnoise">Build noise-reduction module using <pkg>media-libs/rnnoise</pkg></flag>
