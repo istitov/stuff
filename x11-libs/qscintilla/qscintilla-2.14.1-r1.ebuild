@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 MY_PN=QScintilla
 MY_P=${MY_PN}_src-${PV/_pre/.dev}
@@ -38,6 +38,10 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}"
+BDEPEND="
+	qt5? ( dev-qt/qtcore:5 )
+	qt6? ( dev-qt/qtbase:6 )
+"
 
 pkg_setup() {
 	MULTIBUILD_VARIANTS=( $(usev qt5) $(usev qt6) )
@@ -78,7 +82,11 @@ src_configure() {
 	my_src_configure() {
 		case ${MULTIBUILD_VARIANT} in
 			qt5)
-				qsci_run_in "${BUILD_DIR}"/src eqmake5;;
+				# EAPI 9 removes eqmake5. Both qmake versions accept the same
+				# toolchain arguments, and qtcore:5 installs qmake5 in PATH.
+				local -a args
+				mapfile -t args <<<"$(qt6_get_qmake_args)"
+				qsci_run_in "${BUILD_DIR}"/src qmake5 -makefile "${args[@]}";;
 			qt6)
 				qsci_run_in "${BUILD_DIR}"/src eqmake6;
 				use designer && qsci_run_in "${BUILD_DIR}"/designer eqmake6;;
