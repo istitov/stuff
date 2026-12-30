@@ -22,7 +22,7 @@ RDEPEND="${DEPEND_COMMON}"
 DEPEND="${DEPEND_COMMON}"
 BDEPEND="virtual/pkgconfig"
 
-PATCHES=( "${FILESDIR}/${PN}-gcc16.patch" )
+PATCHES=( "${FILESDIR}/${P}-gcc16.patch" )
 
 src_compile() {
 	emake gtk3
