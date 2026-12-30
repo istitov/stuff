@@ -3,7 +3,7 @@ Upstream: https://github.com/banesullivan/scooby/blob/v0.12.1/tests/test_scooby.
 
 --- a/tests/test_scooby.py
 +++ b/tests/test_scooby.py
-@@ -1,2 +1,4 @@
+@@ -218,2 +218,4 @@
 -def test_plain_vs_html() -> None:
 +def test_plain_vs_html(monkeypatch: pytest.MonkeyPatch) -> None:
 +    # Each render reads the live clock, so the two can land on different seconds.
