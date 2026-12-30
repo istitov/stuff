@@ -32,5 +32,3 @@ RDEPEND="
 	>=dev-python/typer-0.3.0[${PYTHON_USEDEP}]
 	>=dev-python/wasabi-0.9.1[${PYTHON_USEDEP}]
 "
-DEPEND="${RDEPEND}"
-BDEPEND="${PYTHON_DEPS}"
