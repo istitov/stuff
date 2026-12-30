@@ -29,7 +29,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
-	>=dev-python/pyopengl-4.0.0[${PYTHON_USEDEP}]
+	~dev-python/pyopengl-${PV}[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	dev-python/cython[${PYTHON_USEDEP}]
