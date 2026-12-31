@@ -61,6 +61,25 @@ done"""
                     classify(sections(PATCH), {"lib/code.c": data})[0], status
                 )
 
+    def test_backup_header_preserves_followup_patch(self):
+        for old, new in [
+            (b"a/lib/code.c.ORIG", b"b/lib/code.c"),
+            (b"lib/code.c.orig", b"lib/code.c"),
+            (b"code.c.orig", b"code.c"),
+        ]:
+            with self.subTest(old=old):
+                first = PATCH.replace(b"b/code.c", new).replace(b"a/code.c", old)
+                files = {"pkg/lib/code.c": SOURCE}
+                self.assertEqual(
+                    classify(sections(first), files, replay=True)[0], "clean"
+                )
+                second = PATCH.replace(b"-old\n+new", b"-new\n+updated")
+                self.assertEqual(classify(sections(second), files)[0], "clean")
+                unrelated = first.replace(new + b"\n@@", b"other.c\n@@")
+                self.assertEqual(
+                    classify(sections(unrelated), files)[0], "target-unavailable"
+                )
+
     def test_provenance(self):
         self.assertEqual(
             provenance(PATCH),

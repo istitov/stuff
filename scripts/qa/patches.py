@@ -278,8 +278,13 @@ def sections(data):
         targets = [name]
         if "/" in name:
             targets.append(name.split("/", 1)[1])
-        elif a.endswith(b".orig") and b == a[:-5]:
-            targets.append(b.decode(errors="replace"))
+        # Some unified diffs name the backup on the old side. Only
+        # try the live path if the new side confirms the same filename.
+        if a.lower().endswith(b".orig"):
+            if a[:-5] == b:
+                targets.extend(path[:-5] for path in targets.copy())
+            elif a.startswith(b"a/") and b == b"b/" + a[2:-5]:
+                targets.append(targets[-1][:-5])
         block = data[
             header.end() : headers[i + 1].start() if i + 1 < len(headers) else len(data)
         ]
