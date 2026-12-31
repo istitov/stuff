@@ -1,0 +1,12 @@
+Include the declarations for the unqualified ptrdiff_t and size_t used
+by host_alloc.hpp. Compiling the header first fails without them.
+rocBLAS 7.2.4 already includes <new> for std::bad_alloc.
+
+--- a/clients/include/host_alloc.hpp
++++ b/clients/include/host_alloc.hpp
+@@ -25,4 +25,5 @@
+ #include <new>
++#include <stddef.h>
+ 
+ //!
+ //! @brief Host free memory w/o swap.  Returns kB or -1 if unknown.
