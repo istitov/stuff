@@ -1,6 +1,6 @@
 --- a/setup.py
 +++ b/setup.py
-@@ -291,6 +291,7 @@
+@@ -287,6 +287,7 @@
  import setuptools.errors
  from setuptools import Command, Extension, find_packages, setup
  from setuptools.dist import Distribution
@@ -8,9 +8,9 @@
  
  
  CWD = Path(__file__).absolute().parent
-@@ -483,14 +483,6 @@
+@@ -862,14 +863,6 @@
+             return
  
-     check_submodules()
      check_pydep("yaml", "pyyaml")
 -    build_pytorch(
 -        version=TORCH_VERSION,
