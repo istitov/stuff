@@ -1,8 +1,8 @@
 --- a/build_scripts/platforms/unix.py
 +++ b/build_scripts/platforms/unix.py
-@@ -234,14 +234,6 @@ def prepare_packages_posix(pyside_build, _vars, cross_build=False):
-                 "{st_build_dir}/{st_package_name}/jar",
-                 _vars=_vars)
+@@ -245,14 +245,6 @@ def prepare_packages_posix(pyside_build, _vars, cross_build=False):
+                 _filter=["libQt*.a"],
+                 recursive=False, _vars=_vars)
  
 -    # Some libraries specific to Linux/Android from 6.8
 -    # eg: the libav* libraries are required for the multimedia module
