@@ -59,7 +59,8 @@ cadence.
 
 The [advisory checker](scripts/nvchecker/README.md#security-advisories)
 compares released ebuilds with Gentoo GLSAs and public OSV records for
-mapped PyPI releases. The weekly version workflow reports matches for
+mapped PyPI releases and source commits, including selected bundled
+components. The weekly version workflow reports matches for
 review. Maintainers verify applicability, consumer constraints and the
 packaged fix before recording a backport or masking a vulnerable release.
 

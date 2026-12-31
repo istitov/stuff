@@ -37,7 +37,8 @@ State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 | `silent_entries.py` | Reports tracked entries missing from two consecutive local-run result sets |
 | `release_audit.py` | Checks each retained numeric release line and every shipped version of PyPI entries |
 | `security_audit.py` | Matches released ebuilds against published OSV and Gentoo advisories |
-| `security_backports.json` | Records reviewed patch checksums for exact package revisions and advisory IDs |
+| `security_backports.json` | Records reviewed fixes and mitigation evidence by package, PV and advisory ID |
+| `security_sources.json` | Maps reviewed tagged archives, wheels and repacks to upstream Git commits |
 | `tree_baseline.py` | Emits an nvchecker `oldver` baseline from current ebuild PVs, optionally raised to ::gentoo's (`--gentoo DIR`; the CI "what does upstream have that we don't ship?" framing) |
 | `nvtemplate_audit.py` | Audits per-package version-template *correctness* — detects templates that have gone stale vs upstream's current scheme (silent omission) |
 | `requirements.txt` | Pins the nvchecker version installed by the CI runner |
@@ -201,7 +202,8 @@ python3 scripts/nvchecker/security_audit.py \
 
 The weekly and manually dispatched workflow runs a separate read-only
 job. It publishes the full JSON artifact and fails if a feed fails or an
-unmasked match lacks a reviewed backport. The local `run.sh` stores
+unmasked match lacks a reviewed mitigation or a pin fails validation.
+The local `run.sh` stores
 `advisories.json` in the state directory and prints unresolved matches
 on each run until addressed. A feed failure there exits nonzero but
 still rotates the version baselines. Without a Gentoo checkout only
@@ -213,23 +215,65 @@ It checks released versions, including rollback versions, against
 Gentoo version range. Check the indicated architectures, slot and local
 patches before acting. An unresolved slot can trigger a review.
 
-For [OSV](https://osv.dev/), the checker sends public PyPI names and
-upstream versions without Gentoo revisions or credentials. It uses
-nvchecker's explicit PyPI mappings and matching PyPI project homepages.
-The JSON lists releases outside that mapping. A record may have aliases
-or fixes on multiple branches. Check the upstream advisory for the right
-branch. Feeds can lag upstream or omit reports. The separate withdrawal
-check still matters. Live ebuilds and vendored dependencies need separate
-review.
+For [OSV](https://google.github.io/osv.dev/post-v1-querybatch/), the checker
+sends public PyPI names and upstream versions without Gentoo revisions,
+plus full Git commit IDs from supported public archive URLs and git-r3
+pins, and source identities from `security_sources.json`. Release watches
+are independent. The security checker uses
+explicit nvchecker PyPI mappings, reviewed aliases such as PyTorch to
+`torch`, and matching PyPI project homepages.
 
-Use the [security policy](../../SECURITY.md) for triage. Prefer a fixed
-release. When a consumer cap requires an older line, review the upstream
-fix, apply it in a revision bump and verify the resulting package. For a
-reviewed backport, record the exact revision, advisory ID, patch filename
-and SHA-256 in `security_backports.json`. The check recognizes a literal
-single-patch `PATCHES` array. Changing the patch, removing the reference
-or bumping the revision reopens review. Matches for masked and patched
-versions remain visible in the JSON report.
+`outside_pypi` lists unmapped releases. `git_sources` maps each queried
+commit to the ebuilds referencing it. These include optional dependencies
+and test inputs. `git_gaps` lists unresolved commit variables and dated
+snapshots without a recognized pin. Static parsing can miss dynamic
+shell expressions. An empty OSV response can mean a commit is unindexed.
+Live ebuilds, other bundled dependencies and withdrawn releases still
+require separate review.
+
+For archives without literal pins, verify the distfile against its Manifest
+first. Record the package and PV without the Gentoo revision in
+`security_sources.json`. Include the DIST filename, size, BLAKE2B and
+SHA512. Establish the component commits from the archive's Git PAX comment,
+signed build provenance, upstream release manifest or a byte comparison
+with the upstream source tree. A matching subtree alone cannot establish
+a unique historical checkout.
+
+For a package in the source registry, add each new released PV with its
+reviewed input. Every retained revision must select the recorded source
+through `SRC_URI`. An unused entry in the shared Manifest is insufficient.
+Keep records through revision bumps and remove them with the last revision
+of that PV. Changes to comments and post-install messages need no re-pin.
+
+The report lists malformed, duplicate, unmatched and stale records in
+`pin_errors`. These make the scanner return 2 even under `--quiet`.
+The checker still queries valid recorded commits. Findings for keys
+without a matching ebuild appear under `orphan_findings`, separate from
+the active releases. A mismatched source cannot receive mitigation
+credit. A clean OSV response cannot clear a pin error.
+
+For Git matches, `git_fixes` lists explicit fix commits when OSV names one
+repository. A last-affected revision alone does not establish a fix. Verify
+the applicable branch and patch before recording a backport.
+
+Use the [security policy](../../SECURITY.md) for triage. Check each
+advisory's scope, aliases, architecture, build options and fixed branch.
+A release and its bundled components can have separate rows for the same
+advisory. Resolve them independently. A fix to one does not automatically
+protect another.
+
+Record each reviewed correction in `security_backports.json`. Include the
+package, advisory IDs, Manifest evidence for each PV and the source commit
+for Git matches. Record the patch filename and SHA256 of its bytes under
+`files/`. The checker follows unconditional patch applications using the
+[patch replay helpers](../qa/patches.py). A reference in a comment or a
+conditional branch cannot establish that the fix runs. A custom
+`src_prepare` must invoke a recognized preparation hook or apply the
+patch directly. The checker accepts implicit preparation for the
+default phase, cmake and unmodified distutils-r1. For a disabled
+component, record the exact unconditional CMake switch. Changing a fix or
+losing it in any revision reopens review. Masked, patched and disabled
+rows stay visible.
 
 ## Auditing template staleness
 

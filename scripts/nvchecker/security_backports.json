@@ -2,8 +2,590 @@
   {
     "id": "GHSA-p9cj-vqc4-6qf6",
     "package": "sci-ml/transformers",
-    "versions": ["5.19.0-r1", "5.24.1-r1"],
+    "versions": {
+      "5.19.0": {
+        "distfile": "transformers-5.19.0.gh.tar.gz",
+        "size": 20407414,
+        "blake2b": "ed94a68a0dc679e5bdcc65ffa864cad5760366910b3cb26efd1ac21f22248fbc452a4512d62a1d5450d6474f0f87796222f5f16b2ed9bb4ce8fc6eff4af3a544",
+        "sha512": "ee325067c2f999534066a07880d79adbe6ea0506e7c1bac727cd66b0793372fc6df689820eecd75f3d732ed631751d794a6e53371d88b78eeb39b0a3054fde73"
+      },
+      "5.24.1": {
+        "distfile": "transformers-5.24.1.gh.tar.gz",
+        "size": 21093464,
+        "blake2b": "3f73d8168ff120720f19af66127344681ea6177f6f79c5a0c4101fa2e0ff1a80b7c74bca25151f4af289112891386387b722e4cdc15840c26d52c77ace142853",
+        "sha512": "747fb20fdab113c95a7e4aa407682973c8d67e745ea27e943eff34c3365d2fe3934d2d2f8b962824dec518f8ce15679ce8882914a44992ecad556351bf3fce97"
+      }
+    },
     "patch": "transformers-5.19.0-CVE-2026-145808.patch",
     "sha256": "2ca7cbdf25c7d5c8293bcd6058c0901cc813091554444d6a9f3d6fa1086bfda2"
+  },
+  {
+    "package": "dev-python/setuptools-python2",
+    "ids": [
+      "GHSA-r9hx-vwmv-q579",
+      "PYSEC-2022-43012"
+    ],
+    "versions": {
+      "46.4.0": {
+        "distfile": "setuptools-46.4.0.zip",
+        "size": 865912,
+        "blake2b": "452d36132f5648c79c7e1616a93ff6a39ab2f64b2864ee397b4f57e7f72c47d418ff274f5decd35b0591b09800ad2a7cbd71c283550bd0e60a4d85744a57d4ec",
+        "sha512": "31e58fd1d682089a45d23aa07c3c2c4c952ca016fa4c3416b2cba979d8b57369f80baef98ce857912e506e87d6cb456497a1ce1c75a0cdf1ee25d4e753b58726"
+      }
+    },
+    "patch": "setuptools-python2-46.4.0-CVE-2022-40897.patch",
+    "sha256": "86387a347dc88cfa3ff7967816a1e958858c2f71a8646c11a21fbf08e056d97c"
+  },
+  {
+    "package": "dev-python/setuptools-python2",
+    "ids": [
+      "GHSA-cx63-2mw6-8hw5",
+      "PYSEC-2026-1918"
+    ],
+    "versions": {
+      "46.4.0": {
+        "distfile": "setuptools-46.4.0.zip",
+        "size": 865912,
+        "blake2b": "452d36132f5648c79c7e1616a93ff6a39ab2f64b2864ee397b4f57e7f72c47d418ff274f5decd35b0591b09800ad2a7cbd71c283550bd0e60a4d85744a57d4ec",
+        "sha512": "31e58fd1d682089a45d23aa07c3c2c4c952ca016fa4c3416b2cba979d8b57369f80baef98ce857912e506e87d6cb456497a1ce1c75a0cdf1ee25d4e753b58726"
+      }
+    },
+    "patch": "setuptools-python2-46.4.0-CVE-2024-6345.patch",
+    "sha256": "5ba10b23dffcd73731e9b80ddb901106deed9a81f4530ee2c7169fcf4855f607"
+  },
+  {
+    "package": "dev-python/setuptools-python2",
+    "ids": [
+      "GHSA-5rjg-fvgr-3xxf",
+      "PYSEC-2025-49"
+    ],
+    "versions": {
+      "46.4.0": {
+        "distfile": "setuptools-46.4.0.zip",
+        "size": 865912,
+        "blake2b": "452d36132f5648c79c7e1616a93ff6a39ab2f64b2864ee397b4f57e7f72c47d418ff274f5decd35b0591b09800ad2a7cbd71c283550bd0e60a4d85744a57d4ec",
+        "sha512": "31e58fd1d682089a45d23aa07c3c2c4c952ca016fa4c3416b2cba979d8b57369f80baef98ce857912e506e87d6cb456497a1ce1c75a0cdf1ee25d4e753b58726"
+      }
+    },
+    "patch": "setuptools-python2-46.4.0-CVE-2025-47273.patch",
+    "sha256": "25a8f22d20b661139da704bd6ee278befb429d57b3960c141892b57f56b949aa"
+  },
+  {
+    "package": "dev-python/setuptools-python2",
+    "ids": [
+      "GHSA-h35f-9h28-mq5c",
+      "PYSEC-2026-3447"
+    ],
+    "versions": {
+      "46.4.0": {
+        "distfile": "setuptools-46.4.0.zip",
+        "size": 865912,
+        "blake2b": "452d36132f5648c79c7e1616a93ff6a39ab2f64b2864ee397b4f57e7f72c47d418ff274f5decd35b0591b09800ad2a7cbd71c283550bd0e60a4d85744a57d4ec",
+        "sha512": "31e58fd1d682089a45d23aa07c3c2c4c952ca016fa4c3416b2cba979d8b57369f80baef98ce857912e506e87d6cb456497a1ce1c75a0cdf1ee25d4e753b58726"
+      }
+    },
+    "patch": "setuptools-python2-46.4.0-CVE-2026-59890.patch",
+    "sha256": "069a312ba42aff7f60559bf331776a5b1a8b874c040832d380b096957a293a73"
+  },
+  {
+    "package": "dev-python/setuptools-python2",
+    "ids": [
+      "GHSA-xmj3-9gf7-h52w"
+    ],
+    "versions": {
+      "46.4.0": {
+        "distfile": "setuptools-46.4.0.zip",
+        "size": 865912,
+        "blake2b": "452d36132f5648c79c7e1616a93ff6a39ab2f64b2864ee397b4f57e7f72c47d418ff274f5decd35b0591b09800ad2a7cbd71c283550bd0e60a4d85744a57d4ec",
+        "sha512": "31e58fd1d682089a45d23aa07c3c2c4c952ca016fa4c3416b2cba979d8b57369f80baef98ce857912e506e87d6cb456497a1ce1c75a0cdf1ee25d4e753b58726"
+      }
+    },
+    "patch": "setuptools-python2-46.4.0-GHSA-xmj3-9gf7-h52w.patch",
+    "sha256": "0b54106e7db857b51ea9328bfeeb6791d633895d71e0979e0f448496014a50a8"
+  },
+  {
+    "package": "dev-python/numpy-python2",
+    "ids": [
+      "GHSA-6p56-wp2h-9hxr"
+    ],
+    "versions": {
+      "1.16.6": {
+        "distfile": "numpy-1.16.6.zip",
+        "size": 5143340,
+        "blake2b": "2c31473551aaf00e7d3175ce37463ce0f14ff3e77bdeb71c9f85ede634880e014d4a941b1f1c1bb107f1b01217d6a68cc71d188b7ae3edf833a6fd6a9a746acb",
+        "sha512": "c219841cc804c194a38b8e046b83265b8b7a35be8f33d68561ef17b085465dd11bd1e84fe1baea809af0efb09a9b13283f13728d125fcdd2221c30ec23fd0a50"
+      }
+    },
+    "patch": "numpy-python2-1.16.6-CVE-2021-33430.patch",
+    "sha256": "709b683e1ff1e966a9af556e8abbc700f272824e788bcc13bf0c053b343a4055"
+  },
+  {
+    "package": "dev-python/numpy-python2",
+    "ids": [
+      "GHSA-5545-2q6w-2gh6",
+      "PYSEC-2021-856"
+    ],
+    "versions": {
+      "1.16.6": {
+        "distfile": "numpy-1.16.6.zip",
+        "size": 5143340,
+        "blake2b": "2c31473551aaf00e7d3175ce37463ce0f14ff3e77bdeb71c9f85ede634880e014d4a941b1f1c1bb107f1b01217d6a68cc71d188b7ae3edf833a6fd6a9a746acb",
+        "sha512": "c219841cc804c194a38b8e046b83265b8b7a35be8f33d68561ef17b085465dd11bd1e84fe1baea809af0efb09a9b13283f13728d125fcdd2221c30ec23fd0a50"
+      }
+    },
+    "patch": "numpy-python2-1.16.6-CVE-2021-41495.patch",
+    "sha256": "dac99e162ef4591a39112eb727f60920e6276cd291a04730302dc43bf36e0447"
+  },
+  {
+    "package": "dev-python/numpy-python2",
+    "ids": [
+      "GHSA-f7c7-j99h-c22f",
+      "PYSEC-2021-857"
+    ],
+    "versions": {
+      "1.16.6": {
+        "distfile": "numpy-1.16.6.zip",
+        "size": 5143340,
+        "blake2b": "2c31473551aaf00e7d3175ce37463ce0f14ff3e77bdeb71c9f85ede634880e014d4a941b1f1c1bb107f1b01217d6a68cc71d188b7ae3edf833a6fd6a9a746acb",
+        "sha512": "c219841cc804c194a38b8e046b83265b8b7a35be8f33d68561ef17b085465dd11bd1e84fe1baea809af0efb09a9b13283f13728d125fcdd2221c30ec23fd0a50"
+      }
+    },
+    "patch": "numpy-python2-1.16.6-CVE-2021-41496.patch",
+    "sha256": "0b5a20b7674a7b881c97bead9353c5df0087d03f8360771cee774775528466bb"
+  },
+  {
+    "package": "dev-python/numpy-python2",
+    "ids": [
+      "GHSA-fpfv-jqm9-f5jm"
+    ],
+    "versions": {
+      "1.16.6": {
+        "distfile": "numpy-1.16.6.zip",
+        "size": 5143340,
+        "blake2b": "2c31473551aaf00e7d3175ce37463ce0f14ff3e77bdeb71c9f85ede634880e014d4a941b1f1c1bb107f1b01217d6a68cc71d188b7ae3edf833a6fd6a9a746acb",
+        "sha512": "c219841cc804c194a38b8e046b83265b8b7a35be8f33d68561ef17b085465dd11bd1e84fe1baea809af0efb09a9b13283f13728d125fcdd2221c30ec23fd0a50"
+      }
+    },
+    "patch": "numpy-python2-1.16.6-CVE-2021-34141.patch",
+    "sha256": "41d46b74bae714841708d57a25d39826db0286e49324a01a8e87ac6443a4892e"
+  },
+  {
+    "package": "sci-ml/accelerate",
+    "ids": [
+      "GHSA-4j2p-28q2-5m79",
+      "PYSEC-2026-3804"
+    ],
+    "versions": {
+      "1.14.0": {
+        "distfile": "accelerate-1.14.0.gh.tar.gz",
+        "size": 1377154,
+        "blake2b": "72b650d86fd9711aace86b5de96f10678c472073acce0af87880a3b692c8708a27066300bc69650d7fd494a3a8812be41fc9be853458562355bc1ec977853347",
+        "sha512": "4f63f2d2e5963d2f81fb1863d75f16380cc74fb180f58305f340a0b70db8557a6ad42883988347de259b5136b19c912ae5402ef1d2e0b834fbec40b58172da08"
+      }
+    },
+    "patch": "accelerate-1.14.0-CVE-2026-69112.patch",
+    "sha256": "54e7acbffbe016e82dbf2c27dd506384393b7a637017fcc0573544f1ced94a3b"
+  },
+  {
+    "package": "dev-embedded/qflipper",
+    "ids": [
+      "CVE-2024-53984"
+    ],
+    "versions": {
+      "1.3.3": {
+        "distfile": "nanopb-13666952914f3cf43a70c6b9738a7dc0dd06a6dc.tar.gz",
+        "size": 1129972,
+        "blake2b": "0a95eb66b34813fc41d3baa92dfb726c39110e44df0673b8ce845cd96a69b1b5056802d4da86f208ff368f2b2014f81f420fd402c6f1d6e6cf23e8dc283bd709",
+        "sha512": "368d6f0b7983f084907d91ce7a88df180079d5a5f8d532a316229567f9f46f2fe8f56bd6df60ced3ae24db6a1c996a297364e7ebd90f46d07e295abec49f7e88"
+      }
+    },
+    "commit": "13666952914f3cf43a70c6b9738a7dc0dd06a6dc",
+    "patch": "qflipper-1.3.3-nanopb-CVE-2024-53984.patch",
+    "sha256": "a953e836f4e7ab586e98ad5ac3d40817fe30ed3f9e30b212b1f22ba84d983673"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2024-58407"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2024-58407.patch",
+    "sha256": "d20defbe1d9fb1d8043d140c888ebea01a37b86af597994b97cd11deba61b447"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2024-58408"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2024-58408.patch",
+    "sha256": "d50d8a89164e6ac8f6223a585dc6113a538ad935dd3f3f844e346598d981ef4a"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2026-129857"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2026-129857.patch",
+    "sha256": "0f14d9b9a4bac0b31972c1b152e513d76a6e821c208af92275a80bba22b06278"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2026-129858"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2026-129858.patch",
+    "sha256": "8c9b7c70193cb8030f29b2cc283c41bea9327a0c4440db7ca20955b87fbc653c"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2026-129859"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2026-129859.patch",
+    "sha256": "67ad8f91fe159eb0820497042bc7fb5cd003c2399c1c6ed9ea82ad196bc06f05"
+  },
+  {
+    "package": "media-libs/jxrlib",
+    "ids": [
+      "CVE-2026-129860"
+    ],
+    "versions": {
+      "1.1_p20170615": {
+        "distfile": "jxrlib-1.1_p20170615-f7521879862b9085318e814c6157490dd9dbbdb4.gh.tar.gz",
+        "size": 346536,
+        "blake2b": "82a9b13f018072fe150f6e8e1dada45c8b3cc162eeda15ba2d74b2fd9a8f4d497187f50942d9c3f8a3159cad4cb086022898fef25933f703ff405e47c147b2fb",
+        "sha512": "f5617cbe73b6b905cc6bba181e6a3efedd59584f7a8c90e0f34db580cfdad4239a2ab753df4e221f26a5c0db51475b021052e3b9e3ab3673573573b1d57f3fdb"
+      }
+    },
+    "commit": "f7521879862b9085318e814c6157490dd9dbbdb4",
+    "patch": "jxrlib-1.1-CVE-2026-129860.patch",
+    "sha256": "25b4babf66f66c609141ba9127988f2a3c5844a4528978fb9bd98fac0f655002"
+  },
+  {
+    "package": "media-libs/openjph",
+    "ids": [
+      "CVE-2026-111151"
+    ],
+    "versions": {
+      "0.32.0": {
+        "distfile": "openjph-0.32.0-23c422895ce6c3a156935222e4715ee0b7be952c.gh.tar.gz",
+        "size": 567064,
+        "blake2b": "969f57dd7ddb0815744ccc35316356d34c9fafc3054706d2fa573900d1dee2e94300bf549e86c9fd718782019fc5fee455a83445a330a3f0bc9f2a104b10cd18",
+        "sha512": "2b3d180f7fee991f65fc2fdac4db681f726ecd707cfd6fcd68bcd282564bd639b95be404005749cd0a4d89351cd0a36c0e44fd20dd8430862ca71155047738d0"
+      }
+    },
+    "commit": "23c422895ce6c3a156935222e4715ee0b7be952c",
+    "patch": "openjph-0.32.0-CVE-2026-111151.patch",
+    "sha256": "4772cb4e915c3e20f06c86846ae66877b88948abc516afba30d736ce4897b096"
+  },
+  {
+    "package": "media-plugins/deadbeef-vgmstream",
+    "ids": [
+      "CVE-2026-154419"
+    ],
+    "versions": {
+      "2026.06.22": {
+        "distfile": "deadbeef-vgmstream-2026.06.22-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      },
+      "2026.11.08": {
+        "distfile": "deadbeef-vgmstream-2026.11.08-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      }
+    },
+    "commit": "301d49bdd492aaa326e6411710ba7270c36795a9",
+    "patch": "deadbeef-vgmstream-2026.06.22-CVE-2026-154419.patch",
+    "sha256": "55f41ceb17bbcef42fc7fc658c88f790f323a1cfb0239289cb7cbb0cf262f176"
+  },
+  {
+    "package": "media-plugins/deadbeef-vgmstream",
+    "ids": [
+      "CVE-2026-92881"
+    ],
+    "versions": {
+      "2026.06.22": {
+        "distfile": "deadbeef-vgmstream-2026.06.22-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      },
+      "2026.11.08": {
+        "distfile": "deadbeef-vgmstream-2026.11.08-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      }
+    },
+    "commit": "301d49bdd492aaa326e6411710ba7270c36795a9",
+    "patch": "deadbeef-vgmstream-2026.06.22-CVE-2026-92881.patch",
+    "sha256": "279f29797e9712b434664dae57e48d459d603e5af7a7c5b9bfbbba37eb01bbea"
+  },
+  {
+    "package": "media-plugins/deadbeef-vgmstream",
+    "ids": [
+      "CVE-2026-110660"
+    ],
+    "versions": {
+      "2026.06.22": {
+        "distfile": "deadbeef-vgmstream-2026.06.22-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      },
+      "2026.11.08": {
+        "distfile": "deadbeef-vgmstream-2026.11.08-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      }
+    },
+    "commit": "301d49bdd492aaa326e6411710ba7270c36795a9",
+    "patch": "deadbeef-vgmstream-2026.06.22-CVE-2026-110660.patch",
+    "sha256": "a7c6c3707a9ed796e2e89047d3ecb552a62c9d97d789cadbfc71ae71113eb6d6"
+  },
+  {
+    "package": "media-plugins/deadbeef-vgmstream",
+    "ids": [
+      "CVE-2026-162199"
+    ],
+    "versions": {
+      "2026.06.22": {
+        "distfile": "deadbeef-vgmstream-2026.06.22-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      },
+      "2026.11.08": {
+        "distfile": "deadbeef-vgmstream-2026.11.08-vgmstream.tar.gz",
+        "size": 8632700,
+        "blake2b": "12bb17db2ed8d4fa80e057d5b834e73d12445746107cac123e0fc0b820e01150beb94176235c692ab9fe2784538d2f7584ce7bfdef9784899aa223c2aa5d7725",
+        "sha512": "7b2cc99e393886699e8b5166253a10bbfb3fbf970ef0202b82a40f30b16e875cc52d4ef376a610bdde78435325919eb731cedfa38da40770ebb2e9e041a02c72"
+      }
+    },
+    "commit": "301d49bdd492aaa326e6411710ba7270c36795a9",
+    "patch": "deadbeef-vgmstream-2026.06.22-CVE-2026-162199.patch",
+    "sha256": "9c00da35cee86bdb79573cbe5f3aab56b59a45add23cd2e1f471e2ff29354ff0"
+  },
+  {
+    "package": "sci-ml/fastflowlm",
+    "ids": [
+      "CVE-2026-135168",
+      "CVE-2026-135169"
+    ],
+    "versions": {
+      "1.0.15": {
+        "distfile": "msgpack-c-092bc69b6e815980bce7808595c914dd3a29f905.tar.gz",
+        "size": 476163,
+        "blake2b": "bebd266d853c3dda71c445bf05ffed279bbec110531179cd0ec7f65d2221b8611ffdf8085999fbb55b27dd9c4311c90c5c925e2d2087529a781dcf678ebc40f0",
+        "sha512": "de4d7033351df702d477c50cab316d3d484e821cd782c1a55f54d0b5de79b2c3b586d9f8b436f34d1a48ceacd8f9c7a064423e2fbc8aa68464b1a395e40bec1c"
+      },
+      "1.0.16": {
+        "distfile": "msgpack-c-092bc69b6e815980bce7808595c914dd3a29f905.tar.gz",
+        "size": 476163,
+        "blake2b": "bebd266d853c3dda71c445bf05ffed279bbec110531179cd0ec7f65d2221b8611ffdf8085999fbb55b27dd9c4311c90c5c925e2d2087529a781dcf678ebc40f0",
+        "sha512": "de4d7033351df702d477c50cab316d3d484e821cd782c1a55f54d0b5de79b2c3b586d9f8b436f34d1a48ceacd8f9c7a064423e2fbc8aa68464b1a395e40bec1c"
+      },
+      "1.0.17": {
+        "distfile": "msgpack-c-092bc69b6e815980bce7808595c914dd3a29f905.tar.gz",
+        "size": 476163,
+        "blake2b": "bebd266d853c3dda71c445bf05ffed279bbec110531179cd0ec7f65d2221b8611ffdf8085999fbb55b27dd9c4311c90c5c925e2d2087529a781dcf678ebc40f0",
+        "sha512": "de4d7033351df702d477c50cab316d3d484e821cd782c1a55f54d0b5de79b2c3b586d9f8b436f34d1a48ceacd8f9c7a064423e2fbc8aa68464b1a395e40bec1c"
+      },
+      "1.0.18": {
+        "distfile": "msgpack-c-092bc69b6e815980bce7808595c914dd3a29f905.tar.gz",
+        "size": 476163,
+        "blake2b": "bebd266d853c3dda71c445bf05ffed279bbec110531179cd0ec7f65d2221b8611ffdf8085999fbb55b27dd9c4311c90c5c925e2d2087529a781dcf678ebc40f0",
+        "sha512": "de4d7033351df702d477c50cab316d3d484e821cd782c1a55f54d0b5de79b2c3b586d9f8b436f34d1a48ceacd8f9c7a064423e2fbc8aa68464b1a395e40bec1c"
+      }
+    },
+    "commit": "092bc69b6e815980bce7808595c914dd3a29f905",
+    "disabled": "-DMSGPACK_USE_X3_PARSE=OFF"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-133710"
+    ],
+    "versions": {
+      "0.9.0": {
+        "distfile": "llama-cpp-0.9.0.tar.gz",
+        "size": 39039875,
+        "blake2b": "535456f8155f8d1ca2e1a7cf0ee63e1c9e337356690dc56f46c909d1a19b224dd20c10fb698776698ab6dd92b48b5e03aa0964dfdcfc31457e3666df752341f3",
+        "sha512": "b7a537f57a9fd3b65b657217340db80bfcc9f3284b1fc124cc4a89ae45a1fd6977d34874276f36117d4e41d525bcecd02f3c8ba0a01067bdbd3331de0fe9065c"
+      }
+    },
+    "commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+    "patch": "llama-cpp-0.9.0-CVE-2026-133710.patch",
+    "sha256": "a8d8225c48bd2138089cedef78cb536d00639fdfb84ad9c690455a259a67b113"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-134540"
+    ],
+    "versions": {
+      "0.9.0": {
+        "distfile": "llama-cpp-0.9.0.tar.gz",
+        "size": 39039875,
+        "blake2b": "535456f8155f8d1ca2e1a7cf0ee63e1c9e337356690dc56f46c909d1a19b224dd20c10fb698776698ab6dd92b48b5e03aa0964dfdcfc31457e3666df752341f3",
+        "sha512": "b7a537f57a9fd3b65b657217340db80bfcc9f3284b1fc124cc4a89ae45a1fd6977d34874276f36117d4e41d525bcecd02f3c8ba0a01067bdbd3331de0fe9065c"
+      }
+    },
+    "commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+    "patch": "llama-cpp-0.9.0-CVE-2026-134540.patch",
+    "sha256": "7f807a01ed70265860b005babf48230353cd162c16bab013e66aae974c1ba1d8"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-137057"
+    ],
+    "versions": {
+      "0.9.0": {
+        "distfile": "llama-cpp-0.9.0.tar.gz",
+        "size": 39039875,
+        "blake2b": "535456f8155f8d1ca2e1a7cf0ee63e1c9e337356690dc56f46c909d1a19b224dd20c10fb698776698ab6dd92b48b5e03aa0964dfdcfc31457e3666df752341f3",
+        "sha512": "b7a537f57a9fd3b65b657217340db80bfcc9f3284b1fc124cc4a89ae45a1fd6977d34874276f36117d4e41d525bcecd02f3c8ba0a01067bdbd3331de0fe9065c"
+      }
+    },
+    "commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+    "patch": "llama-cpp-0.9.0-CVE-2026-137057.patch",
+    "sha256": "3036f1bae847d2fe587cff98ce4784ebf9cbc2df8fa6cd746e2382b469e837f2"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-137567",
+      "CVE-2026-158483"
+    ],
+    "versions": {
+      "0.9.0": {
+        "distfile": "llama-cpp-0.9.0.tar.gz",
+        "size": 39039875,
+        "blake2b": "535456f8155f8d1ca2e1a7cf0ee63e1c9e337356690dc56f46c909d1a19b224dd20c10fb698776698ab6dd92b48b5e03aa0964dfdcfc31457e3666df752341f3",
+        "sha512": "b7a537f57a9fd3b65b657217340db80bfcc9f3284b1fc124cc4a89ae45a1fd6977d34874276f36117d4e41d525bcecd02f3c8ba0a01067bdbd3331de0fe9065c"
+      }
+    },
+    "commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+    "disabled": "-DGGML_RPC=OFF"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-155920",
+      "CVE-2026-158483"
+    ],
+    "versions": {
+      "1.1.0": {
+        "distfile": "llama-cpp-1.1.0.tar.gz",
+        "size": 39773717,
+        "blake2b": "58be89c9869148b6dbf074cf68aa66af9ea8a5e297ed1c1455483982e1e72dc45b587e8d003b54dde07d3f06b38357e6c45db10298d23164f1e5f91d3aba8950",
+        "sha512": "7b249fdb698467f19cd08d806631eff20aa9958c83ac5c96a6b90af8612edd77b9fb260a19024de4aae7c77af4be9a631112180719572be6158f003701b17ded"
+      }
+    },
+    "commit": "171527522610996f5f0acf12334e185156ca8f44",
+    "patch": "llama-cpp-1.1.0-CVE-2026-155920-158483.patch",
+    "sha256": "2e5df8d17c349bb838dbcb6d58dca97a41d68eac33f9bc488ae84b578cbbc1b8"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-155920",
+      "CVE-2026-158483"
+    ],
+    "versions": {
+      "1.1.1": {
+        "distfile": "llama-cpp-1.1.1.tar.gz",
+        "size": 40268788,
+        "blake2b": "77f8918882c278b7ebfb84002a5302daed8408a3c7398f10bdfedd8f0822c56d07b7bb6bc65ab4f1d511e3e044a308ab9945c4ad0227cf2c381c3dba0aefc5f5",
+        "sha512": "8baf194b077be0606f45fd1cda1c7ced49c74d37a937f6a408987ae0720702840ea25ca25cbeb6ed1ad58425309c6c217b682754ce9346c63a8698debaa86e2c"
+      }
+    },
+    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+    "patch": "llama-cpp-1.1.0-CVE-2026-155920-158483.patch",
+    "sha256": "2e5df8d17c349bb838dbcb6d58dca97a41d68eac33f9bc488ae84b578cbbc1b8"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-155920",
+      "CVE-2026-158483"
+    ],
+    "versions": {
+      "1.2.0": {
+        "distfile": "llama-cpp-1.2.0.tar.gz",
+        "size": 41286370,
+        "blake2b": "9ab6de060fad7ada7197b282295498b5faa2be7f16274a52719f319dad88165b41b3681e2b1d12ed5dc0130cbe1531dafe9846440142039bd01dcdbbfebd1b18",
+        "sha512": "90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4"
+      }
+    },
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "patch": "llama-cpp-1.1.0-CVE-2026-155920-158483.patch",
+    "sha256": "2e5df8d17c349bb838dbcb6d58dca97a41d68eac33f9bc488ae84b578cbbc1b8"
+  },
+  {
+    "package": "sci-misc/llama-cpp",
+    "ids": [
+      "CVE-2026-160148"
+    ],
+    "versions": {
+      "1.2.0": {
+        "distfile": "llama-cpp-1.2.0.tar.gz",
+        "size": 41286370,
+        "blake2b": "9ab6de060fad7ada7197b282295498b5faa2be7f16274a52719f319dad88165b41b3681e2b1d12ed5dc0130cbe1531dafe9846440142039bd01dcdbbfebd1b18",
+        "sha512": "90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4"
+      }
+    },
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "patch": "llama-cpp-1.2.0-CVE-2026-160148.patch",
+    "sha256": "18a9cecee1ad383ad15e1a22e7390556f76faa2d0a1ddc7e3566cd8f5b558225"
   }
 ]

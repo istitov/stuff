@@ -1,0 +1,316 @@
+{
+  "app-text/dvipsk-2025.03.08_p73850": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/dvipsk: 270 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "app-text/dvipsk-2026.03.01_p77830": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/dvipsk: 270 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "app-text/ps2pkm-1.8_p20250308": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/ps2pk: 104 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "app-text/ps2pkm-1.8_p20260301": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/ps2pk: 104 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "app-text/ttf2pk2-2.0_p20250308": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/ttf2pk2: 87 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "app-text/ttf2pk2-2.0_p20260301": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/ttf2pk2: 87 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-libs/hrx-amdxdna-bin-0.1.0_p20261013": {
+    "distfile": "hrx-amdxdna-2026.10.13-amdxdna-hal-native-rel-e53f299-linux-x86_64.tar.zst",
+    "size": 701833,
+    "blake2b": "2b8c9e5b3cb837a89b23e41f35dc2966710bd0f1e17403c9c13b455d5e21e1c335fd2d8e08c8809bc34bfc1bbe34de5dd6fcd2e4bbaf43f506430e1a1e53fefc",
+    "sha512": "c0b4934596cb261d210a236c104e1e1850bc158c9084ec0b62d5aa9eebb5af849425963759e33a9f10fd9965b8af37cf4f2ddd8cc50f948443ed13d0934fbb8b",
+    "commits": {
+      "jtuyls/hrx": "e53f2997faa23329621e69ed3024fe34eee30698"
+    },
+    "evidence": "GitHub release asset digest, filename and flm-hrx-amdxdna-v2026.10.13 tag"
+  },
+  "dev-libs/hrx-amdxdna-bin-0.1.0_p20261023": {
+    "distfile": "hrx-amdxdna-bin-0.1.0_p20261023.tar.zst",
+    "size": 27710323,
+    "blake2b": "41488dee84a410a8f6817d6b0afef35f2aae8311f648cdcf5f44b8a78548c8a6f15343e7cf751dbaae5931823ece33db398fd081b996c0e4cdeab0f245b10d3d",
+    "sha512": "dc5d944dbba7bf0f1dfd62871b982db0ce570e9c7bdc76b5c8a890ae2310326d1d8eb31076cfa92cc9df11f92dcbb2d53d500a862d977bcba58f9e8b86039e04",
+    "commits": {
+      "ROCm/FastFlow-SDK": "94cffab6d0930fb1f0270c8e62ab40a098358256",
+      "ROCm/hrx-system": "dbd9a414001874485c38dda7b6f303762c8cd9c4"
+    },
+    "evidence": "FastFlow-SDK fastflow-sdk-v0.1.0.dev202610230003 Linux archive manifest, clean source revisions"
+  },
+  "dev-libs/hrx-amdxdna-bin-0.1.0_p20261110": {
+    "distfile": "hrx-amdxdna-bin-0.1.0_p20261110.tar.zst",
+    "size": 29051671,
+    "blake2b": "3997e89a7861862469ee8070e72a6ae7eeb33fa28a1a56a07b7290e2753d437425d0e2bd5199fd1b8254da3d6881a949b7f5f3ecf1df4773db6f7b2b9cb2c1c7",
+    "sha512": "ea6996e6d4805db7f0c63573d875609560044ff32222a54d6c0c15987500265b06f2eb3d48a4f9e5a59fd847982a4c0e988e0036368b985139935efb0ddb896c",
+    "commits": {
+      "ROCm/FastFlow-SDK": "42b9c9a15e7b61d06c367c23fe0efb5cd380ca49",
+      "ROCm/hrx-system": "aa6bcdd5cb43067dd043c7ecfaca84e332327ac1"
+    },
+    "evidence": "FastFlow-SDK fastflow-sdk-v0.1.0.dev202611100004 Linux archive manifest, clean source revisions"
+  },
+  "dev-libs/kpathsea-6.4.1_p20250308": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/kpathsea: 172 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-libs/kpathsea-6.4.2_p20260301": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/kpathsea: 173 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-libs/ptexenc-1.5.1_p20250308": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/ptexenc: 58 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-libs/ptexenc-1.5.2_p20260301": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/ptexenc: 58 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-python/diff-gaussian-rasterization-0_p20241201": {
+    "distfile": "diff-gaussian-rasterization-0_p20241201-r0-0.tar.xz",
+    "size": 3559404,
+    "blake2b": "fa8ea0579cb3700e474538c04513752564d5f3b9bb3b9f7fc7e883772d812358e739626f3df43467048058ee570dbeee1ef0ededab92a564f7cd708f41ebc056",
+    "sha512": "f5825bdbfd063ddcabd336f0c2e33a38ecb1e3f9dd60d4bb82be08c3c91942bc1a30cb42fda25977bd6459184922e1cf6569865149c3abb008f4d243df02eaff",
+    "commits": {
+      "autonomousvision/mip-splatting": "dda02ab5ecf45d6edb8c540d9bb65c7e451345a9",
+      "g-truc/glm": "5c46b9c07008ae65cb81ab79cd677ecc1934b903"
+    },
+    "evidence": "Bundled files match upstream Git blobs in submodules/diff-gaussian-rasterization including GLM"
+  },
+  "dev-python/diffoctreerast-0_p20241201": {
+    "distfile": "diffoctreerast-0_p20241201-r0-0.tar.xz",
+    "size": 3692720,
+    "blake2b": "6f1254701328e4f12baebca2af240e72625c6615dee540d3022c88aeddaf2498d7e6aca1797cda9695c29aab114441764bd30625aabd8c8f2901615165646415",
+    "sha512": "7e5e96749f08e943154d56bc619fcc97e78373e08829b5281afa899aac4f1034e24e5746cebfd362ad2a0b92789cab6fb7e03d0548d8bbd03b4e8baf4120a0bb",
+    "commits": {
+      "JeffreyXiang/diffoctreerast": "b09c20b84ec3aace4729e6e18a613112320eca3a",
+      "g-truc/glm": "33b4a621a697a305bc3a7610d290677b96beb181"
+    },
+    "evidence": "Bundled files match upstream Git blobs in the root and lib/glm"
+  },
+  "dev-python/tokenspeed-triton-bin-3.9.10_p20261008": {
+    "distfile": "tokenspeed_triton-3.9.10.post20261008-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 93285278,
+    "blake2b": "a299c54a1660b832aec06eeb79449f9f97513ba6ff0f8b0d964e9ba76d37d97f44e563b877849575716b671b5ed79bc3847978b60b8a623f56c71aefcee3e1f4",
+    "sha512": "f442c020b5e7c73565f007e652769961542bc94fbeb6dcabb543edf1356e419a3dc19f242274bcfeba064822ae00a597799fd3582806cc9244dd5b6a560e5cd3",
+    "commits": {
+      "lightseekorg/triton": "b81d97f3c16cdb6b76cb60728933fefc0ec2cb96"
+    },
+    "evidence": "PyPI wheel attestation subject and source repository digest"
+  },
+  "dev-python/tokenspeed-triton-bin-3.9.10_p20261028": {
+    "distfile": "tokenspeed_triton-3.9.10.post20261028-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 94857970,
+    "blake2b": "15158088f86b50f8a28a137561fed2bc5c16d4ffe816acddba3dd1b5405b0c8d1389aef5b12d0ea57223547a262e40bd627f192960e691c54baca60b7bd6e802",
+    "sha512": "d9c9eb97a6bb36c210a2e4d3d34b83c2bc2af11ad7dfbb03126672f33a7a1197e2b9100b61f5cded309752b6c27d93f12a76c79e514a839a42704aa8c3e61ac2",
+    "commits": {
+      "lightseekorg/triton": "dc1a7ae6340f9e7b911f443a4c2cd431415d49eb"
+    },
+    "evidence": "PyPI wheel attestation subject and source repository digest"
+  },
+  "dev-python/tokenspeed-triton-bin-3.9.10_p20261216": {
+    "distfile": "tokenspeed_triton-3.9.10.post20261216-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 95118820,
+    "blake2b": "80636e676eab67aa2c923061da76e12876939d9a5546ee790672ba6ab691763a0653754364c4c46a06ed69dd661d6e112bcf0e851faf3dc2a376b05ab458435c",
+    "sha512": "3394a43c8814273bb750526d94012797218962616ad6e7aea36b4f5861ee3855494596ee60b157da514bec36edca9040e4a4d4c4d2e985eb154ada6a20e58313",
+    "commits": {
+      "lightseekorg/triton": "b4642f46b5f60e60f59f265ebaddc0b51bc83f46"
+    },
+    "evidence": "PyPI wheel attestation subject and source repository digest"
+  },
+  "dev-python/triton-cpu-bin-3.8.0": {
+    "distfile": "triton-3.8.0+cpu-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 268075073,
+    "blake2b": "68efbc460d9fa0bc62077d7f5675daeaa74ede7c3cc591aba1163fd22d11dc971c29c398f0b3a38071a49a59d213c32eef39bd7c02bca1d848ef1e98f8195c34",
+    "sha512": "d8f7d4952e525e6315602914d83dfadacce24c1166b8b409a2b86b8f4d4a22e5f3c807ae634e9b40b4a32a6497a4e842fc0be205fe41de00c65a59d1a3796cff",
+    "commits": {
+      "triton-lang/triton-cpu": "5a4885bf9b0b349a525b490a1df25f449f12d4e9"
+    },
+    "evidence": "GitHub v3.8.0 release asset filename and SHA256 matched the cp312-abi3 CPU wheel. The release tag resolves to the recorded revision."
+  },
+  "dev-python/vox2seq-0_p20241201": {
+    "distfile": "vox2seq-0_p20241201-r0-0.tar.xz",
+    "size": 7580,
+    "blake2b": "3689d76c57cfd698b3ffe63bcc5744b364883a231dad99c5eb9aed082c9f9a7fb5fda5e4715328f56825f18a0f4f5ecde8d86ac0a0fafec0f0c6a84357233bdd",
+    "sha512": "5a7d53571cdde31e72252dacdd67fb6db967c1d39afedb9be111d672539565e5d80d2568a7b60ccda6734e14c52b1a78ba9c1ebe3ef727c072f22201cefb80ab",
+    "commits": {
+      "microsoft/TRELLIS": "334d3b2fa1212477230ea1be989447273f389618"
+    },
+    "evidence": "Bundled files match upstream Git blobs in extensions/vox2seq"
+  },
+  "dev-tex/bibtexu-3.72_p20250308": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/bibtex-x: 136 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-tex/bibtexu-3.72_p20260301": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/bibtex-x: 136 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-tex/tex4ht-20250308_p77991": {
+    "distfile": "texlive-20250308-source.tar.xz",
+    "size": 111136556,
+    "blake2b": "2c66cfe8ffb278803c6bc46121b57c863b0228a5484f7f14279d54d54c9ee8c7c0875d34ae8cbac99c2839bdf76d57b2413ac1a8f1c234b4c402280c55148bcc",
+    "sha512": "0837c935488b96cfc8dd79f1298f283b467ab68b4163cee9cb04b79e80195982fdc5ae8a80058dc7d3e99206bfda8b3bdd11340425b08f60cbef70d5a0e22702",
+    "commits": {
+      "TeX-Live/texlive-source": "ac19af685afd36d59e2c14a8f5084eedfea0cb85"
+    },
+    "evidence": "texlive-2025.0 (SVN r74526), texk/tex4htk: 157 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "dev-tex/tex4ht-20260301_p79930": {
+    "distfile": "texlive-20260301-source.tar.xz",
+    "size": 99342236,
+    "blake2b": "d89a82681465cd262c645aac683eff9009d71cf3fb39aebaaf62f4e660837a37cd235c21935e9bd66b3b0167fc2890b9408f47a71f38ad21a88d4d4ee8f53662",
+    "sha512": "7b244504c7ea667267c3a93c4140a0c2288cb73425e695df8633e1801664d65bc72838f6a778e1e895904d8e5a373419ae91a1138cd919568a1c9a230935bbde",
+    "commits": {
+      "TeX-Live/texlive-source": "f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d"
+    },
+    "evidence": "texlive-2026.0 (SVN r78235), texk/tex4htk: 157 regular files match after SVN keyword normalization. Covers the compiled component only."
+  },
+  "sci-misc/llama-cpp-0.9.0": {
+    "distfile": "llama-cpp-0.9.0.tar.gz",
+    "size": 39039875,
+    "blake2b": "535456f8155f8d1ca2e1a7cf0ee63e1c9e337356690dc56f46c909d1a19b224dd20c10fb698776698ab6dd92b48b5e03aa0964dfdcfc31457e3666df752341f3",
+    "sha512": "b7a537f57a9fd3b65b657217340db80bfcc9f3284b1fc124cc4a89ae45a1fd6977d34874276f36117d4e41d525bcecd02f3c8ba0a01067bdbd3331de0fe9065c",
+    "commits": {
+      "ggml-org/llama.cpp": "cd959bae99ff4bed22bef2604f45241c09bbb8c8"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.1.0": {
+    "distfile": "llama-cpp-1.1.0.tar.gz",
+    "size": 39773717,
+    "blake2b": "58be89c9869148b6dbf074cf68aa66af9ea8a5e297ed1c1455483982e1e72dc45b587e8d003b54dde07d3f06b38357e6c45db10298d23164f1e5f91d3aba8950",
+    "sha512": "7b249fdb698467f19cd08d806631eff20aa9958c83ac5c96a6b90af8612edd77b9fb260a19024de4aae7c77af4be9a631112180719572be6158f003701b17ded",
+    "commits": {
+      "ggml-org/llama.cpp": "171527522610996f5f0acf12334e185156ca8f44"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.1.1": {
+    "distfile": "llama-cpp-1.1.1.tar.gz",
+    "size": 40268788,
+    "blake2b": "77f8918882c278b7ebfb84002a5302daed8408a3c7398f10bdfedd8f0822c56d07b7bb6bc65ab4f1d511e3e044a308ab9945c4ad0227cf2c381c3dba0aefc5f5",
+    "sha512": "8baf194b077be0606f45fd1cda1c7ced49c74d37a937f6a408987ae0720702840ea25ca25cbeb6ed1ad58425309c6c217b682754ce9346c63a8698debaa86e2c",
+    "commits": {
+      "ggml-org/llama.cpp": "1579b02545274244eb159d204218d8dfab37baf0"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.2.0": {
+    "distfile": "llama-cpp-1.2.0.tar.gz",
+    "size": 41286370,
+    "blake2b": "9ab6de060fad7ada7197b282295498b5faa2be7f16274a52719f319dad88165b41b3681e2b1d12ed5dc0130cbe1531dafe9846440142039bd01dcdbbfebd1b18",
+    "sha512": "90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4",
+    "commits": {
+      "ggml-org/llama.cpp": "7b923e60af99239b876f33c192b736623ab573cf"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.2.0_p13707": {
+    "distfile": "llama-cpp-1.2.0_p13707.tar.gz",
+    "size": 41871793,
+    "blake2b": "7c5b1b1d6ce2612a3c7002fede7ba549caab668a66012585747f23cae59a9e2c51be006873ab0624025e88c28f32ef0e4aa79da06067d0dc5d4270d2dfb99151",
+    "sha512": "8690ee5a83905a320e64d0419b9a82616c4bd40d8b95481a5b9f890557abe9d33655db9e52ec66ea5b20b2bf747ce06420a1a967ea987b05f4cd291c44d8de5b",
+    "commits": {
+      "ggml-org/llama.cpp": "6db905fd7330a1684474c418282effaf8f418a6a"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.2.0_p13721": {
+    "distfile": "llama-cpp-1.2.0_p13721.tar.gz",
+    "size": 41900503,
+    "blake2b": "f6fb57281ec3caf2a6b48ac9a890938c65253129a9cfd79e8ab50d492a95c3e6b334af0844f557a3f76b6cfa4e1fb5717722377036f22ed6e37ae4ab84375042",
+    "sha512": "4a9ab05c92996d64fff7e670f96fc2126f3ed8f5ff87cd7cac23566c41be344157f7f64daf3c9845e28fba88282ec9f778b8f0a3b62d9931be1570105d4c76a7",
+    "commits": {
+      "ggml-org/llama.cpp": "9835ebd03ce75497e8c6ab04397d1ef4a5c47ebe"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.2.0_p13747": {
+    "distfile": "llama-cpp-1.2.0_p13747.tar.gz",
+    "size": 41930931,
+    "blake2b": "824e5c3ddde43b4a8218785af6a574e7faafd7d08e50e9430c4c83b9f1818fc90ead9150b650f3010fbb133b5ebb3c7b37f1b1f7c544860b5a589a87020db81e",
+    "sha512": "fdcdfb47874cffde402b6937db5abc2774d86083175e049a7063205651da6cbe068c4138603833eea16725baa2f5e2751b1127732f46841fdcc7a4942207abae",
+    "commits": {
+      "ggml-org/llama.cpp": "6a1e889f728c662bff50916d71152465b059c69f"
+    },
+    "evidence": "Git archive PAX comment"
+  }
+}
