@@ -43,38 +43,43 @@ def fingerprint(lines):
     return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
 
 
+def git_paths(pin, paths):
+    """Select the same reviewed TLPDB paths during generation and replay."""
+    archive = pin["archive"]
+    if not pin["evidence"].strip() or not re.fullmatch("[a-f0-9]{40}", pin["commit"]):
+        raise ValueError(f"{archive}: incomplete Git evidence")
+    if "suffixes" in pin:
+        names = [
+            p
+            for p in paths
+            if p.endswith(tuple(pin["suffixes"])) and p not in pin["exclude"]
+        ]
+    else:
+        names = pin["paths"]
+    if not names or len(set(names)) != len(names) or not set(names).issubset(paths):
+        raise ValueError(f"{archive}: reviewed Git members changed")
+    return names
+
+
+def git_contents(directory, pin, names):
+    members = payloads(directory, pin["archive"], pin["sha512"], names)
+    return fingerprint(
+        f"{hashlib.sha256(data).hexdigest()}  {name}" for name, data in members
+    )
+
+
 def git_members(pins, paths, directory=None):
     """Match only the reviewed paths, even when a container has multiple origins."""
     result = defaultdict(list)
     for pin in pins:
         archive = pin["archive"]
-        if not pin["evidence"].strip() or not re.fullmatch(
-            "[a-f0-9]{40}", pin["commit"]
-        ):
-            raise ValueError(f"{archive}: incomplete Git evidence")
-        if "suffixes" in pin:
-            names = [
-                p
-                for p in paths
-                if p.endswith(tuple(pin["suffixes"])) and p not in pin["exclude"]
-            ]
-        else:
-            names = pin["paths"]
-        if (
-            not names
-            or len(set(names)) != len(names)
-            or not set(names).issubset(paths)
-            or fingerprint(names) != pin["paths_sha256"]
-            or not re.fullmatch("[a-f0-9]{64}", pin["contents_sha256"])
+        names = git_paths(pin, paths)
+        if fingerprint(names) != pin["paths_sha256"] or not re.fullmatch(
+            "[a-f0-9]{64}", pin["contents_sha256"]
         ):
             raise ValueError(f"{archive}: reviewed Git members changed")
-        if directory:
-            members = payloads(directory, archive, pin["sha512"], names)
-            actual = fingerprint(
-                f"{hashlib.sha256(data).hexdigest()}  {name}" for name, data in members
-            )
-            if actual != pin["contents_sha256"]:
-                raise ValueError(f"{archive}: Git member digest mismatch")
+        if directory and git_contents(directory, pin, names) != pin["contents_sha256"]:
+            raise ValueError(f"{archive}: Git member digest mismatch")
         for name in names:
             result[name].append(("GIT", pin["repository"], pin["commit"]))
     return result

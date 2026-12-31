@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import texlive_components as components
+import texlive_digests as digests
 from texlive_identities import (
     advisory_matches,
     compare_classes,
@@ -72,6 +73,55 @@ catalogue-version 1.0
             return components.collect(
                 self.root, self.root, self.root, False, ids, self.pin, groups=groups
             )
+
+    def test_snapshot_candidate_counts_revisions_once(self):
+        rev = self.cpv + "-r1"
+        versions = {self.cpv: "stamp", rev: "stamp"}
+        commands = {v: self.commands[self.cpv] for v in versions}
+        archives = {v: {(self.key[0], self.digest)} for v in versions}
+        args = (commands, archives, archives[rev], "https://example.org/index")
+        pin = digests.collection_pins(versions, *args)
+        self.assertEqual(list(pin["packages"]), [self.cpv])
+        for field in ("collections", "references", "bin_targets"):
+            self.assertEqual(pin[field], 1)
+        self.assertEqual(pin["packages"][self.cpv]["reviewed"], [self.key[0]])
+        versions[rev] = "changed"
+        with self.assertRaisesRegex(ValueError, "conflicting revisions"):
+            digests.collection_pins(versions, *args)
+
+    def test_snapshot_candidate_rejects_split_pv_and_lost_collection(self):
+        pin = {"url": "https://example.org/index", "packages": {self.cpv: {}}}
+        with self.assertRaisesRegex(ValueError, "multiple snapshots"):
+            digests.check_labels(
+                {"old": {self.cpv: "old"}, "new": {self.cpv + "-r1": "new"}},
+                {"old": pin, "new": pin},
+            )
+        with self.assertRaisesRegex(ValueError, "lost collection"):
+            digests.check_labels({"old": {}}, {"old": pin})
+        with self.assertRaisesRegex(ValueError, "snapshot labels"):
+            digests.check_labels({"new": {}}, {"old": pin})
+
+    def test_digest_output_never_overwrites_reviewed_data(self):
+        target = self.root / "texlive_git.json"
+        target.write_text("reviewed")
+        args = [
+            "digests",
+            "--output",
+            str(self.root),
+            "--index-dir",
+            ".",
+            "--replay",
+            ".",
+        ]
+        with (
+            patch.object(sys, "argv", args),
+            patch.object(sys, "stderr", io.StringIO()),
+            patch.object(digests, "generate", return_value={"git": []}),
+            self.assertRaises(SystemExit) as error,
+        ):
+            digests.main()
+        self.assertEqual(error.exception.code, 2)
+        self.assertEqual(target.read_text(), "reviewed")
 
     def test_scoped_git_members(self):
         path = "RELOC/scripts/run"
@@ -219,6 +269,14 @@ class IdentityTests(unittest.TestCase):
                     [hashlib.sha256(b"abc").hexdigest() + "  " + name]
                 ),
             }
+            members = {path.name: (pin["sha512"], [name, other])}
+            template = {k: v for k, v in pin.items() if "sha" not in k}
+            self.assertEqual(digests.git_candidates([template], members, root), [pin])
+            self.assertNotIn("sha512", template)
+            with self.assertRaisesRegex(ValueError, "changed Git container"):
+                digests.git_candidates([dict(pin, sha512="e" * 128)], members, root)
+            with self.assertRaisesRegex(ValueError, "no matching Git"):
+                digests.git_candidates([pin], {}, root)
             self.assertEqual(set(git_members([pin], [name, other], root)), {name})
             with self.assertRaisesRegex(ValueError, "members changed"):
                 git_members([pin], [name, other, "c.lua"])

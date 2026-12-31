@@ -274,6 +274,41 @@ the field order in `texlive_snapshots.Snapshots.add`. List the archives
 with reviewed identities under `reviewed`. Java replacement JARs have
 separate pins in `texlive_mitigations.json`.
 
+### Regenerating snapshot and Git digests
+
+From the repository root, regenerate the metadata cache and prepare the
+review inputs in a working branch. Keep each active label and its HTTPS
+URL in `texlive_indexes.json`. When a snapshot moves, change its label
+and URL, preserve the old package list for comparison and update the
+corresponding DIST row in `texlive.Manifest` from the independently
+verified `LABEL.tlpdb.xz`. Keep both labels if both remain in use.
+
+Review the new upstream sources before editing mappings. For each Git
+group supply the archive, repository, full commit, evidence and either
+`paths` or `suffixes` with `exclude`. For a new group you can omit
+`sha512`, `paths_sha256` and `contents_sha256`. An existing archive SHA512
+must match. Update the script and Maven mappings separately if needed.
+
+Place the pinned indexes and the original Git-mapped archives in the
+directories below. The offline generator requires a new output directory.
+
+```sh
+pmaint regen "$PWD"
+python3 scripts/qa/texlive_digests.py --index-dir ../indexes \
+    --replay ../artifacts --output ../texlive-candidates
+diff -u scripts/qa/texlive_indexes.json ../texlive-candidates/texlive_indexes.json
+diff -u scripts/qa/texlive_git.json ../texlive-candidates/texlive_git.json
+```
+
+The candidates include the collection counts, Manifest fingerprints,
+reviewed archive lists and Git member hashes. Compare the changes with
+the previous commit, especially lost coverage and any new files selected
+by suffix. A matching digest alone cannot establish the upstream commit.
+After review, copy the approved files into `scripts/qa/` and run the full
+replay below. Leave mitigation and advisory decisions to the normal audit.
+
+### Scheduled reports and replay
+
 The scheduled job downloads the indexes and uses reviewed mappings for
 the matched archives.
 It does not download and rebuild the full collections. The artifact includes
