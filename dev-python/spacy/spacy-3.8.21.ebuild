@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_EXT=1
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -52,7 +52,9 @@ RDEPEND="
 	>=dev-python/typer-0.3.0[${PYTHON_USEDEP}]
 	<dev-python/typer-1[${PYTHON_USEDEP}]
 	>=dev-python/click-8.2.1[${PYTHON_USEDEP}]
+	<dev-python/click-9[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.38.0[${PYTHON_USEDEP}]
+	<dev-python/tqdm-5[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.19.0[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.13.0[${PYTHON_USEDEP}]
 	<dev-python/requests-3[${PYTHON_USEDEP}]
