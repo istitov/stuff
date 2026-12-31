@@ -5,7 +5,93 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake optfeature python-single-r1 systemd toolchain-funcs
+# Keep in sync with files/tokenizers-cpp-acbdc5a-Cargo.lock.
+# unicode-segmentation 1.13.3 requires Rust 1.85. verified 2026-12-31
+RUST_MIN_VER="1.85.0"
+CRATES="
+	ahash@0.8.12
+	aho-corasick@1.1.5
+	base64@0.13.1
+	bitflags@2.13.2
+	castaway@0.2.4
+	cc@1.6.0
+	cfg-if@1.0.5
+	compact_str@0.9.1
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-utils@0.8.23
+	darling@0.20.11
+	darling_core@0.20.11
+	darling_macro@0.20.11
+	dary_heap@0.3.9
+	derive_builder@0.20.2
+	derive_builder_core@0.20.2
+	derive_builder_macro@0.20.2
+	either@1.19.0
+	esaxx-rs@0.1.10
+	find-msvc-tools@0.1.14
+	fnv@1.0.7
+	getrandom@0.3.4
+	ident_case@1.0.1
+	itertools@0.14.0
+	itoa@1.0.18
+	libc@0.2.190
+	log@0.4.34
+	macro_rules_attribute@0.2.3
+	macro_rules_attribute-proc_macro@0.2.3
+	memchr@2.8.3
+	minimal-lexical@0.2.1
+	monostate@0.1.18
+	monostate-impl@0.1.18
+	nom@7.1.3
+	once_cell@1.21.4
+	onig@6.5.3
+	onig_sys@69.9.3
+	paste@1.0.15
+	pastey@0.2.3
+	pkg-config@0.3.34
+	ppv-lite86@0.2.21
+	proc-macro2@1.0.107
+	quote@1.0.47
+	r-efi@5.3.0
+	rand@0.9.5
+	rand_chacha@0.9.0
+	rand_core@0.9.5
+	rayon@1.12.0
+	rayon-cond@0.4.0
+	rayon-core@1.13.0
+	regex@1.13.1
+	regex-automata@0.4.18
+	regex-syntax@0.8.11
+	rustversion@1.0.23
+	ryu@1.0.23
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.151
+	shlex@2.0.1
+	smallvec@1.16.2
+	spm_precompiled@0.1.4
+	static_assertions@1.1.0
+	strsim@0.11.1
+	syn@2.0.119
+	syn@3.0.6
+	thiserror@2.0.21
+	thiserror-impl@2.0.21
+	tokenizers@0.21.4
+	unicode-ident@1.0.26
+	unicode-normalization-alignments@0.1.12
+	unicode-segmentation@1.13.3
+	unicode_categories@0.1.1
+	version_check@0.9.5
+	wasip2@1.0.4+wasi-0.2.12
+	wit-bindgen@0.57.1
+	zerocopy@0.8.61
+	zerocopy-derive@0.8.61
+	zmij@1.0.23
+"
+
+inherit cargo cmake optfeature python-single-r1 systemd toolchain-funcs
 
 DESCRIPTION="NPU-first LLM runtime for AMD Ryzen AI (XDNA2) processors"
 HOMEPAGE="
@@ -23,6 +109,7 @@ XGRAMMAR_COMMIT="97787376faee5ed8466cfad57c99855e4ce2f6aa"
 DLPACK_COMMIT="bbd2f4d32427e548797929af08cfe2a9cbb3cf12"
 
 SRC_URI="
+	${CARGO_CRATE_URIS}
 	https://github.com/ROCm/FastFlowLM/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.tar.gz
 	https://github.com/mlc-ai/tokenizers-cpp/archive/${TOKENIZERS_CPP_COMMIT}.tar.gz
@@ -46,21 +133,15 @@ LICENSE="MIT FastFlowLM-NPU-Binary"
 # Vendored code compiled into flm: xgrammar and dlpack (Apache-2.0), picojson
 # (BSD-2), pocketfft (BSD), lodepng (ZLIB), dr_libs (public domain or MIT-0).
 # verified 2026-10-25
-LICENSE+=" Apache-2.0 BSD BSD-2 ZLIB || ( public-domain MIT-0 )"
+LICENSE+=" Apache-2.0 BSD BSD-2 Unicode-3.0 ZLIB || ( public-domain MIT-0 )"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="+audio engines-source hrx openrc systemd"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
-# Cargo (inside tokenizers-cpp/rust) fetches the crates the shipped Cargo.lock
-# pins at build time; vendoring them via cargo.eclass would allow an offline
-# build.
-RESTRICT="network-sandbox"
-
 BDEPEND="
 	>=dev-build/cmake-3.22
 	dev-build/ninja
-	|| ( dev-lang/rust dev-lang/rust-bin )
 	virtual/pkgconfig
 	hrx? ( dev-util/patchelf )
 "
@@ -117,11 +198,12 @@ pkg_setup() {
 	if [[ ${MERGE_TYPE} != binary ]] && use engines-source; then
 		tc-check-openmp
 	fi
+	rust_pkg_setup
 	python-single-r1_pkg_setup
 }
 
 src_unpack() {
-	default
+	cargo_src_unpack
 
 	rmdir "${S}/third_party/tokenizers-cpp" || die
 	mv "${WORKDIR}/tokenizers-cpp-${TOKENIZERS_CPP_COMMIT}" \
@@ -151,9 +233,9 @@ src_prepare() {
 	local tok="${S}/third_party/tokenizers-cpp"
 	cp "${FILESDIR}/tokenizers-cpp-${TOKENIZERS_CPP_COMMIT:0:7}-Cargo.lock" \
 		"${tok}/rust/Cargo.lock" || die
-	sed -i '/^set(TOKENIZERS_CPP_CARGO_FLAGS "")$/a list(APPEND TOKENIZERS_CPP_CARGO_FLAGS --locked)' \
+	sed -i '/^set(TOKENIZERS_CPP_CARGO_FLAGS "")$/a list(APPEND TOKENIZERS_CPP_CARGO_FLAGS --frozen)' \
 		"${tok}/CMakeLists.txt" || die
-	grep -q -- "TOKENIZERS_CPP_CARGO_FLAGS --locked" "${tok}/CMakeLists.txt" || die
+	grep -q -- "TOKENIZERS_CPP_CARGO_FLAGS --frozen" "${tok}/CMakeLists.txt" || die
 
 	# Link XRT's aiebu, not the prebuilt copy upstream ships. flm calls only
 	# aiebu_assembler_get_elf(), declared identically by the aiebu of every
@@ -277,6 +359,11 @@ src_configure() {
 	use engines-source && flm_build_engines
 
 	cmake_src_configure
+}
+
+src_compile() {
+	# CMake runs Cargo for tokenizers-cpp. Pass on Gentoo's linker flags.
+	cargo_env cmake_src_compile
 }
 
 src_install() {
