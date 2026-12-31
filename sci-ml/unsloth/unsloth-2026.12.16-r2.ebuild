@@ -16,31 +16,31 @@ HOMEPAGE="
 "
 # PyPI withdrew recent sdists; use the monorepo desktop tag whose _version.py
 # matches ${PV}. GitHub archives are mutable, so review any Manifest rehash.
-# Verified 2026-12-30.
-MY_TAG="v0.1.943-beta"
+# Verified 2026-12-25.
+MY_TAG="v0.1.942-beta"
 SRC_URI="https://github.com/unslothai/unsloth/archive/refs/tags/${MY_TAG}.tar.gz -> unsloth-monorepo-${MY_TAG#v}.gh.tar.gz"
 S="${WORKDIR}/${PN}-${MY_TAG#v}"
 
 # The wheel always includes the Apache-2.0 core and AGPL-3 CLI/backend.
-# USE=studio also installs the OFL-1.1 web fonts; proprietary Hellix is stripped.
-LICENSE="Apache-2.0 AGPL-3 studio? ( OFL-1.1 )"
+# The PDF backend ships Fira Code even without USE=studio.
+LICENSE="Apache-2.0 AGPL-3 OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64"
 # Studio runs its FastAPI backend in the system interpreter instead of a
 # downloaded venv and builds the bundled React UI with npm.
 IUSE="studio"
 
-# Tests need model downloads and accelerator hardware; Studio's npm build needs
-# registry access.
-RESTRICT="test studio? ( network-sandbox )"
+# The source archive includes Hellix without clear redistribution terms.
+# Tests need model downloads and accelerator hardware. Studio uses npm.
+RESTRICT="mirror test studio? ( network-sandbox )"
 
 # Studio pins older dependencies. Overlay pymupdf4llm/PyMuPDF 1.28.2 and 2.0
 # preserve its to_markdown API but add pymupdf-layout/onnxruntime; accept that
 # in-tree dep. ddgs 9.16 retains the used DDGS, engine and exception APIs.
 # Verified 2026-10-24.
 
-# The tag's pyproject lists no torch requirement. Use the Linux torch bound
-# from the 2026.12.17 wheel. The datasets (4.4.*, 4.5.0) and
+# The tag's pyproject lists no torch requirement; the torch bound is the one
+# the published 2026.11.12 wheel declares. The datasets (4.4.*, 4.5.0) and
 # transformers releases upstream excludes are in neither ::gentoo nor this
 # overlay. The trl ceiling follows the tag's pyproject and Studio's
 # requirements (<=1.20.0). Verified 2026-12-10. 2026.12.10 raised the
@@ -69,7 +69,7 @@ RESTRICT="test studio? ( network-sandbox )"
 # reports the missing SDK; the rest of Studio runs without it.
 # verified 2026-12-02
 RDEPEND="
-	>=dev-python/unsloth-zoo-2026.12.14[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/unsloth-zoo-2026.12.13[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/accelerate-0.34.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/bitsandbytes-0.45.5[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/datasets-3.4.1[${PYTHON_SINGLE_USEDEP}]
@@ -78,7 +78,7 @@ RDEPEND="
 	>=sci-ml/huggingface_hub-0.34[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/peft-0.18[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/pytorch-2.4[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/pytorch-2.17[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/pytorch-2.15[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.52.4[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/transformers-5.27.2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/trl-0.18.2[${PYTHON_SINGLE_USEDEP}]
@@ -154,28 +154,38 @@ BDEPEND="
 "
 
 src_prepare() {
-	# The Studio patches are version-named: upstream moves their call sites
-	# between releases, so each refresh is named for the release that needed
-	# it. All four applied in a USE=studio build. Verified 2026-12-30.
+	# Both builds ship the PDF backend, which reads its fonts unconditionally.
+	# Use sans-serif headings and drop the corresponding web font requests.
+	# Verified 2026-12-31.
+	PATCHES+=( "${FILESDIR}/${PN}-2026.12.16-system-fonts.patch" )
+	rm studio/backend/assets/pdf/Hellix-{Regular,SemiBold}.ttf \
+		studio/frontend/public/fonts/Hellix-{Regular.woff,Medium.woff,SemiBold.woff,SemiBold.woff2} || die
+
 	# Add the system-interpreter path selected by UNSLOTH_STUDIO_SYSTEM.
-	# Refreshed for 2026.12.17.
-	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-studio.patch" )
+	# Version-named since 2026.9.8: upstream reflowed the comments around both
+	# call sites there, so the copy older versions carry no longer applies.
+	# 2026.10.1 reworked studio.py, but both hunks still land after the
+	# in_studio_venv assignment. Verified 2026-10-09.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.9.12-system-studio.patch" )
 	# In the same mode, keep workers off the ~/.unsloth/studio transformers
-	# sidecars, whose --no-deps pins reject the system tokenizers. The early
-	# return sits above the GGUF-training sidecar branches too. Refreshed
-	# for 2026.12.17.
-	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-transformers.patch" )
+	# sidecars, whose --no-deps pins reject the system tokenizers. Rebased for
+	# 2026.12.3, which put a GGUF-training sidecar branch ahead of the tier
+	# check; the early return now precedes it. Refreshed for 2026.12.6, whose
+	# changed import line left the old copy applying only with fuzz.
+	# Verified 2026-12-10.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.6-system-transformers.patch" )
 	# Nor pip-install usearch into the system prefix on demand.
 	# Verified 2026-11-20.
 	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.11.7-system-hnsw.patch" )
 	# Enable NPU: run the packaged lemond and flm, not the FastFlowLM Studio
-	# fetches (directly, or through Lemonade's Ubuntu build). In system mode
-	# UNSLOTH_FLM_NPU_BIN defaults to sci-ml/fastflowlm. Refreshed for
-	# 2026.12.17. The end-to-end NPU chat (Studio loading qwen3:0.6b through
-	# /usr/bin/lemond and /opt/fastflowlm/bin/flm) was last run with the
-	# 2026.11.12 patch, lemonade 2026.47.1 and fastflowlm 1.0.13.
-	# Verified 2026-11-26.
-	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-npu.patch" )
+	# fetches (directly since 2026.11.8, or through Lemonade's Ubuntu build).
+	# 2026.11.12 added UNSLOTH_FLM_NPU_BIN for a local FastFlowLM, so the
+	# patch now only defaults that to sci-ml/fastflowlm and keeps the
+	# packaged lemond. With lemonade 2026.47.1 and fastflowlm 1.0.13 on an
+	# XDNA 2 NPU, Studio enabled the NPU, pulled qwen3:0.6b, loaded it and
+	# answered a chat through /usr/bin/lemond and /opt/fastflowlm/bin/flm,
+	# fetching no runtime of its own. Verified 2026-11-26.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.11.12-system-npu.patch" )
 
 	# find_packages includes 88 KiB of MoE tests absent from upstream's wheel.
 	# Verified 2026-09-10.
@@ -191,8 +201,6 @@ src_compile() {
 		pushd studio/frontend > /dev/null || die
 		npm ci --no-audit --no-fund || die "npm ci failed"
 		npm run build || die "vite build failed"
-		# Remove proprietary Hellix; retain OFL-1.1 fonts.
-		find dist -iname '*hellix*' -exec rm -rf {} + || die
 		popd > /dev/null || die
 	fi
 	distutils-r1_src_compile
