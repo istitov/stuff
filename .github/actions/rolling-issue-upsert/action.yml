@@ -45,6 +45,20 @@ runs:
             });
             core.info(`Appended to #${existing[0].number}`);
           } else {
+            // The close action and subsequent runs locate the tracker by label.
+            const params = { ...context.repo, name: label };
+            try {
+              await github.rest.issues.getLabel(params);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              try {
+                await github.rest.issues.createLabel(params);
+              } catch (conflict) {
+                // A concurrent run may have created it since the lookup.
+                if (conflict.status !== 422) throw conflict;
+                await github.rest.issues.getLabel(params);
+              }
+            }
             const { data: created } = await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
