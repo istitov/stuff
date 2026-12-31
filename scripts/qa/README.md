@@ -101,6 +101,14 @@ python3 scripts/qa/retention.py --gentoo /var/db/repos/gentoo > ../retention.tsv
   `eapply` calls and dynamic arrays, get independent probes. The script
   does not run shell commands from ebuilds. Check USE guards, generated
   files, line endings and preparation steps before dropping a patch.
+  In particular, check the archive column when a generic target such as
+  `CMakeLists.txt` appears in multiple inputs. An auxiliary tarball may be
+  the only cached source. For a dependent patch, replay the earlier edits
+  in recipe order with GNU patch and zero fuzz on a temporary copy.
+  Include eclass patchsets (Qt 5), DISTDIR patches (TeX Live), and earlier
+  `eapply` calls (xdna-driver). Caffe2 rewrites its compressed patch array
+  and edits CMake files before `cmake_src_prepare`. Verify that stack on
+  the prepared source even if the independent probes look clean.
   The replay accounts for jxrlib's explicit CRLF conversion before
   applying patches. An unreadable archive produces a diagnostic row and
   the remaining archives are still checked.
