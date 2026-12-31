@@ -134,3 +134,80 @@ Exit status 1 means new findings. Every version and detail counts, so a new
 release can repeat an older warning. The tool reports resolved findings
 separately. Replace the baseline only after review. Keep running the normal
 [CI gates](../../CONTRIBUTING.md#before-pushing).
+
+## Scheduled regression checks
+
+The weekly and manual nvchecker workflow runs the overlay checks in a
+read-only job. The pkgcheck container expands the ebuild metadata and
+exports the Gentoo ebuilds, mask file and cache for the Python runner.
+The job uploads the TSV reports. Run the same checks from a trusted
+checkout with a prepared Gentoo tree.
+
+```sh
+pmaint regen "$PWD"
+python3 scripts/qa/ci.py --gentoo /var/db/repos/gentoo \
+    --distdir /var/cache/distfiles --output ../qa-reports
+```
+
+Replace `--distdir /var/cache/distfiles` with `--fetch` to download the
+source sample to temporary storage. The sample covers all retained releases
+of caio, curated-tokenizers, sse-starlette, blis, confection, cymem,
+murmurhash, preshed, spacy, srsly, thinc and weasel. Downloads are limited
+to PyPI sources and spaCy's matching numbered release tag on GitHub.
+Each archive must match its Manifest. The limits are 16 MiB per archive and
+96 MiB across distinct archives. The job checks the aggregate budget
+before it downloads the first file.
+
+CI checks the expanded Python dependencies, target conflicts and patch
+application, including BLIS's double-transpose fix. For spaCy release
+archives, the checker reads the literal project name and version from
+`spacy/about.py`, runtime requirements and Python range from `setup.cfg`,
+and build requirements from `pyproject.toml`. No source code runs.
+Check the notes column for incomplete metadata. In particular, the cymem
+and murmurhash archives currently lack explicit runtime requirements.
+The bound check detects a missing upper limit, but does not compare its
+numeric value. Missing archives, empty reports and patches requiring fuzz
+fail the job. The three reviewed build bounds for caio and curated-tokenizers
+are scoped to exact versions. Revisit them when requirements change.
+
+The retention report covers the whole overlay. A new review candidate
+needs a maintainer decision. The direct dependency matrix checks llama.cpp,
+stable-diffusion-cpp and vLLM across declared backends and Python targets.
+It does not build the applications or replace a full dependency solver.
+
+The weekly and manual job also runs the ML matrix. Run it independently with
+
+```sh
+python3 scripts/qa/ml_stack.py --gentoo /var/db/repos/gentoo > ../ml_stack.tsv
+```
+
+Each visible vLLM release is checked alone and with the newest visible
+overlay ComfyUI and Unsloth releases, with Studio off. The checker uses
+one declared Python target at a time, CPU, CUDA or ROCm with gfx1100,
+distributed PyTorch and Caffe2 with Gloo, and the CPU wheel or the source
+Triton GPU provider as appropriate. It checks the
+PyTorch pin, the TorchAudio Python target and shared dependencies including
+Transformers, Tokenizers, Numba, llvmlite and NumPy.
+
+On amd64 the CPU backend requires the CPU-enabled Triton 3.8.0 fork.
+Use matching entries in `package.use` for the CPU plans.
+
+```text
+dev-python/vllm cpu -cuda -rocm
+virtual/triton cpu
+```
+
+This selects `dev-python/triton-cpu-bin`, which conflicts with the other
+providers of the same Python module. The upstream wheel also contains
+NVIDIA tools and requires acceptance of its licenses. On a host with a
+visible GPU, run CPU inference with `TRITON_DEFAULT_BACKEND=cpu`. For CUDA
+or ROCm, leave `cpu` disabled on both packages and enable the desired GPU
+backend on vLLM and its dependencies.
+
+The report lists the newest eligible provider in consumer-first order.
+A conflict on that path fails the check even if an older provider would
+work. The scope is the named packages in `ml_stack.py`, the first branch
+of each any-of group and ebuild defaults with the flags above. Blank
+cells mean the selected edges did not request that package. Other
+transitive dependencies, profile overrides, blockers and backtracking
+require an independent Portage run. Use a clean root to confirm changes.
