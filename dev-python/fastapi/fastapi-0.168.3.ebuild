@@ -48,7 +48,7 @@ python_prepare_all() {
 }
 
 pkg_postinst() {
-	optfeature "test client" dev-python/httpx
+	optfeature "test client with Starlette 1.10 or later" dev-python/httpx2
 	optfeature "templates" dev-python/jinja2
 	optfeature "forms and file uploads" dev-python/python-multipart
 	optfeature "validate emails" dev-python/email-validator
