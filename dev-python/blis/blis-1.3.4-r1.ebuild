@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_EXT=1
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 multiprocessing pypi
 
@@ -44,6 +44,11 @@ BDEPEND="
 	${DEPEND}
 "
 
+PATCHES=( "${FILESDIR}/${P}-double-transpose.patch" )
+
+EPYTEST_PLUGINS=()
+distutils_enable_tests pytest
+
 src_compile() {
 	export BLIS_ARCH="generic"
 	# Since 1.3.4 setup.py compiles BLIS objects in a thread pool sized by
@@ -51,4 +56,11 @@ src_compile() {
 	# verified 2026-10-26
 	export MAX_JOBS="$(makeopts_jobs)"
 	distutils-r1_src_compile
+}
+
+python_test() {
+	# The sdist omits blis_tests_common, required by both upstream test
+	# modules. Run the independent NumPy regression. Verified 2026-12-31.
+	cd "${BUILD_DIR}" || die
+	epytest "${S}/tests/test_double_transpose.py"
 }
