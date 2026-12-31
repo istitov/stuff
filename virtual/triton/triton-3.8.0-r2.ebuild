@@ -7,10 +7,10 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit python-r1
 
-DESCRIPTION="Virtual for the Triton GPU-kernel compiler (source build or binary wheel)"
+DESCRIPTION="Virtual for the Triton kernel compiler (source build or binary wheel)"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="triton-wheel"
+IUSE="cpu triton-wheel"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 # Portage tries last an || branch that would downgrade an installed package,
@@ -20,11 +20,14 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 # verified 2026-12-09 with vllm-0.35.0 over an installed triton-bin-3.9.0
 RDEPEND="
 	${PYTHON_DEPS}
-	triton-wheel? ( ~dev-python/triton-bin-${PV}[${PYTHON_USEDEP}] )
-	!triton-wheel? (
-		|| (
-			~dev-python/triton-${PV}[${PYTHON_USEDEP}]
-			~dev-python/triton-bin-${PV}[${PYTHON_USEDEP}]
+	cpu? ( ~dev-python/triton-cpu-bin-${PV}[${PYTHON_USEDEP}] )
+	!cpu? (
+		triton-wheel? ( ~dev-python/triton-bin-${PV}[${PYTHON_USEDEP}] )
+		!triton-wheel? (
+			|| (
+				~dev-python/triton-${PV}[${PYTHON_USEDEP}]
+				~dev-python/triton-bin-${PV}[${PYTHON_USEDEP}]
+			)
 		)
 	)
 "

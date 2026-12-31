@@ -6,6 +6,7 @@
     <name>Ivan S. Titov</name>
   </maintainer>
   <use>
+    <flag name="cpu">Use the CPU-enabled <pkg>dev-python/triton-cpu-bin</pkg> wheel for x86 vLLM inference</flag>
     <flag name="triton-wheel">Use <pkg>dev-python/triton-bin</pkg>, the upstream binary wheel, as the provider instead of a source build</flag>
   </use>
 </pkgmetadata>
