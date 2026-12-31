@@ -123,6 +123,27 @@ catalogue-version 1.0
         self.assertEqual(error.exception.code, 2)
         self.assertEqual(target.read_text(), "reviewed")
 
+    def test_digest_write_failure_leaves_no_partial_output(self):
+        target = self.root / "candidates"
+        args = ["digests", "--output", str(target), "--index-dir", ".", "--replay", "."]
+        original = Path.write_text
+
+        def write(path, *args, **kwargs):
+            if path.name == "texlive_git.json":
+                raise OSError("no space")
+            return original(path, *args, **kwargs)
+
+        with (
+            patch.object(sys, "argv", args),
+            patch.object(sys, "stderr", io.StringIO()) as errors,
+            patch.object(digests, "generate", return_value={"indexes": {}, "git": []}),
+            patch.object(Path, "write_text", write),
+            self.assertRaises(SystemExit),
+        ):
+            digests.main()
+        self.assertIn("no space", errors.getvalue())
+        self.assertEqual(list(self.root.iterdir()), [self.path])
+
     def test_scoped_git_members(self):
         path = "RELOC/scripts/run"
         pin = {

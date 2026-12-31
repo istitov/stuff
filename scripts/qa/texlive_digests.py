@@ -5,6 +5,7 @@ import json
 import lzma
 import re
 import tarfile
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -129,13 +130,24 @@ def main():
     )
     parser.add_argument("--output", type=Path, required=True, help="new directory")
     args = parser.parse_args()
+    if args.output.exists() or args.output.is_symlink():
+        parser.error(f"Output already exists: {args.output}")
     try:
         candidates = generate(args.root, args.index_dir, args.replay)
-        args.output.mkdir()
-        for name, data in candidates.items():
-            path = args.output / f"texlive_{name}.json"
-            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
-    except (OSError, ValueError, KeyError, tarfile.TarError, lzma.LZMAError) as error:
+        # Publish both files together on the same filesystem.
+        with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
+            for name, data in candidates.items():
+                path = Path(tmp) / f"texlive_{name}.json"
+                path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
+            Path(tmp).rename(args.output)
+    except (
+        OSError,
+        EOFError,
+        ValueError,
+        KeyError,
+        tarfile.TarError,
+        lzma.LZMAError,
+    ) as error:
         parser.error(str(error))
 
 
