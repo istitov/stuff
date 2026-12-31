@@ -145,6 +145,14 @@ S="${WORKDIR}"
 
 texlive-module_src_unpack() {
 	unpack ${A}
+	texlive-module_relocate
+}
+
+# @FUNCTION: texlive-module_relocate
+# @DESCRIPTION:
+# Relocate the unpacked module files. Packages with additional distfiles
+# can unpack their TeX archives separately and then call this function.
+texlive-module_relocate() {
 	local RELOC_TARGET=texmf-dist
 
 	sed -n -e 's:\s*RELOC/::p' tlpkg/tlpobj/* > "${T}/reloclist" || die
