@@ -469,3 +469,33 @@ reduced release coverage fail the check. Before updating the pins, repeat
 the install for both years, verify removal of old classes and test the
 launchers against the replacement libraries. A disappearing match alone
 does not establish a fix.
+
+## Offline npm builds
+
+Generate the NPM_PACKAGES assignment from the actual release in WORKDIR.
+Run the command from the overlay root, passing one npm CPU name per
+supported build architecture. Hollama uses both x64 and arm64. Unsloth
+Desktop uses x64 and its lockfile is under studio/frontend.
+
+```sh
+python3 scripts/qa/npm_deps.py --cpu x64 --cpu arm64 /path/to/package-lock.json
+```
+
+Replace the complete assignment before inheriting npm-offline, regenerate
+the Manifest, then repeat with `--distdir /path/to/distfiles` to verify every
+SHA512 digest. Inspect changes to the lockfile's licenses, Node requirements
+and lifecycle scripts. Test with an empty build directory and npm cache.
+Only optional packages incompatible with Linux or every selected CPU
+are filtered. Bundled entries ship inside the parent tarball. Unsupported
+sources and conflicting integrity pins need review before a bump.
+
+Use `--cpu arm` for 32-bit ARM. For separately selectable frontends,
+generate each lock's pins independently. Put shared pins in
+`NPM_PACKAGES` and use `$(npm_offline_uris "${extra_pins}")` for the
+additional entries under each USE flag. Ensure that selecting either
+frontend pulls in the shared entries and disabling both pulls in none.
+
+If the upstream build system runs npm itself, call `npm_offline_cache`
+before it starts. This seeds the cache from the active distfiles without
+installing dependencies. Keep the offline settings in each build phase
+that runs npm. For a single direct install, use `npm_offline_ci`.
