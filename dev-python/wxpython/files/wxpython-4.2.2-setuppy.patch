@@ -3,7 +3,7 @@ https://bugs.gentoo.org/909973
 
 --- a/setup.py
 +++ b/setup.py
-@@ -113,6 +113,7 @@
+@@ -70,6 +70,7 @@
      """
      user_options = [
          ('skip-build', None, 'skip building the C/C++ code (assumes it has already been done)'),
@@ -11,7 +11,7 @@ https://bugs.gentoo.org/909973
          ]
      boolean_options = ['skip-build']
  
-@@ -120,6 +121,7 @@
+@@ -77,6 +78,7 @@
      def initialize_options(self):
          orig_build.initialize_options(self)
          self.skip_build = '--skip-build' in sys.argv
@@ -19,7 +19,7 @@ https://bugs.gentoo.org/909973
  
      def finalize_options(self):
          orig_build.finalize_options(self)
-@@ -135,7 +137,7 @@
+@@ -92,7 +94,7 @@
                  'message and the wxWidgets and Phoenix build steps in the future.\n')
  
              # Use the same Python that is running this script.
@@ -28,11 +28,11 @@ https://bugs.gentoo.org/909973
              cmd = ' '.join(cmd)
              runcmd(cmd)
  
-@@ -143,7 +145,6 @@
+@@ -100,7 +102,6 @@
          # build/lib folder like normal.
          orig_build.run(self)
  
 -
  def _cleanup_symlinks(cmd):
      # Clean out any libwx* symlinks in the build_lib folder, as they will
-     # turn into copies in the egg since zip files can't handle symlinks.
+     # turn into copies in the wheel since zip files can't handle symlinks.
