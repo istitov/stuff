@@ -18,13 +18,24 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+# The wheel omits HTTPX, but SSEError inherits httpx.TransportError.
+# HTTPX2 has a separate exception hierarchy. Verified 2026-12-31.
 RDEPEND="
 	dev-python/httpx[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
+	test? (
+		dev-python/sse-starlette[${PYTHON_USEDEP}]
+		dev-python/starlette[${PYTHON_USEDEP}]
+	)
 "
 
-# Tests remain restricted pending validation of the asynchronous fixtures.
-RESTRICT="test"
+EPYTEST_PLUGINS=( pytest-asyncio )
+distutils_enable_tests pytest
+
+python_test() {
+	# setup.cfg enables coverage of the source tree, but we test the installed wheel.
+	epytest -o addopts=
+}
