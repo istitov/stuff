@@ -10,21 +10,25 @@ on:
     branches: [master]
     paths:
       - '*/**.ebuild'
+      - '*/*/Manifest'
+      - '*/*/files/**'
       - 'scripts/nvchecker/**'
+      - 'scripts/qa/**'
       - '.github/workflows/nvchecker.yml'
   pull_request:
     branches: [master]
     paths:
       - '*/**.ebuild'
+      - '*/*/Manifest'
+      - '*/*/files/**'
       - 'scripts/nvchecker/**'
+      - 'scripts/qa/**'
       - '.github/workflows/nvchecker.yml'
 
-# Scope serialization by event_name + ref so a Monday-morning PR
-# doesn't queue behind the weekly upstream fetch. Runs serialize within
-# the same event class and ref. Scheduled and manual dispatch runs use
-# different groups, so they are not serialized with each other.
+# Manual and scheduled reports on the same ref share one queue so an
+# older report cannot close a newer review. Keep PR and push checks separate.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && 'schedule' || github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -58,6 +62,9 @@ jobs:
       - name: Test release selection and advisory matching
         run: python3 -m unittest discover -s scripts/nvchecker/tests
 
+      - name: Test overlay audit tools
+        run: python3 -m unittest discover -s scripts/qa
+
       - name: Regenerate nvchecker.toml and verify no drift
         run: |
           set -euo pipefail
@@ -68,6 +75,131 @@ jobs:
             exit 1
           fi
           echo "scripts/nvchecker/nvchecker.toml is up-to-date with generate.py."
+
+  bundle-audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Expand eclass and ebuild source URLs
+        uses: docker://ghcr.io/pkgcore/pkgcheck:latest
+        with:
+          entrypoint: /usr/bin/bash
+          args: >-
+            -ec "pmaint sync --import-masters . && pmaint regen $PWD"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/nvchecker/requirements.txt
+      - run: pip install --user -r scripts/nvchecker/requirements.txt
+      - name: Check extra-stuff tags and bundle availability
+        run: python3 scripts/qa/distfiles.py --tags --remote bundles
+
+  overlay-regressions:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      tex-review: ${{ steps.tex-result.outputs.review }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare overlay and Gentoo metadata
+        uses: docker://ghcr.io/pkgcore/pkgcheck:latest
+        with:
+          entrypoint: /usr/bin/bash
+          args: >-
+            -ec "pmaint sync --import-masters . && bash scripts/qa/ci-metadata.sh .qa-gentoo"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/nvchecker/requirements.txt
+      - run: pip install --user -r scripts/nvchecker/requirements.txt
+      - name: Check USE combinations, ML stacks, retention, dependencies and patch application
+        run: python3 scripts/qa/ci.py --gentoo .qa-gentoo --output qa-reports --fetch
+      - name: Check TeX Live collection coverage and bundled component advisories
+        if: success() || failure()
+        id: tex
+        run: >-
+          python3 scripts/qa/texlive_components.py --output qa-reports
+          --fetch --advisories --snapshot-issue
+      - name: Identify TeX Live snapshot changes
+        id: tex-result
+        if: ${{ !cancelled() && steps.tex.outcome != 'skipped' }}
+        env:
+          AUDIT_RESULT: ${{ steps.tex.outcome }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+
+          report = json.loads(Path("qa-reports/texlive-summary.json").read_text())
+          drift = report["snapshot_drift"]
+          if not isinstance(drift, list) or not all(isinstance(s, str) and s for s in drift):
+              raise SystemExit("Invalid TeX Live snapshot report")
+          if drift:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print("### TeX Live snapshots pending review", file=summary)
+                  for item in drift:
+                      print("-", item, file=summary)
+          if drift or os.environ["AUDIT_RESULT"] == "success":
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("review=" + ("yes" if drift else "no"), file=out)
+          PYTHON
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: overlay-regressions
+          path: |
+            qa-reports/*.tsv
+            qa-reports/texlive-files.tsv.gz
+            qa-reports/texlive-summary.json
+          if-no-files-found: warn
+
+  # Keep issue writes separate from the runner that processes archives.
+  texlive-review:
+    needs: overlay-regressions
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/master' &&
+      (needs.overlay-regressions.outputs.tex-review == 'yes' ||
+      (needs.overlay-regressions.result == 'success' &&
+      needs.overlay-regressions.outputs.tex-review == 'no'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Track changed TeX Live snapshots
+        if: needs.overlay-regressions.outputs.tex-review == 'yes'
+        uses: ./.github/actions/rolling-issue-upsert
+        with:
+          label: texlive-snapshot
+          title: Review changed TeX Live snapshots
+          body: |
+            Review the changed TLPDB and container checksums before updating
+            the source mappings. The [run summary](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            lists the changes. See `texlive-summary.json` in the
+            `overlay-regressions` artifact for the full report.
+      - name: Close the review after a clean scan
+        if: needs.overlay-regressions.outputs.tex-review == 'no'
+        uses: ./.github/actions/rolling-issue-close
+        with:
+          label: texlive-snapshot
+          comment: The TeX Live snapshot and advisory checks are clear.
 
   security-scan:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -94,11 +226,21 @@ jobs:
           python3 scripts/nvchecker/security_audit.py --gentoo "$RUNNER_TEMP/gentoo" \
             --json "$RUNNER_TEMP/advisories.json" --fail-on-unmasked \
             | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Monitor upstream backport changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          python3 scripts/nvchecker/backport_watch.py --json "$RUNNER_TEMP/backports.json" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: security-advisories
-          path: ${{ runner.temp }}/advisories.json
+          path: |
+            ${{ runner.temp }}/advisories.json
+            ${{ runner.temp }}/backports.json
           if-no-files-found: error
 
   drift-scan:
