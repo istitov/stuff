@@ -49,8 +49,8 @@ index 5beb69edd12fd..36a34c54de58b 100644
  #include <asm/page.h>
  #include "ima.h"
 @@ -294,3 +296,36 @@ void __init ima_load_kexec_buffer(void)
-                pr_debug("Error restoring the measurement list: %d\n", rc);
-        }
+ 		pr_debug("Error restoring the measurement list: %d\n", rc);
+ 	}
  }
 +
 +/*
