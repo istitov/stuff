@@ -666,6 +666,12 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # The native installer publishes separate latest and stable channels.
+    "dev-util/claude-code": {
+        "source": "regex",
+        "url": "https://downloads.claude.ai/claude-code-releases/latest",
+        "regex": r"^\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$",
+    },
     # The source archive index is split by minor series; Kitware's tags
     # expose final releases from all series in a single feed.
     "sci-libs/vtk": {
