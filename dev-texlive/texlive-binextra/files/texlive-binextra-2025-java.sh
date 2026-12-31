@@ -57,10 +57,13 @@ binextra_classpath texplate/texplate.jar "${lang}"
 # logging implementation are bundled twice. The maintained Logback needs
 # Java 11, as does the JavaFX bundled in the main JAR. Verified 2026-12-31.
 rm tlcockpit/tlcockpit-jdk8.jar || die
-sed -i '/^case .*javaVersion/,/^esac/c\
-case "$javaVersion" in\
-  *\\"1.*|*\\"9.*|*\\"10.*) echo "TLCockpit requires Java 11 or later" >\&2; exit 1 ;;\
-esac\
+# JAVA_TOOL_OPTIONS can print a banner before the actual version.
+sed -i '/^javaVersion=/,/^esac/c\
+javaVersion=$(java -version 2>\&1)\
+if [[ ! $javaVersion =~ version[[:space:]]+\\"([0-9]+) ]] || (( BASH_REMATCH[1] < 11 )); then\
+  echo "TLCockpit requires Java 11 or later" >\&2\
+  exit 1\
+fi\
 jar=tlcockpit.jar' tlcockpit/tlcockpit.sh || die
 zip -qd tlcockpit/tlcockpit.jar 'com/fasterxml/*' 'org/json4s/*' \
 	'ch/qos/logback/*' 'org/slf4j/*' 'META-INF/maven/com.fasterxml.*' \
