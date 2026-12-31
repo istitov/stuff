@@ -5,7 +5,7 @@ diff --git a/cmake/OpenCVCompilerOptimizations.cmake b/cmake/OpenCVCompilerOptim
 index 970dd28903..b56892bb12 100644
 --- a/cmake/OpenCVCompilerOptimizations.cmake
 +++ b/cmake/OpenCVCompilerOptimizations.cmake
-@@ -156,12 +156,12 @@ if(";${CPU_BASELINE};" MATCHES ";NATIVE;" OR ";${CPU_BASELINE};" MATCHES ";HOST;
+@@ -164,12 +164,12 @@ if(";${CPU_BASELINE};" MATCHES ";NATIVE;" OR ";${CPU_BASELINE};" MATCHES ";HOST;
    set(_add_native_flag ON)
  elseif(";${CPU_BASELINE};" MATCHES ";DETECT;")
    set(CPU_BASELINE_DETECT ON)
@@ -23,4 +23,4 @@ index 970dd28903..b56892bb12 100644
 +#  set(CPU_BASELINE_DETECT ON)
  endif()
  
- if(X86 OR X86_64)
+ # For platforms which don't allow enabling of extra instruction sets with separate compiler options.
