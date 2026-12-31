@@ -111,12 +111,7 @@ src_unpack() {
 src_prepare() {
 	cmake_src_prepare
 
-	# Patch missing <fstream> for GCC 17 only when the pinned llama.cpp lacks
-	# upstream's fix. b10760 includes it. Verified 2026-09-11
 	pushd "${LLAMACPP_S}" >/dev/null || die
-	if ! grep -q '#include <fstream>' common/common.h; then
-		eapply "${FILESDIR}/${PN}-gcc17-fstream.patch"
-	fi
 	# Since b13265 the Vulkan backend fetches and builds a private Shaderc at
 	# configure time; link the system one, as sci-misc/llama-cpp does. The
 	# pin wants Shaderc 2026.4 with glslang 16.6. verified 2026-12-18
