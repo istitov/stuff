@@ -45,7 +45,7 @@ PATCHES=(
 	# With USE="rocm vulkan", hipcc emits the host-only Vulkan VAE tile
 	# table into the device image and the device link fails. verified
 	# 2026-12-20
-	"${FILESDIR}/${PN}-0_pre1263-vulkan-vae-hipcc.patch"
+	"${FILESDIR}/${PN}-0_pre1352-vulkan-vae-hipcc.patch"
 	# Since ggml 1b15aef8 the Vulkan backend fetches and builds a private
 	# Shaderc at configure time; same patch as sci-misc/llama-cpp.
 	# verified 2026-12-28
