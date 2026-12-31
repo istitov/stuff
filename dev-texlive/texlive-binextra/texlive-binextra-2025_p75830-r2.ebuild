@@ -207,16 +207,38 @@ TEXLIVE_MODULE_SRC_CONTENTS="
 "
 inherit texlive-module
 
+# The TeX snapshots contain application JARs with obsolete logging libraries.
+# Keep the replacement JARs intact alongside each application. The system
+# Log4j API 2.26.0 predates GHSA-qv9r-c865-cp47. Verified 2026-12-31.
+LOG4J_V=2.26.1
+LOGBACK_V=1.6.10
+SLF4J_V=2.0.20
+MAVEN_BASE="https://repo.maven.apache.org/maven2"
+SRC_URI+="
+	${MAVEN_BASE}/org/apache/logging/log4j/log4j-api/${LOG4J_V}/log4j-api-${LOG4J_V}.jar
+	${MAVEN_BASE}/org/apache/logging/log4j/log4j-core/${LOG4J_V}/log4j-core-${LOG4J_V}.jar
+	${MAVEN_BASE}/org/apache/logging/log4j/log4j-slf4j2-impl/${LOG4J_V}/log4j-slf4j2-impl-${LOG4J_V}.jar
+	${MAVEN_BASE}/ch/qos/logback/logback-classic/${LOGBACK_V}/logback-classic-${LOGBACK_V}.jar
+	${MAVEN_BASE}/ch/qos/logback/logback-core/${LOGBACK_V}/logback-core-${LOGBACK_V}.jar
+	${MAVEN_BASE}/org/slf4j/slf4j-api/${SLF4J_V}/slf4j-api-${SLF4J_V}.jar
+"
+
 DESCRIPTION="TeXLive TeX auxiliary programs"
 
-LICENSE="Apache-2.0 Artistic BSD BSD-2 FDL-1.1+ GPL-1+ GPL-2 GPL-3 GPL-3+ LPPL-1.0 LPPL-1.2 LPPL-1.3 LPPL-1.3c MIT TeX TeX-other-free public-domain"
+LICENSE="Apache-2.0 Artistic BSD BSD-2 FDL-1.1+ GPL-1+ GPL-2 GPL-3 GPL-3+ LPPL-1.0 LPPL-1.2 LPPL-1.3 LPPL-1.3c MIT TeX TeX-other-free public-domain || ( EPL-2.0 LGPL-2.1 )"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 COMMON_DEPEND="
 	>=dev-texlive/texlive-basic-2025
 "
+BDEPEND="
+	app-arch/unzip
+	app-arch/zip
+"
 RDEPEND="
 	${COMMON_DEPEND}
+	>=dev-java/commons-io-2.22.0:0
+	>=dev-java/commons-lang-3.22.0:0
 	>=app-text/dvisvgm-3.2.2
 	>=app-text/pdfjam-3.12
 	>=dev-tex/bibtexu-3.72
@@ -321,6 +343,21 @@ TEXLIVE_MODULE_BINLINKS="
 	pdfcrop:rpdfcrop
 	texdef:latexdef
 "
+
+src_unpack() {
+	local archive
+	for archive in ${A}; do
+		[[ ${archive} == *.jar ]] || unpack "${archive}"
+	done
+	texlive-module_relocate
+}
+
+src_prepare() {
+	default
+	pushd texmf-dist/scripts >/dev/null || die
+	source "${FILESDIR}/${PN}-2025-java.sh" || die
+	popd >/dev/null || die
+}
 
 src_install() {
 	texlive-module_src_install
