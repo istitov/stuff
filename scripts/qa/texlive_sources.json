@@ -1,0 +1,22 @@
+[
+  {
+    "archive": "dviasm.r71902.tar.xz",
+    "sha512": "a0e389f0fd3ffa2aaeb3a4a4e2d500ec4c0184746f6710bad766d5cb3162fbc800b634496d4215f7253ec5fb0d2923e83bcd9a4d4e129ca1cae14220a55974e2",
+    "path": "texmf-dist/scripts/dviasm/dviasm.py",
+    "sha256": "06feea390088c4708b296d98e0d79e206339c05c4781fa7ff7d07d31fe922791",
+    "ecosystem": "GIT",
+    "name": "aminophen/dviasm",
+    "version": "65426b584f5371dfbc028a6aac15ad843732b624",
+    "evidence": "aminophen/dviasm release 20240725. Identical after replacing the single $RELEASEDATE token with 20240725."
+  },
+  {
+    "archive": "spix.r65050.tar.xz",
+    "sha512": "e0447cedced73a9544b837c555f3d42995b5fa5e23ba737b6794e11e7fa391969c2156ae89d6e7e18140dae0e0c9b0f2d5d6036c4fda3d236790abb21fc8d9ed",
+    "path": "texmf-dist/scripts/spix/spix.py",
+    "sha256": "816ac3ac2851072a01437743ecfce3433ea5dc7238d2f6b8533ec6a7ee3a6bf9",
+    "ecosystem": "PyPI",
+    "name": "spix",
+    "version": "1.3.0",
+    "evidence": "Byte-identical to spix.py in the PyPI spix-1.3.0-py3-none-any.whl release."
+  }
+]

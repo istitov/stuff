@@ -1,0 +1,607 @@
+{
+  "2025-final": {
+    "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final/tlpkg/texlive.tlpdb.xz",
+    "collections": 39,
+    "references": 10928,
+    "bin_targets": 175,
+    "packages": {
+      "dev-texlive/texlive-basic-2025_p72890": {
+        "containers_sha256": "5d45401d43f85bef84d4aec8ec1ac7abb2c024ea6c003cfb4d07b52f011ea311",
+        "references": 63,
+        "bin_targets": 2
+      },
+      "dev-texlive/texlive-bibtexextra-2025_p75480": {
+        "containers_sha256": "51c4f325215a38ab01ca969d05f59cffbc9cb41920f47805a9c37d71818481eb",
+        "references": 363,
+        "bin_targets": 15,
+        "reviewed": [
+          "bib2gls.r76845.tar.xz",
+          "bibcop.r75042.tar.xz",
+          "bibtexperllibs.r76255.tar.xz",
+          "citation-style-language.r77677.tar.xz",
+          "crossrefware.r76407.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-binextra-2025_p75830": {
+        "containers_sha256": "ba6ed2f784292033530ac1b9cec58459762fe7ad1b8fe4075e4b02253f67c989",
+        "references": 196,
+        "bin_targets": 78,
+        "reviewed": [
+          "arara.r75653.tar.xz",
+          "checklistings.r38300.tar.xz",
+          "chklref.r52649.tar.xz",
+          "ctan-o-mat.r51578.tar.xz",
+          "digestif.r72163.tar.xz",
+          "dviasm.r71902.tar.xz",
+          "dviinfox.r59216.tar.xz",
+          "easydtx.r72952.tar.xz",
+          "expltools.r77605.tar.xz",
+          "ketcindy.r58661.tar.xz",
+          "l3sys-query.r77677.tar.xz",
+          "latex2nemeth.r76924.tar.xz",
+          "latexindent.r76064.tar.xz",
+          "light-latex-make.r66473.tar.xz",
+          "ltximg.r59335.tar.xz",
+          "make4ht.r78152.tar.xz",
+          "pdfcrop.r66862.tar.xz",
+          "pythontex.r77892.tar.xz",
+          "runtexshebang.r68882.tar.xz",
+          "spix.r65050.tar.xz",
+          "sqltex.r72396.tar.xz",
+          "sty2dtx.r76924.tar.xz",
+          "tex4ebook.r78153.tar.xz",
+          "texdef.r74067.tar.xz",
+          "texdoc.r73876.tar.xz",
+          "texosquery.r77677.tar.xz",
+          "texplate.r71963.tar.xz",
+          "tlcockpit.r54857.tar.xz",
+          "xindex.r77848.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-context-2025_p75426": {
+        "containers_sha256": "623ec53f818bd30534dadeafafbaff7dae4074f1ed01c90d91ea3b8fb2d0d5f5",
+        "references": 44,
+        "bin_targets": 2,
+        "reviewed": [
+          "context-legacy.r78011.tar.xz",
+          "context.r78011.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-fontsextra-2025_p77044": {
+        "containers_sha256": "2189a61e5d8a04277b1343f54ce6e2444d28b4a1e8d027b672b0df0866424ec5",
+        "references": 830,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-fontsrecommended-2025_p54074": {
+        "containers_sha256": "8a5c9b726c1de554c2a0dea6b393a8416e91aa7f5e25fe1fba59ecc0d3f2c072",
+        "references": 62,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-fontutils-2025_p61207": {
+        "containers_sha256": "23014f8a423781ec9b212e7edd67aa8376b623004809f9c19eda1b5218e3bcc6",
+        "references": 26,
+        "bin_targets": 12,
+        "reviewed": [
+          "albatross.r73436.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-formatsextra-2025_p72250": {
+        "containers_sha256": "50fe5c050acea5ae1fd2e59058b2aef35e4c0b7f28c8df77f0ba92f54f29a91e",
+        "references": 39,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-games-2025_p76381": {
+        "containers_sha256": "cd451f13dd23ff7e009469326941c6723e41d50410b3b0d545a24ac0294e3daf",
+        "references": 150,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-humanities-2025_p75384": {
+        "containers_sha256": "768332e2b8ff7e5848ac0bb99302420a90843788997d904cec3c236cc5564a7a",
+        "references": 149,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langarabic-2025_p78046": {
+        "containers_sha256": "3695ab62c2a12275fc741ea3cebb3023c13fe40d96ec1e52a789e8fef3e181a4",
+        "references": 74,
+        "bin_targets": 0,
+        "reviewed": [
+          "arabluatex.r67201.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langchinese-2025_p77432": {
+        "containers_sha256": "0d6ffc1441a62991e892d3f392ca8b844722d1b3f45c164284a34207c0b220de",
+        "references": 73,
+        "bin_targets": 0,
+        "reviewed": [
+          "luatex-cn.r78200.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langcjk-2025_p65824": {
+        "containers_sha256": "bec8a0c24d7e510deb5e4c0de7a6d3163bb7b19e6ff1e9f6eeabe677d4ed1122",
+        "references": 40,
+        "bin_targets": 2,
+        "reviewed": [
+          "cjk-gs-integrate.r59705.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langcyrillic-2025_p69727": {
+        "containers_sha256": "96f748c48f4480bb60b4ed149dd32b145bcb66eba1cc75aa50c2aa3dae4e8e0d",
+        "references": 91,
+        "bin_targets": 2
+      },
+      "dev-texlive/texlive-langczechslovak-2025_p54074": {
+        "containers_sha256": "5278a14add104348fb7db3a5b35df626b43e54eea74b223e96f8abe871c40ace",
+        "references": 21,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langenglish-2025_p74022": {
+        "containers_sha256": "fd0f25057b9ccc7801e15e0ddcd0f0f565342c38049ea4029cf0796d347ad373",
+        "references": 78,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langeuropean-2025_p73414": {
+        "containers_sha256": "41d963f00ec36b1fbcf56a2c07c913e5eef78206a43756e631b79c9a5c435b98",
+        "references": 142,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langfrench-2025_p72499": {
+        "containers_sha256": "bd3487c55107eee5b9eb91feb7344201879055586a9a6c8cceb57746d13ffbe9",
+        "references": 92,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langgerman-2025_p74675": {
+        "containers_sha256": "28f73f8f41d3d6786e1614650615b0a2912f651a1516b5c01b6d3902e6b021d8",
+        "references": 76,
+        "bin_targets": 0,
+        "reviewed": [
+          "autotype.r76924.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langgreek-2025_p65038": {
+        "containers_sha256": "0a1739e5f430ff5de290e3e8ffd95c187dfc778ea709ff478598657cea10fe9b",
+        "references": 58,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langitalian-2025_p72943": {
+        "containers_sha256": "d038ac4235f57cb79e75ac301821ef107d07b77e971d4336c15a6ed96c4a9905",
+        "references": 38,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langjapanese-2025_p76651": {
+        "containers_sha256": "648c11366ae788bab883f8f7f94ed75f5a962e94f076138519563207a074541a",
+        "references": 146,
+        "bin_targets": 6,
+        "reviewed": [
+          "convbkmk.r49252.tar.xz",
+          "luatexja.r78116.tar.xz",
+          "ptex-fontmaps.r65953.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langkorean-2025_p54074": {
+        "containers_sha256": "5cf483396aa219cc817bd0e83d4fc755f949112def1db418b74f06bb8a3d65f4",
+        "references": 24,
+        "bin_targets": 3
+      },
+      "dev-texlive/texlive-langother-2025_p74620": {
+        "containers_sha256": "19deb5e3d9b90ca1e3ddf13bbcee477e055b70570971e57728096cbdf4f5b418",
+        "references": 136,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langpolish-2025_p54074": {
+        "containers_sha256": "3831a80d9b8087fa47c23d791a74b5f27bced172927b1d560ceaca684de584b7",
+        "references": 34,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langportuguese-2025_p73303": {
+        "containers_sha256": "8bc59848542683fb62d17c91029793212c4ae6a8a5dce1478b1b2aa2583cb97d",
+        "references": 24,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langspanish-2025_p72203": {
+        "containers_sha256": "e155a6615e5ec185f43382427d12f0e1fb623df9318dd4ebdc3bc389c9203802",
+        "references": 25,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-latex-2025_p77034": {
+        "containers_sha256": "94505e94a55145dc888c4d56649ff6587a78a861acb42cadc40129da30d6374b",
+        "references": 171,
+        "bin_targets": 1,
+        "reviewed": [
+          "lua-uni-algos.r76195.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-latexextra-2025_p78212": {
+        "containers_sha256": "4ac8e1da8c4ea71bba0b9ec979252719100dfebcd5af13b52498da62f4a931f4",
+        "references": 4219,
+        "bin_targets": 18,
+        "reviewed": [
+          "l3build.r77170.tar.xz",
+          "pagelayout.r71937.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-latexrecommended-2025_p77082": {
+        "containers_sha256": "d936cb1228ae63ed05f04e121aa63b400ab385d76b19d8852d3b38c53827f12f",
+        "references": 192,
+        "bin_targets": 3,
+        "reviewed": [
+          "lua-unicode-math.r77677.tar.xz",
+          "thumbpdf.r62518.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-luatex-2025_p77773": {
+        "containers_sha256": "0bd4ef6ce2cac27a6d55e5726dfd7c4de14d1b13edc22725c94d2645602cc326",
+        "references": 274,
+        "bin_targets": 3,
+        "reviewed": [
+          "lua-placeholders.r70850.tar.xz",
+          "lua-uca.r74807.tar.xz",
+          "lua-visual-debug.r77207.tar.xz",
+          "luacas.r67247.tar.xz",
+          "lualibs.r67994.tar.xz",
+          "luamml.r78222.tar.xz",
+          "luaotfload.r74324.tar.xz",
+          "luavlna.r77677.tar.xz",
+          "luaxml.r78116.tar.xz",
+          "pyluatex.r77677.tar.xz",
+          "texfindpkg.r72937.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-mathscience-2025_p77561": {
+        "containers_sha256": "84c32b000951b6bef36d975942f504c6831e4661ac7c8446eadf37f5945631d9",
+        "references": 744,
+        "bin_targets": 2,
+        "reviewed": [
+          "eolang.r77164.tar.xz",
+          "jupynotex.r75037.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-metapost-2025_p73627": {
+        "containers_sha256": "a9c7c7b70f6823f939d67ccc48b254243d5c0725d8058902f6cbf28e958545f8",
+        "references": 114,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-music-2025_p76267": {
+        "containers_sha256": "b91088483431dce2b8a16b185756dd6095951c22845d3d4dfa4f56faa2b7361b",
+        "references": 78,
+        "bin_targets": 6,
+        "reviewed": [
+          "gregoriotex.r74348.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-pictures-2025_p77389": {
+        "containers_sha256": "ea941b57cb9cbc24275a7b84c655bbacfe047f582ce9f253bcc2fae42988f78b",
+        "references": 640,
+        "bin_targets": 11,
+        "reviewed": [
+          "memoize.r73025.tar.xz",
+          "pgfplots.r77677.tar.xz",
+          "puyotikz.r57254.tar.xz",
+          "tkz-elements.r78014.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-plaingeneric-2025_p75599": {
+        "containers_sha256": "1a04ed6700cb84a2b8ec895c664e7bd4aea08127f2731b22204ffe24097432e9",
+        "references": 253,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-pstricks-2025_p77232": {
+        "containers_sha256": "6dece00c1a51a7951fade9f2ee5b1aa339c4c535b21d6a2b5b406a33df3b9f15",
+        "references": 264,
+        "bin_targets": 3
+      },
+      "dev-texlive/texlive-publishers-2025_p77889": {
+        "containers_sha256": "12903048e9fee1d5b0bfc2d5fe3321ff1c30442000816b0be2db7059efff01d3",
+        "references": 798,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-xetex-2025_p71515": {
+        "containers_sha256": "297dc8f739f3b6adfe283550d6f33a5ba56092c73d26e48341ef8697c2d66ba2",
+        "references": 87,
+        "bin_targets": 2
+      }
+    }
+  },
+  "2026-09-11": {
+    "url": "https://texlive.info/tlnet-archive/2026/09/11/tlnet/tlpkg/texlive.tlpdb.xz",
+    "collections": 39,
+    "references": 11171,
+    "bin_targets": 174,
+    "packages": {
+      "dev-texlive/texlive-basic-2026_p72890": {
+        "containers_sha256": "51837b2d8ab204e3fedf906c87e47fa80e5626bace27af522af172c4082c37a0",
+        "references": 62,
+        "bin_targets": 2
+      },
+      "dev-texlive/texlive-bibtexextra-2026_p79975": {
+        "containers_sha256": "9e1748326478d531aecf04a41b380ff3112b8de441aa0d65f2b828aed0b875c9",
+        "references": 372,
+        "bin_targets": 15,
+        "reviewed": [
+          "bib2gls.r76845.tar.xz",
+          "bibcop.r80125.tar.xz",
+          "bibtexperllibs.r79466.tar.xz",
+          "citation-style-language.r78491.tar.xz",
+          "crossrefware.r79457.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-binextra-2026_p80064": {
+        "containers_sha256": "5afb538d3b98bf31ca97992eb62cf020515423327dfa0d48fb6c7cff4a4af2b3",
+        "references": 201,
+        "bin_targets": 77,
+        "reviewed": [
+          "arara.r79461.tar.xz",
+          "checklistings.r38300.tar.xz",
+          "chklref.r52649.tar.xz",
+          "ctan-o-mat.r51578.tar.xz",
+          "digestif.r72163.tar.xz",
+          "dviasm.r71902.tar.xz",
+          "dviinfox.r59216.tar.xz",
+          "easydtx.r72952.tar.xz",
+          "ketcindy.r58661.tar.xz",
+          "l3sys-query.r77682.tar.xz",
+          "latex2nemeth.r79618.tar.xz",
+          "latexindent.r79306.tar.xz",
+          "light-latex-make.r66473.tar.xz",
+          "ltximg.r59335.tar.xz",
+          "make4ht.r78133.tar.xz",
+          "pdfcrop.r79461.tar.xz",
+          "pythontex.r77873.tar.xz",
+          "runtexshebang.r68882.tar.xz",
+          "spix.r65050.tar.xz",
+          "sqltex.r79618.tar.xz",
+          "sty2dtx.r79461.tar.xz",
+          "tex4ebook.r78132.tar.xz",
+          "texchanges.r80026.tar.xz",
+          "texdef.r74067.tar.xz",
+          "texdoc.r79716.tar.xz",
+          "texosquery.r77682.tar.xz",
+          "texplate.r71963.tar.xz",
+          "tlcockpit.r54857.tar.xz",
+          "xindex.r79964.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-context-2026_p75426": {
+        "containers_sha256": "1bb128b011fe7618c193a24fb6b40c4f1ef24134bc00a19f6650c4c8ea85c32d",
+        "references": 45,
+        "bin_targets": 2,
+        "reviewed": [
+          "context-legacy.r80212.tar.xz",
+          "context.r80212.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-fontsextra-2026_p80219": {
+        "containers_sha256": "65deedd1496cc668572e5c0610569c06533d4f9eb9db70cc1124652a3732c96d",
+        "references": 828,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-fontsrecommended-2026_p54074": {
+        "containers_sha256": "f4120725885588f9b2cb67355693843d8f4da44e6c382f48d405bc7acbffe3ac",
+        "references": 62,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-fontutils-2026_p61207": {
+        "containers_sha256": "f7f2f57181598fe1cb78d4c3cae29e28d534b06f1df4241f472a724182b71555",
+        "references": 26,
+        "bin_targets": 12,
+        "reviewed": [
+          "albatross.r79618.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-formatsextra-2026_p72250": {
+        "containers_sha256": "12c774904a24115257981b6e6bf395f878826d5c92393ecd24a8634e6b613970",
+        "references": 39,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-games-2026_p80153": {
+        "containers_sha256": "da797d44ea3dd9a61e3d243c5758194ef3ddefb2fa6454dc6082cad0990a167d",
+        "references": 155,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-humanities-2026_p79758": {
+        "containers_sha256": "33344249659c79bd06d1e182f338cc43e2285b8fed0273a754e028edfaa1e176",
+        "references": 152,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langarabic-2026_p80208": {
+        "containers_sha256": "17da9a03a58826a3524104a04b673bac2821a74ddb7ed40feb46d92ea2cc0966",
+        "references": 76,
+        "bin_targets": 0,
+        "reviewed": [
+          "arabluatex.r79618.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langchinese-2026_p79450": {
+        "containers_sha256": "a8c9345d468f90f1eb8a545e43733ea3bdc32f2659468cec9477a28f1bed797c",
+        "references": 70,
+        "bin_targets": 0,
+        "reviewed": [
+          "luatex-cn.r79914.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langcjk-2026_p78607": {
+        "containers_sha256": "45de10c970da6b7abff23948ae66dd6a6897f0998cd7970eb8f93750fc16d724",
+        "references": 37,
+        "bin_targets": 2,
+        "reviewed": [
+          "cjk-gs-integrate.r59705.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langcyrillic-2026_p78950": {
+        "containers_sha256": "831802b2d9a93d8724440291baf45c53492904c70b92254e4f3c3618758e9591",
+        "references": 95,
+        "bin_targets": 2
+      },
+      "dev-texlive/texlive-langczechslovak-2026_p54074": {
+        "containers_sha256": "673a244c90991d42892adbb1ee43fda860beba32c2b39e5314336214923b1e84",
+        "references": 21,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langenglish-2026_p79965": {
+        "containers_sha256": "ee5a03ef7023534d569eb7d20c64426d0ee49995829e7576a89be79f82f98f0e",
+        "references": 76,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langeuropean-2026_p79350": {
+        "containers_sha256": "18955a4c84ffef5ac6c86a0d2cd496257ce0ae621653bffb96f33e674a84ab3a",
+        "references": 141,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langfrench-2026_p72499": {
+        "containers_sha256": "b1b5db8a8d7b4b4c2851ee1c2ca73a7d3b9cd389ac264294c36d27fccc2a1813",
+        "references": 92,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langgerman-2026_p74675": {
+        "containers_sha256": "6bb3d166994951024805b185e01b7548e72393eb019a86b41a3a58fec13e6445",
+        "references": 76,
+        "bin_targets": 0,
+        "reviewed": [
+          "autotype.r78931.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langgreek-2026_p65038": {
+        "containers_sha256": "02b12a1704a01ed942a48fb4610b4b6de9d076548794c5d3e2e428067b854454",
+        "references": 58,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langitalian-2026_p79075": {
+        "containers_sha256": "5fa6020e4f1c85d799eca65bd9531ec497103006e711d6f3172636b8d54b28b1",
+        "references": 41,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langjapanese-2026_p76651": {
+        "containers_sha256": "a097969d4d12d1dc1b15a3950c7ce5d98369ba27ca9d68865d697455fca4a414",
+        "references": 139,
+        "bin_targets": 6,
+        "reviewed": [
+          "convbkmk.r49252.tar.xz",
+          "luatexja.r80041.tar.xz",
+          "ptex-fontmaps.r65953.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-langkorean-2026_p54074": {
+        "containers_sha256": "958019fe2fa5bd2e711178346f875897738d4bd88685d4f6a9a5602329cf6a32",
+        "references": 24,
+        "bin_targets": 3
+      },
+      "dev-texlive/texlive-langother-2026_p80200": {
+        "containers_sha256": "8e510af214238ffc0297b759317a65fc30ad958ddbea808d7afe13e3425d7c1f",
+        "references": 137,
+        "bin_targets": 1
+      },
+      "dev-texlive/texlive-langpolish-2026_p54074": {
+        "containers_sha256": "df12975cd0ed025b0697e09a81f57e19a2fa4a1f7a43cfff16e77a7e52229df2",
+        "references": 34,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langportuguese-2026_p73303": {
+        "containers_sha256": "63cec6c039deec1ad768ffcb33460e09235aa8306a60907280685a203ab90a11",
+        "references": 24,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-langspanish-2026_p72203": {
+        "containers_sha256": "a430904ddf4ed946f01317d7f3544a728e1f092477c7bcc88991865e97094676",
+        "references": 25,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-latex-2026_p80015": {
+        "containers_sha256": "06ac2740f34f735f7057236ade87612979483a9a26eb1df5f726916205d15d5d",
+        "references": 174,
+        "bin_targets": 1,
+        "reviewed": [
+          "lua-uni-algos.r76195.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-latexextra-2026_p80217": {
+        "containers_sha256": "528a40516640576105f28d1ab2c882514f1b54ab9d847a8c3d0f7b44ec9eae09",
+        "references": 4314,
+        "bin_targets": 18,
+        "reviewed": [
+          "l3build.r80222.tar.xz",
+          "pagelayout.r71937.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-latexrecommended-2026_p78568": {
+        "containers_sha256": "9335f4b4bb1f29f8f8926dfaec1a639d502dc7663f653096104fb7a7860b6e54",
+        "references": 189,
+        "bin_targets": 3,
+        "reviewed": [
+          "lua-unicode-math.r79839.tar.xz",
+          "polyglossia.r79752.tar.xz",
+          "thumbpdf.r79461.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-luatex-2026_p79926": {
+        "containers_sha256": "1b4da0e6432e762a7968491c40a32ab43d4c50a61a226a4cf55c5b07cbf6ef92",
+        "references": 279,
+        "bin_targets": 3,
+        "reviewed": [
+          "lua-placeholders.r79056.tar.xz",
+          "lua-uca.r74807.tar.xz",
+          "lua-visual-debug.r78797.tar.xz",
+          "luacas.r67247.tar.xz",
+          "lualibs.r78415.tar.xz",
+          "luamml.r79442.tar.xz",
+          "luaotfload.r74324.tar.xz",
+          "luavlna.r77682.tar.xz",
+          "luaxml.r78101.tar.xz",
+          "pyluatex.r78739.tar.xz",
+          "texfindpkg.r72937.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-mathscience-2026_p80156": {
+        "containers_sha256": "40f5c76c409b03ed72c3677a45537b2b115097a58461dc4dcb5a878ea818d342",
+        "references": 778,
+        "bin_targets": 2,
+        "reviewed": [
+          "eolang.r79939.tar.xz",
+          "jupynotex.r75037.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-metapost-2026_p78867": {
+        "containers_sha256": "f182c6cb587bdb4f1d7945805570dda75c7d50fbfe8b87bf956103ab3c4c4851",
+        "references": 116,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-music-2026_p80083": {
+        "containers_sha256": "22d5591cd90970fde9036c0f1e2cf4b4042e38983362b07c6539edc39b54725b",
+        "references": 80,
+        "bin_targets": 6,
+        "reviewed": [
+          "gregoriotex.r79618.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-pictures-2026_p80119": {
+        "containers_sha256": "e5f329c6bb2e4b6b7e9312323b66da75fad51d0b15b96817ad147da4ddbec389",
+        "references": 650,
+        "bin_targets": 11,
+        "reviewed": [
+          "memoize.r73025.tar.xz",
+          "pgfplots.r80105.tar.xz",
+          "puyotikz.r57254.tar.xz",
+          "tkz-elements.r78679.tar.xz"
+        ]
+      },
+      "dev-texlive/texlive-plaingeneric-2026_p79318": {
+        "containers_sha256": "e03c655186b6788842f6311685485600fae1e7f588b5cf2c4f562db21fd18c08",
+        "references": 260,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-pstricks-2026_p79501": {
+        "containers_sha256": "eb1abc44f1200919a9b5cc70e5d5295bb65fa42b0238c061b0241056497f094f",
+        "references": 283,
+        "bin_targets": 3
+      },
+      "dev-texlive/texlive-publishers-2026_p80213": {
+        "containers_sha256": "899c629842b22872fc9f2b40a4860552490a0bab4d0853cc5eb057d144f7f1f5",
+        "references": 846,
+        "bin_targets": 0
+      },
+      "dev-texlive/texlive-xetex-2026_p78834": {
+        "containers_sha256": "988b3c371cda3216cf2dfb3b18e3c85a3d6c8d218727c7a13a77b85ee2cb70df",
+        "references": 94,
+        "bin_targets": 2
+      }
+    }
+  }
+}

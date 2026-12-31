@@ -211,3 +211,135 @@ of each any-of group and ebuild defaults with the flags above. Blank
 cells mean the selected edges did not request that package. Other
 transitive dependencies, profile overrides, blockers and backtracking
 require an independent Portage run. Use a clean root to confirm changes.
+
+## TeX Live snapshot provenance
+
+Use a fresh metadata cache and local compressed TeX Live package databases.
+Give each database a distinct filename, for example
+`2025-final.tlpdb.xz` and `2026-09-11.tlpdb.xz`. Historic databases are under
+`tlpkg/texlive.tlpdb.xz` in the corresponding [dated tlnet trees](https://texlive.info/tlnet-archive/).
+The distfiles directory must contain the annual source tarballs and the
+six separately fetched Java libraries used by texlive-binextra.
+
+```sh
+python3 scripts/qa/texlive.py --distdir /var/cache/distfiles \
+    /path/to/indexes/*.tlpdb.xz > ../texlive.tsv
+```
+
+The check covers TeX Live snapshot ebuilds across all USE branches. It
+compares the filename, revision, archive type, size and Manifest SHA512
+with the supplied indexes. The evidence column lists matching indexes.
+A revision alone is insufficient because mirrors may repack an archive
+without changing its name. For annual source archives the checker hashes
+the local file against its Manifest. It verifies replacement JARs the same way. Unmatched, missing, unknown or
+modified inputs fail the run.
+
+This is an offline provenance check. A collection can contain thousands
+of independent module revisions. Its collection revision cannot identify
+a single Git commit for OSV. Keep those Git gaps visible. The compiled
+components with reviewed source identities are tracked independently in
+`scripts/nvchecker/security_sources.json`.
+
+## TeX Live collection components
+
+Run the collection audit after metadata preparation. The audit needs no
+credentials.
+
+```sh
+python3 scripts/qa/texlive_components.py --output ../qa-reports --fetch --advisories
+```
+
+The scheduled workflow adds `--snapshot-issue`. When a snapshot changes,
+the audit lists the affected inputs in `snapshot_drift`. A separate job
+with issue write access updates the rolling `texlive-snapshot` issue on
+`master`. A clean run closes the issue. Failed checks and missing reports
+leave an existing issue open. Omit the option locally to treat snapshot
+drift as an error.
+
+During review the audit retains checks on unchanged collections. It
+marks the inventory `partial` when some collections remain current or
+`last-reviewed` when all are pending. It still queries the previous
+source identities. Existing hits awaiting review stay visible as pending
+and receive no mitigation credit for a changed snapshot. Lost collections,
+changes to an unchanged PV's Manifest entries and new advisory matches
+still fail the job.
+
+The QA-only TLPDB downloads have their own DIST records in
+`texlive.Manifest`. The URLs and fingerprints in `texlive_indexes.json`
+bind each release to the set of collection PVs and their Manifest
+entries, including size, BLAKE2B and SHA512. Revision bumps with the
+same inputs preserve coverage. For each collection, hash the sorted DIST
+lines for its selected TeX archives, one LF per line, using SHA256. Use
+the field order in `texlive_snapshots.Snapshots.add`. List the archives
+with reviewed identities under `reviewed`. Java replacement JARs have
+separate pins in `texlive_mitigations.json`.
+
+The scheduled job downloads the indexes and uses reviewed mappings for
+the matched archives.
+It does not download and rebuild the full collections. The artifact includes
+
+* `texlive-collections.tsv` and `texlive-components.tsv` for release,
+  container, module, catalogue and coverage details
+* `texlive-files.tsv.gz` for paths by run, documentation or source container,
+  including separate classes for fonts, TeX inputs, scripts and libraries
+* `texlive-executables.tsv` for declared launchers and other potential code,
+  with unresolved command targets and libraries first. Each row includes the
+  owning TeX Live module, revision and any CTAN catalogue information.
+* `texlive-advisories.tsv` and `texlive-summary.json` for published matches
+  and coverage totals
+
+File classes are path-based estimates. Launcher declarations are checked
+against the run files. A matching component establishes presence in the
+payload. It does not show whether an installed program uses an affected
+feature. Keep collection-level Git gaps open until a source mapping exists.
+
+For offline replay, provide each pinned `LABEL.tlpdb.xz` in the index
+directory, the original archives named in `texlive_sources.json`,
+`texlive_git.json` and `texlive_maven.json` in the replay directory, and the Maven Central JARs
+named `ARTIFACT-VERSION.jar` alongside them. Include the six replacement
+JARs listed under `jars` in `texlive_mitigations.json`.
+
+```sh
+python3 scripts/qa/texlive_components.py --output ../qa-reports \
+    --index-dir ../indexes --replay ../artifacts
+```
+
+Each group in `texlive_git.json` links reviewed files to one upstream commit.
+Record the exact container SHA512 and select explicit paths or suffixes with
+exclusions. Keep the TLPDB spelling, including `RELOC/`. Only archive lookup
+strips that prefix. Verify each member against upstream before adding it.
+Catalogue versions can disagree with the shipped bytes.
+
+The path digest covers the sorted names. The content digest covers sorted
+lines containing the member SHA256, two spaces and its name. For both digests,
+join the entries with LF without a final newline, encode as UTF-8 and hash
+with SHA256. The scheduled job checks the path set against the pinned index.
+Replay also checks the contents and rejects missing or duplicate members.
+
+Replay verifies member digests and compares embedded Maven metadata and
+every ordinary base class with the corresponding artifact. It excludes
+multi-release overrides, module descriptors and resources. Commons Math 1.0
+in KetCindyPlugin lacks Maven metadata. Its explicit namespace requires
+the exact complete set of 116 classes and a byte match for every class.
+Keep checking metadata whenever present. The script
+comparisons with upstream are recorded in the source registry. Add
+`--advisories` to repeat the public OSV queries.
+
+The source archives still contain the original Java classes. Keep their
+advisory history in `texlive_review.json`. The updated binextra recipes
+remove those classes and use private logging libraries or Gentoo Commons
+packages. The report distinguishes archive matches, replacement artifacts
+and the declared minimum Commons versions. It cannot determine the exact
+Commons version installed on a user's system.
+
+`texlive_mitigations.json` records the Java helper name, patch digest,
+replacement artifact digests, minimum dependencies and removed components.
+The audit checks the helper invocation and relevant replacement operations
+for each binextra revision.
+Only previously reviewed source matches with intact evidence are marked
+`mitigated`. New or missing pairs, incomplete lookups, changed mitigation
+evidence, lost mappings, unmatched archives or launcher targets and
+reduced release coverage fail the check. Before updating the pins, repeat
+the install for both years, verify removal of old classes and test the
+launchers against the replacement libraries. A disappearing match alone
+does not establish a fix.

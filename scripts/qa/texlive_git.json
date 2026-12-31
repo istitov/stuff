@@ -1,0 +1,1359 @@
+[
+  {
+    "archive": "arabluatex.r67201.tar.xz",
+    "sha512": "c235430d724495035832ca32fe838ab5d75d48d2d68c6c84965f5fb7e5c65098356513241c82e95b6c6d806328c0272b775c1aca963df02ce2540052d62b312e",
+    "repository": "ralessi/arabluatex",
+    "commit": "49849bfb67e3f6bbb8b39894113de7ba546982a6",
+    "evidence": "5 archive members exactly matched the reviewed revision of ralessi/arabluatex.",
+    "paths": [
+      "RELOC/tex/lualatex/arabluatex/arabluatex.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_fullvoc.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_novoc.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_trans.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_voc.lua"
+    ],
+    "paths_sha256": "70ff4fcd5c2122438947f2a6b32a1df70ae02dce1dff017c87ae7441af9210eb",
+    "contents_sha256": "53f5c866a8a0725ad90ac6ab2d1a38a3da8c91546370999e7cf436a41d266f82"
+  },
+  {
+    "archive": "arabluatex.r79618.tar.xz",
+    "sha512": "21aa6d742e13c1eafcb52763717e691373bc30122721a03662ce4842bd198003d42dbf5923475872df5ca42ae5dbd559df24e9cb9e65c7559db28bd4b859fc08",
+    "repository": "ralessi/arabluatex",
+    "commit": "49849bfb67e3f6bbb8b39894113de7ba546982a6",
+    "evidence": "5 archive members exactly matched the reviewed revision of ralessi/arabluatex.",
+    "paths": [
+      "RELOC/tex/lualatex/arabluatex/arabluatex.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_fullvoc.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_novoc.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_trans.lua",
+      "RELOC/tex/lualatex/arabluatex/arabluatex_voc.lua"
+    ],
+    "paths_sha256": "70ff4fcd5c2122438947f2a6b32a1df70ae02dce1dff017c87ae7441af9210eb",
+    "contents_sha256": "53f5c866a8a0725ad90ac6ab2d1a38a3da8c91546370999e7cf436a41d266f82"
+  },
+  {
+    "archive": "autotype.r76924.tar.xz",
+    "sha512": "7687b84959f337ff1485cc649c42453b186b8aa850b25ba8343afc250380699cec956e77ee4ba4175203f1651b0b3e6a838436e0667a18435f84d61a86a98197",
+    "repository": "wehr/autotype",
+    "commit": "01dbf21d3491061e162434fb861514dbb98a97e7",
+    "evidence": "Git blob e7ea16404d6ebb12c2a99f8bf9fdcc4144de56e5 matches autotype.lua at https://codeberg.org/wehr/autotype tag v0.5.",
+    "paths": [
+      "RELOC/tex/lualatex/autotype/autotype.lua"
+    ],
+    "paths_sha256": "83830150b977b0d23964279575d0c9bd7e47681d766c3f3867339d9f65d2c9c9",
+    "contents_sha256": "68aa2e19718ce5738ef939322bbb716ae7abbe77dd1818683fd8d97e01935fb5"
+  },
+  {
+    "archive": "autotype.r78931.tar.xz",
+    "sha512": "7fe2ce2901f6960bd97dcfe73f82d05dffaadc703d9cb7385b6c7c1d568f923896f19be83593b95294c299cd4e7d6e068315be2eec57c56e5f47d31972de0ca0",
+    "repository": "wehr/autotype",
+    "commit": "fb7e04b6a3e13e6d7a908f78a0489049c3f37023",
+    "evidence": "Git blob 08c90d0d33b9cd97fde57d81d1edd33f6cb4e617 matches autotype.lua at https://codeberg.org/wehr/autotype tag v0.6.",
+    "paths": [
+      "RELOC/tex/lualatex/autotype/autotype.lua"
+    ],
+    "paths_sha256": "83830150b977b0d23964279575d0c9bd7e47681d766c3f3867339d9f65d2c9c9",
+    "contents_sha256": "a9add6706e6904dac2e757f9b7bfe056505a8a4cb3e83ff32344a8d5594270fb"
+  },
+  {
+    "archive": "bib2gls.r76845.tar.xz",
+    "sha512": "09c58acec980741552e643eff132be3f9b93408b5094c5ce40f7850ccb47cc6b4f1fdbd79ae7212b4df70bae68115328d118bd632eb8c55a1afac000c4bb9792",
+    "repository": "nlct/bib2gls",
+    "commit": "ee33889222c381fe49726e249e697a2f8b4d103a",
+    "evidence": "JARs match the bib2gls 4.7 release ZIP. All three shell launchers match the v4.7 Git tree.",
+    "paths": [
+      "texmf-dist/scripts/bib2gls/bib2gls.jar",
+      "texmf-dist/scripts/bib2gls/bib2gls.sh",
+      "texmf-dist/scripts/bib2gls/bibglscommon.jar",
+      "texmf-dist/scripts/bib2gls/convertgls2bib.jar",
+      "texmf-dist/scripts/bib2gls/convertgls2bib.sh",
+      "texmf-dist/scripts/bib2gls/datatool2bib.jar",
+      "texmf-dist/scripts/bib2gls/datatool2bib.sh"
+    ],
+    "paths_sha256": "f149f69693e239c864d6f9a8f37246b000daa5c0c1feaad78507ed0d0035afb6",
+    "contents_sha256": "41928f298b58e4b9f6eea30459a851f163606011cd786a58076c58c4a2c26440"
+  },
+  {
+    "archive": "bib2gls.r76845.tar.xz",
+    "sha512": "09c58acec980741552e643eff132be3f9b93408b5094c5ce40f7850ccb47cc6b4f1fdbd79ae7212b4df70bae68115328d118bd632eb8c55a1afac000c4bb9792",
+    "repository": "nlct/texparser",
+    "commit": "d34bb194d5c4acec762dcf089c4b395448a12309",
+    "evidence": "Byte-identical to the parser in bib2gls v4.7. All 1,233 entries match nlct/texparser v1.7 texparserlib.jar. ZIP metadata differs.",
+    "paths": [
+      "texmf-dist/scripts/bib2gls/texparserlib.jar"
+    ],
+    "paths_sha256": "716a602512b644d5b998819f6e070c70b1a6a6458f293c1a17829168f1c2226a",
+    "contents_sha256": "405198365e65ff7b4e5b93451c60cbc37d1ae75a7cfc51dc9f10eb95246d91e2"
+  },
+  {
+    "archive": "bibcop.r75042.tar.xz",
+    "sha512": "1b4557eb27ab671c873db231b39f5ea6bbe5111e957b6a35cb4632d930d3c359ed4771b658aac9ab5d4088f83271c8ad98fd5a7896e0f782a61fc73b5b66e51b",
+    "repository": "yegor256/bibcop",
+    "commit": "c197b198c1fd5cc05af29f9f3c5f868069cd0014",
+    "evidence": "Git blob 71ce4d826e0903ec384ada08ff411d6244be300f matches bibcop.pl in the yegor256/bibcop 0.0.32 tree.",
+    "paths": [
+      "texmf-dist/scripts/bibcop/bibcop.pl"
+    ],
+    "paths_sha256": "18934d715ab937f82e902ef9e4061c7ee079b749e01bcfef7f91cc1ab54f6c8b",
+    "contents_sha256": "27d8f5b571ddddead18e665e86a8b5fcf72597265b306e3860055bfea59da871"
+  },
+  {
+    "archive": "bibcop.r80125.tar.xz",
+    "sha512": "0a020e298fe8744e31a0b14863980b0d46725749af604d877afcefb6d92b72d416d4efffd0addae4dfbd5510954b2cd0d67ef7c1b9bd79118ba6005e20734bdb",
+    "repository": "yegor256/bibcop",
+    "commit": "5c887242ea6ca91db48367f04fea348e731cf600",
+    "evidence": "Git blob 3b2cb995e855154bb1bc9b093af3eb4432f1705e matches bibcop.pl in the yegor256/bibcop 0.0.35 tree.",
+    "paths": [
+      "texmf-dist/scripts/bibcop/bibcop.pl"
+    ],
+    "paths_sha256": "18934d715ab937f82e902ef9e4061c7ee079b749e01bcfef7f91cc1ab54f6c8b",
+    "contents_sha256": "19f114cf6f13eb28747c3ea752ebfb3446cedb4eeacb13320b34c44b92a56d45"
+  },
+  {
+    "archive": "bibtexperllibs.r76255.tar.xz",
+    "sha512": "fcf4c39078b858044710244ab2d1f5ffdc82bcd8269d2226fd49aff10486029735e5c06324e90cbf239aeecb0ac050630ce3d8bdbc306b2d27eaeed7d9e2c509",
+    "repository": "borisveytsman/BibTeXPerlLibs",
+    "commit": "cfa7523eda2cc4f6a313fedfe347ccab76b8f575",
+    "evidence": "Five Perl modules and ltx2unitxt match this commit. The TeX Live catalogue version differs.",
+    "paths": [
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser.pm",
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser/Author.pm",
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser/Entry.pm",
+      "texmf-dist/scripts/bibtexperllibs/LaTeX/ToUnicode.pm",
+      "texmf-dist/scripts/bibtexperllibs/LaTeX/ToUnicode/Tables.pm",
+      "texmf-dist/scripts/bibtexperllibs/ltx2unitxt"
+    ],
+    "paths_sha256": "d9c7dd7ccdf8a189ab1fb92bf5d859b6aac9cabc80ff01cf7056062d66844de6",
+    "contents_sha256": "687027f444b81e96e495e2815009d53bc3bc6189c5a3c3122a1ba7bedb84fd1d"
+  },
+  {
+    "archive": "bibtexperllibs.r79466.tar.xz",
+    "sha512": "ed78c3b90a9d4a533df58ffc68a51e7707a21afcb879c5e20fa708f3096669b6f5d0561559e79e1455aebbc61f672b2763666e6604b0df871f4471c5ec876e52",
+    "repository": "borisveytsman/BibTeXPerlLibs",
+    "commit": "74b0e8d3754a4ba6c1a139a88113cda4d30bb7f5",
+    "evidence": "Five Perl modules and ltx2unitxt match this commit. The TeX Live catalogue version differs.",
+    "paths": [
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser.pm",
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser/Author.pm",
+      "texmf-dist/scripts/bibtexperllibs/BibTeX/Parser/Entry.pm",
+      "texmf-dist/scripts/bibtexperllibs/LaTeX/ToUnicode.pm",
+      "texmf-dist/scripts/bibtexperllibs/LaTeX/ToUnicode/Tables.pm",
+      "texmf-dist/scripts/bibtexperllibs/ltx2unitxt"
+    ],
+    "paths_sha256": "d9c7dd7ccdf8a189ab1fb92bf5d859b6aac9cabc80ff01cf7056062d66844de6",
+    "contents_sha256": "5d98be481aa9c93728a0669af3c4a12eee26a0786e877d3db06a3a1ee067930a"
+  },
+  {
+    "archive": "checklistings.r38300.tar.xz",
+    "sha512": "599ed476321a825bea61fbdd468670cadcdb11249a4a9324fc88339a9445ceeced3680459dc2d27c2e6263cd207ffc0ce3b60b325d31072922bf4644478cf544",
+    "repository": "tbrk/checklistings",
+    "commit": "5e1cf54178d5c12c792be503bc85bfcb51f94f0b",
+    "evidence": "Git blob 4131d9acbc469b8c0a17796b4482f7cb5fee1440 matches checklistings.sh in the tbrk/checklistings v1.0.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/checklistings/checklistings.sh"
+    ],
+    "paths_sha256": "352c40d0114d5b91316a574edf8b4fe5cc5a28203e5f4070649cc51afc91ffdd",
+    "contents_sha256": "4d6f9471952e847c25f50b478e32f0828bdb1f2576b0d724c0b59ac2e0d15c11"
+  },
+  {
+    "archive": "chklref.r52649.tar.xz",
+    "sha512": "12f5e950ae439d0efd3f625572e8b81d993485a1efd71dc04c078cb1dc9b76650de3c424d7a6c60ebc5ccb5d29f37ed04c477ea1306acf4c5f4fccbd95e18985",
+    "repository": "jlelong/chklref",
+    "commit": "74c363818c10237afb7615f0993be11bc772abeb",
+    "evidence": "Git blob 6e8ba38e27f3a8cdfffa65c29f0837a08f7dfd7e matches chklref.pl in the jlelong/chklref v3.1.2 tree.",
+    "paths": [
+      "texmf-dist/scripts/chklref/chklref.pl"
+    ],
+    "paths_sha256": "161eba106c92cf37f0d5026268a20468b8fbc1bc4b1c213a0b8cc97b8d8faf7c",
+    "contents_sha256": "5d46d51faa30e46cac86c3d08c1db1f393d7b02612641f18bef1127bc66ca0d0"
+  },
+  {
+    "archive": "citation-style-language.r77677.tar.xz",
+    "sha512": "a7a050dd15235e26d30e6686b4c763d3ae0a74966762c8a0c98d4ded1a0d43166e2224dc0f3d88b7917972a01f948537f31d3af85f341a88ee089f99f813ff01",
+    "repository": "zepinglee/citeproc-lua",
+    "commit": "49ca2ece73731d94c519a090d9ca59e384b79ee8",
+    "evidence": "33 archive members exactly matched the reviewed revision of zepinglee/citeproc-lua.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "732f73a38acbe2ef216534ef485bd9459b8c66da8478be41846f94a88d83932e",
+    "contents_sha256": "c4ce3954823f4af703a72752e5dc49dbbbc6df9fea31041b1fbc3fc908711b5b"
+  },
+  {
+    "archive": "citation-style-language.r78491.tar.xz",
+    "sha512": "241c4a982fd94104357d6e9eb3a881844b7c3ddc034e27c0fdc7e2370c2d7d1569839dae43eec4843dfd92462c0394c9766afe1590519bfdbb86df3ade00c202",
+    "repository": "zepinglee/citeproc-lua",
+    "commit": "fe97b1e6476f07f7633f791161dbb52cf02a1528",
+    "evidence": "33 archive members exactly matched the reviewed revision of zepinglee/citeproc-lua.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "732f73a38acbe2ef216534ef485bd9459b8c66da8478be41846f94a88d83932e",
+    "contents_sha256": "8bf2d9215215601c324574a506bb62c78ca85db6da97965084941a7ffeb7cd89"
+  },
+  {
+    "archive": "cjk-gs-integrate.r59705.tar.xz",
+    "sha512": "376a1b287955a801cb223c761fc9bee8af0f587f27f8c3e6cb32ef009fa575fdaf54f5e3847d7b4ca414e3eb4d58d3611ee2194736dcfafe8afb2dd6230c1999",
+    "repository": "texjporg/cjk-gs-support",
+    "commit": "a418289690f3e567b83751e0916a2edef7af444a",
+    "evidence": "Git blob 59329aacb262d46ed5b76f9c71afd4b26556e8ce matches database/zrlistttc.lua in the texjporg/cjk-gs-support 20210625.0 tree.",
+    "paths": [
+      "texmf-dist/fonts/misc/cjk-gs-integrate/zrlistttc.lua"
+    ],
+    "paths_sha256": "ee99733e554b2e0cca173e45ede17797b99c30633479f0393b396a69a92a5716",
+    "contents_sha256": "a4bbda4753f468981ece27b4a4ed1f8f1d0a30954345e9656f4ace877c26207f"
+  },
+  {
+    "archive": "context-legacy.r78011.tar.xz",
+    "sha512": "9ab66b8fb4ef3f9bef2a4875bea2f769f96291837629f9d0a7ac988ffbfda837b7dd48b0acb4e821c8461a982dc10d183fbe5495f5f7a57f54eb9071ba3f486f",
+    "repository": "contextgarden/context",
+    "commit": "76916506d8a8c6fb5680458f3e741b802538c230",
+    "evidence": "Git blobs match the release tree after TeX Live relocates colors, lexers and generic LuaTeX files.",
+    "suffixes": [
+      ".pl",
+      ".pm",
+      ".rb"
+    ],
+    "exclude": [],
+    "paths_sha256": "b60bf1705ff26fcb2fc82230886131c4c3b0752c7c5ef7a240da024476342f5b",
+    "contents_sha256": "818f61b44e7f8e624a10241406e385bd40a22c7dd4dc730f9b841ab7ef38ec70"
+  },
+  {
+    "archive": "context-legacy.r80212.tar.xz",
+    "sha512": "d76118ab2e77c47d70f6c4e32915536b9da780ffadac0a1a8bec398e8c43f14acbbe0a3bec0cdb6c08a985d5e59428bd6648bbf679d20ed6f354a684aec646b8",
+    "repository": "contextgarden/context",
+    "commit": "f7f3276c4c0e704e2e071661cbd90c8e46ac72f6",
+    "evidence": "Git blobs match the release tree after TeX Live relocates colors, lexers and generic LuaTeX files.",
+    "suffixes": [
+      ".pl",
+      ".pm",
+      ".rb"
+    ],
+    "exclude": [],
+    "paths_sha256": "b60bf1705ff26fcb2fc82230886131c4c3b0752c7c5ef7a240da024476342f5b",
+    "contents_sha256": "818f61b44e7f8e624a10241406e385bd40a22c7dd4dc730f9b841ab7ef38ec70"
+  },
+  {
+    "archive": "context.r78011.tar.xz",
+    "sha512": "28bc8ac82dfa3f316ddcaef64305bef74666abe286c3bfb1c2bf5b7f801c46a9e538517180013cb77e2f4f2a5b572a0788dee5aace77191997d7b96efef51cc0",
+    "repository": "contextgarden/context",
+    "commit": "76916506d8a8c6fb5680458f3e741b802538c230",
+    "evidence": "Git blobs match the release tree after TeX Live relocates colors, lexers and generic LuaTeX files.",
+    "suffixes": [
+      ".lmt",
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/tex/luatex/context/luatex-fonts-merged.lua",
+      "texmf-dist/web2c/texmfcnf.lua"
+    ],
+    "paths_sha256": "969ee1ff3bc8971f7f0bde3366983eaf9ec20ae050ae79cc99285c548af756f6",
+    "contents_sha256": "40b89325468cedb4b605d85769eddb42d4984ed3f53de4bb0f33bfd4201562e3"
+  },
+  {
+    "archive": "context.r80212.tar.xz",
+    "sha512": "fb8f3d662cedb260c7bf2e0877a1da96f36423737c39ed76805738255c66f59f4766f7666b33f299f8a0166b7c56962dfb2c1312234428fd0387931d23777894",
+    "repository": "contextgarden/context",
+    "commit": "f7f3276c4c0e704e2e071661cbd90c8e46ac72f6",
+    "evidence": "Git blobs match the release tree after TeX Live relocates colors, lexers and generic LuaTeX files.",
+    "suffixes": [
+      ".lmt",
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/scripts/context/lua/mtx-install-modules.lua",
+      "texmf-dist/scripts/context/lua/mtx-install.lua",
+      "texmf-dist/scripts/context/lua/mtx-use-tlmgr.lua",
+      "texmf-dist/scripts/context/lua/mtxrun.lua",
+      "texmf-dist/tex/luatex/context/luatex-fonts-merged.lua",
+      "texmf-dist/web2c/texmfcnf.lua"
+    ],
+    "paths_sha256": "f0136e38818ea4837035cb979a8f98f284f0f4df4f7a0ca3a4011debdc5b2378",
+    "contents_sha256": "15ee6dfdb2321e6a995209f86543288abc2a8d5ddd4d507aef83c3cda3f5eaff"
+  },
+  {
+    "archive": "convbkmk.r49252.tar.xz",
+    "sha512": "01bb9621459bac7eecc99b1d9aa59de420ba805b2e0ecdb2a89f5c86fa4a3021d957b4ddc69617ea406e77865d68e40c657979c488fc51f4676d084cfe6181cd",
+    "repository": "t-tk/convbkmk",
+    "commit": "19ed39b83bde3511789ddaf95b486654732743c2",
+    "evidence": "Git blob 29734b2e1297ec57622df6daa0cb52721d614960 matches convbkmk.rb in the t-tk/convbkmk v0.30 tree.",
+    "paths": [
+      "texmf-dist/scripts/convbkmk/convbkmk.rb"
+    ],
+    "paths_sha256": "a2d136a78bb1101665e7a9122826e709939afea9a661a6cd6c754a980b030163",
+    "contents_sha256": "2d8fb966b5c7b19af63a7d069079a243e13ff0c839179d3ee16ff6995033602e"
+  },
+  {
+    "archive": "crossrefware.r76407.tar.xz",
+    "sha512": "4b274e72fdedafe7f4b48ad77dd216586fdf79a6a7d5613deb6ed2b985e79ba80d646d71f5ce7f55aaa3eaf388533c34f2e5a3e3cb27d71fb6eb8f1f667ea52c",
+    "repository": "borisveytsman/crossrefware",
+    "commit": "215cf42f07d6a688fcc80a4b63ed4c07ae64508b",
+    "evidence": "6 archive members exactly matched the reviewed revision of borisveytsman/crossrefware.",
+    "paths": [
+      "texmf-dist/scripts/crossrefware/bbl2bib.pl",
+      "texmf-dist/scripts/crossrefware/bibdoiadd.pl",
+      "texmf-dist/scripts/crossrefware/bibmradd.pl",
+      "texmf-dist/scripts/crossrefware/biburl2doi.pl",
+      "texmf-dist/scripts/crossrefware/bibzbladd.pl",
+      "texmf-dist/scripts/crossrefware/ltx2crossrefxml.pl"
+    ],
+    "paths_sha256": "2449ed1581ea991ce1d711efbc72a4f99c15fc7d639e088f53d9c032cde21b89",
+    "contents_sha256": "eb8eb65c6cf097c1e822c639a71bcad410eefe6be5ac3cb33846593ae9cd8d8d"
+  },
+  {
+    "archive": "crossrefware.r79457.tar.xz",
+    "sha512": "4d5945e76b0101164e159c00f180269ed3b214800d5a0a8b43bdf5573934d878aeea8731c4247afef735d12c1406c09a520e0d42b159792963d53331d7efc314",
+    "repository": "borisveytsman/crossrefware",
+    "commit": "2be8857d23fb23ac6efe7e1a0ea42e88a35f4823",
+    "evidence": "6 archive members exactly matched the reviewed revision of borisveytsman/crossrefware.",
+    "paths": [
+      "texmf-dist/scripts/crossrefware/bbl2bib.pl",
+      "texmf-dist/scripts/crossrefware/bibdoiadd.pl",
+      "texmf-dist/scripts/crossrefware/bibmradd.pl",
+      "texmf-dist/scripts/crossrefware/biburl2doi.pl",
+      "texmf-dist/scripts/crossrefware/bibzbladd.pl",
+      "texmf-dist/scripts/crossrefware/ltx2crossrefxml.pl"
+    ],
+    "paths_sha256": "2449ed1581ea991ce1d711efbc72a4f99c15fc7d639e088f53d9c032cde21b89",
+    "contents_sha256": "40a22af395909dc22670e4e1b4efc841bceedf5307dd7834ddc4c41fd3b80db0"
+  },
+  {
+    "archive": "ctan-o-mat.r51578.tar.xz",
+    "sha512": "a995dfc6d79ba77fe673aa501f28eaf9f057c34501fa032423569317e5a4eed048c3375d806eafacedefec02e91bcb587fa6bfb8c0ff980395bb877b2ce88c4c",
+    "repository": "ge-ne/ctan-o-mat",
+    "commit": "58889f86acc050e3dfa6400227d336892c308d32",
+    "evidence": "Git blob c2f882e55f5ca4355b658d862ab161c08afb9d04 matches ctan-o-mat.pl in the ge-ne/ctan-o-mat 1.2 tree.",
+    "paths": [
+      "texmf-dist/scripts/ctan-o-mat/ctan-o-mat.pl"
+    ],
+    "paths_sha256": "139246c28c3fc62d950f157446df9e11b91f66653fdcbc1bc29cd4e29281a90a",
+    "contents_sha256": "d59782e9ebb44792307e2fb39ab947c15d777613f6de572d6ffa58ee3af85576"
+  },
+  {
+    "archive": "digestif.r72163.tar.xz",
+    "sha512": "53ea8f85f22ea50f6117e4d772dc7954129573584dfc2de9cd245acc6c86b23bcfe806e7d5cbae8f31dc9ba9e39a9ac8ce1fed514d6ebaef75ccf9f96ecaf3a4",
+    "repository": "astoff/digestif",
+    "commit": "f2b60592c5a45f9964ede3a8abd834592d446a1b",
+    "evidence": "Git blob f0f6c9e84f0ad85cb3e1bbafa9684985b0065623 matches bin/digestif.texlua in the astoff/digestif v0.6 tree.",
+    "paths": [
+      "texmf-dist/scripts/digestif/digestif.texlua"
+    ],
+    "paths_sha256": "a3cf662d5e2bc275c84847754f893827b2ca34d8303c52140c430be083f8cb74",
+    "contents_sha256": "2a6ecaf93d772785abbe12b0ac7233cf21cc9d63bde9ea8072639e4102e89757"
+  },
+  {
+    "archive": "dviinfox.r59216.tar.xz",
+    "sha512": "d366c28a88f488418405944e299b8e8c681a2bfbe1fb8d37847d89920ab41d3103d52072c7455ecec2451702cbbea02971ac6f1e1d609bde9a2f5e8abd345ef5",
+    "repository": "aminophen/tex-assort",
+    "commit": "83cb49224cac571d7398da6d1d4151b61f5a6e5e",
+    "evidence": "Git blob 6db74a12c58a2dd977618ef9f2f8c754f5e6ef06 matches dviinfox.pl in the aminophen/tex-assort 2021-05-15 tree.",
+    "paths": [
+      "texmf-dist/scripts/dviinfox/dviinfox.pl"
+    ],
+    "paths_sha256": "919a5b9f5510c8b91cd00a4dacef30692cf26ab5f1f5b2fcdd901cd2a17517de",
+    "contents_sha256": "f9d77d97453a3e5956c48007df99b8c477b13ade06dba17d38e5c98416d90004"
+  },
+  {
+    "archive": "easydtx.r72952.tar.xz",
+    "sha512": "f2dc6484f572288024a0526d2e2e4bb719c32896d9532db81689741cf519966b079be23359273be3e7f0fe160f6b867b5287c4db5de390ce78668d04a98d3a47",
+    "repository": "sasozivanovic/easydtx",
+    "commit": "31d9035391a795357fddd7055ea8b2a1f2abe347",
+    "evidence": "Git blob 93552cd853277d28e484433b91220ccf9d9f5740 matches edtx2dtx.pl in the sasozivanovic/easydtx 0.2.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/easydtx/edtx2dtx.pl"
+    ],
+    "paths_sha256": "f1874097b316c4f428f3ffa5d736aa76bfa3dcae60c512bc0c4f79caa062d453",
+    "contents_sha256": "f9c7b3ef9941e901688d167e0be1cbd75bea1c97da550e8ab9700321e9103ad0"
+  },
+  {
+    "archive": "eolang.r77164.tar.xz",
+    "sha512": "d7e28ec5002938da54cac8558b087fefba44d2d1d3f7e1da25e62c7d06f765ef6a1e363f97d6e856febe36e107727ba264e0c8d83c723cf9f6ec48e0d4577ace",
+    "repository": "objectionary/eolang.sty",
+    "commit": "10a1872f26d8609533d466474b4b2da0d5194ff5",
+    "evidence": "Git blob d69c8627afbc13721a0a11c5e1d181d3e4380c7c matches eolang.pl in the objectionary/eolang.sty 0.23.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/eolang/eolang.pl"
+    ],
+    "paths_sha256": "ccb582df48377ea58074a781252d373a3fd5d3a2d760b7d2a556d4c471556d15",
+    "contents_sha256": "247a66ed539625b42fc579901ae530b769386b46e68dcb9c681d9147f55c937c"
+  },
+  {
+    "archive": "eolang.r79939.tar.xz",
+    "sha512": "0a7cea88d1cb7860c8194a5b7d508d91e5a0eb23dbb7dcb6dd7587f9043160415cc0a3e45c6aa6db1edda65eedd2a324b1b6e78800efab9d55262d87e13b0d4a",
+    "repository": "objectionary/eolang.sty",
+    "commit": "47ec867b888891f5829e6ffb713d32d1547e3a07",
+    "evidence": "Git blob 4ab305cafd481d5edf6801f63fa008041f46baa0 matches eolang.pl in the objectionary/eolang.sty 0.24.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/eolang/eolang.pl"
+    ],
+    "paths_sha256": "ccb582df48377ea58074a781252d373a3fd5d3a2d760b7d2a556d4c471556d15",
+    "contents_sha256": "9b57029652f708efd26865523c7f186fff8a124a03f8c1ece1c6c80208e37ba1"
+  },
+  {
+    "archive": "expltools.r77605.tar.xz",
+    "sha512": "ba6c4677d0b1ef73ac0371e2c37c2923625c466e1ac427d74cb749dd1813c9347ef18faac78f36590ed166363ca2a2def5587ba31462167bac593a420546d43c",
+    "repository": "witiko/expltools",
+    "commit": "cf2b73706201478f16198b9c8f983bb49590797c",
+    "evidence": "The CLI identifies expltools 2026-02-05. Fourteen Lua modules match Git blobs at that tag.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/scripts/expltools/explcheck-cli.lua",
+      "texmf-dist/scripts/expltools/explcheck-latex3.lua",
+      "texmf-dist/scripts/expltools/explcheck-toml.lua"
+    ],
+    "paths_sha256": "164990c2deb741cef0ca4f17b5268c7893628b189211abca26f175a2f0b7bdcc",
+    "contents_sha256": "1e4c29795e9c7e93e6b155915c7d7c1586a934b7a9d50fe86f80fcf7f0b75240"
+  },
+  {
+    "archive": "gregoriotex.r74348.tar.xz",
+    "sha512": "0d15d49278efb0b4dcc6ff714bd7e5c97407a567c0a7f6f189d328839b727e4d3f6f6f8769c5f9ece3227a14d38b52875a2139484f5ddd3f8962f611e96c7d5a",
+    "repository": "gregorio-project/gregorio",
+    "commit": "864aebc28c81b47aa60c0eb8ce5031abf06a3916",
+    "evidence": "8 archive members exactly matched the reviewed revision of gregorio-project/gregorio.",
+    "paths": [
+      "texmf-dist/fonts/source/gregoriotex/convertsfdtottf.py",
+      "texmf-dist/fonts/source/gregoriotex/simplify.py",
+      "texmf-dist/fonts/source/gregoriotex/squarize.py",
+      "texmf-dist/fonts/source/gregoriotex/stemsschemas.py",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-nabc.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-signs.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-symbols.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex.lua"
+    ],
+    "paths_sha256": "6d07c3726fc7f8b3339bd2c41c59402acdab9db30bcfc04064b19031008dea19",
+    "contents_sha256": "a7075af439590e93a15b6985d6e6066fac018ae3a8ee95a19b3ef9e06983ce20"
+  },
+  {
+    "archive": "gregoriotex.r79618.tar.xz",
+    "sha512": "58261582c532c4d02b486309d553d86335f733f49e061eaa822655e5ac8e72cf886011423074531f4307ec3d45f1409c08051030cb68a9736997f900c749324c",
+    "repository": "gregorio-project/gregorio",
+    "commit": "864aebc28c81b47aa60c0eb8ce5031abf06a3916",
+    "evidence": "8 archive members exactly matched the reviewed revision of gregorio-project/gregorio.",
+    "paths": [
+      "texmf-dist/fonts/source/gregoriotex/convertsfdtottf.py",
+      "texmf-dist/fonts/source/gregoriotex/simplify.py",
+      "texmf-dist/fonts/source/gregoriotex/squarize.py",
+      "texmf-dist/fonts/source/gregoriotex/stemsschemas.py",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-nabc.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-signs.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex-symbols.lua",
+      "texmf-dist/tex/luatex/gregoriotex/gregoriotex.lua"
+    ],
+    "paths_sha256": "6d07c3726fc7f8b3339bd2c41c59402acdab9db30bcfc04064b19031008dea19",
+    "contents_sha256": "a7075af439590e93a15b6985d6e6066fac018ae3a8ee95a19b3ef9e06983ce20"
+  },
+  {
+    "archive": "jupynotex.r75037.tar.xz",
+    "sha512": "65c40dbe84c15a4181a167098840bbdd137a287527deeed09266e9260e3d99450684ca67c0ad16992080d232775222504f8718d46eabbe9d08555dce15c13174",
+    "repository": "facundobatista/jupynotex",
+    "commit": "5a014672efe686a9b2aaf06ea3915b0beb526ce2",
+    "evidence": "Byte-identical to jupynotex.py at facundobatista/jupynotex v1.1.",
+    "paths": [
+      "RELOC/tex/latex/jupynotex/jupynotex.py"
+    ],
+    "paths_sha256": "e4ecc6b2a3dde9bd2d7d2409268bc26dfc0edda83a29e506176fe7ea0552d01a",
+    "contents_sha256": "31cc798aa8f9c18d5b75cc11f983c12170506559f4a1e426d5ad8bf4fe26676b"
+  },
+  {
+    "archive": "ketcindy.r58661.tar.xz",
+    "sha512": "da33a0bdc989fcb6f4521d23e5d44bae70d608ed8ac10f05d6962a252e99bbd80380afa2cbe9e02b9c652b044dfff79218f951144da6ce55f8a53033c11ff346",
+    "repository": "ketpic/ketcindy",
+    "commit": "a33da591789f9d772390f5df4e2470cf407d452d",
+    "evidence": "Byte-identical to ketcindyfolder/scripts/ketjava/KetCindyPlugin.jar at ketpic/ketcindy tag 20191225.0.",
+    "paths": [
+      "texmf-dist/scripts/ketcindy/ketjava/KetCindyPlugin.jar"
+    ],
+    "paths_sha256": "87b764c8cf81087ac5d7a543e915ebf68bd3d64072260afb9ca500b8ba385537",
+    "contents_sha256": "df67f446af9e1fb6cc17010eb304d19e9af4a3a377e519215c4ab1d216d7357e"
+  },
+  {
+    "archive": "l3build.r77170.tar.xz",
+    "sha512": "6e19eada096aada4ad55aebf3630bdad5cdfd1c166d36a0cca346acb380162515a833432a70fa20182460929b5c7fe0348aace36346c0d4b7a5ac10235a945b6",
+    "repository": "latex3/l3build",
+    "commit": "0866873438938365c1d4e37b2c1120acf41e3ba5",
+    "evidence": "18 archive members exactly matched the reviewed revision of latex3/l3build.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "43ac1dbf0df2a5e7dab4d9d4b2a8178d71177fc3fc7528ab7c1cb8ce1ab3f88f",
+    "contents_sha256": "e17c38d1c4cc44fba42436925e549f676679b5880275ed24c3df4962f10c9237"
+  },
+  {
+    "archive": "l3build.r80222.tar.xz",
+    "sha512": "12d4653133f662cc87ea867467bee9b78bd72c7dac6bac1cd4cb8d7d4d52e44928d8ffd41c6bd9887c52de6d888b82805a3d59565d16d44e007f91df417c3e4c",
+    "repository": "latex3/l3build",
+    "commit": "0a88ec7c8cc7f44eb27ff6cb621212308b4d8fd2",
+    "evidence": "18 archive members exactly matched the reviewed revision of latex3/l3build.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "43ac1dbf0df2a5e7dab4d9d4b2a8178d71177fc3fc7528ab7c1cb8ce1ab3f88f",
+    "contents_sha256": "b509aaab698059f44b8f0d1c3dfe10c900a35b0d9bc8bd0df9ba07e3a582f25b"
+  },
+  {
+    "archive": "l3sys-query.r77677.tar.xz",
+    "sha512": "352dc3c6470da423bbe5d83752c2b691d8379cd9320bb7036f7e4d81d6b453077431fd24edcb432aea55a203eaa01f19d61b36a2a1210207ac4cdbe8b4415a50",
+    "repository": "latex3/l3sys-query",
+    "commit": "072f87ec187a335d278d578048ca9a24ded02263",
+    "evidence": "Git blob e1c6568095786422aee414c63287abf5b40f74cc matches l3sys-query.lua in the latex3/l3sys-query 2024-04-08 tree.",
+    "paths": [
+      "texmf-dist/scripts/l3sys-query/l3sys-query.lua"
+    ],
+    "paths_sha256": "d4f2a171bb77452b9e4f539dfaaeff4fae62f58452ff1b151fae100ac6768140",
+    "contents_sha256": "becbd6992233bcd2feedf5719faf5610e6317eede1288c9b0a80a2173c6954ca"
+  },
+  {
+    "archive": "l3sys-query.r77682.tar.xz",
+    "sha512": "3457f66b2325060d08b1895c36532e44f24291e0123445d0dde706833ff560f63abc4d450c7c5bb6af5f20dc173e6f50211f7b00ef69c7119fa3940c6fa24bc3",
+    "repository": "latex3/l3sys-query",
+    "commit": "072f87ec187a335d278d578048ca9a24ded02263",
+    "evidence": "Git blob e1c6568095786422aee414c63287abf5b40f74cc matches l3sys-query.lua in the latex3/l3sys-query 2024-04-08 tree.",
+    "paths": [
+      "texmf-dist/scripts/l3sys-query/l3sys-query.lua"
+    ],
+    "paths_sha256": "d4f2a171bb77452b9e4f539dfaaeff4fae62f58452ff1b151fae100ac6768140",
+    "contents_sha256": "becbd6992233bcd2feedf5719faf5610e6317eede1288c9b0a80a2173c6954ca"
+  },
+  {
+    "archive": "latexindent.r76064.tar.xz",
+    "sha512": "2665fb76f1d29bebc42a453353561f98a1c115ad3397f2611194bb679963daee908434a6f37534a27d647570902c54991862acc5f7349bcbd659a4f60025dc63",
+    "repository": "cmhughes/latexindent.pl",
+    "commit": "2a12bd416b3dc9eda3d107f5bdd2db045f2f4435",
+    "evidence": "42 archive members exactly matched the reviewed revision of cmhughes/latexindent.pl.",
+    "suffixes": [
+      ".pl",
+      ".pm"
+    ],
+    "exclude": [],
+    "paths_sha256": "9180fc8bd07c8edba376878e3ba62e4c6ea8677eaea68f76b440a125384622ca",
+    "contents_sha256": "9daf00c47018055b0c2af1062991dacf9df1e3d59c20560a273c88b6f5bc47de"
+  },
+  {
+    "archive": "latexindent.r79306.tar.xz",
+    "sha512": "5fd1dbc7ef99fafbc09d7d355a2f40ea8b489c2142b1067984694b6a55827da54d9edf54ff4e0a4c5b138b62381bff52751c7faa113aed473a05eb839d0a0117",
+    "repository": "cmhughes/latexindent.pl",
+    "commit": "748f0f68397793b4646fa48762b0041b889cfcb4",
+    "evidence": "36 archive members exactly matched the reviewed revision of cmhughes/latexindent.pl.",
+    "suffixes": [
+      ".pl",
+      ".pm"
+    ],
+    "exclude": [],
+    "paths_sha256": "1ea9e7c72816fb59a479bfa920efdea3388b14caf800c8ebf477293a7cd4a231",
+    "contents_sha256": "4bf0939af90d49f14d587b6555df568fd3ccd715b842aa30f76b14128834d88b"
+  },
+  {
+    "archive": "light-latex-make.r66473.tar.xz",
+    "sha512": "1ede05b31d3b7acdd0f38b19e83b4258f05ddb184343dd36a46f142adca9f4081631d687411a1370be880dba5e3c6ad3f1c21108232e8b8f4fd03fdc1f3ad60e",
+    "repository": "wtsnjp/llmk",
+    "commit": "678a39a7fdc06b129a3d36893316f96044257c9f",
+    "evidence": "Git blob 3bdf5effcfa931605790e1bb47b465199d2744de matches llmk.lua in the wtsnjp/llmk v1.2.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/light-latex-make/llmk.lua"
+    ],
+    "paths_sha256": "7b7656ae273270b9ca51a27c2dc84ea2e5bb121c5c72507efe6f5b3fea7d953d",
+    "contents_sha256": "5bf636c46c60a91e683f2427b869c0fb703af058d934e592ebf6e17547ef25bf"
+  },
+  {
+    "archive": "ltximg.r59335.tar.xz",
+    "sha512": "0c91f46da529823a96ef441ec88d6d3c077a8bd5997bc291f55012e0d227cc24f00081f846ae127a364cba26498a74f2769d401e6d5fe0057afdb2a76a875f4a",
+    "repository": "pablgonz/ltximg",
+    "commit": "fdc44bdac999a00c28f3eb805e7802883273c020",
+    "evidence": "Git blob 2582d2d61da0ab1115d1fe7b04f4f159b7c5b536 matches script/ltximg.pl in the pablgonz/ltximg v2.1 tree.",
+    "paths": [
+      "texmf-dist/scripts/ltximg/ltximg.pl"
+    ],
+    "paths_sha256": "2c40867f6c6af6bbed11b6d5423d3750ca2c6810294facf1d4a07d5bdbeecdff",
+    "contents_sha256": "2ae1c46e3e8c605373db12436236212096c615ef71fd964e2333b04e5aa3a6ca"
+  },
+  {
+    "archive": "lua-placeholders.r70850.tar.xz",
+    "sha512": "c27e83e4776bbcff49b319b0bf9e69cf104f18018ea7c504b8ef118b1d2c4381dc5a5706bee5a7fa72401a1f073c1f01626455f4fb2b288fdcd436f59d591e5e",
+    "repository": "Xerdi/lua-placeholders",
+    "commit": "ab5ecdf6dc04766f4c10f61daf2ee775ce3b72bc",
+    "evidence": "5 archive members exactly matched the reviewed revision of Xerdi/lua-placeholders.",
+    "paths": [
+      "RELOC/scripts/lua-placeholders/lua-placeholders-common.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-namespace.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-parser.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-types.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders.lua"
+    ],
+    "paths_sha256": "885124e33487ff102265979045897df1ee9206cf10664e735a6ae0b10c92ba74",
+    "contents_sha256": "618572f73350d894a1ef1abf0b558f0fb794f62a6713a0586b0b2daed7b0a9a3"
+  },
+  {
+    "archive": "lua-placeholders.r79056.tar.xz",
+    "sha512": "e5b845d322576324201f2ef87ed5c8d5dc6c55a0fe129fd293923b056ee5e896978c155b0386be5a03a3becc7f211d18669b2c35283f4daab6d04de5650dcf50",
+    "repository": "Xerdi/lua-placeholders",
+    "commit": "2d6ac0b0b552a3dda36eabe6eca1d7d584605db4",
+    "evidence": "5 archive members exactly matched the reviewed revision of Xerdi/lua-placeholders.",
+    "paths": [
+      "RELOC/scripts/lua-placeholders/lua-placeholders-common.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-namespace.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-parser.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders-types.lua",
+      "RELOC/scripts/lua-placeholders/lua-placeholders.lua"
+    ],
+    "paths_sha256": "885124e33487ff102265979045897df1ee9206cf10664e735a6ae0b10c92ba74",
+    "contents_sha256": "af9060c7d98a5fb4032d6dae75d8d59e1d16e89616f28feb8142cd5d60fb6253"
+  },
+  {
+    "archive": "lua-uca.r74807.tar.xz",
+    "sha512": "560eca39769ca188ff42299bacfed8900d4b77380891b12a8ba9eed8451b153359e783fa09a9df05d224d205dfb4fc627f9c2a6d89312ab45660b0037ecc0396",
+    "repository": "michal-h21/lua-uca",
+    "commit": "6b45086f19d306074bbd4dca6c27dae2f0104b0e",
+    "evidence": "7 archive members exactly matched the reviewed revision of michal-h21/lua-uca.",
+    "paths": [
+      "RELOC/scripts/lua-uca/lua-uca-chinese.lua",
+      "RELOC/scripts/lua-uca/lua-uca-collator.lua",
+      "RELOC/scripts/lua-uca/lua-uca-ducet-jit.lua",
+      "RELOC/scripts/lua-uca/lua-uca-ducet.lua",
+      "RELOC/scripts/lua-uca/lua-uca-languages.lua",
+      "RELOC/scripts/lua-uca/lua-uca-reordering-table.lua",
+      "RELOC/scripts/lua-uca/lua-uca-tailoring.lua"
+    ],
+    "paths_sha256": "33e2c27689a4e47891c2eb1937029a4ef53a77029706673e69e55548dc421a84",
+    "contents_sha256": "48722ae839f8821a428bbc9309ef1093630a8950a0b3e8071de2ec44dfd6d210"
+  },
+  {
+    "archive": "lua-uni-algos.r76195.tar.xz",
+    "sha512": "50022083eb3659c994e571d9bd9c9a916b9b47e34c2776e73515afdff0361b49fac8da59c1532a578a5518c70236983be4bbb2412845a30064d421ba3c85bf66",
+    "repository": "latex3/lua-uni-algos",
+    "commit": "195d7a2313a452e072df3e40fa0c768b8f4669c7",
+    "evidence": "10 archive members exactly matched the reviewed revision of latex3/lua-uni-algos.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "94665e697524f0a5e853755a749e1291e6ca73f9642d1b9613d5fdeaf88d8222",
+    "contents_sha256": "8b02b0cec2b6ecb9cde577314d67d6b62b9f2bf797a31a812f66dd96e0aff76a"
+  },
+  {
+    "archive": "lua-unicode-math.r77677.tar.xz",
+    "sha512": "0e37ac06473731856985e6197b0c9f77bb09235c7dc1c18d5b1c4870d39d17f278b9495165ae23126f49e56ab5404aa51c0c1395e4094e1698ca1f92a58800d6",
+    "repository": "zauguin/lua-unicode-math",
+    "commit": "dae575de41c8345e1c42bfa8476f44ff6548f436",
+    "evidence": "4 archive members exactly matched the reviewed revision of zauguin/lua-unicode-math.",
+    "paths": [
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--dots.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--not.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--prime.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math.lua"
+    ],
+    "paths_sha256": "d7184153880743dd32757164673a1ff5424c499180bae0f4f58a89638990f06c",
+    "contents_sha256": "ad21c9a2199cd42f9b91edf78503a30aac6ab2479acafe30cc5f7e7dcf35725b"
+  },
+  {
+    "archive": "lua-unicode-math.r79839.tar.xz",
+    "sha512": "fc9ea20b32bd8af57736f32e68e944dc4429a331a010dfcc961c503e7e7be99a0b616b509025a25d50943f2679ca7431ab284f673789d347b7b8259346ba845c",
+    "repository": "zauguin/lua-unicode-math",
+    "commit": "993927dd11d523c669ed15ebb0954638ec3861ae",
+    "evidence": "4 archive members exactly matched the reviewed revision of zauguin/lua-unicode-math.",
+    "paths": [
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--dots.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--not.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math--prime.lua",
+      "RELOC/tex/lualatex/lua-unicode-math/lua-unicode-math.lua"
+    ],
+    "paths_sha256": "d7184153880743dd32757164673a1ff5424c499180bae0f4f58a89638990f06c",
+    "contents_sha256": "2bddcd53a588acc26ab7e5d217a6e01db41f78c716cf4aca69b74f518faced83"
+  },
+  {
+    "archive": "lua-visual-debug.r77207.tar.xz",
+    "sha512": "ef0178f84e30b1a6498721699955b5f67a77d306e957c26f9acf19b96fd3282cc50ae919112d3b01ee75be5f55b9ee0714cec54c5a23c502f341ae8d6a0ab1a8",
+    "repository": "Udi-Fogiel/lvdebug",
+    "commit": "a803e63db92970c011f1e8ce4ed5075c2049afae",
+    "evidence": "2 archive members exactly matched the reviewed revision of Udi-Fogiel/lvdebug.",
+    "paths": [
+      "RELOC/tex/luatex/lua-visual-debug/lua-visual-debug-keys.lua",
+      "RELOC/tex/luatex/lua-visual-debug/lua-visual-debug.lua"
+    ],
+    "paths_sha256": "b01658139e68b62e18510d2e89427dccb990df757f6759167440fb3a84a7ba7b",
+    "contents_sha256": "b723651e681d87764f1c382a57868c853277e2caa9f759bcee4d20af817149a3"
+  },
+  {
+    "archive": "lua-visual-debug.r78797.tar.xz",
+    "sha512": "93132d426e9af4c5a4e7811ca5e836bd7dd6e6f69e916c5b542387839e7663e97cc459a83704f16ef122ea20e8281fe8359eb4f0c5b4e831190ab041928cad3e",
+    "repository": "Udi-Fogiel/lvdebug",
+    "commit": "9405891aa21e4fb05dba124ee0b2b755c5d53f18",
+    "evidence": "2 archive members exactly matched the reviewed revision of Udi-Fogiel/lvdebug.",
+    "paths": [
+      "RELOC/tex/luatex/lua-visual-debug/lua-visual-debug-keys.lua",
+      "RELOC/tex/luatex/lua-visual-debug/lua-visual-debug.lua"
+    ],
+    "paths_sha256": "b01658139e68b62e18510d2e89427dccb990df757f6759167440fb3a84a7ba7b",
+    "contents_sha256": "8180d26ed5db3323e471bad825ac2e4e086ecab6f9084dd9092c617986de6181"
+  },
+  {
+    "archive": "luacas.r67247.tar.xz",
+    "sha512": "21a488b33ef09db0e0fc2c479564cb15f1f2afb4c790ed8e64baa9b10ec1ad3a36486261218959f8c7951bc06d234f0516bed5d31201adc8d573c7490658764b",
+    "repository": "cochraef/LuaLaTeX-CAS",
+    "commit": "24b5dc93f086638729dae59fbdcab090e787ff8e",
+    "evidence": "All 56 Lua files match this untagged commit. The v1.0.2 tag has a different test parser.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "276aceaa46cf8174bde56fbf653349c798016b05f484bddc6bdf38094696ce4a",
+    "contents_sha256": "ae403f4368a48be3a7c19591ea60c781a1d348d567eae98a4b0690ccbc8da624"
+  },
+  {
+    "archive": "lualibs.r67994.tar.xz",
+    "sha512": "4387311fb78a29d63959114e401a2b97a8743a50c76a22163e0d14f15cd7b51a50f4be7a19232b32fa4152eac71c73fbeebcb8e38fee3bfc997aaea37bef78bf",
+    "repository": "latex3/lualibs",
+    "commit": "a86c5cdf063692ff7d31da439bddd88c1a3ec0c9",
+    "evidence": "34 Lua files match Git blobs and three wrappers match the release's LuaTeX docstrip output.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "94f1214ea0766bd35a4175f36e0cbbf79dcd2439218aef80e145d024f85c3574",
+    "contents_sha256": "b2d13cc5223b09a444d46d6a2a672eaf35a3dc8f4f87863f80e61329919e1533"
+  },
+  {
+    "archive": "lualibs.r78415.tar.xz",
+    "sha512": "d45648849aba192828036b33c5594c03f7071bb619b522fc5e60032824e4edeaadde5d1abda460d0c09acff2cfd63b4e30c1b1b9139369b4b18d8f62b4e0c410",
+    "repository": "latex3/lualibs",
+    "commit": "a86c5cdf063692ff7d31da439bddd88c1a3ec0c9",
+    "evidence": "34 Lua files match Git blobs and three wrappers match the release's LuaTeX docstrip output.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "94f1214ea0766bd35a4175f36e0cbbf79dcd2439218aef80e145d024f85c3574",
+    "contents_sha256": "b2d13cc5223b09a444d46d6a2a672eaf35a3dc8f4f87863f80e61329919e1533"
+  },
+  {
+    "archive": "luamml.r78222.tar.xz",
+    "sha512": "26c6da252bbdbe0eb0e150ecb53996686cdcad6305e0864ed8c8a388e1b864ac96424b3756db42d21aadc88cceca804e0578e2bbec14e03705ee56a8430239e2",
+    "repository": "latex3/luamml",
+    "commit": "2ce5da42b89b8ed465afd40e5e746dcc05ec7b18",
+    "evidence": "12 archive members exactly matched the reviewed revision of latex3/luamml.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "a13219b7b1569661d8f21af693b16f555e4cd721acfcee2513b509953261c6f9",
+    "contents_sha256": "71d79b36c47c770c6d956a446d152129c64b089fb922053bf6d41c45bc8ffc29"
+  },
+  {
+    "archive": "luamml.r79442.tar.xz",
+    "sha512": "fbede1efc6c7a0e0c86396cba3efd5425fcb36fde44ed757332bed81bc0bf94650aab7841242b61db75184109d1af8bdde5d8e2180a4982f505ef540d7e58d86",
+    "repository": "latex3/luamml",
+    "commit": "e018b43763164377ba96edbed8417f28bad3bdd2",
+    "evidence": "15 archive members exactly matched the reviewed revision of latex3/luamml.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "196398379a675b7a43198fa4cce2480e592532adfb0f9b3cc4ca37ba299b71db",
+    "contents_sha256": "dfb4c42e611ab1dacc6effcb7df00c61030afac845ed288fcc4bfa891a5649fc"
+  },
+  {
+    "archive": "luaotfload.r74324.tar.xz",
+    "sha512": "4300e5f4b3fe37babb12cc36cc5a130c1a0f246db6e3b8955813c62f41b698e5a08443eb7b41c8afe4fab08184e508838e1a4210206240e53a50b7b66f736bf6",
+    "repository": "latex3/luaotfload",
+    "commit": "f0d45e3d15429f1a6323f02ba6b94ecd33bef157",
+    "evidence": "94 archive members exactly matched the reviewed revision of latex3/luaotfload.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "d236474eb2277c520618314cb456214d8e5e5a93a26ee654d4441fb1d9f99396",
+    "contents_sha256": "0804255e6d8198d5a46e6d1d404e63e9684c09701fe0dd0d52f6ec4518f20fec"
+  },
+  {
+    "archive": "luatex-cn.r78200.tar.xz",
+    "sha512": "fcf2c5032b359c29eb8b41fab0371178e6b73c55df49ef3deaa1cc4a6cf434dc89a071892cd499960717f792ec520513d4efd412cff17c4f952b4e1e97baa926",
+    "repository": "open-guji/luatex-cn",
+    "commit": "79ff6fe035a22ad78cb79ca7aec074ef2fe8f1de",
+    "evidence": "37 archive members exactly matched the reviewed revision of open-guji/luatex-cn.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "573e611cdbd5bcfd1643ff7c1298ade873bca976750e32785620a262a56bb75d",
+    "contents_sha256": "56bf7712e806dbb3125b2f840edb0bddc044c9a2916db353a6a655543be11eb9"
+  },
+  {
+    "archive": "luatex-cn.r79914.tar.xz",
+    "sha512": "bdd395fe3ee9e24cb8abd40758454f1631f1036c34f9fe55feaf0b5fc6cdecace161843f9841b3fc07953537c1bd7e562c926b5c1ee1e63c0e26dbc3178497c1",
+    "repository": "open-guji/luatex-cn",
+    "commit": "3b9297f012d71aa148783695bf7942a37a3c281b",
+    "evidence": "52 archive members exactly matched the reviewed revision of open-guji/luatex-cn.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "bf6702acb44972b3f30bbbe770d2334936bc157160ea99404eb6ac4070f63b1f",
+    "contents_sha256": "e657832e05c70113e961fe7ffe16d981d84144d6a9e54a645e494c2838ceb290"
+  },
+  {
+    "archive": "luatexja.r78116.tar.xz",
+    "sha512": "a23b72c73a6149db24a6a1ce4f0a988f2e4d3d1d9504eb7dcef1bff437e3c4be53d8481c5c28820409106140ba5fd21b9ab6caf54bb0671ccbf256dc0b91f1bc",
+    "repository": "luatexja/luatexja",
+    "commit": "ce50758ee8f094fb6b8e1fbe3ffaa123578db13c",
+    "evidence": "38 archive members exactly matched the reviewed revision of luatexja/luatexja.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "cb9d1f99d8f0d11d105a0e44ba46d7f8c589fa7bc637334d68246d4a0d80ffe1",
+    "contents_sha256": "e02642c14db75bb392e570498edd59257e61191abe78e99b6e1489b2a9266155"
+  },
+  {
+    "archive": "luatexja.r80041.tar.xz",
+    "sha512": "85db5b58c56d16d2cf71fc79078650d1b5c7fbf5305f38fb17fee97016017236faaca29a2495ed52d270a5f2a1fefe6bfee623dea75e9c29bd3fbf96b088f0fb",
+    "repository": "luatexja/luatexja",
+    "commit": "d5264638bb1ed6010e33cf5c1ff52d5d2feab9cf",
+    "evidence": "38 archive members exactly matched the reviewed revision of luatexja/luatexja.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "cb9d1f99d8f0d11d105a0e44ba46d7f8c589fa7bc637334d68246d4a0d80ffe1",
+    "contents_sha256": "c56bcc357599fa65541a2b290d361322607bd2a1c40d51a0350b33188f094b75"
+  },
+  {
+    "archive": "luavlna.r77677.tar.xz",
+    "sha512": "b3da006e8aadd793c94d89d40c0bdb716e9f398c730aa2705b0c858b50d46595c55635604c94473a0715dc91336e67ee1510215ae7657cf6c224e6bc949e9b77",
+    "repository": "michal-h21/luavlna",
+    "commit": "83d67961bf649bb034346e5908a548ba84729033",
+    "evidence": "7 archive members exactly matched the reviewed revision of michal-h21/luavlna.",
+    "paths": [
+      "RELOC/tex/luatex/luavlna/luavlna-csplain-langs.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-langno.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-predegrees.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-presi.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-si.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-sufdegrees.lua",
+      "RELOC/tex/luatex/luavlna/luavlna.lua"
+    ],
+    "paths_sha256": "c01fc07d1177cc11fd1e566ea65e396e0e2ae77549be0e44d58fdcc0d1cedcf1",
+    "contents_sha256": "7f14e6d5b721d754543efbf61f6a5e14f2b32a15e3fe85adefcfa2c519031aaf"
+  },
+  {
+    "archive": "luavlna.r77682.tar.xz",
+    "sha512": "78fb4d25b593c0b7a0d356b760c07fab39c00f1fda3367f98e160b8451794b5482fdc8864e811006e46f1e82d2dca034f595765b729989d56ab9d6136f00b3f9",
+    "repository": "michal-h21/luavlna",
+    "commit": "83d67961bf649bb034346e5908a548ba84729033",
+    "evidence": "7 archive members exactly matched the reviewed revision of michal-h21/luavlna.",
+    "paths": [
+      "RELOC/tex/luatex/luavlna/luavlna-csplain-langs.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-langno.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-predegrees.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-presi.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-si.lua",
+      "RELOC/tex/luatex/luavlna/luavlna-sufdegrees.lua",
+      "RELOC/tex/luatex/luavlna/luavlna.lua"
+    ],
+    "paths_sha256": "c01fc07d1177cc11fd1e566ea65e396e0e2ae77549be0e44d58fdcc0d1cedcf1",
+    "contents_sha256": "7f14e6d5b721d754543efbf61f6a5e14f2b32a15e3fe85adefcfa2c519031aaf"
+  },
+  {
+    "archive": "luaxml.r78101.tar.xz",
+    "sha512": "d18f10e7441077951f0e6591967e0d9bb07db220d6c4be181da8e213d84964eb07535765cfaba548481532389046fb847bc9c32ed1ef12f80b6c0028bd1e0e9c",
+    "repository": "michal-h21/LuaXML",
+    "commit": "2d713e2f442428f15b77c284d519d22d762f2bc0",
+    "evidence": "15 archive members exactly matched the reviewed revision of michal-h21/LuaXML.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "a6266b039fbbcaf1f672a280a44161dfece45e79808a4adab3712ead4b6c0047",
+    "contents_sha256": "99735eba0f5234c64c6120607d39ed5ba05ce7f2964e6c6b8ff7f733b20bf382"
+  },
+  {
+    "archive": "luaxml.r78116.tar.xz",
+    "sha512": "aac35fbd8008e54eeb9c0a97adfd7e79de0ce1f8aa03636cb803db53d2cc5ac0631dcd5e0939ccc6d5daccf0c04720e840151e3acf2ca2ea811860392fd20fef",
+    "repository": "michal-h21/LuaXML",
+    "commit": "2d713e2f442428f15b77c284d519d22d762f2bc0",
+    "evidence": "15 archive members exactly matched the reviewed revision of michal-h21/LuaXML.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "a6266b039fbbcaf1f672a280a44161dfece45e79808a4adab3712ead4b6c0047",
+    "contents_sha256": "99735eba0f5234c64c6120607d39ed5ba05ce7f2964e6c6b8ff7f733b20bf382"
+  },
+  {
+    "archive": "make4ht.r78133.tar.xz",
+    "sha512": "ed5ecbd4955065eed38c2aaeaef7c8e4aa581eb85332e6570622240ab16cd1d939a6ade95b7634c80eb70c8e1566e056576528024744380260bcc813f649d3a2",
+    "repository": "michal-h21/make4ht",
+    "commit": "1dbec8f57b2466f99f5323c3a97a468f403adefb",
+    "evidence": "66 archive members exactly matched the reviewed revision of michal-h21/make4ht.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/scripts/make4ht/make4ht-char-def.lua",
+      "texmf-dist/scripts/make4ht/make4ht-mathml-char-def.lua"
+    ],
+    "paths_sha256": "022fa1c9cf39552b434f57108ee40b82aabddeac76e52c7e0247a9688c040cff",
+    "contents_sha256": "a41d514b9ee5b92b431a85a63579bc5b24c8c12d7b2d964998b5d1f5f5a9e900"
+  },
+  {
+    "archive": "make4ht.r78152.tar.xz",
+    "sha512": "5883ae41f984d35bb0ab65c85d6d88919beebb92646c0e1b2fd96007739fcc1b54c921f357229965da70868f7e0444eff1f4b4029fa82e74d9e8943e07307a9b",
+    "repository": "michal-h21/make4ht",
+    "commit": "1dbec8f57b2466f99f5323c3a97a468f403adefb",
+    "evidence": "66 archive members exactly matched the reviewed revision of michal-h21/make4ht.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/scripts/make4ht/make4ht-char-def.lua",
+      "texmf-dist/scripts/make4ht/make4ht-mathml-char-def.lua"
+    ],
+    "paths_sha256": "022fa1c9cf39552b434f57108ee40b82aabddeac76e52c7e0247a9688c040cff",
+    "contents_sha256": "a41d514b9ee5b92b431a85a63579bc5b24c8c12d7b2d964998b5d1f5f5a9e900"
+  },
+  {
+    "archive": "memoize.r73025.tar.xz",
+    "sha512": "6183a9bbe0078fa5714383dfde12c907aa79fd2d736dfe25a866b8d2d4ec65d8307066dc393b2a78a9ed2a1dc8693862811490c2f318a390582061609e2439ee",
+    "repository": "sasozivanovic/memoize",
+    "commit": "ea88a43c3c7af71c9470b7d5e124dd236ea7f90c",
+    "evidence": "4 archive members exactly matched the reviewed revision of sasozivanovic/memoize.",
+    "paths": [
+      "texmf-dist/scripts/memoize/memoize-clean.pl",
+      "texmf-dist/scripts/memoize/memoize-clean.py",
+      "texmf-dist/scripts/memoize/memoize-extract.pl",
+      "texmf-dist/scripts/memoize/memoize-extract.py"
+    ],
+    "paths_sha256": "e8de198d89407a0a18b6653a8fe9c0ccd2dd04e8797750aa801c698aec2ca5ba",
+    "contents_sha256": "cfeffc383baffbecb1427f0e5b565e736d82f6fcabe6ed5ae4ba1e13da3c6630"
+  },
+  {
+    "archive": "pagelayout.r71937.tar.xz",
+    "sha512": "cdbefbcaa42d5350bf1ffe78c458842456e6890d6a18e4b12d13726db5f4efe3ce6f61fe94aeac8a88cdd6fa0df9249be765e1027761e2bf15d86e6cafb09d14",
+    "repository": "friedemannbartels/latex-pagelayout",
+    "commit": "eb595242f03e7fb3ce818ead62ffce6a5b2c6ed2",
+    "evidence": "2 archive members exactly matched the reviewed revision of friedemannbartels/latex-pagelayout.",
+    "paths": [
+      "texmf-dist/scripts/pagelayout/pagelayoutapi",
+      "texmf-dist/scripts/pagelayout/textestvis"
+    ],
+    "paths_sha256": "f11c849a69cde1677d40094f93c73a78d5ae5455e04f29f7fe429a5b34f78f1d",
+    "contents_sha256": "bde6151d373ede05024ea94b69f58620a7b5c3f30e0349a24f4e337cc10de62b"
+  },
+  {
+    "archive": "pdfcrop.r66862.tar.xz",
+    "sha512": "d2f33ad228c2cadc78cc8f16bae747ff1aaf98094a5dbf16462bdac0957f14aa32636b3ee0e16603e7e3caacfbd0d76526502911cacab29dc0a3d85c46a36e44",
+    "repository": "LaTeX-Package-Repositories/pdfcrop",
+    "commit": "a9a50919bb8a368920df265a84b967e534e1ac28",
+    "evidence": "Git blob 9af00a6208b1a97608964904bc2841860b2f822d matches pdfcrop.pl in the LaTeX-Package-Repositories/pdfcrop v1.42 tree.",
+    "paths": [
+      "texmf-dist/scripts/pdfcrop/pdfcrop.pl"
+    ],
+    "paths_sha256": "4591097949e3d7e30f6295c7eb2d37b553d1882e105e76983699df3c054f7389",
+    "contents_sha256": "0c91daf900a3d850f2f5d209f535b073b0a73786241b0ed8bf0ef72788e13e3a"
+  },
+  {
+    "archive": "pdfcrop.r79461.tar.xz",
+    "sha512": "b43fa3ae6ccce74f326544a27d275508ecd5ca0580a72862b79f93755400044df8481647429751851a2953aa1ca0b0c4336684cb9b37f1c61433f71728e6fef7",
+    "repository": "LaTeX-Package-Repositories/pdfcrop",
+    "commit": "a9a50919bb8a368920df265a84b967e534e1ac28",
+    "evidence": "Git blob 9af00a6208b1a97608964904bc2841860b2f822d matches pdfcrop.pl in the LaTeX-Package-Repositories/pdfcrop v1.42 tree.",
+    "paths": [
+      "texmf-dist/scripts/pdfcrop/pdfcrop.pl"
+    ],
+    "paths_sha256": "4591097949e3d7e30f6295c7eb2d37b553d1882e105e76983699df3c054f7389",
+    "contents_sha256": "0c91daf900a3d850f2f5d209f535b073b0a73786241b0ed8bf0ef72788e13e3a"
+  },
+  {
+    "archive": "pgfplots.r77677.tar.xz",
+    "sha512": "05a956780ebc1b42997f140834481176170104a87f0eb7255d2e947dd263d08029f9dbb83ec9f3a3be201ba92a263300a53db5ef3306c01d7c8aa0c637d45bba",
+    "repository": "pgf-tikz/pgfplots",
+    "commit": "d8d5424dafa7424df3fbf77022b8f662fffaa4fb",
+    "evidence": "16 archive members exactly matched the reviewed revision of pgf-tikz/pgfplots.",
+    "suffixes": [
+      ".lua",
+      ".py",
+      ".sh"
+    ],
+    "exclude": [],
+    "paths_sha256": "7a5801212f6b0237e9f3c6cf03cbc3cdf26806c3104d6d5f4aa1b2da3a525aac",
+    "contents_sha256": "2eb1e3b373c36f7affd3eb87b28225c6da1a930f6b55458a15936de91ba9a0d2"
+  },
+  {
+    "archive": "pgfplots.r80105.tar.xz",
+    "sha512": "efb6dd1c6979e69518f0cd0300f43c19af9a1f5105c6e343b7dedc919734b435706fc4f1f6777ba093f96419ea7a2bf08776377d8dc4043801de9a5c0a40db16",
+    "repository": "pgf-tikz/pgfplots",
+    "commit": "80c5c7cf40257258bd03c69a77cd46adbf05e028",
+    "evidence": "16 archive members exactly matched the reviewed revision of pgf-tikz/pgfplots.",
+    "suffixes": [
+      ".lua",
+      ".py",
+      ".sh"
+    ],
+    "exclude": [],
+    "paths_sha256": "7a5801212f6b0237e9f3c6cf03cbc3cdf26806c3104d6d5f4aa1b2da3a525aac",
+    "contents_sha256": "76b39c9fdff9f917042a9361d16b160f648c2ec9b5c2584f08da964f06d98c23"
+  },
+  {
+    "archive": "polyglossia.r79752.tar.xz",
+    "sha512": "57c0f15ef375e28a555bca2b6c0cf244f521c483c2027f1fd68c7e6f403f3added276bd25808a4018c6577e5e91f0e8b78fab248e738f5e68253469d1896e0f5",
+    "repository": "polyglossia/polyglossia",
+    "commit": "34625036421f84a23bc7fd36ba8516fb4806d01a",
+    "evidence": "7 archive members exactly matched the reviewed revision of polyglossia/polyglossia.",
+    "paths": [
+      "RELOC/tex/latex/polyglossia/polyglossia-cjk-spacing.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-french.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-latin.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-punct.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-sanskrit.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-tibt.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia.lua"
+    ],
+    "paths_sha256": "22ae2d6c8d4a8e88b43a7a3c36a601cb958cfa433140494aba5c665f68ef1bf2",
+    "contents_sha256": "1b9309c612568bfa4dbc2ba2013c918e7beb634f06abf4416346ec717538a07e"
+  },
+  {
+    "archive": "ptex-fontmaps.r65953.tar.xz",
+    "sha512": "b864c185b5718dfa76e0d4385654ca8e319ab0cbb59911defbec8d6198879265d064087df233d9020f3abc4bebe0742530f40b2ae6e584dbb4f5b6ed7ff28d07",
+    "repository": "texjporg/ptex-fontmaps",
+    "commit": "f47ce96fed40181a0c24efd6fee67ff45442e2d1",
+    "evidence": "2 archive members exactly matched the reviewed revision of texjporg/ptex-fontmaps.",
+    "paths": [
+      "texmf-dist/scripts/ptex-fontmaps/kanji-config-updmap-sys.sh",
+      "texmf-dist/scripts/ptex-fontmaps/kanji-config-updmap-user.sh"
+    ],
+    "paths_sha256": "57ec5f7a2f67db6e6c93f306d47555d2ff036f946cc62a99ab2f63d9ee2a1f6e",
+    "contents_sha256": "32630326f61a44c85842fbea7043ad7d273760262d53782931aefe7ee7bcaf1f"
+  },
+  {
+    "archive": "puyotikz.r57254.tar.xz",
+    "sha512": "635d17a49a905c99e895df3e777eed02f4c5e91a38d083e57890cd13c927bc68098d5f0864d6e32b2585d288091d15e5cc1303e04e26b2267d7e78a07f77ea0d",
+    "repository": "amosborne/puyotikz",
+    "commit": "8250617f524c79e0b958d694a0f223bb35c49a5b",
+    "evidence": "Byte-identical to puyotikz.py at amosborne/puyotikz v1.0.1.",
+    "paths": [
+      "RELOC/scripts/puyotikz/puyotikz.py"
+    ],
+    "paths_sha256": "6d0791717a8c863afddc315f1b1eeddaf63f8d29eba06e258c093ccb9704437e",
+    "contents_sha256": "e1e996bf2bafeb727215757a0c34d3bd65aabddded326baf77e70d878c1eb7e1"
+  },
+  {
+    "archive": "pyluatex.r77677.tar.xz",
+    "sha512": "87da0ee2fdeeab99f02ec7b7b490b84f3983dea57f56f9ee31222cf82bf2110d6d682288371a2d5e3fc187a7aab19b13b56d2bd6dc9c2e5ae264f078528a4c58",
+    "repository": "tndrle/PyLuaTeX",
+    "commit": "b033d345415c4ee2f95d9ebfea321d77007e4684",
+    "evidence": "2 archive members exactly matched the reviewed revision of tndrle/PyLuaTeX.",
+    "paths": [
+      "RELOC/tex/lualatex/pyluatex/pyluatex-interpreter.py",
+      "RELOC/tex/lualatex/pyluatex/pyluatex.lua"
+    ],
+    "paths_sha256": "074c81160a8eccc4f72314361f35d0a3b02e00e6210650f6e392cb845c68acfa",
+    "contents_sha256": "e610fc233a6a768ed0f3c47de150e152df2183ee2ae089bc15aa783d154a1ff0"
+  },
+  {
+    "archive": "pyluatex.r78739.tar.xz",
+    "sha512": "5544bf290aef69bf9ef1372e7292bdf24f70f16a5cb54bab2c287e47acc1185aa7639e2ced3a4abaad1367ffcc4f9a9c27e6d3e79f345dabf06051bcdc3dabd4",
+    "repository": "tndrle/PyLuaTeX",
+    "commit": "33ec966f69b6c647b72e1c2b86eb88c8aa59f497",
+    "evidence": "3 archive members exactly matched the reviewed revision of tndrle/PyLuaTeX.",
+    "paths": [
+      "RELOC/tex/lualatex/pyluatex/pyluatex-interpreter.py",
+      "RELOC/tex/lualatex/pyluatex/pyluatex-parsers.lua",
+      "RELOC/tex/lualatex/pyluatex/pyluatex.lua"
+    ],
+    "paths_sha256": "e2560001d4a37cd18a8c60ac9e0fdf767a74e9868d8af425121727c58051e3e9",
+    "contents_sha256": "f10fdd370ab19c41d0d518f3db172c200146baf0298c30ace9acd85b6262e9af"
+  },
+  {
+    "archive": "pythontex.r77873.tar.xz",
+    "sha512": "7c102f5dabfefb36c099acd0e1fcc005e8b9531f0d0145f4a53435fe963580e43cd5374683a295d901ae15d8cb4fa4f18127fcf00f041996e4f87ceaa64a8dad",
+    "repository": "gpoore/pythontex",
+    "commit": "57f9f10b4340704d513eef86bc5c331dd3830577",
+    "evidence": "9 archive members exactly matched the reviewed revision of gpoore/pythontex.",
+    "suffixes": [
+      ".py"
+    ],
+    "exclude": [],
+    "paths_sha256": "ce08e85e026ab2ff3d996f2c25e141187fbb2f09549abb000608eb662481f3e0",
+    "contents_sha256": "07f9043e4a9614a2702f9522150cc84584f8cc75052cea040d0c4498c2a3eddc"
+  },
+  {
+    "archive": "pythontex.r77892.tar.xz",
+    "sha512": "6be7072a604b5d038d5db855e9431479d3e7e4dde2e2bbb60d5f7571416d0143cf44786747b48b0e4cf6106e5a586764c2c99f89f5a4c938044897447d816d96",
+    "repository": "gpoore/pythontex",
+    "commit": "57f9f10b4340704d513eef86bc5c331dd3830577",
+    "evidence": "9 archive members exactly matched the reviewed revision of gpoore/pythontex.",
+    "suffixes": [
+      ".py"
+    ],
+    "exclude": [],
+    "paths_sha256": "ce08e85e026ab2ff3d996f2c25e141187fbb2f09549abb000608eb662481f3e0",
+    "contents_sha256": "07f9043e4a9614a2702f9522150cc84584f8cc75052cea040d0c4498c2a3eddc"
+  },
+  {
+    "archive": "runtexshebang.r68882.tar.xz",
+    "sha512": "8e681e06b29e235d76b21370614c22ba57cf69debff19869f3589ac5a1342f368621083a17b7a1ddc1ddee37478bdb9b81f4050bb9a2f7d28a7d753909238233",
+    "repository": "munepi/runtexshebang",
+    "commit": "b077b168d99283e3d7d49331bc39c91bb820156b",
+    "evidence": "Git blob f0c817165c0021ea9f7e482de6c10902780fc051 matches runtexshebang.lua in the munepi/runtexshebang v0.5 tree.",
+    "paths": [
+      "texmf-dist/scripts/runtexshebang/runtexshebang.lua"
+    ],
+    "paths_sha256": "4825c85c1c123d066d0815256a468b54e627a7297fe7dc4a7fb5e99e3d74c0d4",
+    "contents_sha256": "35ffe90103eceeca81fa054ba4431a913a0861bf135daf31293273b2d9ce59f2"
+  },
+  {
+    "archive": "sqltex.r72396.tar.xz",
+    "sha512": "eb400add2c77d082f6490cac6bcebc07d1d277ded5d20ec2bf74ef25c520a6b5cb77f6ed737ab4b3d198ceb207164b03fcdd18e24ccfa7879fa90572cdb21906",
+    "repository": "oveas/sqltex",
+    "commit": "d903f85ccd7b6d5e7224e580954d2f48a938277e",
+    "evidence": "Git blob ea612c790f2a35b86b3df71d50bb5dceedfb2294 matches src/sqltex in the oveas/sqltex v3.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/sqltex/sqltex"
+    ],
+    "paths_sha256": "874c75edb7b9111c1dcd0e140a10ef1845c5c4d28e3017dbe0fcedee1ab913b8",
+    "contents_sha256": "c1c3990cbe417f12aa44621d84e0d511d87752d886029434f05bb6ceace1a44f"
+  },
+  {
+    "archive": "sqltex.r79618.tar.xz",
+    "sha512": "09b3de76e5bad642fb10e11a50f355b948502d839497507545bfdcb54644554f04ebc9aa309be34b853d0a31ff5c732aba60487a1c77aeba2d6d74c06debc71c",
+    "repository": "oveas/sqltex",
+    "commit": "d903f85ccd7b6d5e7224e580954d2f48a938277e",
+    "evidence": "Git blob ea612c790f2a35b86b3df71d50bb5dceedfb2294 matches src/sqltex in the oveas/sqltex v3.0 tree.",
+    "paths": [
+      "texmf-dist/scripts/sqltex/sqltex"
+    ],
+    "paths_sha256": "874c75edb7b9111c1dcd0e140a10ef1845c5c4d28e3017dbe0fcedee1ab913b8",
+    "contents_sha256": "c1c3990cbe417f12aa44621d84e0d511d87752d886029434f05bb6ceace1a44f"
+  },
+  {
+    "archive": "sty2dtx.r76924.tar.xz",
+    "sha512": "f39ac9eaea4fc301b9059287480e2dc5ed2445c7d4a1457576e198167e1a4b869983aa244ffbb900621911001aef64362b4c3cdf1a41b2a117756b627b7a2dc6",
+    "repository": "MartinScharrer/sty2dtx",
+    "commit": "d3e89f0cc987da0c2e75a595b39db6eaf535262b",
+    "evidence": "Git blob 7feb7951baf965640173e6a4c3297630dc821831 matches sty2dtx.pl in the MartinScharrer/sty2dtx v2.4 tree.",
+    "paths": [
+      "texmf-dist/scripts/sty2dtx/sty2dtx.pl"
+    ],
+    "paths_sha256": "17dcd02d09fd75df5208c001aa918f987f09318c381d0f4aa5fea942769a7e46",
+    "contents_sha256": "09658962f510a1ff43c53ee1fa49c6f20e37eb8b08c82d05225dbdbf6c2b7f88"
+  },
+  {
+    "archive": "sty2dtx.r79461.tar.xz",
+    "sha512": "813315d12866e52b87cfad0ab0fec669d5cccdcb556ceb88bc35ef3eb8e8e8451f43b43a97ce97d99fa2edfc40abb5b9971e58fb0fd536e4abc43e68949feb99",
+    "repository": "MartinScharrer/sty2dtx",
+    "commit": "d3e89f0cc987da0c2e75a595b39db6eaf535262b",
+    "evidence": "Git blob 7feb7951baf965640173e6a4c3297630dc821831 matches sty2dtx.pl in the MartinScharrer/sty2dtx v2.4 tree.",
+    "paths": [
+      "texmf-dist/scripts/sty2dtx/sty2dtx.pl"
+    ],
+    "paths_sha256": "17dcd02d09fd75df5208c001aa918f987f09318c381d0f4aa5fea942769a7e46",
+    "contents_sha256": "09658962f510a1ff43c53ee1fa49c6f20e37eb8b08c82d05225dbdbf6c2b7f88"
+  },
+  {
+    "archive": "tex4ebook.r78132.tar.xz",
+    "sha512": "69700124802d5c687b0cff00022edb5afb5355a8a184289ba95a0e222cf8930f76d27c699c09bf55a85958d90d3295f44fd450bf2a918cd38dd1ae258e7ee4bf",
+    "repository": "michal-h21/tex4ebook",
+    "commit": "1d076998b2fa0c49e840b5a407501f2c5f2468d8",
+    "evidence": "5 archive members exactly matched the reviewed revision of michal-h21/tex4ebook.",
+    "paths": [
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_azw.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_azw3.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_epub.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_epub3.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_mobi.lua"
+    ],
+    "paths_sha256": "4fae1f0af01ef9388819dad5ad95968f67786b135e30413146ae11b31457b03f",
+    "contents_sha256": "11e7a8c28026a914a1f5307594e83cbe85a21aff892bcc08f8fffc261a29989f"
+  },
+  {
+    "archive": "tex4ebook.r78153.tar.xz",
+    "sha512": "fc863aed49f6e59362390a16bf465525dcfa804c9a198b7b222530d40905b9e0f51efbb4557e89da2ec2d3bc31a2b991a59f99008b61789b160c305029258e03",
+    "repository": "michal-h21/tex4ebook",
+    "commit": "1d076998b2fa0c49e840b5a407501f2c5f2468d8",
+    "evidence": "5 archive members exactly matched the reviewed revision of michal-h21/tex4ebook.",
+    "paths": [
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_azw.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_azw3.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_epub.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_epub3.lua",
+      "texmf-dist/scripts/tex4ebook/tex4ebook-exec_mobi.lua"
+    ],
+    "paths_sha256": "4fae1f0af01ef9388819dad5ad95968f67786b135e30413146ae11b31457b03f",
+    "contents_sha256": "11e7a8c28026a914a1f5307594e83cbe85a21aff892bcc08f8fffc261a29989f"
+  },
+  {
+    "archive": "texchanges.r80026.tar.xz",
+    "sha512": "d623130d277e3dd62e24d5a479aefc3d013ed51c0c0e5c33a0fd1e403059c34811f0a087d88d2cb88b6cfbd9005a5bc97f3ca6aad29bd71916a7142e41810cf4",
+    "repository": "phucnht/texchanges",
+    "commit": "4d7f5ca2c732ed54343981535dbcf59e506b586f",
+    "evidence": "Byte-identical to scripts/texchanges-merge.py at phucnht/texchanges v0.3.0.",
+    "paths": [
+      "texmf-dist/scripts/texchanges/texchanges-merge.py"
+    ],
+    "paths_sha256": "3e4b6f018a80d0abdd39bf686c164b7c497c4ffda077a2b606d12eb00c672406",
+    "contents_sha256": "b1aec0bb618f6bfb9a74c2b04bd2c0682d639c098fcf6eceef28994ee15aedde"
+  },
+  {
+    "archive": "texdef.r74067.tar.xz",
+    "sha512": "bc7ff8a8075aae94413cb2bd52422a184fa02d89ee51c0ad02d7be87e2e4ab2c037a04685b0f25ac87497f5de3eead83144ab8cec2518f9a33a3276d76140806",
+    "repository": "MartinScharrer/texdef",
+    "commit": "1ca7b09de8dfe990d8cad5a661b4c1b19f92f266",
+    "evidence": "Git blob 7e3fbb2dd038d93b439e185383a6c5bf20424d3f matches texdef.pl in the MartinScharrer/texdef v1.10 tree.",
+    "paths": [
+      "texmf-dist/scripts/texdef/texdef.pl"
+    ],
+    "paths_sha256": "806eaa0a6560e43e9231d5d1b9d9a39244c20d92425fe6bdb2c0272f058e8992",
+    "contents_sha256": "51b7e8649eb3b40bfce53a7ac68e8cd068597090f360e17815d079129800d745"
+  },
+  {
+    "archive": "texdoc.r73876.tar.xz",
+    "sha512": "ef9d9193307568c5a6a8c023a22245debbb9ecc8ed055d13a4e11a55be43596a7ad9f359df66c59f8e3c63a35ea53c58a10de7cf99322fbda7be47d83787492c",
+    "repository": "TeX-Live/texdoc",
+    "commit": "351a2ebc3937389ea2104ec1ca1cb1af8bd05ef5",
+    "evidence": "10 archive members exactly matched the reviewed revision of TeX-Live/texdoc.",
+    "suffixes": [
+      ".tlu"
+    ],
+    "exclude": [],
+    "paths_sha256": "eaa1a106d7f9a1a6bbca24df605342e528890a1637b8a49bb4486c3b01125e74",
+    "contents_sha256": "c8a6d8401c48a6e8dc507535b517364c0e64ef7deb2fe81ef627304bc5311971"
+  },
+  {
+    "archive": "texdoc.r79716.tar.xz",
+    "sha512": "35fabef726f7cb283c890e41dec82b81b1cc97d47f58569f1b6f5fcbb6ca0f7325320302934f3bbc7a59e4720366013129424c73aa51882a43657ebfa2614463",
+    "repository": "TeX-Live/texdoc",
+    "commit": "11a28be95a761b3aec4f1b53239d0ff50447f90a",
+    "evidence": "10 archive members exactly matched the reviewed revision of TeX-Live/texdoc.",
+    "suffixes": [
+      ".tlu"
+    ],
+    "exclude": [],
+    "paths_sha256": "eaa1a106d7f9a1a6bbca24df605342e528890a1637b8a49bb4486c3b01125e74",
+    "contents_sha256": "07a40327b6bd11aa190e39e087677e9c5e109299be5bb7ab81814a0611dc897a"
+  },
+  {
+    "archive": "texfindpkg.r72937.tar.xz",
+    "sha512": "f652830e91e0493d0d67bf1d4715afbdc37dcdc731872d3328646bd0801100c7d77f5010c7b4fbb763f905e3af7effec8fd6e6d49c15e1e3886d017ab4d3d1e4",
+    "repository": "lvjr/texfindpkg",
+    "commit": "09da6c651523b50ac6b713d35b9908f5072b86d4",
+    "evidence": "Git blob a551285cc600d3981777bb942f4f95e80874a6fc matches texfindpkg.lua in the lvjr/texfindpkg 2024A tree.",
+    "paths": [
+      "texmf-dist/scripts/texfindpkg/texfindpkg.lua"
+    ],
+    "paths_sha256": "de5833f452d3f67530d4b07f49c4a877e2dc96189a7740a657bb44a051f9d047",
+    "contents_sha256": "264105f2dad9fbaeb95563deb8439c6094512abc29454be6616b0d22e493a74e"
+  },
+  {
+    "archive": "texosquery.r77677.tar.xz",
+    "sha512": "fbd239be879748a38a7fe3544081b2e5ef230176e7f3a6513f1d2a11fb9d537a8c882d6af36f4226776faf84a23fea6c040246f1c7403fa018d2c6da801b5654",
+    "repository": "nlct/texosquery",
+    "commit": "fa7bcfa76beb74c9aca8c941598eab68b19c0dca",
+    "evidence": "JARs are byte-identical to the texosquery 1.7 release ZIP.",
+    "paths": [
+      "texmf-dist/scripts/texosquery/texosquery-jre5.jar",
+      "texmf-dist/scripts/texosquery/texosquery-jre8.jar",
+      "texmf-dist/scripts/texosquery/texosquery.jar"
+    ],
+    "paths_sha256": "34881cab29050611ea873981f3e5679bc42c58f8a0e06388b94e48427658b7c0",
+    "contents_sha256": "eb0bd8813293418a21cf3ffaf9a996efd391888fd4f2b8d4fcb3928d385df009"
+  },
+  {
+    "archive": "texosquery.r77682.tar.xz",
+    "sha512": "98e53f6290afe182e25c6a9b1d52283a49a646d1e9aa0c81a266741e44f43ce0153de7ee3c09a2d5533e3e1408eefc1acd5aa1921e1a0a5f1b0ca83ec39979c4",
+    "repository": "nlct/texosquery",
+    "commit": "fa7bcfa76beb74c9aca8c941598eab68b19c0dca",
+    "evidence": "JARs are byte-identical to the texosquery 1.7 release ZIP.",
+    "paths": [
+      "texmf-dist/scripts/texosquery/texosquery-jre5.jar",
+      "texmf-dist/scripts/texosquery/texosquery-jre8.jar",
+      "texmf-dist/scripts/texosquery/texosquery.jar"
+    ],
+    "paths_sha256": "34881cab29050611ea873981f3e5679bc42c58f8a0e06388b94e48427658b7c0",
+    "contents_sha256": "eb0bd8813293418a21cf3ffaf9a996efd391888fd4f2b8d4fcb3928d385df009"
+  },
+  {
+    "archive": "thumbpdf.r62518.tar.xz",
+    "sha512": "74d1b32b1a48825c423d4346258f6f1eea60d2054ed38b3d9d4e207a3375e35b6e80d87706bc2d265f62606a449a0a665c8698f4e1615b39df98f6f54b309fff",
+    "repository": "LaTeX-Package-Repositories/thumbpdf",
+    "commit": "de598981f38378f854f0a0a2674c3e73833d0f9e",
+    "evidence": "Git blob a5f0b54eafe9d5c5ec01fd11c0c2dcc35698b515 matches thumbpdf.pl in the LaTeX-Package-Repositories/thumbpdf release-v3.17 tree.",
+    "paths": [
+      "texmf-dist/scripts/thumbpdf/thumbpdf.pl"
+    ],
+    "paths_sha256": "1820baf379fefcbdfc36b1dbfefe1e06897237467b5b5f8e6ba98d6b8899b52b",
+    "contents_sha256": "d2e2d121b565c22e085c74d4bf9d3601cf6d07b5819fdfde1e5f68fddfbf9993"
+  },
+  {
+    "archive": "thumbpdf.r79461.tar.xz",
+    "sha512": "69ca41600933ccbee3f343994743edd7c923552c905aa6e0f3ca2039f74ae88ced017c9105c1680f7cab88b05a2edf65dd34a282c6f8a8637cea80a4be43db50",
+    "repository": "LaTeX-Package-Repositories/thumbpdf",
+    "commit": "de598981f38378f854f0a0a2674c3e73833d0f9e",
+    "evidence": "Git blob a5f0b54eafe9d5c5ec01fd11c0c2dcc35698b515 matches thumbpdf.pl in the LaTeX-Package-Repositories/thumbpdf release-v3.17 tree.",
+    "paths": [
+      "texmf-dist/scripts/thumbpdf/thumbpdf.pl"
+    ],
+    "paths_sha256": "1820baf379fefcbdfc36b1dbfefe1e06897237467b5b5f8e6ba98d6b8899b52b",
+    "contents_sha256": "d2e2d121b565c22e085c74d4bf9d3601cf6d07b5819fdfde1e5f68fddfbf9993"
+  },
+  {
+    "archive": "tkz-elements.r78014.tar.xz",
+    "sha512": "9655bcd862c2eb6544c37b8034cd552d8bbbe14cc8afae014521e03930d8c3c69ff2d4661590c1bee41185b118c2c57aeecc01d9c039093f12e4998a5680673e",
+    "repository": "al-ma-dev/tkz-elements",
+    "commit": "0cd50949bb0a92d010ef06524cacd8680798c018",
+    "evidence": "33 archive members exactly matched the reviewed revision of al-ma-dev/tkz-elements.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "c07232a5485bc419bc83b6a3f4304da4545282106d267257334970287991b8d9",
+    "contents_sha256": "2e8ef3e74f3e9f6fb0ada305d1dbf0274acc739f5fdc1db5f320a13ad6b07f39"
+  },
+  {
+    "archive": "tkz-elements.r78679.tar.xz",
+    "sha512": "6f6c832fc92dd70147d15c9fd65b6ab57b877b175f0849eda31279e42a055ef4fcc5426e0cb8e325283e46085aa85bda975f6e70b6254bf7fd49394bfb85aa1f",
+    "repository": "al-ma-dev/tkz-elements",
+    "commit": "74addaa853b396bf531de81fe645a97361dbed92",
+    "evidence": "33 archive members exactly matched the reviewed revision of al-ma-dev/tkz-elements.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [],
+    "paths_sha256": "c07232a5485bc419bc83b6a3f4304da4545282106d267257334970287991b8d9",
+    "contents_sha256": "6a7e8470bfe06f16ac8a416c79f04c55aa55ff4f315f9c063180440fc2e29aa9"
+  },
+  {
+    "archive": "xindex.r77848.tar.xz",
+    "sha512": "ce5e78d302b628455c2cea0bba3c427d93d475db5dd477f7fcc59f2d5c79f282b21bf32c0d7489dea3c753ab62c08a50d27401b0875eda15a69ba3d62ddacb42",
+    "repository": "hvoss49/xindex",
+    "commit": "bbdc71121adc10c507175788ba676d4c02ec108b",
+    "evidence": "17 archive members exactly matched the reviewed revision of hvoss49/xindex.",
+    "suffixes": [
+      ".lua"
+    ],
+    "exclude": [
+      "texmf-dist/tex/lualatex/xindex/xindex-cfg-no_uca.lua",
+      "texmf-dist/tex/lualatex/xindex/xindex-cfg.lua",
+      "texmf-dist/tex/lualatex/xindex/xindex-fr.lua"
+    ],
+    "paths_sha256": "cc539f23186aadd05126108f81a9558a178ab7c89b0fdd1293ff5cb24ac6fc20",
+    "contents_sha256": "9fad2246a6d4088d807ee723aaf3e6ec9dfae4c61941eb5d24cc96a4f5a8fe02"
+  },
+  {
+    "archive": "xindex.r79964.tar.xz",
+    "sha512": "7ea93626dcb88bf2f0df40b46b8a9080b350867de4a21a427b035b490ce6d5b2c3273b97204c471803d3c8abdbb74b139437b45b2162365bad2fc3478114b94d",
+    "repository": "hvoss49/xindex",
+    "commit": "bbdc71121adc10c507175788ba676d4c02ec108b",
+    "evidence": "Only three unchanged files match this earlier commit. The rest of xindex 1.07 remains unverified.",
+    "paths": [
+      "texmf-dist/tex/lualatex/xindex/xindex-cfg-uca.lua",
+      "texmf-dist/tex/lualatex/xindex/xindex-lapp.lua",
+      "texmf-dist/tex/lualatex/xindex/xindex-unicode.lua"
+    ],
+    "paths_sha256": "5c1847f59fc5c780736a40b238e9e598d8f3ff7701df6311aacbfb2b1a7eee7b",
+    "contents_sha256": "d21b2aa563d34078c8f2c3f9824c5019906e72af9eaa8c2a4fed931eeb739187"
+  }
+]

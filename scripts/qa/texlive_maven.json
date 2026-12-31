@@ -1,0 +1,205 @@
+[
+  {
+    "path": "texmf-dist/scripts/albatross/albatross.jar",
+    "sha256": "8e9292e872555f3cc6e7e2bef49a46c53c7d33e2021c37dc681a2caa6880c4cc",
+    "archives": {
+      "albatross.r73436.tar.xz": "e43861305fb612100621b74079c43f554b85d2af958778ea47e2cdf01996d9e08f0ae2cbd576e14ef0dd90d5919571db537cea058200dd6b45e9165fcba8c9a1",
+      "albatross.r79618.tar.xz": "9365b259f0e2959b09147d842f95ca7a9437ca439a02c26b0864de8af5996f83ac6b5bea66523c472a41a98243b6c191ba8c03960c481ba93b173c86517471f4"
+    },
+    "dependencies": {
+      "net.harawata:appdirs": {
+        "version": "1.2.1",
+        "sha256": "0879b0b01dcb768f76192ad0a35cdd1f27e34e402a3ddc67b186997dd9f519d6",
+        "classes": 10
+      }
+    }
+  },
+  {
+    "path": "texmf-dist/scripts/arara/arara.jar",
+    "sha256": "16cb431de80ccd9980be985e8970294433cd3808012066a590b7d99e767cad0e",
+    "archives": {
+      "arara.r75653.tar.xz": "340c6b8ff750e684955d07e167cfb77f4b60131166a38e6fcfa0d3498e9281ca51e954a492fdcafaf01ce103441d87cc0330b849d000a0a788812cee8d6bc365",
+      "arara.r79461.tar.xz": "dab9c7096551e778d968deabc20d93dd04e59b3a4729420558820d9a2c1620114e040c68751226ab2517a28c64ff855b632646ffab26369350d7dca6537dc160"
+    },
+    "dependencies": {
+      "org.apache.logging.log4j:log4j-api": {
+        "version": "2.25.0",
+        "sha256": "0393e32167240eb56597a2016446928755729f1a181046cab5d42a81d0e3d909",
+        "classes": 208
+      },
+      "org.apache.logging.log4j:log4j-core": {
+        "version": "2.25.0",
+        "sha256": "05d3eecb9e509fd47117c0fb43c7b4b2989b28ecd5543ad5feff2e4903d3c921",
+        "classes": 1263
+      },
+      "org.apache.logging.log4j:log4j-slf4j2-impl": {
+        "version": "2.25.0",
+        "sha256": "a71815f965e8f0ef3a68ba64536c05322ed7c9e1c57d0e5afe4fdeb4a9a78adf",
+        "classes": 13
+      },
+      "org.mvel:mvel2": {
+        "version": "2.5.2.Final",
+        "sha256": "77d14116dfad5259aa3c21e177fb5455b2c86f4873f49828fdb6000ebe77660d",
+        "classes": 514
+      },
+      "org.slf4j:slf4j-api": {
+        "version": "2.0.17",
+        "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+        "classes": 55
+      }
+    }
+  },
+  {
+    "path": "texmf-dist/scripts/latex2nemeth/latex2nemeth.jar",
+    "sha256": "e8b4ebea859a03e412d0dbbcda121535b16cecf678ec950b673a0e6fc291ac06",
+    "archives": {
+      "latex2nemeth.r76924.tar.xz": "2824e5ac81f37b52b45686927add1c73d9e8a6b3972f144178c312cb6c11b0d40d356ce06153d620d64ca735ccac7f97adcec8e59fe31527d1cc1e53e1551fef",
+      "latex2nemeth.r79618.tar.xz": "868c8c4bb50dc6aae702b743c52d303840c503de5dc95c3155a8ce2bd9aec0ec24d8bc350e2215924299e6b8ff693a8df459520497e77eb204be1ee047065e47"
+    },
+    "dependencies": {
+      "com.googlecode.json-simple:json-simple": {
+        "version": "1.1.1",
+        "sha256": "4e69696892b88b41c55d49ab2fdcc21eead92bf54acc588c0050596c3b75199c",
+        "classes": 12
+      },
+      "commons-cli:commons-cli": {
+        "version": "1.3.1",
+        "sha256": "3a2f057041aa6a8813f5b59b695f726c5e85014a703d208d7e1689098e92d8c0",
+        "classes": 26
+      },
+      "commons-io:commons-io": {
+        "version": "2.4",
+        "sha256": "cc6a41dc3eaacc9e440a6bd0d2890b20d36b4ee408fe2d67122f328bb6e01581",
+        "classes": 110
+      },
+      "org.apache.commons:commons-collections4": {
+        "version": "4.1",
+        "sha256": "b1fe8b5968b57d8465425357ed2d9dc695504518bed2df5b565c4b8e68c1c8a5",
+        "classes": 518
+      },
+      "org.apache.commons:commons-lang3": {
+        "version": "3.4",
+        "sha256": "734c8356420cc8e30c795d64fd1fcd5d44ea9d90342a2cc3262c5158fbc6d98b",
+        "classes": 224
+      },
+      "org.daisy.libs:jing": {
+        "version": "20120724.0.0",
+        "sha256": "ad1e9b39a6406ff37607c58f248069091df8d1645229284e1f83f98f3c078409",
+        "classes": 640
+      },
+      "org.slf4j:slf4j-api": {
+        "version": "1.7.12",
+        "sha256": "0aee9a77a4940d72932b0d0d9557793f872e66a03f598e473f45e7efecdccf99",
+        "classes": 28
+      },
+      "org.slf4j:slf4j-simple": {
+        "version": "1.7.12",
+        "sha256": "ff15e390d71e9852c296fb63986995609dc8c6681f9eff45ef65281a94649acd",
+        "classes": 6
+      }
+    }
+  },
+  {
+    "path": "texmf-dist/scripts/texplate/texplate.jar",
+    "sha256": "3eb7ab366dfbe1e046aa70863da9abf86bb64cc2f210b80357fd564c51b09950",
+    "archives": {
+      "texplate.r71963.tar.xz": "c70f7e8e637a72c18b74e2c5e1832c911a32e7ac4f9b2fa538fb11b85c9c026c62373e0af52b6114180cbaed2d2c6222923ff400a0beff2db1adc16b499a64cd"
+    },
+    "dependencies": {
+      "com.google.code.gson:gson": {
+        "version": "2.8.9",
+        "sha256": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e",
+        "classes": 195
+      },
+      "com.moandjiezana.toml:toml4j": {
+        "version": "0.7.2",
+        "sha256": "f5475e63e7e89e5db62223489aec7a56bd303543772077a17c2cb54c19ca3a20",
+        "classes": 42
+      },
+      "org.apache.commons:commons-lang3": {
+        "version": "3.11",
+        "sha256": "4ee380259c068d1dbe9e84ab52186f2acd65de067ec09beff731fca1697fdb16",
+        "classes": 339
+      },
+      "org.apache.velocity:velocity-engine-core": {
+        "version": "2.3",
+        "sha256": "b086cee8fd8183e240b4afcf54fe38ec33dd8eb0da414636e5bf7aa4d9856629",
+        "classes": 256
+      },
+      "org.jetbrains:annotations": {
+        "version": "13.0",
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+        "classes": 32
+      },
+      "org.slf4j:slf4j-api": {
+        "version": "2.0.13",
+        "sha256": "e7c2a48e8515ba1f49fa637d57b4e2f590b3f5bd97407ac699c3aa5efb1204a9",
+        "classes": 54
+      },
+      "org.slf4j:slf4j-simple": {
+        "version": "2.0.13",
+        "sha256": "3153fe1d689cffb94f1530b58470c306685ba68844de8857116e3b6ebb81d9f7",
+        "classes": 6
+      }
+    }
+  },
+  {
+    "path": "texmf-dist/scripts/tlcockpit/tlcockpit.jar",
+    "sha256": "cbd9ca6bcc9828e1a82a98b23c6048c4f7259c9dadece70d3facdebb272d61e0",
+    "archives": {
+      "tlcockpit.r54857.tar.xz": "50817d4c68d4e302cf0f4075ff9321bde2fd26336923efd2fb39bf097090b617a2a67ce75d1a14d562939514acb17b2a356bc388f72049dbe52a868ff3d63ffd"
+    },
+    "dependencies": {
+      "ch.qos.logback:logback-classic": {
+        "version": "1.2.3",
+        "sha256": "fb53f8539e7fcb8f093a56e138112056ec1dc809ebb020b59d8a36a5ebac37e0",
+        "classes": 175
+      },
+      "ch.qos.logback:logback-core": {
+        "version": "1.2.3",
+        "sha256": "5946d837fe6f960c02a53eda7a6926ecc3c758bbdd69aa453ee429f858217f22",
+        "classes": 373
+      },
+      "com.fasterxml.jackson.core:jackson-annotations": {
+        "version": "2.9.0",
+        "sha256": "45d32ac61ef8a744b464c54c2b3414be571016dd46bfc2bec226761cf7ae457a",
+        "classes": 68
+      },
+      "com.fasterxml.jackson.core:jackson-core": {
+        "version": "2.9.4",
+        "sha256": "66c2f96a70873328429c941a60f883173233f07a5e16e8b973d095ffc29f620c",
+        "classes": 105
+      },
+      "com.fasterxml.jackson.core:jackson-databind": {
+        "version": "2.9.4",
+        "sha256": "bc90a541c12a755dcff68ad88879cbf07aea90e45d8e411ffc8f73fbf3c3b362",
+        "classes": 623
+      },
+      "com.thoughtworks.paranamer:paranamer": {
+        "version": "2.8",
+        "sha256": "688cb118a6021d819138e855208c956031688be4b47a24bb615becc63acedf07",
+        "classes": 21
+      },
+      "org.slf4j:slf4j-api": {
+        "version": "1.7.25",
+        "sha256": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79",
+        "classes": 34
+      }
+    }
+  },
+  {
+    "path": "texmf-dist/scripts/ketcindy/ketjava/KetCindyPlugin.jar",
+    "sha256": "331b0c136f2a04d9281b7dbf1ca05e4e4a3e86d246aaa34937718c4fd1b135d7",
+    "archives": {
+      "ketcindy.r58661.tar.xz": "da33a0bdc989fcb6f4521d23e5d44bae70d608ed8ac10f05d6962a252e99bbd80380afa2cbe9e02b9c652b044dfff79218f951144da6ce55f8a53033c11ff346"
+    },
+    "dependencies": {
+      "commons-math:commons-math": {
+        "version": "1.0",
+        "sha256": "2a26e2d5f6f789ff48137b62f8fefa98bff7bff11fef0af0dbee3175c104f6e9",
+        "classes": 116,
+        "namespace": "org/apache/commons/math/"
+      }
+    }
+  }
+]
