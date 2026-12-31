@@ -1,0 +1,235 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
+PYTHON_COMPAT=( python3_{12..14} )
+
+inherit distutils-r1 optfeature
+
+DESCRIPTION="Fine-tune and run large language models efficiently"
+HOMEPAGE="
+	https://github.com/unslothai/unsloth
+	https://pypi.org/project/unsloth/
+"
+# PyPI withdrew recent sdists; use the monorepo desktop tag whose _version.py
+# matches ${PV}. GitHub archives are mutable, so review any Manifest rehash.
+# Verified 2026-12-31.
+MY_TAG="v0.1.945-beta"
+SRC_URI="https://github.com/unslothai/unsloth/archive/refs/tags/${MY_TAG}.tar.gz -> unsloth-monorepo-${MY_TAG#v}.gh.tar.gz"
+S="${WORKDIR}/${PN}-${MY_TAG#v}"
+
+# The wheel always includes the Apache-2.0 core and AGPL-3 CLI/backend.
+# The PDF backend ships Fira Code even without USE=studio.
+LICENSE="Apache-2.0 AGPL-3 OFL-1.1"
+SLOT="0"
+KEYWORDS="~amd64"
+# Studio runs its FastAPI backend in the system interpreter instead of a
+# downloaded venv and builds the bundled React UI with npm.
+IUSE="studio"
+
+# The source archive includes Hellix without clear redistribution terms.
+# Tests need model downloads and accelerator hardware. Studio uses npm.
+RESTRICT="mirror test studio? ( network-sandbox )"
+
+# Studio pins PyMuPDF 1.28.2. The overlay's matching pymupdf4llm supports
+# Studio's to_markdown calls and pulls in pymupdf-layout
+# and onnxruntime. Verified 2026-12-31.
+# ddgs 9.16 retains the used DDGS, engine and exception APIs. Verified 2026-10-24.
+
+# The tag omits the torch requirement. Follow the Linux bound in the
+# 2026.12.19 wheel and the tag's trl, datasets and transformers ceilings.
+# Neither repo carries the excluded bitsandbytes, datasets, trl or transformers versions.
+# Verified 2026-12-31.
+# Studio's huggingface_hub<2 cap forbids transformers >=5.25.0 (which
+# requires huggingface_hub >=2.4.0), so the studio branch additionally caps
+# transformers below 5.25. verified 2026-12-24
+# usearch (HNSW search over large RAG scopes) left the studio extra; Studio
+# now pip-installs it on demand, which the system-hnsw patch turns off.
+# core/rag/vec_ann.py falls back to exact search, and usearch is not
+# packaged. verified 2026-11-20
+# Upstream's typer<0.29 (#17319) only lets the Windows installer replace a
+# loaded pydantic_core during `unsloth studio setup`; the PR says Linux is
+# unaffected. All CLI --help checks and 76 focused tests passed on Linux
+# with typer 0.31.1. Verified 2026-12-31.
+
+# Studio's microsoft-copilot-sdk (new in 2026.11.13) is not packaged. Only
+# the GitHub Copilot provider imports it, lazily and inside a try that
+# reports the missing SDK; the rest of Studio runs without it.
+# verified 2026-12-02
+RDEPEND="
+	>=dev-python/unsloth-zoo-2026.12.16[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/accelerate-0.34.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/bitsandbytes-0.45.5[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/datasets-3.4.1[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/datasets-5.2.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/diffusers-0.39.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/huggingface_hub-0.34[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/peft-0.18[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.4[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/pytorch-2.17[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/transformers-4.52.4[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/transformers-5.27.2[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/trl-0.18.2[${PYTHON_SINGLE_USEDEP}]
+	|| (
+		<sci-ml/trl-1.20.0[${PYTHON_SINGLE_USEDEP}]
+		~sci-ml/trl-1.20.0[${PYTHON_SINGLE_USEDEP}]
+	)
+	sci-ml/sentence-transformers[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/xformers-0.0.27_p2[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
+		>=dev-python/click-8.0[${PYTHON_USEDEP}]
+		dev-python/hf-transfer[${PYTHON_USEDEP}]
+		>=dev-python/json5-0.9.25[${PYTHON_USEDEP}]
+		dev-python/nest-asyncio[${PYTHON_USEDEP}]
+		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/packaging[${PYTHON_USEDEP}]
+		dev-python/protobuf[${PYTHON_USEDEP}]
+		dev-python/psutil[${PYTHON_USEDEP}]
+		dev-python/pydantic[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
+		dev-python/rich[${PYTHON_USEDEP}]
+		>=dev-python/structlog-24.1[${PYTHON_USEDEP}]
+		dev-python/tqdm[${PYTHON_USEDEP}]
+		>=virtual/triton-3[${PYTHON_USEDEP}]
+		>=dev-python/typer-0.19[${PYTHON_USEDEP}]
+		>=dev-python/wheel-0.42[${PYTHON_USEDEP}]
+		>=sci-ml/sentencepiece-0.2[${PYTHON_USEDEP}]
+	')
+	studio? (
+		>=sci-ml/huggingface_hub-1.32[${PYTHON_SINGLE_USEDEP}]
+		<sci-ml/huggingface_hub-2[${PYTHON_SINGLE_USEDEP}]
+		<sci-ml/transformers-5.25[${PYTHON_SINGLE_USEDEP}]
+		dev-python/spandrel[${PYTHON_SINGLE_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/fastapi[${PYTHON_USEDEP}]
+			dev-python/uvicorn[${PYTHON_USEDEP}]
+			dev-python/matplotlib[${PYTHON_USEDEP}]
+			dev-python/pandas[${PYTHON_USEDEP}]
+			>=dev-python/pyjwt-2.15.1[${PYTHON_USEDEP}]
+			>=dev-python/urllib3-2.8.0[${PYTHON_USEDEP}]
+			>=dev-python/cryptography-42.0.0[${PYTHON_USEDEP}]
+			>=dev-python/httpx-0.27.0[${PYTHON_USEDEP}]
+			>=dev-python/jeepney-0.8[${PYTHON_USEDEP}]
+			>=dev-python/jinja2-3.1.6[${PYTHON_USEDEP}]
+			>=dev-python/av-12.3[${PYTHON_USEDEP}]
+			>=dev-python/websockets-15.0.1[${PYTHON_USEDEP}]
+			dev-python/gguf[${PYTHON_USEDEP}]
+			>=sci-ml/hf_xet-1.5.2[${PYTHON_USEDEP}]
+			<sci-ml/hf_xet-2[${PYTHON_USEDEP}]
+			>=dev-python/markdown-it-py-3.0[${PYTHON_USEDEP}]
+			dev-python/python-docx[${PYTHON_USEDEP}]
+			dev-python/diceware[${PYTHON_USEDEP}]
+			dev-python/ddgs[${PYTHON_USEDEP}]
+			>=dev-python/fastmcp-4.1.5[${PYTHON_USEDEP}]
+			>=dev-python/fonttools-4.22[${PYTHON_USEDEP}]
+			<dev-python/fastmcp-5[${PYTHON_USEDEP}]
+			~dev-python/pymupdf4llm-1.28.2[${PYTHON_USEDEP}]
+			~dev-python/pymupdf-1.28.2[${PYTHON_USEDEP}]
+			>=sci-ml/safetensors-0.8.0[${PYTHON_USEDEP}]
+			dev-python/sqlite-vec-bin[${PYTHON_USEDEP}]
+		')
+		$(python_gen_cond_dep '
+			>=dev-python/backports-zstd-1.0.0[${PYTHON_USEDEP}]
+		' python3_12 python3_13)
+	)
+"
+BDEPEND="
+	$(python_gen_cond_dep '
+		>=dev-python/setuptools-scm-9.2.2[${PYTHON_USEDEP}]
+	')
+	studio? ( net-libs/nodejs[npm] )
+"
+
+src_prepare() {
+	# Both builds ship the PDF backend, which reads its fonts unconditionally.
+	# Use sans-serif headings and drop the corresponding web font requests.
+	# Verified 2026-12-31.
+	PATCHES+=( "${FILESDIR}/${PN}-2026.12.19-system-fonts.patch" )
+	rm studio/backend/assets/pdf/Hellix-{Regular,SemiBold}.ttf \
+		studio/frontend/public/fonts/Hellix-{Regular.woff,Medium.woff,SemiBold.woff,SemiBold.woff2} || die
+
+	# The Studio patches are version-named: upstream moves their call sites
+	# between releases, so each refresh is named for the release that needed
+	# it. All four applied in a USE=studio build. Verified 2026-12-31.
+	# Add the system-interpreter path selected by UNSLOTH_STUDIO_SYSTEM.
+	# Refreshed for 2026.12.17.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-studio.patch" )
+	# In the same mode, keep workers off the ~/.unsloth/studio transformers
+	# sidecars, whose --no-deps pins reject the system tokenizers. The early
+	# return sits above the GGUF-training sidecar branches too. Refreshed
+	# for 2026.12.17.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-transformers.patch" )
+	# Nor pip-install usearch into the system prefix on demand.
+	# Verified 2026-11-20.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.11.7-system-hnsw.patch" )
+	# Enable NPU: run the packaged lemond and flm, not the FastFlowLM Studio
+	# fetches (directly, or through Lemonade's Ubuntu build). In system mode
+	# UNSLOTH_FLM_NPU_BIN defaults to sci-ml/fastflowlm. Refreshed for
+	# 2026.12.17. The end-to-end NPU chat (Studio loading qwen3:0.6b through
+	# /usr/bin/lemond and /opt/fastflowlm/bin/flm) was last run with the
+	# 2026.11.12 patch, lemonade 2026.47.1 and fastflowlm 1.0.13.
+	# Verified 2026-11-26.
+	use studio && PATCHES+=( "${FILESDIR}/${PN}-2026.12.17-system-npu.patch" )
+
+	# find_packages includes 88 KiB of MoE tests absent from upstream's wheel.
+	# Verified 2026-09-10.
+	rm -r unsloth/kernels/moe/tests || die
+
+	distutils-r1_src_prepare
+}
+
+src_compile() {
+	if use studio; then
+		# Build the unbundled React UI served by the backend.
+		einfo "Building the Unsloth Studio web frontend (npm ci + vite build)"
+		pushd studio/frontend > /dev/null || die
+		npm ci --no-audit --no-fund || die "npm ci failed"
+		npm run build || die "vite build failed"
+		popd > /dev/null || die
+	fi
+	distutils-r1_src_compile
+}
+
+python_install() {
+	distutils-r1_python_install
+
+	if use studio; then
+		# Package data also captures frontend sources/tests; runtime needs only dist.
+		local fe="${D}$(python_get_sitedir)/studio/frontend"
+		if [[ -d ${fe} ]]; then
+			find "${fe}" -mindepth 1 -maxdepth 1 ! -name dist \
+				-exec rm -rf {} + || die
+		fi
+	fi
+}
+
+python_install_all() {
+	distutils-r1_python_install_all
+
+	if use studio; then
+		# System-interpreter launcher for the installed Studio UI/API.
+		newbin - unsloth-studio <<-'EOF'
+			#!/bin/sh
+			export UNSLOTH_STUDIO_SYSTEM=1
+			exec unsloth studio "$@"
+		EOF
+	fi
+}
+
+pkg_postinst() {
+	if use studio; then
+		elog "USE=studio: run the Unsloth Studio web app on the system stack with:"
+		elog "  unsloth-studio            # serves the full web UI on http://127.0.0.1:PORT"
+		elog "  unsloth-studio --api-only # API only (no web UI)"
+		elog "It runs in-process against the system interpreter -- no ~/.unsloth/studio"
+		elog "venv and no runtime download."
+		optfeature "S3 dataset loading in Studio" dev-python/boto3
+		optfeature "AMD Ryzen AI (XDNA 2) NPU inference in Studio" \
+			"sci-ml/lemonade sci-ml/fastflowlm"
+	fi
+}
