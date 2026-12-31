@@ -54,6 +54,7 @@ PATCHES=(
 	"${FILESDIR}"/${MY_PN}-1.15.4-no-hardcode-blas.patch
 	"${FILESDIR}"/numpy-1.16.5-setup.py-install-skip-build-fails.patch
 	"${FILESDIR}/${P}-CVE-2021-33430.patch"
+	"${FILESDIR}/${P}-CVE-2021-34141.patch"
 	"${FILESDIR}/${P}-CVE-2021-41495.patch"
 	"${FILESDIR}/${P}-CVE-2021-41496.patch"
 )
