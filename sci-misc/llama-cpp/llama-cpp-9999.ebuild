@@ -42,6 +42,7 @@ else
 fi
 
 PATCHES=(
+	"${FILESDIR}/${PN}-1.1.0-CVE-2026-155920-158483.patch"
 	# Upstream fetches and builds a private Shaderc at configure time.
 	"${FILESDIR}/${PN}-1.1.1_p13304-vulkan-system-shaderc.patch"
 )

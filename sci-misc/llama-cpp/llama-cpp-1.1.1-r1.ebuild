@@ -18,8 +18,8 @@ HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 # it: a release is the vX.Y.Z tag, whose build upstream publishes as
 # nightly-tag.txt; a snapshot is the bN tag itself and is versioned
 # X.Y.Z_pN after the release it follows.
-LLAMA_SRC_TAG="v1.1.0"
-LLAMA_BUILD_NUMBER="12774"
+LLAMA_SRC_TAG="v1.1.1"
+LLAMA_BUILD_NUMBER="12977"
 
 if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
@@ -149,9 +149,7 @@ pkg_setup() {
 }
 
 PATCHES=(
-	# Stock LLVM 23+ rejects __bf16 vectors for the bf16 MFMA builtins;
-	# upstream fixed the WMMA half in b11906. verified 2026-11-27
-	"${FILESDIR}"/${PN}-0.7.0_p11906-hip-bf16-mfma.patch
+	"${FILESDIR}/${PN}-1.1.0-CVE-2026-155920-158483.patch"
 )
 
 src_prepare() {

@@ -18,8 +18,8 @@ HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 # it: a release is the vX.Y.Z tag, whose build upstream publishes as
 # nightly-tag.txt; a snapshot is the bN tag itself and is versioned
 # X.Y.Z_pN after the release it follows.
-LLAMA_SRC_TAG="b13721"
-LLAMA_BUILD_NUMBER="13721"
+LLAMA_SRC_TAG="v1.1.0"
+LLAMA_BUILD_NUMBER="12774"
 
 if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
@@ -41,16 +41,9 @@ else
 	"
 fi
 
-PATCHES=(
-	# Upstream fetches and builds a private Shaderc at configure time.
-	"${FILESDIR}/${PN}-1.1.1_p13304-vulkan-system-shaderc.patch"
-)
-
 LICENSE="MIT"
 SLOT="0"
-# Snapshot of the tip between releases: unkeyworded on purpose, so it has
-# to be requested per version through package.accept_keywords.
-KEYWORDS=""
+KEYWORDS="~amd64 ~arm64"
 CPU_FLAGS_X86=(
 	amx_bf16 amx_int8 amx_tile avx avx2 avx512_bf16 avx512_vnni avx512f
 	avx512vbmi avx_vnni bmi2 f16c fma3 sse4_2
@@ -76,8 +69,6 @@ REQUIRED_USE="
 # oneDNN, none of which ::gentoo packages, so USE=sycl builds against an
 # oneAPI install outside portage (ONEAPI_ROOT, see pkg_setup). The Level Zero
 # loader is ::gentoo's. verified 2026-11-23 on oneAPI 2026.2
-# The Vulkan backend compiles its shaders at run time with Shaderc; upstream
-# builds against Shaderc 2026.4 with glslang 16.6. verified 2026-12-17
 CDEPEND="
 	sycl? ( dev-libs/level-zero:= )
 	openblas? ( sci-libs/openblas:= )
@@ -92,11 +83,7 @@ CDEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	openssl? ( dev-libs/openssl:= )
 	opencl? ( dev-libs/opencl-icd-loader )
-	vulkan? (
-		>=media-libs/shaderc-2026.4
-		dev-util/spirv-tools
-		media-libs/vulkan-loader
-	)
+	vulkan? ( media-libs/vulkan-loader )
 "
 DEPEND="${CDEPEND}
 	opencl? ( dev-util/opencl-headers )
@@ -110,12 +97,11 @@ RDEPEND="${CDEPEND}
 	sycl? ( sys-apps/hwloc )
 "
 # The OpenCL backend embeds its kernels with a stdlib-only Python script.
-# The BLAS backend and the Vulkan backend's Shaderc are found through
-# pkg-config.
+# The BLAS backend finds its library through pkg-config.
 # The GPU backends compile with the build host's hipcc or nvcc.
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
-	vulkan? ( virtual/pkgconfig )
+	vulkan? ( media-libs/shaderc )
 	openblas? ( virtual/pkgconfig )
 	blis? ( virtual/pkgconfig )
 	flexiblas? ( virtual/pkgconfig )
@@ -161,6 +147,13 @@ pkg_setup() {
 		fi
 	fi
 }
+
+PATCHES=(
+	"${FILESDIR}/${PN}-1.1.0-CVE-2026-155920-158483.patch"
+	# Stock LLVM 23+ rejects __bf16 vectors for the bf16 MFMA builtins;
+	# upstream fixed the WMMA half in b11906. verified 2026-11-27
+	"${FILESDIR}"/${PN}-0.7.0_p11906-hip-bf16-mfma.patch
+)
 
 src_prepare() {
 	use cuda && cuda_src_prepare

@@ -120,6 +120,9 @@ pkg_setup() {
 }
 
 PATCHES=(
+	"${FILESDIR}/${P}-CVE-2026-133710.patch"
+	"${FILESDIR}/${P}-CVE-2026-134540.patch"
+	"${FILESDIR}/${P}-CVE-2026-137057.patch"
 	# Stock LLVM 23+ rejects __bf16 vectors for the bf16 MFMA builtins;
 	# upstream fixed the WMMA half in b11906. verified 2026-10-28
 	"${FILESDIR}"/${PN}-0.7.0_p11906-hip-bf16-mfma.patch
@@ -153,9 +156,9 @@ src_configure() {
 		-DLLAMA_BUILD_SERVER=ON
 		-DCMAKE_SKIP_BUILD_RPATH=ON
 		-DGGML_NATIVE=0	# don't set march
-		-DGGML_RPC=ON
-		# Otherwise RPC links libibverbs whenever the build host has it.
-		-DGGML_RPC_RDMA=OFF
+		# The RPC fixes require the later validation code. CVE-2026-137567
+		# and CVE-2026-158483. Verified 2026-12-31.
+		-DGGML_RPC=OFF
 		# ggml would wrap the compiler in any ccache it finds; Portage's
 		# FEATURES=ccache decides that instead.
 		-DGGML_CCACHE=OFF
@@ -271,4 +274,12 @@ src_install() {
 
 	# Both projects install conflicting ggml headers.
 	rm -r "${ED}/usr/include" || die
+}
+
+pkg_postinst() {
+	ewarn "The RPC backend is disabled in this release: rpc-server is not"
+	ewarn "installed and --rpc is unavailable. The fixes for CVE-2026-137567"
+	ewarn "and CVE-2026-158483 depend on validation code that 0.9.0 lacks, so"
+	ewarn "its RPC server cannot be secured. For distributed inference over"
+	ewarn "RPC, use >=sci-misc/llama-cpp-1.1.0-r1, which carries the fixes."
 }
