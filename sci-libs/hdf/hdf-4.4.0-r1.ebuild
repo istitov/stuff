@@ -14,7 +14,7 @@ S="${WORKDIR}/hdf4-hdf${PV}"
 
 LICENSE="NCSA-HDF"
 # The CMake port replaces libdf.so.0/libmfhdf.so.0 with libhdf.so.11 and
-# libmfhdf.so.11. Its intended libdf compatibility symlink fails silently.
+# libmfhdf.so.11. The unversioned libdf link is for build-time use.
 SLOT="0/11"
 # Keep ~ppc and ~riscv on 4.3.1 pending builds of the CMake port.
 # The i686 shared builds passed with and without Fortran. Verified 2026-12-31.
@@ -78,14 +78,30 @@ src_configure() {
 }
 
 src_install() {
+	# HDF4 creates the libdf linker symlink before installing the first
+	# library. Create its destination for h5utils and Alien-HDF4. Verified 2026-12-31.
+	dodir "/usr/$(get_libdir)"
 	cmake_src_install
 
 	# Fix hard-coded libdir and invalid imported-target paths in hdf.pc.
 	local private_libs="-lm -ljpeg -lz$(usex szip ' -lsz' '')"
 	sed -i \
 		-e "s|^libdir=.*|libdir=\${exec_prefix}/$(get_libdir)|" \
+		-e 's|-lhdf -lmfhdf|-lmfhdf -lhdf|' \
 		-e "s|^Libs.private:.*|Libs.private: ${private_libs}|" \
 		"${ED}/usr/$(get_libdir)/pkgconfig/hdf.pc" || die
+
+	if use fortran; then
+		# The generated file requires a nonexistent mfhdf-4.4.0.pc.
+		# sfstart and sfend live in separate libraries. Verified 2026-12-31.
+		sed -i \
+			-e "s|^libdir=.*|libdir=\${exec_prefix}/$(get_libdir)|" \
+			-e 's|^Libs:.*|Libs: -L${libdir} -lmfhdf_fortran -lmfhdf_fcstub|' \
+			-e '/^Libs.private:/d' \
+			-e '/^Requires:/d' \
+			-e 's|^Requires.private:.*|Requires.private: hdf|' \
+			"${ED}/usr/$(get_libdir)/pkgconfig/mfhdf_fortran.pc" || die
+	fi
 
 	# 4.4 renamed release_notes and dropped its other two text files.
 	dodoc release_docs/{RELEASE,HISTORY}.txt
