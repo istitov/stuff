@@ -174,6 +174,11 @@ def source_queries(records, errors):
     return queries, invalid
 
 
+def tracked_packages(queries):
+    """Package names may contain hyphens, but a revisionless Gentoo PV cannot."""
+    return {key.rpartition("-")[0] for key in queries}
+
+
 def backport_queries(records):
     """Keep known component commits in scope if an ebuild drops its pin."""
     required = defaultdict(set)
@@ -413,8 +418,7 @@ def scan(root, config, gentoo, *, reviewed=None, fixes=None):
     fixes, errors = validate_fixes(fixes)
     errors.extend(duplicates)
     queries, malformed = source_queries(reviewed, errors)
-    # A revisionless Gentoo PV has no hyphen, even for hyphenated package names.
-    tracked = {key.rpartition("-")[0] for key in queries}
+    tracked = tracked_packages(queries)
     unmatched = set(queries) | set(required)
     invalid = set()
     git_gaps = {}

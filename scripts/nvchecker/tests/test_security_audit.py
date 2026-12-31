@@ -193,20 +193,26 @@ SRC_URI="https://github.com/x/y/archive/${{CommitId}}.tar.gz
                 self.assertFalse(audit.verified_source(recipe, record))
 
     def test_checked_in_source_records_still_match(self):
-        records = json.loads((audit.HERE / "security_sources.json").read_text())
-        self.assertTrue(records)
         errors = []
+        records = audit.read_registry("security_sources.json", errors)
         queries, invalid = audit.source_queries(records, errors)
         self.assertEqual(errors, [])
         self.assertFalse(invalid)
+        tracked = audit.tracked_packages(queries)
         matched = set()
         for atom, versions in audit.inventory(audit.ROOT).items():
+            if atom not in tracked:
+                continue
             for pvr, path in versions:
                 key = f"{atom}-{audit.revisionless(pvr)}"
-                if key in queries:
-                    with self.subTest(recipe=path):
-                        self.assertTrue(audit.verified_source(path, records[key]))
-                        matched.add(key)
+                with self.subTest(recipe=path):
+                    self.assertIn(
+                        key,
+                        queries,
+                        f"{key}: missing reviewed source for tracked package",
+                    )
+                    self.assertTrue(audit.verified_source(path, records[key]))
+                    matched.add(key)
         self.assertEqual(matched, set(records))
 
     def cli(self, reviewed, fixes, ids=()):
