@@ -9,8 +9,7 @@ muParser 2.3.4 instead of 2.3.5.
 
 --- a/Framework/Algorithms/test/DiscusMultipleScatteringCorrectionTest.h
 +++ b/Framework/Algorithms/test/DiscusMultipleScatteringCorrectionTest.h
-@@ -270,17 +270,19 @@
-     }
+@@ -271,15 +271,17 @@
    }
  
 -  void test_flat_plate_sample_multiple_scatter_without_importance_sampling() {
@@ -31,4 +30,3 @@ muParser 2.3.4 instead of 2.3.5.
 +  void xtest_flat_plate_sample_multiple_scatter_with_bin_interp() {
      // same set up as previous test but increase nscatter to 2
      const double THICKNESS = 0.001; // metres
-     auto inputWorkspace = SetupFlatPlateWorkspace(2, 1, 1.0, 3, 0.5, 1.0, 10 * THICKNESS, 10 * THICKNESS, THICKNESS);
