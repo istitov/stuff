@@ -275,6 +275,34 @@ component, record the exact unconditional CMake switch. Changing a fix or
 losing it in any revision reopens review. Masked, patched and disabled
 rows stay visible.
 
+### Monitoring backports
+
+Run the read-only monitor from the overlay root. Local tokenless checks
+are supported. CI provides `GITHUB_TOKEN` for GitHub API requests.
+
+```sh
+python3 scripts/nvchecker/backport_watch.py --json /tmp/backports.json
+```
+
+The weekly and manual advisory job compares upstream evidence with
+`backport_watch.json`. Registered advisory IDs and GitHub pull request links
+in the registered patches determine coverage. The monitor also follows
+llama.cpp PR 34105 while the alternative RPC fix from PR 35110 is in use.
+Each ID tracks explicit OSV fixed events or withdrawal. An empty list
+means no published fixed event. Pull request merges track the merge
+commit. Head movement alone on an unmerged proposal and changes to the
+live plugin's decoder submodule are informational. A change of pull
+request state, merge commit or OSV evidence needs review. Missing or
+obsolete watches and failed lookups also fail the job.
+
+The summary identifies the affected packages. Download `backports.json`
+from the security-advisories artifact to compare expected and current values.
+Review the patch against the actual upstream change and rerun the affected
+package tests. Update only reviewed entries in `backport_watch.json` using
+the corresponding `current` arrays. Remove obsolete entries when retiring
+their registry records. The monitor never edits ebuilds or grants advisory
+exceptions.
+
 ## Auditing template staleness
 
 The drift report tells you when upstream *moves*. It cannot tell you when a

@@ -1,0 +1,139 @@
+{
+  "CVE-2024-53984": [
+    "https://github.com/nanopb/nanopb 2b86c255aa52250438d5aba124d0e86db495b378",
+    "https://github.com/nanopb/nanopb cad3c18ef15a663e30e3e43e3a752b66378adec1"
+  ],
+  "CVE-2024-58407": [
+    "https://github.com/mircomir/jxrlib 14b78eafa4848d63d8fc32792cc398f3b8c4ae84",
+    "https://github.com/mircomir/jxrlib debe47a27c1ae37626fae9b8369db93e47d0aa19"
+  ],
+  "CVE-2024-58408": [
+    "https://github.com/mircomir/jxrlib 14b78eafa4848d63d8fc32792cc398f3b8c4ae84",
+    "https://github.com/mircomir/jxrlib ba86c041febb1472551681bae0d59a62e2e42072"
+  ],
+  "CVE-2026-110660": [],
+  "CVE-2026-111151": [],
+  "CVE-2026-129857": [
+    "https://github.com/mircomir/jxrlib 14b78eafa4848d63d8fc32792cc398f3b8c4ae84",
+    "https://github.com/mircomir/jxrlib cb97e6debb5019cfa774f314c230629da05fc746"
+  ],
+  "CVE-2026-129858": [
+    "https://github.com/mircomir/jxrlib 72785650541746b85d612cfc7e1ef4da3ca8bab8",
+    "https://github.com/mircomir/jxrlib 8128dfda325ece0b34991d958d8320834e2cd288",
+    "https://github.com/mircomir/jxrlib d6e5f8d19d452d1191c329614077f0fecab933c6"
+  ],
+  "CVE-2026-129859": [
+    "https://github.com/mircomir/jxrlib 14b78eafa4848d63d8fc32792cc398f3b8c4ae84",
+    "https://github.com/mircomir/jxrlib 190078d2c4d8fcc9e4660baf0f65c960fa95dd21"
+  ],
+  "CVE-2026-129860": [
+    "https://github.com/mircomir/jxrlib 2879148137377988c0cea13208da7e6f57cf67a4",
+    "https://github.com/mircomir/jxrlib 7d2d462f6ca2d8395dde8b33883a9751299d6144"
+  ],
+  "CVE-2026-133710": [
+    "https://github.com/ggml-org/llama.cpp 50518b64c6f2191a116d2760042f106c4b3387d7"
+  ],
+  "CVE-2026-134540": [
+    "https://github.com/ggml-org/llama.cpp 9f26fe11c73c7e74a5e99e7f1b6370ad8e1cb22d"
+  ],
+  "CVE-2026-135168": [],
+  "CVE-2026-135169": [],
+  "CVE-2026-137057": [
+    "https://github.com/ggml-org/llama.cpp 46eb1742db6d2caec1bfa848c5702b1bdcc815e5"
+  ],
+  "CVE-2026-137567": [
+    "https://github.com/ggml-org/llama.cpp 03813c56e47f6cd7a9b9bc2ad8edcebed88ce342"
+  ],
+  "CVE-2026-154419": [
+    "https://github.com/vgmstream/vgmstream fdff0f485ca39658f19372eb298ac1eabc3e6210"
+  ],
+  "CVE-2026-155920": [],
+  "CVE-2026-158483": [],
+  "CVE-2026-160148": [
+    "https://github.com/ggml-org/llama.cpp 7de71dc21235e82cec08abff967df6b1eec3c755",
+    "https://github.com/ggml-org/llama.cpp 80ca635e13fe0baadbb82861e5937b0400ce7ba2"
+  ],
+  "CVE-2026-162199": [],
+  "CVE-2026-92881": [
+    "https://github.com/vgmstream/vgmstream ae37662ad626254ddd96ad69ac263792d7a92024"
+  ],
+  "GHSA-4j2p-28q2-5m79": [],
+  "GHSA-5545-2q6w-2gh6": [
+    "ECOSYSTEM 1.19"
+  ],
+  "GHSA-5rjg-fvgr-3xxf": [
+    "ECOSYSTEM 78.1.1"
+  ],
+  "GHSA-6p56-wp2h-9hxr": [
+    "ECOSYSTEM 1.21"
+  ],
+  "GHSA-cx63-2mw6-8hw5": [
+    "ECOSYSTEM 70.0.0"
+  ],
+  "GHSA-f7c7-j99h-c22f": [
+    "ECOSYSTEM 1.19"
+  ],
+  "GHSA-fpfv-jqm9-f5jm": [
+    "ECOSYSTEM 1.22"
+  ],
+  "GHSA-h35f-9h28-mq5c": [
+    "ECOSYSTEM 83.0.0"
+  ],
+  "GHSA-p9cj-vqc4-6qf6": [
+    "ECOSYSTEM 5.25.0"
+  ],
+  "GHSA-r9hx-vwmv-q579": [
+    "ECOSYSTEM 65.5.1"
+  ],
+  "GHSA-xmj3-9gf7-h52w": [
+    "ECOSYSTEM 84.1.0"
+  ],
+  "PYSEC-2021-856": [
+    "ECOSYSTEM 1.19.1"
+  ],
+  "PYSEC-2021-857": [
+    "ECOSYSTEM 1.19.0"
+  ],
+  "PYSEC-2022-43012": [
+    "ECOSYSTEM 65.5.1",
+    "https://github.com/pypa/setuptools 43a9c9bfa6aa626ec2a22540bea28d2ca77964be"
+  ],
+  "PYSEC-2025-49": [
+    "ECOSYSTEM 78.1.1",
+    "https://github.com/pypa/setuptools 250a6d17978f9f6ac3ac887091f2d32886fbbb0b"
+  ],
+  "PYSEC-2026-1918": [
+    "ECOSYSTEM 70.0.0"
+  ],
+  "PYSEC-2026-3447": [
+    "ECOSYSTEM 83.0.0"
+  ],
+  "PYSEC-2026-3804": [],
+  "ggml-org/llama.cpp/pulls/33437": [
+    "open",
+    "1e5ad25d439cb6efba73152ecaa4865ee5b68e3c"
+  ],
+  "ggml-org/llama.cpp/pulls/34105": [
+    "open",
+    "157d4eca7f8868d913ef7cb6923cf2d77e4950fa"
+  ],
+  "ggml-org/llama.cpp/pulls/35110": [
+    "open",
+    "ce6625aa3515f0c9ecdf618ee5d09cd7a5c4aae1"
+  ],
+  "huggingface/accelerate/pulls/4070": [
+    "closed",
+    "429c14a626f4e53d45dcc7dcbe54fc679573b201"
+  ],
+  "huggingface/accelerate/pulls/4138": [
+    "closed",
+    "0b75fbd53d8d4173a092288714a325905ad43734"
+  ],
+  "jchv/deadbeef-vgmstream/git/trees/HEAD": [
+    "301d49bdd492aaa326e6411710ba7270c36795a9"
+  ],
+  "numpy/numpy/pulls/19539": [
+    "merged",
+    "eeef9d4646103c3b1afd3085f1393f2b3f9575b2"
+  ]
+}
