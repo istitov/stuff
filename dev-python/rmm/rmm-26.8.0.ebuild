@@ -29,10 +29,8 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Configure fetches CCCL through CPM, at the commit and SHA256 the pinned
-# rapids-cmake lists. Installed librmm supplies rmm-config.cmake through its
-# cmake.prefix entry point.
-RESTRICT="network-sandbox test"
+# Installed librmm supplies the C++ dependencies. Verified 2026-12-31.
+RESTRICT="test"
 
 RDEPEND="
 	>=dev-python/cuda-bindings-13.0.1[${PYTHON_USEDEP}]
@@ -78,6 +76,7 @@ python_compile() {
 	# matching release tag instead. # verified 2026-10-08
 	local -x CMAKE_ARGS="${CMAKE_ARGS}
 		-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=${WORKDIR}/rapids-cmake-${MY_PV}
+		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
 	"
 	distutils-r1_python_compile
 }
