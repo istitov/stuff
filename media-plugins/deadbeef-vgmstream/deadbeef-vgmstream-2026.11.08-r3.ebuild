@@ -37,6 +37,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-2026.06.22-free-stream-name.patch"
 	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-92881.patch"
 	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-154419.patch"
+	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-110660.patch"
+	"${FILESDIR}/${PN}-2026.06.22-CVE-2026-162199.patch"
 )
 
 src_unpack() {
