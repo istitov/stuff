@@ -141,6 +141,11 @@ GITHUB_TAG_FILTERS: list[tuple[re.Pattern, dict]] = [
     (re.compile(r"^google/sentencepiece$"),
      {"include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$"}),
 
+    # Upstream also tags release candidates such as v3.9.0rc1. Track every
+    # final patch release and check vLLM's cpu.txt before bumping. Verified 2026-12-31.
+    (re.compile(r"^triton-lang/triton-cpu$"),
+     {"include_regex": r"^v[0-9]+\.[0-9]+\.[0-9]+$"}),
+
     # mantidproject/mantid runs `vX.Y.YYYYMMDD.HHMM` nightly tags alongside
     # `vX.Y.Z(.W)(_rcN)?` releases; restrict to the release form (≤3 digits
     # in the second/third segments rules out the 8-digit YYYYMMDD).
