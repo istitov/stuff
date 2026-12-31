@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -34,3 +34,9 @@ BDEPEND="
 
 EPYTEST_PLUGINS=( pytest-xdist )
 distutils_enable_tests pytest
+
+python_test() {
+	# SciPy 1.18.1 uses numpy.isfortran in norm(). Keep NumPy 2.6's
+	# warning visible without failing cell optimization. Verified 2026-12-31.
+	epytest -W 'default:numpy.isfortran is deprecated:DeprecationWarning:scipy.linalg._misc'
+}
