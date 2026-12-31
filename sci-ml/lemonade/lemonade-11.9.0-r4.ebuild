@@ -12,7 +12,9 @@ HOMEPAGE="
 "
 SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="Apache-2.0"
+# Bundled aixlog is MIT. Both frontends include Lucide icons (ISC).
+# verified 2026-12-31
+LICENSE="Apache-2.0 MIT webui? ( ISC ) tauri? ( ISC )"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri test webui"
@@ -20,9 +22,9 @@ IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-
 # Only one system ROCm source can define ROCM_PATH.
 REQUIRED_USE="?? ( system-rocm system-therock )"
 
-# Missing cpp-httplib pkg-config metadata and optional libwebsockets cause
-# upstream FetchContent downloads at configure time.
-RESTRICT="network-sandbox !test? ( test )"
+# The native build uses system libraries. Only the optional npm and Tauri
+# builds download dependencies. verified 2026-12-31
+RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox ) !test? ( test )"
 
 # Keep the systemd account/state across USE changes; OpenRC uses LEMONADE_USER.
 # Linux always links libdrm_amdgpu; require its flag. verified 2026-07-18
@@ -34,9 +36,9 @@ RESTRICT="network-sandbox !test? ( test )"
 RDEPEND="
 	>=app-arch/zstd-1.5.5:=
 	>=dev-cpp/cli11-2.4.2
-	>=dev-cpp/cpp-httplib-0.26.0
+	>=dev-cpp/cpp-httplib-0.26.0:=
 	>=dev-cpp/nlohmann_json-3.11.3
-	>=net-libs/libwebsockets-4.3.3
+	>=net-libs/libwebsockets-4.3.3:=
 	>=net-misc/curl-8.5.0
 	net-libs/mbedtls:0=
 	sys-libs/libcap
@@ -76,17 +78,6 @@ BDEPEND="
 	)
 "
 
-src_prepare() {
-	cmake_src_prepare
-
-	# Gentoo lacks the .pc file used for cpp-httplib detection. Repin the fallback
-	# from a CMake-4-broken tag to compatible v0.38.0; match either SHA or tag.
-	# verified 2026-09-02
-	sed -i \
-		-e '/FetchContent_Declare(httplib/,/GIT_TAG/ s|GIT_TAG .*|GIT_TAG v0.38.0|' \
-		CMakeLists.txt || die
-}
-
 src_configure() {
 	# webui uses npm and its launcher requires jq and xdg-open.
 	# verified 2026-07-16
@@ -95,6 +86,7 @@ src_configure() {
 	# Use /usr because upstream's resource lookup does not support /opt/lemonade.
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="/usr"
+		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
 		-DBUILD_WEB_APP=$(usex webui ON OFF)
 		-DBUILD_TAURI_APP=OFF
 		# Upstream's distro-packaging path skips the unshipped test binaries;
@@ -131,9 +123,6 @@ src_compile() {
 
 src_install() {
 	cmake_src_install
-
-	# Do not ship the FetchContent dependency's private static archive.
-	find "${ED}" -name 'libwebsockets.a' -delete || die
 
 	# Upstream installs systemd files unconditionally. Remove them when disabled;
 	# OpenRC reads a different secrets file, and examples also contain non-systemd

@@ -1,0 +1,22 @@
+Gentoo installs the httplib CMake target without pkg-config metadata.
+Load it before the local zstd alias so it can resolve its dependencies.
+Verified 2026-12-31.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -122,12 +122,9 @@
+ if(PkgConfig_FOUND)
+     pkg_check_modules(CURL QUIET libcurl>=${MIN_CURL_VERSION})
+     pkg_check_modules(ZSTD QUIET libzstd>=${MIN_ZSTD_VERSION})
+-    # Debian ships the package as `cpp-httplib`, Nixpkgs as `httplib` — search
+-    # both. No IMPORTED_TARGET: we build our own interface target below so we
+-    # can skip the .pc Cflags (see there for why).
+-    pkg_search_module(HTTPLIB QUIET
+-        cpp-httplib>=${MIN_HTTPLIB_VERSION}
+-        httplib>=${MIN_HTTPLIB_VERSION})
++    find_package(httplib CONFIG REQUIRED)
++    set(HTTPLIB_FOUND TRUE)
++    set(HTTPLIB_LINK_LIBRARIES httplib::httplib)
+     pkg_check_modules(LWS QUIET libwebsockets>=${MIN_LWS_VERSION})
+ endif()
+ find_path(CLI11_INCLUDE_DIRS "CLI/CLI.hpp")

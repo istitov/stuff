@@ -12,25 +12,30 @@ HOMEPAGE="
 "
 SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="Apache-2.0"
+# Bundled aixlog is MIT. Both frontends include Lucide icons (ISC).
+# verified 2026-12-31
+LICENSE="Apache-2.0 MIT webui? ( ISC ) tauri? ( ISC )"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="fastflowlm openrc system-kokoro system-llamacpp system-sdcpp system-whispercpp systemd tauri test webui"
 
-# Missing cpp-httplib pkg-config metadata and optional libwebsockets cause
-# upstream FetchContent downloads at configure time.
-RESTRICT="network-sandbox !test? ( test )"
+# The native build uses system libraries. Only the optional npm and Tauri
+# builds download dependencies. verified 2026-12-31
+RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox ) !test? ( test )"
 
 # Keep the systemd account and state directory across USE changes; OpenRC uses
 # LEMONADE_USER instead.
+# CLI digest verification needs the unversioned mbedcrypto probe in slot 0.
+# verified 2026-12-31
 RDEPEND="
 	app-arch/brotli:=
 	>=app-arch/zstd-1.5.5:=
 	>=dev-cpp/cli11-2.4.2
-	>=dev-cpp/cpp-httplib-0.26.0
+	>=dev-cpp/cpp-httplib-0.26.0:=
 	>=dev-cpp/nlohmann_json-3.11.3
-	>=net-libs/libwebsockets-4.3.3
+	>=net-libs/libwebsockets-4.3.3:=
 	>=net-misc/curl-8.5.0
+	net-libs/mbedtls:0=
 	sys-libs/libcap
 	fastflowlm? ( sci-ml/fastflowlm )
 	acct-user/lemonade
@@ -39,6 +44,10 @@ RDEPEND="
 	system-whispercpp? ( app-accessibility/whisper-cpp )
 	system-sdcpp? ( sci-misc/stable-diffusion-cpp )
 	system-kokoro? ( sci-ml/kokoros )
+	webui? (
+		app-misc/jq
+		x11-misc/xdg-utils
+	)
 	tauri? (
 		net-libs/webkit-gtk:4.1
 		x11-libs/gtk+:3
@@ -60,15 +69,7 @@ BDEPEND="
 	)
 "
 
-src_prepare() {
-	cmake_src_prepare
-
-	# Gentoo lacks the .pc file used for cpp-httplib detection. Repin the
-	# CMake-4-broken fallback to compatible v0.38.0. verified 2026-06-10
-	sed -i \
-		-e 's|GIT_TAG v${MIN_HTTPLIB_VERSION}|GIT_TAG v0.38.0|' \
-		CMakeLists.txt || die
-}
+PATCHES=( "${FILESDIR}/${P}-system-httplib.patch" )
 
 src_configure() {
 	# webui uses npm. BUILD_TAURI_APP builds during configure before CMakeCache
@@ -76,6 +77,7 @@ src_configure() {
 	# Use /usr because upstream's resource lookup does not support /opt/lemonade.
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="/usr"
+		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
 		-DBUILD_WEB_APP=$(usex webui ON OFF)
 		-DBUILD_TAURI_APP=OFF
 		-DBUILD_TESTING=$(usex test)
@@ -96,9 +98,6 @@ src_compile() {
 
 src_install() {
 	cmake_src_install
-
-	# Do not ship the FetchContent dependency's private static archive.
-	find "${ED}" -name 'libwebsockets.a' -delete || die
 
 	# Upstream installs systemd files unconditionally. Remove them when disabled;
 	# OpenRC reads a different secrets file. Recheck exact paths on bumps.
