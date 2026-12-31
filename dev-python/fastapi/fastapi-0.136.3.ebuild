@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=pdm-backend
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 # Keep the last pre-0.137 release: model-hosting-container-standards requires
 # flat router.routes, and vllm caps FastAPI below 0.137. Drop when that cap
