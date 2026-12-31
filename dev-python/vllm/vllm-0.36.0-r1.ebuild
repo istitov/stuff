@@ -11,7 +11,7 @@ PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_SINGLE_IMPL=1
 ROCM_VERSION=7.2
 
-RUST_MIN_VER="1.89.0"
+RUST_MIN_VER="1.91.0"
 
 # vllm-rs is optional at runtime. Vendor its Cargo.lock dependencies for an
 # offline USE=rust build; the Python API server remains the default.
@@ -34,6 +34,7 @@ CRATES="
 	arc-swap@1.9.0
 	arrayref@0.3.9
 	arrayvec@0.7.6
+	async-compression@0.4.44
 	async-io@2.6.0
 	async-openai@0.33.1
 	async-openai-macros@0.1.1
@@ -86,13 +87,15 @@ CRATES="
 	color_quant@1.1.0
 	colorchoice@1.0.4
 	compact_str@0.9.0
+	compression-codecs@0.4.39
+	compression-core@0.4.34
 	concurrent-queue@2.5.0
 	console@0.16.2
 	const-random@0.1.18
 	const-random-macro@0.1.16
 	constant_time_eq@0.4.2
-	core-foundation@0.10.1
 	core-foundation@0.9.4
+	core-foundation@0.10.1
 	core-foundation-sys@0.8.7
 	cpufeatures@0.2.17
 	cpufeatures@0.3.0
@@ -117,8 +120,6 @@ CRATES="
 	derive_builder@0.20.2
 	derive_builder_core@0.20.2
 	derive_builder_macro@0.20.2
-	derive_more@1.0.0
-	derive_more-impl@1.0.0
 	derive_utils@0.15.1
 	digest@0.10.7
 	dirs@6.0.0
@@ -174,7 +175,6 @@ CRATES="
 	futures-timer@3.0.3
 	futures-util@0.3.32
 	generic-array@0.14.7
-	getopts@0.2.24
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.2
@@ -182,7 +182,6 @@ CRATES="
 	h2@0.4.21
 	half@2.7.1
 	hashbrown@0.12.3
-	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
@@ -219,14 +218,14 @@ CRATES="
 	indexmap@1.9.3
 	indexmap@2.13.0
 	indicatif@0.18.4
+	inotify@0.11.5
+	inotify-sys@0.1.8
 	instant@0.1.13
 	ipnet@2.12.0
 	iri-string@0.7.10
-	is-macro@0.3.7
 	is-terminal@0.4.17
 	is_terminal_polyfill@1.70.2
 	itertools@0.10.5
-	itertools@0.11.0
 	itertools@0.14.0
 	itoa@1.0.17
 	jiff@0.2.23
@@ -236,10 +235,11 @@ CRATES="
 	jobserver@0.1.34
 	js-sys@0.3.91
 	json5@1.3.8
-	lalrpop-util@0.20.2
+	kqueue@1.2.0
+	kqueue-sys@1.1.2
 	lazy_static@1.5.0
 	leb128fmt@0.1.0
-	libc@0.2.183
+	libc@0.2.192
 	libloading@0.8.9
 	libm@0.2.16
 	libmimalloc-sys@0.1.49
@@ -258,11 +258,6 @@ CRATES="
 	lz4_flex@0.14.0
 	macro_rules_attribute@0.2.2
 	macro_rules_attribute-proc_macro@0.2.2
-	malachite@0.4.22
-	malachite-base@0.4.22
-	malachite-bigint@0.2.3
-	malachite-nz@0.4.22
-	malachite-q@0.4.22
 	matchers@0.2.0
 	matchit@0.8.4
 	matrixmultiply@0.3.10
@@ -288,6 +283,8 @@ CRATES="
 	native-tls@0.2.18
 	ndarray@0.17.2
 	nom@7.1.3
+	notify@9.0.0
+	notify-types@2.3.1
 	nu-ansi-term@0.50.3
 	num-bigint@0.5.1
 	num-complex@0.4.6
@@ -296,12 +293,13 @@ CRATES="
 	num-traits@0.2.19
 	num_cpus@1.17.0
 	num_threads@0.1.7
+	objc2-core-foundation@0.3.2
+	objc2-core-services@0.3.2
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
 	onig@6.5.1
 	onig_sys@69.9.1
 	oorandom@11.1.5
-	openai-protocol@1.6.0
 	openssl@0.10.81
 	openssl-macros@0.1.1
 	openssl-probe@0.2.1
@@ -315,10 +313,6 @@ CRATES="
 	paste@1.0.15
 	percent-encoding@2.3.2
 	petgraph@0.8.3
-	phf@0.11.3
-	phf_codegen@0.11.3
-	phf_generator@0.11.3
-	phf_shared@0.11.3
 	pin-project@1.1.11
 	pin-project-internal@1.1.11
 	pin-project-lite@0.2.17
@@ -336,8 +330,6 @@ CRATES="
 	prettyplease@0.2.37
 	primal-check@0.3.4
 	proc-macro-crate@3.5.0
-	proc-macro-error-attr2@2.0.0
-	proc-macro-error2@2.0.1
 	proc-macro2@1.0.106
 	prometheus-client@0.24.0
 	prometheus-client-derive-encode@0.5.0
@@ -355,14 +347,14 @@ CRATES="
 	quote@1.0.45
 	r-efi@5.3.0
 	r-efi@6.0.0
-	rand@0.10.3
 	rand@0.8.6
 	rand@0.9.5
+	rand@0.10.3
 	rand_chacha@0.3.1
 	rand_chacha@0.9.0
-	rand_core@0.10.1
 	rand_core@0.6.4
 	rand_core@0.9.5
+	rand_core@0.10.1
 	rand_distr@0.5.1
 	rawpointer@0.2.1
 	rayon@1.12.0
@@ -389,14 +381,10 @@ CRATES="
 	rustc-hash@2.1.1
 	rustc_version@0.4.1
 	rustfft@6.4.1
-	rustix@1.1.6
+	rustix@1.1.7
 	rustls@0.23.45
 	rustls-pki-types@1.14.1
 	rustls-webpki@0.103.15
-	rustpython-ast@0.4.0
-	rustpython-parser@0.4.0
-	rustpython-parser-core@0.4.0
-	rustpython-parser-vendored@0.4.0
 	rustversion@1.0.22
 	ryu@1.0.23
 	saa@5.6.2
@@ -404,10 +392,8 @@ CRATES="
 	scc@2.4.0
 	scc@3.8.8
 	schannel@0.1.29
-	schemars@0.8.22
 	schemars@0.9.0
 	schemars@1.2.1
-	schemars_derive@0.8.22
 	scopeguard@1.2.0
 	sdd@3.0.10
 	sdd@4.8.11
@@ -422,7 +408,6 @@ CRATES="
 	serde_core@1.0.228
 	serde_default@0.2.0
 	serde_derive@1.0.228
-	serde_derive_internals@0.29.1
 	serde_json@1.0.157
 	serde_path_to_error@0.1.20
 	serde_repr@0.1.20
@@ -438,7 +423,6 @@ CRATES="
 	shlex@1.3.0
 	signal-hook-registry@1.4.8
 	simd-adler32@0.3.8
-	siphasher@1.0.2
 	slab@0.4.12
 	smallvec@1.15.1
 	smartstring@1.0.1
@@ -512,7 +496,6 @@ CRATES="
 	tonic-health@0.14.6
 	tonic-prost@0.14.6
 	tonic-prost-build@0.14.6
-	tool-parser@1.2.0
 	tower@0.5.3
 	tower-http@0.6.8
 	tower-layer@0.3.3
@@ -520,7 +503,6 @@ CRATES="
 	tracing@0.1.44
 	tracing-attributes@0.1.31
 	tracing-core@0.1.36
-	tracing-futures@0.2.5
 	tracing-log@0.2.0
 	tracing-subscriber@0.3.22
 	trait-set@0.3.0
@@ -530,12 +512,6 @@ CRATES="
 	twox-hash@2.1.3
 	typenum@1.19.0
 	ucd-trie@0.1.8
-	unic-char-property@0.9.0
-	unic-char-range@0.9.0
-	unic-common@0.9.0
-	unic-emoji-char@0.9.0
-	unic-ucd-ident@0.9.0
-	unic-ucd-version@0.9.0
 	unicase@2.9.0
 	unicode-ident@1.0.24
 	unicode-normalization-alignments@0.1.12
@@ -544,8 +520,6 @@ CRATES="
 	unicode-width@0.2.2
 	unicode-xid@0.2.6
 	unicode_categories@0.1.1
-	unicode_names2@1.3.0
-	unicode_names2_generator@1.3.0
 	unit-prefix@0.5.2
 	untrusted@0.9.0
 	url@2.5.9
@@ -554,8 +528,6 @@ CRATES="
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid@1.22.0
-	validator@0.20.0
-	validator_derive@0.20.0
 	valuable@0.1.1
 	vcpkg@0.2.15
 	version_check@0.9.5
@@ -577,7 +549,6 @@ CRATES="
 	web-sys@0.3.91
 	web-time@1.1.0
 	weezl@0.1.12
-	win_uds@0.2.2
 	winapi@0.3.9
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
@@ -609,7 +580,8 @@ CRATES="
 	wit-parser@0.244.0
 	write16@1.0.0
 	writeable@0.6.2
-	xgrammar-structural-tag@0.5.0+xgrammar.0.2.9.8f9a127
+	xgrammar-structural-tag@0.5.1+xgrammar.0.2.9.8f9a127
+	xxhash-rust@0.8.21
 	yoke@0.8.1
 	yoke-derive@0.8.1
 	zerocopy@0.8.42
@@ -617,21 +589,20 @@ CRATES="
 	zerofrom@0.1.6
 	zerofrom-derive@0.1.6
 	zeroize@1.8.2
+	zeromq@0.7.0
 	zerotrie@0.2.3
 	zerovec@0.11.5
 	zerovec-derive@0.11.2
 	zmij@1.0.21
 	zstd@0.13.6
 	zstd-safe@7.4.2
-	zstd-sys@2.2.0+zstd.1.6.0
+	zstd-sys@2.2.1+zstd.1.6.0
 	zune-core@0.5.3
 	zune-jpeg@0.5.15
 "
 declare -A GIT_CRATES=(
 	[llm-multimodal]='https://github.com/smg-project/smg;f23bf087be275375580718c57067d5ad5e66fc49;smg-%commit%/crates/multimodal'
 	[pcre2]='https://github.com/vllm-project/rust-pcre2;bb2f377c9f919c881860c210fad8375945c90d43;rust-pcre2-%commit%'
-	[oss-harmony]='https://github.com/oss-harmony/harmony;76e849426cc092f84509e31a17027755f67d662a;harmony-%commit%'
-	[zeromq]='https://github.com/zeromq/zmq.rs;67dcba97559ebe8e8206dab753710d8b9cb07591;zmq.rs-%commit%'
 )
 
 # Avoid cargo.eclass's unconditional deps and phases; USE=rust wires them below.
@@ -641,12 +612,12 @@ inherit cargo cuda distutils-r1 flag-o-matic pypi rocm toolchain-funcs
 
 # Match upstream's CMake revisions and pre-stage every dependency for offline builds.
 VLLM_CUTLASS_TAG="4.7.1"
-VLLM_DEEPGEMM_COMMIT="44cba7d28066182852005c59052f035ebc18e211"
+VLLM_DEEPGEMM_COMMIT="462baad06ad20b42a4b59d2f79959e5b11a08aa3"
 VLLM_DEEPGEMM_CUTLASS_COMMIT="f3fde58372d33e9a5650ba7b80fc48b3b49d40c8"
-VLLM_DEEPGEMM_DEEPJIT_COMMIT="3732a3b9a0a2e5126396908a362ba5abdf043b2f"
+VLLM_DEEPGEMM_DEEPJIT_COMMIT="6e4bba88ee9e73a0986714f7f6bb45590ebeb04d"
 VLLM_DEEPSELECT_COMMIT="d96d33afe1fab0d6066da49cdc91e64c2bee65ea"
 VLLM_DEEPSELECT_CUTLASS_COMMIT="ae6bccf341fb4410241f696ba06873023d5ce4ed"
-VLLM_FA_COMMIT="1b32c5caf71f5183248bdeda0855d4669b1d8744"
+VLLM_FA_COMMIT="cb32b88131573a3d10784b851e583f3d8d47d406"
 VLLM_FA_CUTLASS_COMMIT="62750a2b75c802660e4894434dc55e839f322277"
 VLLM_FLASHMLA_COMMIT="b18ed7442d7da2fdc38eac11436e28acc04cb1e6"
 VLLM_FLASHMLA_CUTLASS_COMMIT="4faf1a1568cf1e4ad8ff71846a13e16f2a6a6f6b"
@@ -714,8 +685,8 @@ SRC_URI+="
 LICENSE="Apache-2.0"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD-2 BSD CC0-1.0 ISC LGPL-3 MIT MPL-2.0 Unicode-3.0
-	Unicode-DFS-2016 Unlicense ZLIB
+	Apache-2.0 BSD-2 BSD Boost-1.0 CC0-1.0 ISC MIT MPL-2.0 Unicode-3.0
+	Unlicense ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -742,8 +713,11 @@ REQUIRED_USE="
 # Single-GPU mode still needs caffe2[distributed,gloo] for CPU coordination and
 # NCCL fallback. Verified 2026-06-14.
 # PyTorch 2.14 kernels require Triton 3.8.0, not any provider (bug #283).
-# xgrammar needs apache-tvm-ffi-0.1.11's extra_lib_paths; upstream's ROCm
-# pin to broken 0.1.10 is corrected here. Import verified 2026-08-12.
+# xgrammar needs apache-tvm-ffi 0.1.11 or later for extra_lib_paths. ROCm
+# pins 0.1.12 upstream, but tilelang 0.1.15 bundles tvm-ffi 0.1.11, and its
+# TVM does not compile against 0.1.12's sources (SEqHashDef is gone), so the
+# source-built tilelang keeps ROCm on 0.1.11, as CUDA is.
+# verified 2026-12-26
 # pkgcore cannot validate the protobuf any-of; preserve its 5.29.6-or-6.33.5+
 # gap and review dependency edits manually. Verified 2026-09-02.
 #
@@ -751,8 +725,7 @@ REQUIRED_USE="
 # below 5.21; xgrammar stays at 0.2.8. CUDA takes flashinfer 0.7.2.post1,
 # humming-kernels 0.1.19, and the exact pins tokenspeed-mla 2.0.3 and
 # torchvision 0.29.0; flashinfer-cubin left cuda.txt but was never a
-# dependency here. cpu.txt's triton-cpu wheel stays omitted: vllm probes for
-# triton at runtime. ROCm's mooncake-transfer-engine-rocm stays omitted: every
+# dependency here. ROCm's mooncake-transfer-engine-rocm stays omitted: every
 # import is guarded and serves only the Mooncake KV connectors. DeepGEMM keeps
 # its one abi3 extension built through its own setup.py (deep_jit gitlink,
 # wheel at build); FlashMLA's cutlass gitlink moved to csrc/3rdparty. ROCm
@@ -778,12 +751,27 @@ REQUIRED_USE="
 # moved with their gitlinks unchanged; flash-attention now allows Python
 # 3.14 itself. The new RDNA3.5 attention kernels build only for gfx1151.
 # verified 2026-12-08
+#
+# 0.36.0 keeps torch 2.14.0 and moves to transformers 5.18 up to below 5.28,
+# huggingface_hub 2.6 and urllib3 2, and takes meteorjson upstream, so the
+# backport is gone. CUDA takes PyNvVideoCodec 3.0; ROCm takes tilelang
+# 0.1.15, with apache-tvm-ffi kept at 0.1.11 (see above). flash-attention
+# and DeepGEMM move to new commits; DeepGEMM's DeepJIT gitlink moves with it,
+# every other gitlink and external pin is unchanged. The legacy ROCm _C
+# extension now builds only for the Octave KV cache archs (gfx942, gfx1100,
+# gfx1151) and RDNA4 (gfx1200, gfx1201), and is optional elsewhere.
+# vllm-rs no longer vendors harmony or zmq.rs from git, and its notify
+# 9 crates need Rust 1.91.
+# verified 2026-12-26
+# x86 inference requires the CPU backend in requirements/cpu.txt. The
+# standard GPU builds fail the runtime check in vllm/platforms/cpu.py.
+# Verified 2026-12-31.
 RDEPEND="
 	~sci-ml/pytorch-2.14.0[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/caffe2[distributed,gloo]
-	>=sci-ml/transformers-5.16.1[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/transformers-5.26.0[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/huggingface_hub-2.0.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/transformers-5.18.0[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/transformers-5.28.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/huggingface_hub-2.6.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/tokenizers-0.23.3[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/xgrammar-0.2.9[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/compressed-tensors-0.20.1[${PYTHON_SINGLE_USEDEP}]
@@ -796,6 +784,7 @@ RDEPEND="
 		>=sci-ml/safetensors-0.6.2[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
 		>=dev-python/requests-2.33.0[${PYTHON_USEDEP}]
+		>=dev-python/urllib3-2.0.0[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
 		dev-python/blake3[${PYTHON_USEDEP}]
 		dev-python/py-cpuinfo[${PYTHON_USEDEP}]
@@ -860,20 +849,21 @@ RDEPEND="
 	')
 	cpu? (
 		>=sci-ml/caffe2-2.13.0-r90[-cuda,-rocm]
-		~sci-ml/torchaudio-2.11.1
+		~sci-ml/torchaudio-2.11.1[${PYTHON_SINGLE_USEDEP}]
 		~sci-ml/torchvision-0.29.2[-cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
 		>=sci-ml/torchcodec-0.16[-cuda,${PYTHON_SINGLE_USEDEP}]
 		dev-util/google-perftools
 		$(python_gen_cond_dep '
+			~virtual/triton-3.8.0[cpu,${PYTHON_USEDEP}]
 			>=dev-python/numba-0.65.0[${PYTHON_USEDEP}]
 			<dev-python/numba-0.66[${PYTHON_USEDEP}]
 		')
 	)
 	cuda? (
 		>=sci-ml/caffe2-2.13.0-r90[cuda,-rocm]
-		>=dev-python/pynvvideocodec-bin-2.2.4[${PYTHON_SINGLE_USEDEP}]
+		>=dev-python/pynvvideocodec-bin-3.0.0[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tokenspeed-mla-bin-2.0.3[${PYTHON_SINGLE_USEDEP}]
-		~sci-ml/torchaudio-2.11.1
+		~sci-ml/torchaudio-2.11.1[${PYTHON_SINGLE_USEDEP}]
 		~sci-ml/torchvision-0.29.2[cuda,-rocm,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/xgrammar-0.2.9[cuda,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/flashinfer-python-0.7.6_p1[${PYTHON_SINGLE_USEDEP}]
@@ -890,23 +880,23 @@ RDEPEND="
 			>=dev-python/fastsafetensors-0.3.3[${PYTHON_SINGLE_USEDEP}]
 			>=dev-python/nvidia-cudnn-frontend-1.33.0[${PYTHON_USEDEP}]
 			~dev-python/nvidia-cutlass-dsl-4.8.0[${PYTHON_USEDEP}]
-			~virtual/triton-3.8.0[${PYTHON_USEDEP}]
+			~virtual/triton-3.8.0[-cpu,${PYTHON_USEDEP}]
 		')
 		dev-util/nvidia-cuda-toolkit:=
 	)
 	rocm? (
 		>=sci-ml/caffe2-2.13.0-r90[-cuda,rocm,${ROCM_USEDEP}]
-		~sci-ml/torchaudio-2.11.1
+		~sci-ml/torchaudio-2.11.1[${PYTHON_SINGLE_USEDEP}]
 		~sci-ml/torchvision-0.29.2[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
 		>=dev-python/runai-model-streamer-bin-0.17.1[${PYTHON_SINGLE_USEDEP}]
 		~dev-python/tensorizer-2.12.1[${PYTHON_SINGLE_USEDEP}]
-		~dev-python/tilelang-0.1.10[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
+		~dev-python/tilelang-0.1.15[-cuda,rocm,${PYTHON_SINGLE_USEDEP}]
 		~dev-python/conch-triton-kernels-1.2.1[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			~dev-python/apache-tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 			>=dev-python/numba-0.65.0[${PYTHON_USEDEP}]
 			<dev-python/numba-0.66[${PYTHON_USEDEP}]
-			~virtual/triton-3.8.0[${PYTHON_USEDEP}]
+			~virtual/triton-3.8.0[-cpu,${PYTHON_USEDEP}]
 			>=dev-util/amdsmi-7.0.2[${PYTHON_USEDEP}]
 			>=dev-python/fastsafetensors-0.3.3[${PYTHON_SINGLE_USEDEP}]
 		')
@@ -967,11 +957,8 @@ RESTRICT="test"
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 
 PATCHES=(
-	"${FILESDIR}/${PN}-0.35.0-cargo-lock-rustsec.patch"
+	"${FILESDIR}/${PN}-0.36.0-cargo-lock-rustsec.patch"
 	"${FILESDIR}/${PN}-0.32.0-rocm-f16-asm-true16.patch"
-	# Upstream's switch from orjson (masked in ::gentoo, bug 988247) to
-	# its fork meteorjson, from vllm main. verified 2026-12-12
-	"${FILESDIR}/${PN}-0.35.0-meteorjson.patch.xz"
 )
 
 pkg_setup() {
@@ -1024,7 +1011,7 @@ src_prepare() {
 		local smg_commit
 		IFS=';' read -r _ smg_commit _ <<< "${GIT_CRATES[llm-multimodal]}"
 		pushd "${WORKDIR}/smg-${smg_commit}" >/dev/null || die
-		eapply "${FILESDIR}/${P}-smg-multimodal-avx2-build.patch"
+		eapply "${FILESDIR}/${PN}-0.35.0-smg-multimodal-avx2-build.patch"
 		popd >/dev/null || die
 	fi
 
@@ -1169,7 +1156,10 @@ pkg_postinst() {
 	elif use rocm; then
 		elog "If startup fails with a libuv DistStoreError, retry with:"
 		elog "  USE_LIBUV=0 vllm serve MODEL --host 127.0.0.1"
-	elif ! use cpu; then
+	elif use cpu; then
+		elog "On hosts with a visible GPU, select the CPU backend explicitly:"
+		elog "  TRITON_DEFAULT_BACKEND=cpu vllm serve MODEL --host 127.0.0.1"
+	else
 		ewarn "This build cannot load models. For inference, enable one USE flag:"
 		ewarn "cpu, cuda or rocm."
 	fi
