@@ -172,9 +172,8 @@ single commit — it makes reverts and bisects painful.
       repo-wide, on the stable amd64 profiles only. Name the packages rather
       than passing `--commits`, which errors out when the range also touches
       an eclass; after an eclass or profile change, run it without targets to
-      scan the whole tree. The only expected findings are lemonade's, for its
-      live-only kokoros; CI's gate accepts them through the entry in
-      `scripts/pkgcheck/amd64-solvable.expected`.
+      scan the whole tree. The dated exceptions for Kokoros and masked zarr 2
+      are in `scripts/pkgcheck/amd64-solvable.expected`.
 - [ ] No `metadata/md5-cache/` files are staged — the directory
       is gitignored and must stay that way.
 - [ ] No secrets, distfile payloads, or binary blobs snuck in.
