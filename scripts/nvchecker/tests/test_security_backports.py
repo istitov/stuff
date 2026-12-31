@@ -144,6 +144,39 @@ class BackportTests(unittest.TestCase):
                 )
                 self.assertFalse(fixes.cmake_disables(changed, switch))
 
+    def test_global_cmake_overrides_deny_disabled_credit(self):
+        switch = "-DGGML_RPC=OFF"
+        configure = CONFIGURE.replace("-DOPTION=OFF", switch)
+        row = self.row | {"commit": "c" * 40}
+        guard = self.record | {"disabled": switch, "commit": row["commit"]}
+        for global_args in (
+            'MYCMAKEARGS="-DGGML_RPC=ON"',
+            "export MYCMAKEARGS+=' -D GGML_RPC:BOOL=ON'",
+            'if use test; then MYCMAKEARGS="-DGGML_RPC=ON"; fi',
+            "MYCMAKEARGS=( -DGGML_RPC=ON )",
+            "MYCMAKEARGS[0]=-DGGML_RPC=ON",
+            'MYCMAKEARGS="${EXTRA_OPTIONS}"',
+        ):
+            with self.subTest(global_args=global_args):
+                self.recipe.write_text(ARCHIVE + global_args + "\n" + configure)
+                self.assertIn(
+                    f"unverified CMake switch {switch}", self.errors(guard)[0]
+                )
+                self.assertIsNone(fixes.disabled_feature(self.root, row, [guard]))
+
+        for harmless in (
+            '# MYCMAKEARGS="-DGGML_RPC=ON"',
+            'DESCRIPTION="MYCMAKEARGS=-DGGML_RPC=ON"',
+            'MYCMAKEARGS="-DGGML_RPC_RDMA=ON"',
+            'pkg_postinst() { elog "MYCMAKEARGS=-DGGML_RPC=ON"; }',
+        ):
+            with self.subTest(harmless=harmless):
+                self.recipe.write_text(ARCHIVE + harmless + "\n" + configure)
+                self.assertEqual(self.errors(guard), [])
+                self.assertEqual(
+                    fixes.disabled_feature(self.root, row, [guard]), switch
+                )
+
     def test_bad_registry_keeps_valid_records(self):
         for bad in (
             None,

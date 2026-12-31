@@ -106,6 +106,24 @@ def validate_fixes(fixes):
     return valid, errors
 
 
+def _is_cmake_override(node):
+    return (
+        node.type == "variable_assignment"
+        and node.child_by_field_name("name").text.partition(b"[")[0] == b"MYCMAKEARGS"
+    )
+
+
+def _global_cmake_args(root):
+    """Include global writes, even in conditionals or export declarations."""
+    for node in root.named_children:
+        if node.type == "function_definition":
+            continue
+        if _is_cmake_override(node):
+            yield node
+        else:
+            yield from _global_cmake_args(node)
+
+
 def cmake_disables(text, switch):
     """Require one literal unconditional option in the array consumed by CMake."""
     if not re.fullmatch(r"-D\w+=OFF", switch):
@@ -128,8 +146,8 @@ def cmake_disables(text, switch):
     # CMake accepts both -DNAME=value and -D NAME=value.
     name = literal[2:].partition(b"=")[0]
     option = re.compile(rb"(?<!\w)(?:-D)?" + re.escape(name) + rb"\b")
-    # Reject conflicting overrides, even inside a conditional. Ignore comments.
-    stack = [body]
+    # cmake.eclass appends MYCMAKEARGS after the local mycmakeargs array.
+    stack = [body, *_global_cmake_args(root)]
     occurrences = assignments = 0
     while stack:
         node = stack.pop()
@@ -144,6 +162,14 @@ def cmake_disables(text, switch):
             if node.text in functions:
                 stack.append(functions.pop(node.text))
         if node.type == "variable_assignment":
+            if _is_cmake_override(node):
+                # The eclass evaluates this value again. Dynamic arguments
+                # could replace the switch without spelling its name here.
+                value = node.child_by_field_name("value")
+                if value and (
+                    value.type == "concatenation" or re.search(rb"[$`\\]", value.text)
+                ):
+                    return False
             if node.text.startswith(b"mycmakeargs["):
                 return False
             if node.text.startswith(b"mycmakeargs="):
