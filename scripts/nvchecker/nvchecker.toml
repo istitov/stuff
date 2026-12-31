@@ -3268,7 +3268,7 @@ cpan = "Term-Twiddle"
 source = "cpan"
 cpan = "Text-BibTeX"
 
-# --- special (41) ---
+# --- special (42) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3477,6 +3477,12 @@ source = "regex"
 url = "https://aus1.torproject.org/torbrowser/update_3/release/downloads.json"
 regex = 'tor-browser-linux-x86_64-([0-9]+\.[0-9]+(?:\.[0-9]+)?)\.tar\.xz'
 
+["x11-libs/gtk+"]
+source = "regex"
+url = "https://download.gnome.org/sources/gtk+/2.24/"
+regex = 'href="gtk(?:%2[Bb]|\+)-(2\.24\.[0-9]+)\.tar\.xz"'
+sort_version_key = "parse_version"
+
 ["x11-libs/wxGTK"]
 source = "github"
 github = "wxWidgets/wxWidgets"
@@ -3629,5 +3635,4 @@ prefix = "v"
 # ["virtual/triton"] skipped: no recognizable upstream
 # ["www-misc/httraqt"] skipped: sourceforge/httraqt — no built-in source in nvchecker 2.x; add a `regex` entry against the RSS feed if tracking is wanted
 # ["x11-apps/skb"] skipped: polachok/skb has no release tags (verified 2026-08-29: 0 tags; the ebuild pins EGIT_COMMIT)
-# ["x11-libs/gtk+"] skipped: custom upstream at www.gtk.org; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["x11-libs/qscintilla"] skipped: custom upstream at www.riverbankcomputing.com; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted

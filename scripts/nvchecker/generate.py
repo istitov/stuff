@@ -672,6 +672,13 @@ SPECIAL_SOURCES: dict[str, dict[str, object]] = {
         "url": "https://downloads.claude.ai/claude-code-releases/latest",
         "regex": r"^\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$",
     },
+    # Follow the retained GTK2 series independently of GTK3 and GTK4.
+    "x11-libs/gtk+": {
+        "source": "regex",
+        "url": "https://download.gnome.org/sources/gtk+/2.24/",
+        "regex": r'href="gtk(?:%2[Bb]|\+)-(2\.24\.[0-9]+)\.tar\.xz"',
+        "sort_version_key": "parse_version",
+    },
     # The source archive index is split by minor series; Kitware's tags
     # expose final releases from all series in a single feed.
     "sci-libs/vtk": {

@@ -154,6 +154,9 @@ def main() -> int:
         released = _released_ebuilds(pkgdir, pkg)
         if args.gentoo is not None and (args.gentoo / cat / pkg).is_dir():
             released += _released_ebuilds(args.gentoo / cat / pkg, pkg)
+        # The GTK2 feed tracks 2.24 only. GTK3 shares the package name in Gentoo.
+        if entry == "x11-libs/gtk+":
+            released = [pair for pair in released if pair[0].startswith("2.24.")]
         if not released:
             continue
         released.sort(key=lambda pair: _pv_sort_key(pair[0]))
