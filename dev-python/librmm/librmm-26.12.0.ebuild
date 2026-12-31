@@ -11,6 +11,11 @@ inherit distutils-r1
 # GitHub and librmm/VERSION use zero-padded 26.12.00; PyPI normalizes to ${PV}.
 MY_PV="26.12.00"
 
+# Match the CCCL, NVTX and CPM pins in rapids-cmake. Verified 2026-12-31.
+CPM_PV="0.42.0"
+CCCL_COMMIT="084c5e6673faff38b8d2785982c01be055025b29"
+NVTX3_COMMIT="69c9949150ac1c310758a304082228a36d5e4758"
+
 DESCRIPTION="RAPIDS Memory Manager — C++ library (librmm)"
 HOMEPAGE="https://github.com/rapidsai/rmm"
 SRC_URI="
@@ -18,18 +23,22 @@ SRC_URI="
 		-> rmm-${MY_PV}.gh.tar.gz
 	https://github.com/rapidsai/rapids-cmake/archive/refs/tags/v${MY_PV}.tar.gz
 		-> rapids-cmake-${MY_PV}.gh.tar.gz
+	https://github.com/NVIDIA/cccl/archive/${CCCL_COMMIT}.tar.gz
+		-> cccl-${CCCL_COMMIT}.gh.tar.gz
+	https://github.com/NVIDIA/NVTX/archive/${NVTX3_COMMIT}.tar.gz
+		-> NVTX-${NVTX3_COMMIT}.gh.tar.gz
+	https://github.com/cpm-cmake/CPM.cmake/releases/download/v${CPM_PV}/CPM.cmake
+		-> CPM.cmake-${CPM_PV}
 "
 # python/librmm's CMake driver builds the repository's cpp/ tree.
 S="${WORKDIR}/rmm-${MY_PV}/python/librmm"
 
-LICENSE="Apache-2.0"
+# Bundled NVTX and CCCL headers use additional licenses. Verified 2026-12-31.
+LICENSE="Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD Boost-1.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Configure fetches CCCL and NVTX through CPM, at the commit and SHA256 the
-# pinned rapids-cmake lists. Installed rapids-logger supplies its config
-# through a cmake.prefix entry point.
-RESTRICT="network-sandbox test"
+RESTRICT="test"
 
 RDEPEND="
 	~dev-python/rapids-logger-0.3.0[${PYTHON_USEDEP}]
@@ -70,6 +79,10 @@ python_compile() {
 	local -x CMAKE_ARGS="${CMAKE_ARGS}
 		-DCMAKE_DISABLE_FIND_PACKAGE_rmm=ON
 		-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=${WORKDIR}/rapids-cmake-${MY_PV}
+		-DFETCHCONTENT_SOURCE_DIR_CCCL=${WORKDIR}/cccl-${CCCL_COMMIT}
+		-DFETCHCONTENT_SOURCE_DIR_NVTX3=${WORKDIR}/NVTX-${NVTX3_COMMIT}
+		-DCPM_DOWNLOAD_LOCATION=${DISTDIR}/CPM.cmake-${CPM_PV}
+		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
 	"
 	distutils-r1_python_compile
 }
