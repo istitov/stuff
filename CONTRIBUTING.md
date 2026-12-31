@@ -161,6 +161,9 @@ single commit — it makes reverts and bisects painful.
 
 ## Before pushing
 
+- [ ] Compress new extra-stuff bundles with `xz -9e -T1`. Verify the tag with
+      [the overlay audit tools](scripts/qa/README.md) before pushing the
+      ebuild. A local distfile can hide an unpublished tag.
 - [ ] `pkgcheck scan --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
       --commits <base>` exits clean on your branch, using the same explicit
       base-ref framing and exit set as CI. `--exit` selects what fails the
