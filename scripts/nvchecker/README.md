@@ -173,6 +173,12 @@ review hints. The scanner reads literal numeric dependency atoms and
 USE conditions, disjunctions or runtime requirements. Check consumers
 before replacing a version. No ebuilds are modified.
 
+The detailed report also checks the highest shipped minor on each older
+major branch. For example, shipping 3.7.2 and 5.0.1 can produce both a
+3.7.3 patch result and a separate 3.8.0 review hint. The hint respects
+the same upstream filters, withdrawal checks and consumer bounds. It
+does not change the short report or replace a patch result.
+
 The audit supports PyPI project histories, public GitHub, GitLab and Gitea
 tags, GitHub published releases for release-only entries, and configured
 regex feeds. The latter can only expose versions still on the page.

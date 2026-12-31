@@ -228,6 +228,25 @@ def audit(atom, conf, pvs, gentoo, latest, consumers, tags, withdrawn):
             status = "latest"
         yield status, str(current), str(target), note
 
+    # A patch comparison cannot see 3.8 when we ship 3.7 and 5.x.
+    # Keep one separate review hint per older major, without replacing
+    # patch results or duplicating nvchecker's newest major.
+    heads = {v.major: v for v in sorted(local.values())}
+    newest = max(local.values(), default=None)
+    for current in heads.values():
+        if current == newest or current in yanked or current not in by_line[current.release[:2]]:
+            continue
+        choices = {
+            v for (major, minor), releases in by_line.items()
+            if major == current.major and minor > current.minor
+            for v in releases
+        }
+        if not choices:
+            continue
+        status, target, note = classify(current, newest, choices, consumers)
+        if status != "pinned" and other.get(target.release[:2], current) < target:
+            yield "minor", str(current), str(target), note
+
 
 def scan(config, root, gentoo, latest, jobs):
     deps = constraints(root)
@@ -271,7 +290,8 @@ def scan(config, root, gentoo, latest, jobs):
 def report(rows, previous, details=False):
     sections = ALERTS.copy()
     if details:
-        sections.update(pinned="Consumer pins or caps", rollback="Other retained lines",
+        sections.update(minor="Newer minor releases on retained majors",
+                        pinned="Consumer pins or caps", rollback="Other retained lines",
                         unverified="Shipped version absent from the feed",
                         unsupported="No supported release history or numeric line")
     for status, title in sections.items():

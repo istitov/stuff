@@ -36,6 +36,35 @@ class ReleaseTests(unittest.TestCase):
         rows = check(["1.2.1", "1.2.2-r10", "2.0.0"], ["1.2.2", "1.2.3", "2.0.0"])
         self.assertEqual(rows[0], ("rollback", "1.2.2", "1.2.3", ""))
 
+    def test_minor_hint_preserves_patch_results(self):
+        pvs = ["3.6.1", "3.7.2-r1", "5.0.1"]
+        tags = [*pvs, "3.7.2", "3.7.3", "3.8.0", "3.9.0", "3.10.0rc1", "5.1.0"]
+        rows = check(pvs, tags, withdrawn=["3.9.0"])
+        self.assertIn(("rollback", "3.7.2", "3.7.3", ""), rows)
+        self.assertEqual([r for r in rows if r[0] == "minor"],
+                         [("minor", "3.7.2", "3.8.0", "")])
+        report = [{"package": "cat/test", "status": "minor", "current": "3.7.2",
+                   "target": "3.8.0", "detail": ""}]
+        output = io.StringIO()
+        with redirect_stdout(output):
+            audit.report(report, [])
+        self.assertEqual(output.getvalue(), "")
+        with redirect_stdout(output):
+            audit.report(report, [], details=True)
+        self.assertIn("3.7.2 -> 3.8.0", output.getvalue())
+
+    def test_minor_hint_obeys_caps_and_gentoo_coverage(self):
+        pvs = ["3.7.3", "5.0.1"]
+        tags = [*pvs, "3.8.0", "3.9.0"]
+        caps = {"client": [("<", "3.9", "")]}
+        rows = check(pvs, tags, consumers=caps)
+        self.assertIn(("minor", "3.7.3", "3.8.0", "client"), rows)
+        for kwargs in ({"consumers": caps, "other": ["3.8.0-r1"]},
+                       {"consumers": {"client": [("<", "3.8", "")]}},
+                       {"conf": {**PYPI, "ignored": "3.8.0 3.9.0"}}):
+            with self.subTest(kwargs=kwargs):
+                self.assertFalse(any(r[0] == "minor" for r in check(pvs, tags, **kwargs)))
+
     def test_consumer_cap_selects_newest_permitted_patch(self):
         rows = check(["0.12.9", "1.0.1"], ["0.12.9", "0.12.10", "0.12.11", "1.0.1"],
                      consumers={"other": [("<", "0.13", "")],
