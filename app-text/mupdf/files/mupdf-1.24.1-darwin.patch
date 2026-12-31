@@ -1,8 +1,8 @@
 # Fix configuration on darwin
 --- a/Makerules
 +++ b/Makerules
-@@ -185,11 +185,11 @@ ifeq ($(OS),MINGW)
- else ifeq ($(OS),MACOS)
+@@ -223,11 +223,11 @@
+ ifeq ($(OS),Darwin)
    HAVE_GLUT := yes
    SYS_GLUT_CFLAGS := -Wno-deprecated-declarations
 -  SYS_GLUT_LIBS := -framework GLUT -framework OpenGL
