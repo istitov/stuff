@@ -3,24 +3,21 @@
 
 EAPI=8
 
-inherit autotools flag-o-matic git-r3 plocale toolchain-funcs xdg
+inherit flag-o-matic git-r3 meson plocale toolchain-funcs xdg
 
 DESCRIPTION="DeaDBeeF is a modular audio player similar to foobar2000"
 HOMEPAGE="https://deadbeef.sourceforge.io/"
 EGIT_REPO_URI="https://github.com/DeaDBeeF-Player/deadbeef.git"
-EGIT_SUBMODULES=(
-	external/ddb_dsp_libretro
-	external/ddb_output_pw
-	external/mp4p
-)
 
 LICENSE="
 	GPL-2
 	LGPL-2.1
 	MIT
+	deadbeef_plugins_musepack? ( BSD )
 	deadbeef_plugins_wavpack? ( BSD )
 "
 SLOT="0"
+# GTK now includes its lyrics and playlist browser widgets unconditionally.
 IUSE="
 	deadbeef_plugins_aac deadbeef_plugins_adplug deadbeef_plugins_alac
 	deadbeef_plugins_alsa deadbeef_plugins_ape +deadbeef_plugins_artwork
@@ -29,17 +26,16 @@ IUSE="
 	deadbeef_plugins_flac deadbeef_plugins_gme deadbeef_plugins_gtk2
 	+deadbeef_plugins_gtk3 +deadbeef_plugins_hotkeys deadbeef_plugins_lastfm
 	deadbeef_plugins_libretro deadbeef_plugins_libsamplerate
-	+deadbeef_plugins_lyrics +deadbeef_plugins_m3u +deadbeef_plugins_medialib
+	+deadbeef_plugins_m3u +deadbeef_plugins_medialib
 	deadbeef_plugins_mms deadbeef_plugins_mono2stereo deadbeef_plugins_mp3
 	+deadbeef_plugins_mpris deadbeef_plugins_musepack deadbeef_plugins_notify
 	+deadbeef_plugins_nullout deadbeef_plugins_opus deadbeef_plugins_oss
-	deadbeef_plugins_pipewire +deadbeef_plugins_playlist-browser
-	deadbeef_plugins_psf deadbeef_plugins_pulseaudio
+	deadbeef_plugins_pipewire deadbeef_plugins_psf deadbeef_plugins_pulseaudio
 	+deadbeef_plugins_replaygain deadbeef_plugins_sc68 deadbeef_plugins_shellexec
 	deadbeef_plugins_shorten deadbeef_plugins_sid deadbeef_plugins_sndfile
 	deadbeef_plugins_soundtouch +deadbeef_plugins_supereq deadbeef_plugins_tta
 	deadbeef_plugins_vorbis deadbeef_plugins_vtx deadbeef_plugins_wavpack
-	deadbeef_plugins_wildmidi deadbeef_plugins_wma deadbeef_plugins_zip nls
+	deadbeef_plugins_wildmidi deadbeef_plugins_wma deadbeef_plugins_zip nls test
 "
 
 REQUIRED_USE="
@@ -49,15 +45,11 @@ REQUIRED_USE="
 		|| ( deadbeef_plugins_gtk2 deadbeef_plugins_gtk3 )
 	)
 	deadbeef_plugins_lastfm? ( deadbeef_plugins_curl )
-	deadbeef_plugins_lyrics? (
-		|| ( deadbeef_plugins_gtk2 deadbeef_plugins_gtk3 )
-	)
-	deadbeef_plugins_playlist-browser? (
-		|| ( deadbeef_plugins_gtk2 deadbeef_plugins_gtk3 )
-	)
 "
 
-DEPEND="
+RESTRICT="!test? ( test )"
+
+COMMON_DEPEND="
 	dev-libs/glib:2
 	dev-libs/jansson:=
 	dev-libs/libdispatch
@@ -69,7 +61,6 @@ DEPEND="
 		media-libs/libcddb
 		media-sound/cdparanoia
 	)
-	deadbeef_plugins_dts? ( media-libs/libdca )
 	deadbeef_plugins_ffmpeg? ( media-video/ffmpeg:= )
 	deadbeef_plugins_flac? (
 		media-libs/flac:=
@@ -85,66 +76,80 @@ DEPEND="
 		x11-libs/gtk+:3
 		x11-libs/pango
 	)
-	deadbeef_plugins_hotkeys? ( x11-libs/libX11 )
 	deadbeef_plugins_libsamplerate? ( media-libs/libsamplerate )
 	deadbeef_plugins_mp3? ( media-sound/mpg123-base )
-	deadbeef_plugins_musepack? ( media-sound/musepack-tools )
-	nls? ( virtual/libintl )
-	deadbeef_plugins_notify? ( sys-apps/dbus )
-	deadbeef_plugins_opus? ( media-libs/opusfile )
+	deadbeef_plugins_notify? (
+		sys-apps/dbus
+		x11-libs/gdk-pixbuf:2
+	)
+	deadbeef_plugins_opus? (
+		media-libs/libogg
+		media-libs/opusfile
+	)
 	deadbeef_plugins_oss? ( virtual/os-headers )
 	deadbeef_plugins_pipewire? ( media-video/pipewire:= )
 	deadbeef_plugins_pulseaudio? ( media-libs/libpulse )
 	deadbeef_plugins_sndfile? ( media-libs/libsndfile )
-	deadbeef_plugins_vorbis? ( media-libs/libvorbis )
+	deadbeef_plugins_vorbis? (
+		media-libs/libogg
+		media-libs/libvorbis
+	)
 	deadbeef_plugins_wavpack? ( media-sound/wavpack )
-	deadbeef_plugins_zip? ( dev-libs/libzip:= )
+	deadbeef_plugins_zip? ( >=dev-libs/libzip-1.5.2:= )
 "
 
+DEPEND="
+	${COMMON_DEPEND}
+	deadbeef_plugins_gtk2? ( x11-libs/libX11 )
+	deadbeef_plugins_gtk3? ( x11-libs/libX11 )
+	test? (
+		>=dev-libs/libzip-1.5.2
+		media-libs/libmad
+		media-sound/mpg123-base
+		net-misc/curl
+	)
+"
 RDEPEND="
-	${DEPEND}
+	${COMMON_DEPEND}
 	deadbeef_plugins_wildmidi? ( media-sound/timidity-freepats )
 "
-
 BDEPEND="
-	dev-util/intltool
 	llvm-core/clang
-	>=sys-devel/gettext-0.21
 	llvm-core/llvm
-	deadbeef_plugins_ape? ( dev-lang/yasm )
 	virtual/pkgconfig
+	deadbeef_plugins_ape? (
+		amd64? ( dev-lang/nasm )
+		x86? ( dev-lang/nasm )
+	)
+	nls? ( sys-devel/gettext )
 "
+
+src_unpack() {
+	EGIT_SUBMODULES=( external/mp4p )
+	use deadbeef_plugins_libretro && EGIT_SUBMODULES+=( external/ddb_dsp_libretro )
+	use deadbeef_plugins_pipewire && EGIT_SUBMODULES+=( external/ddb_output_pw )
+	use deadbeef_plugins_sid && EGIT_SUBMODULES+=( external/libsidplayfp external/libresidfp )
+	use nls && EGIT_SUBMODULES+=( external/tinytext )
+	use test && EGIT_SUBMODULES+=( external/googletest )
+	git-r3_src_unpack
+}
 
 src_prepare() {
 	default
 
-	if ! grep -q 'AC_ARG_ENABLE(mpris' configure.ac; then
-		eapply "${FILESDIR}"/${PN}-1.10.2-mpris-toggle.patch
+	# Keep the compiled-in help path in sync with the installed documents.
+	sed -i "/^ddb_docdir =/s/'deadbeef'/'${PF}'/" meson.build || die
+	# GTK hardcodes -Werror even with Meson's werror option disabled.
+	sed -i "s/'-Werror', //" plugins/gtkui/meson.build || die
+
+	if use nls; then
+		local PLOCALES
+		PLOCALES=$(<po/LINGUAS) || die
+		plocale_get_locales > po/LINGUAS || die
+		# libtinytext is in the system library directory.
+		sed -i "s/install_rpath: tinytext_[a-z]*_rpath/install_rpath: ''/" \
+			src/meson.build plugins/{gtkui,notify,wildmidi}/meson.build || die
 	fi
-
-	drop_from_linguas() {
-		sed "/${1}/d" -i "${S}/po/LINGUAS" || die
-	}
-
-	drop_and_stub() {
-		einfo drop_and_stub "${1}"
-		rm -r "${1}" || die
-		mkdir "${1}" || die
-		cat > "${1}/Makefile.in" <<-EOF || die
-			all: nothing
-			install: nothing
-			nothing:
-		EOF
-	}
-
-	plocale_for_each_disabled_locale drop_from_linguas || die
-
-	eautopoint --force
-	eautoreconf
-
-	# Bundled gettext fails on musl.
-	drop_and_stub "${S}/intl"
-
 }
 
 src_configure() {
@@ -158,87 +163,73 @@ src_configure() {
 		strip-unsupported-flags
 	fi
 
-	export HOST_CC="$(tc-getBUILD_CC)"
-	export HOST_CXX="$(tc-getBUILD_CXX)"
 	tc-export CC CXX LD AR NM OBJDUMP RANLIB PKG_CONFIG
 
-	local artwork_network=no
-	use deadbeef_plugins_artwork && use deadbeef_plugins_curl && artwork_network=yes
+	local artwork_network=disabled
+	use deadbeef_plugins_artwork && use deadbeef_plugins_curl && artwork_network=enabled
 
-	local myconf=(
-		"--disable-staticlink"
-		"--disable-portable"
-		"--disable-rpath"
-
-		"--disable-coreaudio"
-		"--disable-libmad"
-		"$(use_enable deadbeef_plugins_aac aac)"
-		"$(use_enable deadbeef_plugins_adplug adplug)"
-		"$(use_enable deadbeef_plugins_alac alac)"
-		"$(use_enable deadbeef_plugins_alsa alsa)"
-		"$(use_enable deadbeef_plugins_ape ffap)"
-		"$(use_enable deadbeef_plugins_artwork artwork)"
-		"--enable-artwork-network=${artwork_network}"
-		"$(use_enable deadbeef_plugins_cdda cdda)"
-		"$(use_enable deadbeef_plugins_cdda cdda-paranoia)"
-		"$(use_enable deadbeef_plugins_converter converter)"
-		"$(use_enable deadbeef_plugins_curl vfs-curl)"
-		"$(use_enable deadbeef_plugins_dts dca)"
-		"$(use_enable deadbeef_plugins_dumb dumb)"
-		"$(use_enable deadbeef_plugins_ffmpeg ffmpeg)"
-		"$(use_enable deadbeef_plugins_flac flac)"
-		"$(use_enable deadbeef_plugins_gme gme)"
-		"$(use_enable deadbeef_plugins_gtk2 gtk2)"
-		"$(use_enable deadbeef_plugins_gtk3 gtk3)"
-		"$(use_enable deadbeef_plugins_hotkeys hotkeys)"
-		"$(use_enable deadbeef_plugins_lastfm lfm)"
-		"$(use_enable deadbeef_plugins_libretro libretro)"
-		"$(use_enable deadbeef_plugins_libsamplerate src)"
-		"$(use_enable deadbeef_plugins_lyrics lyrics)"
-		"$(use_enable deadbeef_plugins_m3u m3u)"
-		"$(use_enable deadbeef_plugins_medialib medialib)"
-		"$(use_enable deadbeef_plugins_mms mms)"
-		"$(use_enable deadbeef_plugins_mono2stereo mono2stereo)"
-		"$(use_enable deadbeef_plugins_mp3 mp3)"
-		"$(use_enable deadbeef_plugins_mp3 libmpg123)"
-		"$(use_enable deadbeef_plugins_mpris mpris)"
-		"$(use_enable deadbeef_plugins_musepack musepack)"
-		"$(use_enable nls)"
-		"$(use_enable deadbeef_plugins_notify notify)"
-		"$(use_enable deadbeef_plugins_nullout nullout)"
-		"$(use_enable deadbeef_plugins_opus opus)"
-		"$(use_enable deadbeef_plugins_oss oss)"
-		"$(use_enable deadbeef_plugins_pipewire pipewire)"
-		"$(use_enable deadbeef_plugins_playlist-browser pltbrowser)"
-		"$(use_enable deadbeef_plugins_psf psf)"
-		"$(use_enable deadbeef_plugins_pulseaudio pulse)"
-		"$(use_enable deadbeef_plugins_replaygain rgscanner)"
-		"$(use_enable deadbeef_plugins_sc68 sc68)"
-		"$(use_enable deadbeef_plugins_shellexec shellexec)"
-		"$(use_enable deadbeef_plugins_shellexec shellexecui)"
-		"$(use_enable deadbeef_plugins_shorten shn)"
-		"$(use_enable deadbeef_plugins_sid sid)"
-		"$(use_enable deadbeef_plugins_sndfile sndfile)"
-		"$(use_enable deadbeef_plugins_soundtouch soundtouch)"
-		"$(use_enable deadbeef_plugins_supereq supereq)"
-		"$(use_enable deadbeef_plugins_tta tta)"
-		"$(use_enable deadbeef_plugins_vorbis vorbis)"
-		"$(use_enable deadbeef_plugins_vtx vtx)"
-		"$(use_enable deadbeef_plugins_wavpack wavpack)"
-		"$(use_enable deadbeef_plugins_wildmidi wildmidi)"
-		"$(use_enable deadbeef_plugins_wma wma)"
-		"$(use_enable deadbeef_plugins_zip vfs-zip)"
-
-		"--enable-shared"
+	local emesonargs=(
+		-Dauto_features=disabled
+		-Dartwork_network="${artwork_network}"
+		$(meson_use nls)
+		$(meson_feature test tests)
+		$(meson_feature deadbeef_plugins_aac aac)
+		$(meson_feature deadbeef_plugins_adplug adplug)
+		$(meson_feature deadbeef_plugins_alac alac)
+		$(meson_feature deadbeef_plugins_alsa alsa)
+		$(meson_feature deadbeef_plugins_ape ffap)
+		$(meson_feature deadbeef_plugins_artwork artwork)
+		$(meson_feature deadbeef_plugins_cdda cdda)
+		$(meson_feature deadbeef_plugins_cdda cdda_paranoia)
+		$(meson_feature deadbeef_plugins_converter converter)
+		$(meson_feature deadbeef_plugins_curl vfs_curl)
+		$(meson_feature deadbeef_plugins_dts dca)
+		$(meson_feature deadbeef_plugins_dumb dumb)
+		$(meson_feature deadbeef_plugins_ffmpeg ffmpeg)
+		$(meson_feature deadbeef_plugins_flac flac)
+		$(meson_feature deadbeef_plugins_gme gme)
+		$(meson_feature deadbeef_plugins_gtk2 gtk2)
+		$(meson_feature deadbeef_plugins_gtk3 gtk3)
+		$(meson_feature deadbeef_plugins_hotkeys hotkeys)
+		$(meson_feature deadbeef_plugins_lastfm lfm)
+		$(meson_feature deadbeef_plugins_libretro libretro)
+		$(meson_feature deadbeef_plugins_libsamplerate src)
+		$(meson_feature deadbeef_plugins_m3u m3u)
+		$(meson_feature deadbeef_plugins_medialib medialib)
+		$(meson_feature deadbeef_plugins_mms mms)
+		$(meson_feature deadbeef_plugins_mono2stereo mono2stereo)
+		$(meson_feature deadbeef_plugins_mp3 mp3)
+		$(meson_feature deadbeef_plugins_mp3 libmpg123)
+		$(meson_feature deadbeef_plugins_mpris mpris)
+		$(meson_feature deadbeef_plugins_musepack musepack)
+		$(meson_feature deadbeef_plugins_notify notify)
+		$(meson_feature deadbeef_plugins_nullout nullout)
+		$(meson_feature deadbeef_plugins_opus opus)
+		$(meson_feature deadbeef_plugins_oss oss)
+		$(meson_feature deadbeef_plugins_pipewire pipewire)
+		$(meson_feature deadbeef_plugins_psf psf)
+		$(meson_feature deadbeef_plugins_pulseaudio pulse)
+		$(meson_feature deadbeef_plugins_replaygain rgscanner)
+		$(meson_feature deadbeef_plugins_sc68 sc68)
+		$(meson_feature deadbeef_plugins_shellexec shellexec)
+		$(meson_feature deadbeef_plugins_shorten shn)
+		$(meson_feature deadbeef_plugins_sid sid)
+		$(meson_feature deadbeef_plugins_sndfile sndfile)
+		$(meson_feature deadbeef_plugins_soundtouch soundtouch)
+		$(meson_feature deadbeef_plugins_supereq supereq)
+		$(meson_feature deadbeef_plugins_tta tta)
+		$(meson_feature deadbeef_plugins_vorbis vorbis)
+		$(meson_feature deadbeef_plugins_vtx vtx)
+		$(meson_feature deadbeef_plugins_wavpack wavpack)
+		$(meson_feature deadbeef_plugins_wildmidi wildmidi)
+		$(meson_feature deadbeef_plugins_wma wma)
+		$(meson_feature deadbeef_plugins_zip vfs_zip)
 	)
-
-	econf "${myconf[@]}"
+	meson_src_configure
 }
 
 src_install() {
-	default
-
-	find "${ED}" -name '*.la' -delete || die
+	meson_install
 
 	# The player cannot read compressed help files.
 	docompress -x /usr/share/doc/${PF}
@@ -247,7 +238,9 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 
-	elog "DeaDBeeF plugins can be selected globally in make.conf, for example:"
+	elog "GTK includes the Lyrics and Playlist Browser widgets automatically."
+	elog "Live builds no longer use the lyrics and playlist-browser plugin flags."
+	elog "Select plugins globally in make.conf with a line like this"
 	elog '  DEADBEEF_PLUGINS="alsa artwork curl gtk3 mpris nullout opus"'
 	elog "Setting this variable replaces the default plugin selection."
 	elog "For per-package selection, use deadbeef_plugins_* flags in package.use."
