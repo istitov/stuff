@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=flit
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -30,7 +30,7 @@ BDEPEND="
 		$(python_gen_cond_dep '
 			>=dev-python/myst-parser-4[${PYTHON_USEDEP}]
 			<dev-python/myst-parser-6[${PYTHON_USEDEP}]
-		' python3_{13..14})
+		' python3_{13..15})
 		dev-python/rcssmin[${PYTHON_USEDEP}]
 		dev-python/tinycss2[${PYTHON_USEDEP}]
 	)
