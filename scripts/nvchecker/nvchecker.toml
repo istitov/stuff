@@ -1358,7 +1358,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (270) ---
+# --- github (271) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -2165,6 +2165,12 @@ prefix = "v"
 ["dev-python/term-image"]
 source = "github"
 github = "AnonymouX47/term-image"
+use_max_tag = true
+prefix = "v"
+
+["dev-python/tifffile"]
+source = "github"
+github = "cgohlke/tifffile"
 use_max_tag = true
 prefix = "v"
 
@@ -3067,7 +3073,6 @@ github = "mantidproject/mantid"
 use_max_tag = true
 include_regex = '^v[0-9]+\.[0-9]{1,3}\.[0-9]{1,4}(\.[0-9]+)?(_rc[0-9]+)?$'
 prefix = "v"
-# note: from EGIT_REPO_URI
 
 ["sci-physics/mumax"]
 source = "github"
