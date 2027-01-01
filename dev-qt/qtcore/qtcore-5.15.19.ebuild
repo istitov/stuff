@@ -24,9 +24,9 @@ DEPEND="
 	icu? ( dev-libs/icu:= )
 	!icu? ( virtual/libiconv )
 "
-# NonexistentBlocker warnings are expected because older Qt 5 left the repos,
-# but may remain installed. Keep these blockers: split Qt modules cannot mix
-# versions. # verified 2026-07-27
+# Older split modules can remain installed after leaving the tree. A QtCore
+# upgrade alone can leave those modules using an incompatible private ABI.
+# The resulting NonexistentBlocker warnings are expected. Verified 2027-01-01.
 RDEPEND="${DEPEND}
 	!<dev-qt/qtconcurrent-${QT5_PV}:5
 	!<dev-qt/qtdbus-${QT5_PV}:5
@@ -40,6 +40,7 @@ RDEPEND="${DEPEND}
 	!<dev-qt/qtprintsupport-${QT5_PV}:5
 	!<dev-qt/qtquickcontrols-${QT5_PV}:5
 	!<dev-qt/qtquickcontrols2-${QT5_PV}:5
+	!<dev-qt/qtserialport-${QT5_PV}:5
 	!<dev-qt/qtsql-${QT5_PV}:5
 	!<dev-qt/qtsvg-${QT5_PV}:5
 	!<dev-qt/qttest-${QT5_PV}:5
@@ -48,6 +49,7 @@ RDEPEND="${DEPEND}
 	!<dev-qt/qtwidgets-${QT5_PV}:5
 	!<dev-qt/qtx11extras-${QT5_PV}:5
 	!<dev-qt/qtxml-${QT5_PV}:5
+	!<dev-qt/qtxmlpatterns-${QT5_PV}:5
 "
 
 QT5_TARGET_SUBDIRS=(
