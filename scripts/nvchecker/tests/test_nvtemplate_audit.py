@@ -3,14 +3,13 @@ import asyncio
 import importlib.util
 import json
 import tomllib
+import unittest
 from pathlib import Path
 from types import SimpleNamespace
-import unittest
 from unittest.mock import patch
 
 from nvchecker.core import apply_list_options, substitute_version
 from nvchecker_source.pypi import get_version
-
 
 SPEC = importlib.util.spec_from_file_location(
     "nvtemplate_audit", Path(__file__).resolve().parents[1] / "nvtemplate_audit.py"
@@ -31,6 +30,13 @@ class GitHubTemplateTests(unittest.TestCase):
             result = AUDIT.audit_github(atom, conf, expected)
         self.assertEqual(result["upstream"], expected)
         self.assertEqual(result["verdict"], "OK", result)
+
+    def test_therock_patches_and_plain_minor_tags(self):
+        for tags, expected in (
+            (["therock-10.2", "therock-10.2.1", "therock-10.3-rc1"], "10.2.1"),
+            (["therock-7.14.1", "therock-10.2"], "10.2.0"),
+        ):
+            self.check_tags("dev-build/rocm-cmake", tags, expected)
 
     def test_patch_releases_still_surface(self):
         for atom, stable, noise in (

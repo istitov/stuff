@@ -110,18 +110,12 @@ GITHUB_TAG_FILTERS: list[tuple[re.Pattern, dict]] = [
     # and no amount of drift-report reading would reveal it.
     # verified 2026-08-29 against each repo's tag list.
     #
-    # The tag carries only X.Y, so synthesise the PV's third component as `.0`
-    # — same shape as dev-util/therock-bin's SPECIAL_SOURCES entry. Caveat:
-    # a patch release cut against an existing therock-X.Y tag would not be
-    # visible here; AMD has published none since the pivot. The lone
-    # 3-component `therock-7.9.0` tag is excluded deliberately — it predates
-    # the X.Y convention and would defeat the `.0` synthesis.
-    #
-    # nvchecker applies include_regex via re.fullmatch, so the pattern must
-    # cover the whole tag — a bare `^therock-` matches only the prefix.
+    # Most tags omit the patch number. Keep explicit patch releases
+    # (e.g. therock-7.14.1) intact and add .0 only to two-part tags.
     (re.compile(r"^ROCm/.+"),
-     {"include_regex": r"^therock-[0-9]+\.[0-9]+$",
-      "from_pattern": r"^therock-([0-9]+\.[0-9]+)$",
+     {"include_regex": r"^therock-[0-9]+\.[0-9]+(?:\.[0-9]+)?$",
+      "prefix": "therock-",
+      "from_pattern": r"^([0-9]+\.[0-9]+)$",
       "to_pattern": r"\1.0"}),
 
     # facebookresearch/faiss has an ancient `v20180223` single-segment tag
