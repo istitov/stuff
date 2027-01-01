@@ -63,6 +63,20 @@ class SecurityTests(unittest.TestCase):
         self.assertEqual(data["findings"][0]["fixed"], ["1.1"])
         self.assertEqual(data["findings"][0]["cves"], ["CVE-2026-1234"])
 
+    def test_collection_gaps_keep_revisions_and_never_grant_commit_credit(self):
+        for category in ("dev-texlive", "app-text"):
+            package = self.root / category / "texlive-test"
+            package.mkdir(parents=True)
+            (package / "texlive-test-2026_p80000-r2.ebuild").write_text('SLOT="0"\n')
+        with patch.object(audit, "osv_rows", return_value=[]):
+            data = audit.scan(self.root, {}, None, reviewed={}, fixes=[])
+        self.assertEqual(len(data["git_gaps"]), 2)
+        self.assertEqual(
+            data["texlive_collection_gaps"], ["dev-texlive/texlive-test-2026_p80000-r2"]
+        )
+        self.assertEqual(data["git_sources"], {})
+        self.assertEqual(data["git_queries"], 0)
+
     def test_no_guess_from_package_name(self):
         recipe = self.package / "pkg-1.0_p1.ebuild"
         recipe.write_text('HOMEPAGE="https://pypi.org/project/another/"')

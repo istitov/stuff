@@ -248,6 +248,18 @@ shell expressions. An empty OSV response can mean a commit is unindexed.
 Live ebuilds, other bundled dependencies and withdrawn releases still
 require separate review.
 
+The subset in `texlive_collection_gaps` lists aggregate TeX Live snapshots
+without a single Git identity. These remain in `git_gaps`. To determine
+component coverage, open the same run's `overlay-regressions` artifact.
+Check `texlive-summary.json` for current inventory, successful queries,
+snapshot drift and unresolved findings. Match the full package version
+including its Gentoo revision to the `cpv` column in
+`texlive-collections.tsv`. An absent row, deferred snapshot or stale
+report gives no coverage for the new release. Prioritize unlinked scripts
+and libraries in `texlive-executables.tsv`. A mapped file only identifies
+the specific component. See the [TeX Live checks](../qa/README.md) for
+local verification and replay.
+
 For archives without literal pins, verify the distfile against its Manifest
 first. Record the package and PV without the Gentoo revision in
 `security_sources.json`. Include the DIST filename, size, BLAKE2B and

@@ -27,6 +27,7 @@ from security_pins import revisionless, verified_source
 from tree_baseline import _released_ebuilds
 
 OSV = "https://api.osv.dev/v1"
+NO_SNAPSHOT_COMMIT = "snapshot without a verified source commit"
 OPS = {
     "lt": operator.lt,
     "le": operator.le,
@@ -456,7 +457,7 @@ def scan(root, config, gentoo, *, reviewed=None, fixes=None):
             upstream = version(pv)
             snapshot = re.search(r"_p\d{5,}(?:-r\d+)?$", pv)
             if snapshot and not sources:
-                unresolved.add("snapshot without a verified source commit")
+                unresolved.add(NO_SNAPSHOT_COMMIT)
             if unresolved:
                 git_gaps[f"{atom}-{pv}"] = sorted(unresolved)
             if (
@@ -509,6 +510,13 @@ def scan(root, config, gentoo, *, reviewed=None, fixes=None):
         "pypi_queries": len(projects),
         "git_queries": len(commits),
         "git_gaps": git_gaps,
+        # The independent TeX job inventories individual archives. This
+        # cross-reference grants no commit or mitigation credit here.
+        "texlive_collection_gaps": sorted(
+            cpv
+            for cpv, reasons in git_gaps.items()
+            if cpv.startswith("dev-texlive/") and reasons == [NO_SNAPSHOT_COMMIT]
+        ),
         "pin_errors": sorted(errors),
         "orphan_findings": orphan_findings,
         "git_sources": {
@@ -536,6 +544,13 @@ def report(data, quiet=False):
         f"{data['git_queries']} Git queries, {len(data['git_gaps'])} Git gaps, "
         f"{len(data['outside_pypi'])} outside PyPI, GLSA {'enabled' if data['glsa'] else 'disabled'}"
     )
+    collections = data["texlive_collection_gaps"]
+    if collections:
+        print(
+            f"{len(collections)} Git gaps are TeX Live collections. "
+            "Check the same revision's texlive-summary.json and match each "
+            "full CPV in texlive-collections.tsv for partial component coverage."
+        )
     for row in pending if quiet else data["findings"]:
         state = row["status"]
         fixes = ", ".join(row.get("fixed", row.get("unaffected", [])))
