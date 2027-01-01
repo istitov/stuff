@@ -114,6 +114,14 @@ def _released_ebuilds(pkgdir: Path, pkg: str) -> list[tuple[str, Path]]:
         digits = base_pv.replace(".", "")
         if len(digits) >= 4 and set(digits) == {"9"}:
             continue
+        # Branch-specific live recipes such as PySide 6.9999 otherwise
+        # outrank every 6.x release. Require VCS evidence before excluding
+        # a non-all-nines PV from release and advisory checks.
+        if base_pv.endswith(".9999") and re.search(
+            r"^[ \t]*inherit[ \t]+(?:[^#\n]*[ \t])?git-r3(?:\s|$)",
+            eb.read_text(errors="replace"), re.MULTILINE,
+        ):
+            continue
         released.append((pv, eb))
     return released
 

@@ -662,6 +662,43 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # Qt 6 components retained for SasView. Match final tags and published
+    # source directories only. Both must still be checked against qtbase.
+    "dev-qt/qtdatavis3d": {
+        "source": "github",
+        "github": "qt/qtdatavis3d",
+        "use_max_tag": True,
+        "include_regex": r"^v6\.[0-9]+\.[0-9]+$",
+        "prefix": "v",
+    },
+    "dev-python/pyside": {
+        "source": "regex",
+        "url": "https://download.qt.io/official_releases/QtForPython/pyside6/",
+        "regex": r'href="PySide6-(6\.[0-9]+\.[0-9]+)-src/"',
+    },
+    "x11-libs/qscintilla": {
+        "source": "regex",
+        "url": "https://www.riverbankcomputing.com/software/qscintilla/download",
+        "regex": r"/QScintilla_src-([0-9]+\.[0-9]+(?:\.[0-9]+)?)\.tar\.gz",
+    },
+    # The site footer identifies the running Fossil checkout. Its version
+    # can be newer than the latest published release tag.
+    "dev-vcs/fossil": {
+        "source": "regex",
+        "url": "https://fossil-scm.org/home/taglist",
+        "regex": r">version-([0-9]+\.[0-9]+(?:\.[0-9]+)?)</span>",
+    },
+    # SourceForge RSS also includes binary packages, readmes and old files.
+    "sci-mathematics/sofastatistics": {
+        "source": "regex",
+        "url": "https://sourceforge.net/projects/sofastatistics/rss?path=/",
+        "regex": r"/sofastats-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz",
+    },
+    "www-misc/httraqt": {
+        "source": "regex",
+        "url": "https://sourceforge.net/projects/httraqt/rss?path=/",
+        "regex": r"/httraqt-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz",
+    },
     # The native installer publishes separate latest and stable channels.
     "dev-util/claude-code": {
         "source": "regex",
@@ -1116,6 +1153,10 @@ _TRITON_TRACKS_TORCH = (
 )
 
 SKIP_PKGS: dict[str, str] = {
+    "virtual/aotriton": "virtual provider selector for sci-libs/aotriton and sci-libs/aotriton-bin",
+    "virtual/triton": "virtual provider selector for PyTorch's pinned Triton version",
+    "sci-physics/ifeffit": "Ubuntu orig archive 1.2.11d is newer than the SourceForge RSS releases",
+
     "sys-kernel/pf-sources":          _PF_LOCAL_ONLY,
     "sys-kernel/pf-sources-extended": _PF_LOCAL_ONLY,
     "sci-libs/cholmod": "SuiteSparse sub-library — use sci-libs/suitesparseconfig as canary",

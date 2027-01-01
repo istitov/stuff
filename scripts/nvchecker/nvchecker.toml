@@ -3318,7 +3318,7 @@ cpan = "Term-Twiddle"
 source = "cpan"
 cpan = "Text-BibTeX"
 
-# --- special (43) ---
+# --- special (49) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3391,6 +3391,11 @@ regex = 'mupdf-([0-9]+\.[0-9]+\.[0-9]+)-source\.tar\.gz'
 source = "pypi"
 pypi = "pynvvideocodec"
 
+["dev-python/pyside"]
+source = "regex"
+url = "https://download.qt.io/official_releases/QtForPython/pyside6/"
+regex = 'href="PySide6-(6\.[0-9]+\.[0-9]+)-src/"'
+
 ["dev-python/runai-model-streamer-bin"]
 source = "pypi"
 pypi = "runai-model-streamer"
@@ -3412,6 +3417,13 @@ source = "pypi"
 pypi = "tokenspeed-triton"
 from_pattern = '^(\d+\.\d+\.\d+)\.post(\d+)$'
 to_pattern = '\1_p\2'
+
+["dev-qt/qtdatavis3d"]
+source = "github"
+github = "qt/qtdatavis3d"
+use_max_tag = true
+include_regex = '^v6\.[0-9]+\.[0-9]+$'
+prefix = "v"
 
 ["dev-tex/biblatex"]
 source = "regex"
@@ -3455,6 +3467,11 @@ include_regex = '^\d{6}\.\d+\.\d+\.\d+$'
 from_pattern = '^\d{6}\.'
 to_pattern = ''
 
+["dev-vcs/fossil"]
+source = "regex"
+url = "https://fossil-scm.org/home/taglist"
+regex = '>version-([0-9]+\.[0-9]+(?:\.[0-9]+)?)</span>'
+
 ["media-libs/tiff"]
 source = "regex"
 url = "https://download.osgeo.org/libtiff/"
@@ -3491,6 +3508,11 @@ host = "gitlab.kitware.com"
 use_max_tag = true
 include_regex = '^v[0-9]+\.[0-9]+\.[0-9]+$'
 prefix = "v"
+
+["sci-mathematics/sofastatistics"]
+source = "regex"
+url = "https://sourceforge.net/projects/sofastatistics/rss?path=/"
+regex = '/sofastats-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz'
 
 ["sci-misc/stable-diffusion-cpp"]
 source = "github"
@@ -3535,11 +3557,21 @@ source = "regex"
 url = "https://aus1.torproject.org/torbrowser/update_3/release/downloads.json"
 regex = 'tor-browser-linux-x86_64-([0-9]+\.[0-9]+(?:\.[0-9]+)?)\.tar\.xz'
 
+["www-misc/httraqt"]
+source = "regex"
+url = "https://sourceforge.net/projects/httraqt/rss?path=/"
+regex = '/httraqt-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz'
+
 ["x11-libs/gtk+"]
 source = "regex"
 url = "https://download.gnome.org/sources/gtk+/2.24/"
 regex = 'href="gtk(?:%2[Bb]|\+)-(2\.24\.[0-9]+)\.tar\.xz"'
 sort_version_key = "parse_version"
+
+["x11-libs/qscintilla"]
+source = "regex"
+url = "https://www.riverbankcomputing.com/software/qscintilla/download"
+regex = '/QScintilla_src-([0-9]+\.[0-9]+(?:\.[0-9]+)?)\.tar\.gz'
 
 ["x11-libs/wxGTK"]
 source = "github"
@@ -3595,7 +3627,6 @@ prefix = "v"
 # ["dev-python/pygobject"] skipped: py2-pinned: upstream has moved past py2 support; drift tracking would produce permanent false positives
 # ["dev-python/pygtk"] skipped: py2-pinned: upstream has moved past py2 support; drift tracking would produce permanent false positives
 # ["dev-python/pymupdf-layout-bin"] skipped: 1.x-only wheel for dev-python/pymupdf-1.28.2; from 2.0 the layout module ships inside dev-python/pymupdf and PyPI pymupdf-layout is an empty transition wheel (verified 2026-10-22), so it goes when 1.28.2 does
-# ["dev-python/pyside"] skipped: custom upstream at wiki.qt.io; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["dev-python/setuptools-python2"] skipped: py2-pinned: upstream has moved past py2 support; drift tracking would produce permanent false positives
 # ["dev-python/setuptools_scm-python2"] skipped: py2-pinned: upstream has moved past py2 support; drift tracking would produce permanent false positives
 # ["dev-python/triton"] skipped: track sci-ml/pytorch instead: each PyTorch release pins its Triton version in .ci/docker/triton_version.txt; check that file at the release tag before updating Triton
@@ -3606,7 +3637,6 @@ prefix = "v"
 # ["dev-qt/linguist-tools"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtconcurrent"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtcore"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
-# ["dev-qt/qtdatavis3d"] skipped: no recognizable upstream
 # ["dev-qt/qtdbus"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtdeclarative"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
 # ["dev-qt/qtgraphicaleffects"] skipped: qt5-build snapshot; release-version tracking is intentionally skipped because KDE branch-tip movement is a maintainer-local check
@@ -3670,7 +3700,6 @@ prefix = "v"
 # ["dev-texlive/texlive-pstricks"] skipped: TeX Live release component — PV tracks the annual TL release + tlpdb SVN revision, regenerated as a set from the tlpdb, no independent upstream
 # ["dev-texlive/texlive-publishers"] skipped: TeX Live release component — PV tracks the annual TL release + tlpdb SVN revision, regenerated as a set from the tlpdb, no independent upstream
 # ["dev-texlive/texlive-xetex"] skipped: TeX Live release component — PV tracks the annual TL release + tlpdb SVN revision, regenerated as a set from the tlpdb, no independent upstream
-# ["dev-vcs/fossil"] skipped: custom upstream at www.fossil-scm.org; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["games-roguelike/adom"] skipped: custom upstream at www.adom.de; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
 # ["llvm-core/rocm-llvm"] skipped: kept only at 10.0.0 for the 10.0 cohort's dev-util/hipcc[amd-llvm]; ::gentoo's hipcc from 10.1 needs no AMD LLVM fork, so 10.1.0 was dropped (2026-10-22) and the package goes with the 10.0 cohort
 # ["media-gfx/comfyui-if-trellis"] skipped: comfyui-if-trellis 3D-asset stack — pinned to a vendored commit-snapshot (0_p<date>); there is no upstream release tag to compare against the snapshot PV and the HOMEPAGE-derived repos are monorepos/forks that don't tag the sub-component, so re-pinning is a manual commit-bump rather than a trackable version bump
@@ -3682,15 +3711,12 @@ prefix = "v"
 # ["media-plugins/deadbeef-vfs-rar"] skipped: upstream GitHub repository removed; no release feed
 # ["sci-libs/cholmod"] skipped: SuiteSparse sub-library — use sci-libs/suitesparseconfig as canary
 # ["sci-libs/pgplot"] skipped: custom upstream at sites.astro.caltech.edu; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
-# ["sci-mathematics/sofastatistics"] skipped: sourceforge/sofastatistics — no built-in source in nvchecker 2.x; add a `regex` entry against the RSS feed if tracking is wanted
 # ["sci-ml/bigcode-eval"] skipped: we track main HEAD via 0_pre<date>; upstream's sole tag v0.1.0 (2024-04-20) is far behind
 # ["sci-ml/zonos3-mini"] skipped: Zyphra/ZONOS3-Mini has no tags or releases (verified 2026-12-16: 0 tags; the ebuild pins MY_COMMIT, HEAD 77a3baf)
 # ["sci-physics/bgmn"] skipped: custom upstream at www.profex-xrd.org; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
-# ["sci-physics/ifeffit"] skipped: custom upstream at sourceforge.net; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted
+# ["sci-physics/ifeffit"] skipped: Ubuntu orig archive 1.2.11d is newer than the SourceForge RSS releases
 # ["sys-kernel/pf-sources"] skipped: branch-tip signal tracked in maintainer-local nvchecker-local.toml — pf-sources uses a GA-only curated-patch model where 'ship vs upstream tag' is not the right drift question; what matters is when codeberg pf-kernel/linux gains a new -pfN tag we want to evaluate for inclusion
 # ["sys-kernel/pf-sources-extended"] skipped: branch-tip signal tracked in maintainer-local nvchecker-local.toml — pf-sources uses a GA-only curated-patch model where 'ship vs upstream tag' is not the right drift question; what matters is when codeberg pf-kernel/linux gains a new -pfN tag we want to evaluate for inclusion
-# ["virtual/aotriton"] skipped: no recognizable upstream
-# ["virtual/triton"] skipped: no recognizable upstream
-# ["www-misc/httraqt"] skipped: sourceforge/httraqt — no built-in source in nvchecker 2.x; add a `regex` entry against the RSS feed if tracking is wanted
+# ["virtual/aotriton"] skipped: virtual provider selector for sci-libs/aotriton and sci-libs/aotriton-bin
+# ["virtual/triton"] skipped: virtual provider selector for PyTorch's pinned Triton version
 # ["x11-apps/skb"] skipped: polachok/skb has no release tags (verified 2026-08-29: 0 tags; the ebuild pins EGIT_COMMIT)
-# ["x11-libs/qscintilla"] skipped: custom upstream at www.riverbankcomputing.com; hand-add an nvchecker `regex` or `htmlparser` entry if tracking is wanted

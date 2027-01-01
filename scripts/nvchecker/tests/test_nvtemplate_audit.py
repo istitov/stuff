@@ -2,6 +2,7 @@
 import asyncio
 import importlib.util
 import json
+import re
 import tomllib
 import unittest
 from pathlib import Path
@@ -30,6 +31,27 @@ class GitHubTemplateTests(unittest.TestCase):
             result = AUDIT.audit_github(atom, conf, expected)
         self.assertEqual(result["upstream"], expected)
         self.assertEqual(result["verdict"], "OK", result)
+
+    def test_qt6_stable_tags(self):
+        atom = "dev-qt/qtdatavis3d"
+        self.check_tags(atom, ["v6.12.1", "v6.13.0-beta1"], "6.12.1")
+        # A future Qt 7 release should still prompt a template review.
+        with patch.object(AUDIT, "ls_remote_tags", return_value=["v6.12.1", "v7.0.0"]):
+            result = AUDIT.audit_github(atom, self.entries[atom], "6.12.1")
+        self.assertEqual(result["upstream"], "6.12.1")
+        self.assertEqual(result["verdict"], "OMISSION-SUSPECT")
+
+    def test_archive_watches(self):
+        cases = [
+            ("dev-python/pyside", 'href="PySide6-6.12.1-src/"', 'href="PySide6-6.13.0-rc1-src/"', "6.12.1"),
+            ("x11-libs/qscintilla", "/QScintilla_src-2.14.1.tar.gz", "/QScintilla-3.0.0.whl", "2.14.1"),
+            ("dev-vcs/fossil", ">version-2.28</span>", "Fossil 2.29", "2.28"),
+            ("sci-mathematics/sofastatistics", "/sofastats-1.5.7.tar.gz", "/sofastats-1.5.8-1_all.deb", "1.5.7"),
+            ("www-misc/httraqt", "/httraqt-1.4.11.tar.gz", "/httraqt-1.4.12rc1.tar.gz", "1.4.11"),
+        ]
+        for atom, good, other, version in cases:
+            with self.subTest(atom=atom):
+                self.assertEqual(re.findall(self.entries[atom]["regex"], good + " " + other), [version])
 
     def test_therock_patches_and_plain_minor_tags(self):
         for tags, expected in (

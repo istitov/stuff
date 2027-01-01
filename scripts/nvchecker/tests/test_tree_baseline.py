@@ -14,6 +14,16 @@ import tree_baseline
 
 
 class TreeBaselineTests(unittest.TestCase):
+    def test_branch_live_does_not_hide_releases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for pv in ("6.9999", "6.12.9999-r1"):
+                (root / f"pkg-{pv}.ebuild").write_text("\tinherit git-r3\n")
+            for pv in ("9", "6.12.1", "1.9999", "9999-r1"):
+                (root / f"pkg-{pv}.ebuild").write_text("# inherit git-r3\n")
+            released = tree_baseline._released_ebuilds(root, "pkg")
+            self.assertEqual({pv for pv, _ in released}, {"9", "6.12.1", "1.9999"})
+
     def test_gtk2_feed_ignores_gtk3_but_counts_gentoo_gtk2_updates(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

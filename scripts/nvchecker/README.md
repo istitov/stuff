@@ -113,9 +113,13 @@ schemes and deliberately pinned consumers:
   gitlab.kde.org)
 - `inherit perl-module` → CPAN entry (distribution name = `${PN}`)
 - `sourceforge.net/project/<slug>/` or `downloads.sourceforge.net/<slug>/`
-  → skip comment with a SourceForge hint (nvchecker 2.x has no built-in
-  `sourceforge` source; a `regex` entry against the RSS feed works if
-  tracking is wanted)
+  → skip comment unless a project-specific watch exists. HTTraQt and
+  SOFA Statistics track source tarballs in their RSS feeds. IFEFFIT's
+  packaged Ubuntu archive is newer than the SourceForge listing.
+- PySide and Qt Data Visualization track final Qt 6 source releases and
+  tags. Check matching Qt base and declarative packages before upgrading.
+  QScintilla tracks the publisher's source archive. Fossil tracks release
+  tags independently of the version running its website.
 - Live-only (`-9999`) ebuilds → skip comment; no release number to track
 - Python-2-pinned packages (ebuild name ends `-python2` or inherits
   a `*_py2` eclass) → skip comment; upstream has moved past py2
