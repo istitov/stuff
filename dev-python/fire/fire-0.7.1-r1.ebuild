@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -21,6 +21,10 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 BDEPEND="
 	>=dev-python/setuptools-61[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
+	test? (
+		dev-python/hypothesis[${PYTHON_USEDEP}]
+		dev-python/levenshtein[${PYTHON_USEDEP}]
+	)
 "
 
 RDEPEND="
@@ -33,3 +37,9 @@ PATCHES=(
 	"${FILESDIR}/${P}-coroutine-detection.patch"
 	"${FILESDIR}/${P}-fuzz-ellipsis.patch"
 )
+
+distutils_enable_tests unittest
+
+python_test() {
+	eunittest -s fire -t . -p '*_test.py'
+}
