@@ -22,8 +22,8 @@ SRC_URI="
 
 LICENSE="BSD"
 SLOT="0"
-# Keep ~arm64 for scientific consumers not covered by Gentoo's keywords.
-KEYWORDS="~alpha amd64 ~arm64"
+# Keep ~arm64 and ~x86 for scientific consumers including Zarr 3.
+KEYWORDS="~alpha amd64 ~arm64 ~x86"
 
 BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
@@ -36,6 +36,9 @@ BDEPEND="
 		dev-python/tomli-w[${PYTHON_USEDEP}]
 	)
 "
+
+# UTC arithmetic keeps the upper MessagePack fixtures valid with 32-bit time_t.
+PATCHES=( "${FILESDIR}/${P}-time32-tests.patch" )
 
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest

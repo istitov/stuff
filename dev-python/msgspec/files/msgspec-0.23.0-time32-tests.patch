@@ -1,0 +1,36 @@
+Use UTC arithmetic to construct the same upper timestamp fixtures on systems
+with 32-bit time_t. The expected MessagePack bytes are unchanged.
+
+--- a/tests/unit/test_msgpack.py
++++ b/tests/unit/test_msgpack.py
+@@ -1480,4 +1480,7 @@
+
+ class TestTimestampExt:
++    # Construct upper bounds without converting through a platform time_t.
++    epoch = datetime.datetime(1970, 1, 1, tzinfo=UTC)
++
+     def check(self, dt, msg):
+         assert msgspec.msgpack.encode(dt) == msg
+@@ -1490,5 +1493,5 @@
+
+     def test_timestamp32_upper(self):
+-        dt = datetime.datetime.fromtimestamp(2**32 - 1, UTC)
++        dt = self.epoch + datetime.timedelta(seconds=2**32 - 1)
+         msg = b"\xd6\xff\xff\xff\xff\xff"
+         self.check(dt, msg)
+@@ -1500,6 +1503,6 @@
+
+     def test_timestamp64_upper(self):
+-        dt = datetime.datetime.fromtimestamp(2**34, UTC) - datetime.timedelta(
+-            microseconds=1
++        dt = self.epoch + datetime.timedelta(
++            seconds=2**34, microseconds=-1
+         )
+         msg = b"\xd7\xff\xeek\x18c\xff\xff\xff\xff"
+@@ -1512,5 +1515,5 @@
+
+     def test_timestamp96_upper(self):
+-        dt = datetime.datetime.fromtimestamp(2**34, UTC)
++        dt = self.epoch + datetime.timedelta(seconds=2**34)
+         msg = b"\xc7\x0c\xff\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00"
+         self.check(dt, msg)
