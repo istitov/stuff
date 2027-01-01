@@ -2354,7 +2354,6 @@ include_regex = '^v[0-9]+(?:-preview\.[0-9]+|(?:\.[0-9]+)*)$'
 prefix = "v"
 from_pattern = '^([0-9]+)-preview\.([0-9]+)$'
 to_pattern = '\1_pre\2'
-# note: from EGIT_REPO_URI
 
 ["games-roguelike/dwarftherapist"]
 source = "github"
