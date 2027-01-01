@@ -164,9 +164,11 @@ single commit — it makes reverts and bisects painful.
 - [ ] Compress new extra-stuff bundles with `xz -9e -T1`. Verify the tag with
       [the overlay audit tools](scripts/qa/README.md) before pushing the
       ebuild. A local distfile can hide an unpublished tag.
-- [ ] `pkgcheck scan --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
-      --commits <base>` passes locally with the same base ref and exit set
-      as CI. Review all reported findings, including the two exempt ones.
+- [ ] `pkgcheck scan --exit GentooCI,-DroppedKeywords --commits <base>`
+      passes locally with the same base ref and exit set as CI. Review all
+      reported findings. A keyworded release built from a live source
+      (`VisibleVcsPkg`) fails the check. `DroppedKeywords` remains visible
+      for review.
 - [ ] `pkgcheck scan -k NonsolvableDepsInStable -p stable -a amd64 <packages>`
       reports nothing for the packages you touched. This runs the
       dependency-solvability check that `metadata/pkgcheck.conf` suppresses

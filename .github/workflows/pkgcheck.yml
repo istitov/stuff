@@ -76,16 +76,8 @@ jobs:
 
       - uses: pkgcore/pkgcheck-action@e8ab0a10709ca59a3c35f5d9669bd9f6890295e1 # main 2026-09-21
         with:
-          # Same by-design exit-set exemption as pkgcheck-full below.  The
-          # action defaults to --exit GentooCI (fails on warning-level), and a
-          # commit that merely *touches* a release that builds from git-r3
-          # (zluda, aotriton, mantid — live via git-r3 yet ~amd64 =>
-          # VisibleVcsPkg) or an ~amd64-only fork (DroppedKeywords)
-          # re-surfaces the by-design warning and reddens the push gate.
-          # e.g. "zluda: drop 6_pre75" re-scanned the package and tripped on
-          # 6_pre76/6_pre77.  Keep this list in sync with pkgcheck-full.
-          # verified 2026-10-08.
-          args: --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords --commits ${{ steps.base.outputs.ref }}
+          # Use the same exit set as the scheduled full scan.
+          args: --exit GentooCI,-DroppedKeywords --commits ${{ steps.base.outputs.ref }}
 
       # pkgcheck.conf disables NonsolvableDepsInStable repo-wide for the
       # niche profiles, which also hid real amd64 install failures. Run it
@@ -158,20 +150,10 @@ jobs:
         # bugs-to) without auth. Run `pkgcheck scan --net` locally on
         # occasion instead.
         with:
-          # Exempt two by-design warning classes from the GentooCI exit set
-          # (the action defaults to `--exit GentooCI`, which fails on
-          # warning-level keywords). Both remain reported in a local
-          # `pkgcheck scan`; they just no longer turn the scheduled full
-          # scan red on findings that are intentional repo-wide:
-          #   VisibleVcsPkg   - releases that build from git-r3 (zluda,
-          #                     aotriton, mantid) yet ship ~amd64 by design.
-          #   DroppedKeywords - intentional keyword narrowing on newer
-          #                     versions (opencv-5.0.0-r90, hdf-4.4.0,
-          #                     wxmplot-2026.2.3). Re-listed 2026-10-08.
-          # Without this the scan failed on every run, so the failure-issue
-          # upsert could never reach the auto-close-on-success path. The
-          # error-level scan is clean. verified 2026-07-26.
-          args: --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
+          # Keep DroppedKeywords visible while provider gaps prevent
+          # wxmplot and zarr on x86 and OpenCV on arm. All keyworded
+          # releases now have fixed sources (verified 2027-01-01).
+          args: --exit GentooCI,-DroppedKeywords
 
       # The amd64-only NonsolvableDepsInStable pass, as in pkgcheck-diff,
       # over the whole repository. Its failure opens the same issue.
@@ -276,7 +258,5 @@ jobs:
       - if: steps.detect.outputs.run == 'true'
         uses: pkgcore/pkgcheck-action@e8ab0a10709ca59a3c35f5d9669bd9f6890295e1 # main 2026-09-21
         with:
-          # Full repo scan => same by-design exit-set exemption as the other
-          # two jobs, else a config-only push trips VisibleVcsPkg /
-          # DroppedKeywords here instead.  Keep in sync.  verified 2026-07-26.
-          args: --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
+          # Keep this exit set in sync with pkgcheck-full.
+          args: --exit GentooCI,-DroppedKeywords

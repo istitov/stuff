@@ -24,7 +24,7 @@ Short PR descriptions are fine — the diff carries the detail.
 - [ ] Dependencies and upstream's build interface were reassessed for bumps.
 - [ ] Relevant test and install/merge paths were exercised, including
       minimal/maximal feature sets where USE flags materially change them.
-- [ ] `pkgcheck scan --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
+- [ ] `pkgcheck scan --exit GentooCI,-DroppedKeywords
       --commits <base>` exits clean locally (the framing and exit set CI uses).
 - [ ] `pkgcheck scan -k NonsolvableDepsInStable -p stable -a amd64 <packages>`
       reports nothing for the packages you touched, apart from lemonade's
