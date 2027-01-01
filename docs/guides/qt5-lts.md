@@ -69,9 +69,9 @@ keep building. It's a deliberate
   [extra-stuff](https://github.com/istitov/extra-stuff) as version-pinned
   distfiles; the eclass fans the `SRC_URI` across the GitHub / Codeberg / GitLab
   raw mirrors, while the upstream Qt tarballs come from `download.qt.io`.
-- For Mantid 6.16.1.1 with `qt5 -qt6`, enable `qt5` on
-  `x11-libs/qscintilla` and `pyqt5` on `dev-python/qtpy` in
-  `/etc/portage/package.use`. Mantid's `qscintilla[qt5(-)]` dependency
+- For Mantid 6.16.1.1 with `qt5 -qt6`, check the
+  [Mantid dependency plan](mantid.md#check-the-dependency-plan),
+  including the Qt5 and HDF5 flags. Mantid's `qscintilla[qt5(-)]` dependency
   selects the overlay's `-r1`. A plain request for `x11-libs/qscintilla`
   can still select Gentoo's `-r2`.
 
