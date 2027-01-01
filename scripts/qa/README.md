@@ -17,6 +17,61 @@ master. The scripts read expanded metadata from the ignored
 in inherited eclasses alone do not change that digest. The scripts accept
 `--root DIR` for a prepared checkout. Store reports outside the repository.
 
+## Dependencies skipped by pkgcheck
+
+The **portage-plans** job in Package checks runs only on scheduled and manual
+runs of trusted `master`. A PR runs offline regression tests. The resolver can
+source ebuilds, so do not run it on unreviewed code.
+
+Use a GNU/Linux amd64 machine, a trusted Gentoo master matching pkgcheck's
+configuration, Python with venv and pip, GNU tar, xz, curl, GnuPG and gpgv.
+From the overlay root, as a regular user, run
+
+```bash
+set -euo pipefail
+scratch=$(mktemp -d)
+pmaint regen "$PWD"
+pkgcheck scan --keywords UncheckableDep --reporter JsonStream > "$scratch/notices.jsonl"
+bash scripts/qa/ci-portage.sh "$scratch/solver"
+"$scratch/solver/venv/bin/python" scripts/qa/portage_plans.py \
+    --gentoo /var/db/repos/gentoo --notices "$scratch/notices.jsonl" \
+    --output "$scratch/plans" --jobs 2
+```
+
+Setup downloads the current signed amd64 OpenRC stage (about 270 MiB),
+verifies its signed index and archive with pinned Gentoo release keys and
+extracts only its installed package database into a fresh Portage venv.
+Both signatures must match the weekly release key and signing subkey pinned
+in `stage_signatures.py`. Review those fingerprints alongside the key bundle
+in `ci-portage.sh` during key rotation. Allow three days for the index and
+14 days for the weekly stage, including the corresponding signature dates.
+The checks allow five minutes of clock skew into the future.
+
+The wheel has a pinned SHA-256. Refresh the wheel pin alongside the Portage
+requirement in `scripts/nvchecker/requirements.txt`. Reuse the solver directory
+for offline reruns with fresh output paths. Record the stage hash and Gentoo
+tree revision when comparing runs.
+
+The checker compares the full scan with expanded dependency fields containing
+atoms with more than 16 conditional USE dependencies. A new affected version
+gets plans automatically. Missing, duplicate, unsupported or empty results need
+review. Each affected llama.cpp, Stable Diffusion and vLLM recipe gets default
+and CUDA plans plus ROCm with both default targets and `gfx1100` alone. vLLM
+also gets a CPU plan. The solver uses the base amd64 23.0 profile, testing
+keywords, profile Python defaults and a private configuration per plan.
+It accepts licenses only for simulation. Unkeyworded live and patch snapshots
+get an exact target-only keyword entry. No package masks are bypassed.
+
+Read `results.tsv` and individual logs in the output directory or the
+`portage-plans` workflow artifact. A failed or timed-out solve, missing target,
+inactive dependency or mismatched GPU provider fails the job. A successful
+plan checks dependency resolution with build dependencies. It cannot verify
+a build, a GPU or a user's upgrade path.
+
+The read-only solver and full package scan share the existing
+`pkgcheck-failure` issue on master. A separate reporting job updates
+it when either check fails and closes it only when both checks pass.
+
 ## EAPI 9 migration
 
 ```sh

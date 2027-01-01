@@ -103,14 +103,52 @@ jobs:
             python3 scripts/pkgcheck/amd64-solvable.py --commits ${{ steps.base.outputs.ref }}
             "
 
+  # Portage can source ebuilds. Only run on trusted master, never on a PR.
+  portage-plans:
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Inventory dependencies skipped by pkgcheck
+        uses: docker://ghcr.io/pkgcore/pkgcheck:latest
+        with:
+          entrypoint: /usr/bin/bash
+          args: >-
+            -ec "pmaint sync --import-masters . && bash scripts/qa/ci-metadata.sh .qa-gentoo --full"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Verify the Gentoo stage and prepare Portage
+        run: bash scripts/qa/ci-portage.sh "$RUNNER_TEMP/solver"
+      - name: Resolve affected versions and verify GPU providers
+        run: >-
+          "$RUNNER_TEMP/solver/venv/bin/python" scripts/qa/portage_plans.py
+          --gentoo .qa-gentoo --notices notices.jsonl --output portage-plans
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: portage-plans
+          path: |
+            notices.jsonl
+            portage-plans/
+          if-no-files-found: warn
+
   pkgcheck-full:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: pkgcore/pkgcheck-action@e8ab0a10709ca59a3c35f5d9669bd9f6890295e1 # main 2026-09-21
         # No --net: pkgcheck-action probes the flat `mirror://gentoo/<file>`
@@ -148,49 +186,42 @@ jobs:
             python3 scripts/pkgcheck/amd64-solvable.py
             "
 
-      # Turn a failing scheduled run into a visible issue rather than a
-      # silent red dot in the Actions tab. On failure, find an existing
-      # open `pkgcheck-failure` issue and append a comment; otherwise
-      # open a new one via the shared rolling-issue-upsert action.
-      - name: Build failure-issue body
-        id: body
-        if: failure()
-        uses: actions/github-script@v9
+  # Only this job can update the existing failure issue. No package code
+  # runs here. Close the issue only when both checks finish successfully.
+  package-check-report:
+    needs: [pkgcheck-full, portage-plans]
+    if: >-
+      !cancelled() &&
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
         with:
-          script: |
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const now = new Date().toISOString();
-            core.setOutput('when', now.split('T')[0]);
-            core.setOutput('body', [
-              `The scheduled \`pkgcheck scan\` run on ${now} failed.`,
-              ``,
-              `Run log: ${runUrl}`,
-              ``,
-              `This is the auto-generated failure signal. Close this issue`,
-              `once the next scheduled run passes, or the underlying cause`,
-              `has been fixed.`,
-            ].join('\n'));
+          persist-credentials: false
 
-      - name: Surface scheduled-run failure as issue
-        if: failure()
+      - name: Surface a package check failure
+        if: needs.pkgcheck-full.result == 'failure' || needs.portage-plans.result == 'failure'
         uses: ./.github/actions/rolling-issue-upsert
         with:
           label: pkgcheck-failure
-          title: Scheduled pkgcheck-full is failing (${{ steps.body.outputs.when }})
-          body: ${{ steps.body.outputs.body }}
+          title: Package checks failed on master
+          body: |
+            [Package checks](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) ran on ${{ github.sha }}.
 
-      # When a scheduled run passes and a pkgcheck-failure issue is still
-      # open from a prior failure, close it. Without this, a transient
-      # flake leaves the issue open indefinitely.
-      - name: Auto-close pkgcheck-failure issue on success
-        if: success()
+            - Full repository scan and amd64 solvability — ${{ needs.pkgcheck-full.result }}
+            - Portage plans — ${{ needs.portage-plans.result }}
+
+      - name: Close the failure issue after both checks pass
+        if: needs.pkgcheck-full.result == 'success' && needs.portage-plans.result == 'success'
         uses: ./.github/actions/rolling-issue-close
         with:
           label: pkgcheck-failure
           comment: |
-            Scheduled `pkgcheck scan` run passed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-
-            Auto-closing.
+            The [full repository scan and Portage plans](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) passed.
 
   # metadata/{layout,pkgcheck}.conf shape pkgcheck's behavior repo-wide.
   # The diff jobs run --commits, so a config-only push or PR produces a

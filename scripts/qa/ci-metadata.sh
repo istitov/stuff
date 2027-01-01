@@ -12,6 +12,13 @@ if [[ ! -d ${gentoo}/metadata/md5-cache/dev-python ]]; then
     pmaint regen gentoo
 fi
 
+if [[ ${2:-} == --full ]]; then
+    # The independent Portage run also needs eclasses and complete profiles.
+    pkgcheck scan --keywords UncheckableDep --reporter JsonStream > notices.jsonl
+    tar -C "${gentoo}" --exclude=.git -cf - . | tar -xf - -C "${dest}"
+    exit 0
+fi
+
 cd "${gentoo}"
 # Keep only the ebuilds, matching metadata and repository masks.
 find . -mindepth 3 -maxdepth 3 -type f -name '*.ebuild' -print0 |
