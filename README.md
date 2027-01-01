@@ -236,6 +236,18 @@ I/O, and domain extensions (`exspy`, [`atomap`](https://atomap.org/),
 `sci-visualization/gwyddion3` — the de-facto standard open-source tool
 for SPM (AFM / STM) data visualization and analysis.
 
+Gwyddion 2 uses GTK 2. Its optional `pygwy` console requires Python 2.
+To enable the console with syntax highlighting and the remote-control
+backend, add these entries to `/etc/portage/package.use`. Keep the Python 2
+target local to these three bindings.
+
+```text
+sci-visualization/gwyddion python sourceview unique
+dev-python/pygtk:2 python_targets_python2_7
+dev-python/pygobject:2 python_targets_python2_7
+dev-python/pycairo-python2 python_targets_python2_7
+```
+
 ### SANS / SAXS / XAFS analysis
 
 - [`sci-physics/mantid`](https://www.mantidproject.org/) — SANS reduction
@@ -286,22 +298,19 @@ additions, removals, and relocations tracked per release — plus
 
 ## Qt5 revival mirror
 
-`::gentoo` last-rited the entire `dev-qt:5` set on 2026-05-15
-(bug #948836) and has since removed it, but some packages here still
-use Qt5: `games-roguelike/dwarftherapist` (`USE=qt5`; Qt6 is the
-default), `sci-physics/mantid` 6.16.1.1 and `sci-physics/prismatic`
-(`USE=qt5`), `dev-python/qtpy` (`USE=pyqt5`) and `dev-python/fabio`
-2024.9.0 (`USE=gui`) can build against it. This overlay carries the full
-23-module `dev-qt/*` slot:5 set at **v5.15.19-lts-lgpl** — the
-[KDE Qt5 Patch Collection](https://invent.kde.org/qt/qt) applied via
-the local `qt5-build.eclass`, distfiles mirrored on
-[extra-stuff](https://github.com/istitov/extra-stuff) — plus the
-revived `dev-python/pyqt5` and the last Qt5-compatible
-`x11-libs/qscintilla`. `::gentoo`'s mask went away with its Qt5
-packages, so none of these needs an unmask.
+`::gentoo` removed the Qt5 split packages after
+[bug #948836](https://bugs.gentoo.org/948836). The [Qt5 mirror](dev-qt/README.md)
+keeps the slot 5 packages at **v5.15.19-lts-lgpl**. The local
+`qt5-build.eclass` applies the [KDE Qt5 Patch Collection](https://invent.kde.org/qt/qt)
+where available using bundles mirrored on [extra-stuff](https://github.com/istitov/extra-stuff).
 
-Drop the mirror once those consumers have Qt6 ports or have left the
-overlay.
+`dev-embedded/qflipper`, `games-roguelike/dwarftherapist`,
+`sci-physics/mantid` 6.16.1.1 and `sci-physics/prismatic` default to Qt6
+and offer `qt5 -qt6`. Mantid's Qt5 workbench needs
+`x11-libs/qscintilla[qt5]` and `dev-python/qtpy[pyqt5]`. The overlay's
+`dev-python/pyqt5` also supports the GUI in `dev-python/fabio` 2024.9.0.
+Review remaining users, including applications outside Portage, before
+retiring Qt5.
 
 ## Also here
 
