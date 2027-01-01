@@ -165,10 +165,8 @@ single commit — it makes reverts and bisects painful.
       [the overlay audit tools](scripts/qa/README.md) before pushing the
       ebuild. A local distfile can hide an unpublished tag.
 - [ ] `pkgcheck scan --exit GentooCI,-VisibleVcsPkg,-DroppedKeywords
-      --commits <base>` exits clean on your branch, using the same explicit
-      base-ref framing and exit set as CI. `--exit` selects what fails the
-      run, not what gets reported: findings outside that set still print, and
-      still deserve a look.
+      --commits <base>` passes locally with the same base ref and exit set
+      as CI. Review all reported findings, including the two exempt ones.
 - [ ] `pkgcheck scan -k NonsolvableDepsInStable -p stable -a amd64 <packages>`
       reports nothing for the packages you touched. This runs the
       dependency-solvability check that `metadata/pkgcheck.conf` suppresses
@@ -181,18 +179,23 @@ single commit — it makes reverts and bisects painful.
       is gitignored and must stay that way.
 - [ ] No secrets, distfile payloads, or binary blobs snuck in.
 
-What CI actually runs — the canonical list; README links here rather than
-repeating it:
+### What CI checks
 
-- `.github/workflows/pkgcheck.yml` re-runs the commit-diff scan on pull
-  requests and relevant pushes to `master`; a 3-day cron runs a repo-wide
-  scan; and a change to `metadata/layout.conf` or `metadata/pkgcheck.conf`
-  triggers an immediate full validation. The diff and repo-wide jobs also
-  run `scripts/pkgcheck/amd64-solvable.py`, and changes under
-  `scripts/pkgcheck/` trigger the workflow.
+- `.github/workflows/pkgcheck.yml` runs the commit scan on pull requests
+  and relevant pushes to `master`. A full scan runs every three days and
+  when `metadata/layout.conf` or `metadata/pkgcheck.conf` changes. The
+  commit scan and scheduled scan also check stable amd64 solvability.
+- Scheduled and manual runs on trusted `master` also run
+  [Portage plans](scripts/qa/README.md#dependencies-skipped-by-pkgcheck)
+  for dependencies that exceed pkgcheck's conditional USE limit. These
+  plans check dependency resolution without building packages. The
+  `pkgcheck-failure` issue closes only after both the full scan and the
+  Portage plans pass.
 - `.github/workflows/nvchecker.yml` checks the generated configuration,
-  exact package masks and published advisories on relevant pull requests
-  and pushes to `master`. Run the [advisory check](scripts/nvchecker/README.md#security-advisories)
+  package masks, retention, USE combinations, dependency bounds,
+  patch application, TeX Live components and published advisories on relevant
+  pull requests and pushes to `master`. Run the
+  [advisory check](scripts/nvchecker/README.md#security-advisories)
   after a bump or mask change. The full upstream version scan runs weekly.
 - `.github/workflows/dusty.yml` runs quarterly and reports packages
   untouched for more than 60 days.
