@@ -312,5 +312,45 @@
       "ggml-org/llama.cpp": "f1abd29bce8675f9c57a8d970e8a520b37f87b2a"
     },
     "evidence": "Git archive PAX comment"
+  },
+  "sci-physics/mantid-6.16.1.1": {
+    "distfile": "mantid-6.16.1.1.gh.tar.gz",
+    "size": 194118458,
+    "blake2b": "44fcfe2cda034b92ac66e2077b2863e6810a39fe04307f1504fcef83c277586a3366129fdb437e7e388abc4ca51e2965f2c7872e129990326d2f452bc40b4fc5",
+    "sha512": "dd5cde3d9932889fa491a86169afbb6331b8f7e82c51f7b2ec930ea84410cfd9dcb441522471dcf038f95de1af75d68d6851a2d4bcd149b4c1663899310a2632",
+    "commits": {
+      "mantidproject/mantid": "e905d58f849cc3446fa6e0969e52ad5da58b95fc"
+    },
+    "evidence": "v6.16.1.1 Git archive commit and all 20291 paths and modes match the upstream tag, including ten .bat files after CRLF normalization."
+  },
+  "sci-physics/mantid-6.16.1.2": {
+    "distfile": "mantid-6.16.1.2.gh.tar.gz",
+    "size": 193287735,
+    "blake2b": "2b5660c2fe5464c7a63c481a7383debd4ff3b178f37cb8ea5efbd0676e364f03d986690f6ddc08dc05d5ab977be93098f864eae955dbd716ae4339c1d56e7d43",
+    "sha512": "8869f39a671d817fdbd6dfc2717c2f8dff67507d96d069875caebd93e05049e728cf93fb8983fa544487b69cb2ff705785e03650d0126f311b358706892b10d1",
+    "commits": {
+      "mantidproject/mantid": "db925b0a4ca9f3761c9388e0a5a0f0b896c9fdab"
+    },
+    "evidence": "v6.16.1.2 Git archive commit and all 20516 paths and modes match the upstream tag, including ten .bat files after CRLF normalization."
+  },
+  "sci-physics/mantid-7.0.0": {
+    "distfile": "mantid-7.0.0.gh.tar.gz",
+    "size": 199247011,
+    "blake2b": "8435b6e0baee08a0ffe4d2373459f641624baf62cdea6a76933f4d6feb5cdb0e0d6e9a54e86ef955574ea16d031113aa02c6bd49abb93f95aa88cc55a720e8a7",
+    "sha512": "c8101ef267e191825a77496a05bae93ca67c6ef9b5773ea6a4642b05b715c978cc5474e867006c1a61c42302323dc7238c32df05143c36018a5f46ba341fc94f",
+    "commits": {
+      "mantidproject/mantid": "1931640adcd56f4809a6b796f156df399364971c"
+    },
+    "evidence": "v7.0.0 Git archive commit and all 20288 paths and modes match the upstream tag, including ten .bat files after CRLF normalization."
+  },
+  "sci-physics/mantid-7.0.0.1": {
+    "distfile": "mantid-7.0.0.1.gh.tar.gz",
+    "size": 208548831,
+    "blake2b": "11e0bd678a5488a9f9b3cccf3d64839e80fe2a4fa9fa786ec846de1fa7d2fd4d60b73a8a55a55dc7069b10a69ab2fe4c539658f528b164ccf84cb2e820a0fbb6",
+    "sha512": "a0c8091eb4fc03924f2149db54524ff6c6e061105dba073edea24b33f83cf1db1110da6573d32d2f8dff77e3fbf407aa1d656af3d3857b26f4f9641aa4d19c32",
+    "commits": {
+      "mantidproject/mantid": "9b171c5311724d12c6f607785005fdf70e4ccbe0"
+    },
+    "evidence": "v7.0.0.1 Git archive commit and all 20589 paths and modes match the upstream tag, including ten .bat files after CRLF normalization."
   }
 }

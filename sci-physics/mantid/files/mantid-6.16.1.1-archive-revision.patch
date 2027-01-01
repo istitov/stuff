@@ -1,0 +1,19 @@
+Use the packaged commit metadata for the release archive.
+
+--- a/buildconfig/CMake/VersionNumber.cmake
++++ b/buildconfig/CMake/VersionNumber.cmake
+@@ -65,6 +65,14 @@
+   message(FATAL_ERROR "Error when extracting version information from version string ${_version_str}")
+ endif()
+
++# Release archives have no checkout. Use the tag commit and its committer date.
++if(DEFINED REVISION_FULL AND DEFINED REVISION_DATE)
++  string(SUBSTRING "${REVISION_FULL}" 0 12 REVISION_SHORT)
++  set(REVISION_SHORT "g${REVISION_SHORT}")
++  message(STATUS "Git revision ${REVISION_FULL} on ${REVISION_DATE}")
++  return()
++endif()
++
+ # Revision information from git for CONDA_BUILD (i.e. rattler-build) this information has to be injected from the
+ # environment
+ execute_process(

@@ -6,19 +6,12 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 git-r3 cmake desktop flag-o-matic optfeature virtualx xdg
+inherit distutils-r1 cmake desktop flag-o-matic optfeature virtualx xdg
 
 DESCRIPTION="Tools to support the processing of materials-science data"
 HOMEPAGE="https://www.mantidproject.org/"
 
-EGIT_REPO_URI="https://github.com/mantidproject/mantid.git"
-
-if [[ ${PV} = *9999* ]] ; then
-	EGIT_COMMIT="HEAD"
-else
-	# Tags omit Gentoo's prerelease underscore (for example, _rc1 -> rc1).
-	EGIT_COMMIT=v${PV/_/}
-fi
+SRC_URI="https://github.com/mantidproject/mantid/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="GPL-3"
 SLOT="0"
@@ -117,6 +110,7 @@ DEPEND="${RDEPEND}
 MY_PREFIX="/opt/mantid"
 
 src_prepare() {
+	eapply "${FILESDIR}/${PN}-6.16.1.1-archive-revision.patch"
 	eapply "${FILESDIR}/${PN}-6.16.1.1-hdf-4.4.patch"
 	eapply "${FILESDIR}/${PN}-6.16.1.1-openssl-4.patch"
 	# The OCCT 7.6 API gate reads false on 8.0.
@@ -197,6 +191,10 @@ src_configure() {
 	append-cppflags -DNDEBUG
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${MY_PREFIX}"
+		# Preserve the release tag's Git metadata without a checkout.
+		-DCMAKE_DISABLE_FIND_PACKAGE_Git=ON
+		-DREVISION_FULL=9b171c5311724d12c6f607785005fdf70e4ccbe0
+		-DREVISION_DATE="Tue, 1 Dec 2026 18:14:31 +0000"
 		# mantid_sphinx_theme is unpackaged, so docs cannot build.
 		-DENABLE_DOCS=OFF
 		# Avoid implicit ccache use and pre-commit source-tree mutation.

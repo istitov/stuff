@@ -6,19 +6,12 @@ EAPI=8
 PYTHON_COMPAT=( python3_{13..14} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-inherit distutils-r1 git-r3 cmake flag-o-matic virtualx
+inherit distutils-r1 cmake flag-o-matic virtualx
 
 DESCRIPTION="Tools to support the processing of materials-science data"
 HOMEPAGE="https://www.mantidproject.org/"
 
-EGIT_REPO_URI="https://github.com/mantidproject/mantid.git"
-
-if [[ ${PV} = *9999* ]] ; then
-	EGIT_COMMIT="HEAD"
-else
-	# Tags omit Gentoo's prerelease underscore (for example, _rc1 -> rc1).
-	EGIT_COMMIT=v${PV/_/}
-fi
+SRC_URI="https://github.com/mantidproject/mantid/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="GPL-3"
 SLOT="0"
@@ -117,6 +110,7 @@ DEPEND="${RDEPEND}
 MY_PREFIX="/opt/mantid"
 
 src_prepare() {
+	eapply "${FILESDIR}/${PN}-6.16.1.1-archive-revision.patch"
 	# eapply cannot decompress xz patches.
 	xz -dc "${FILESDIR}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch.xz" \
 		> "${T}/${PN}-6.16.1.1-saveplot1d-plotly-7.patch" || die
@@ -209,6 +203,10 @@ src_configure() {
 	append-cppflags -DNDEBUG
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${MY_PREFIX}"
+		# Preserve the release tag's Git metadata without a checkout.
+		-DCMAKE_DISABLE_FIND_PACKAGE_Git=ON
+		-DREVISION_FULL=db925b0a4ca9f3761c9388e0a5a0f0b896c9fdab
+		-DREVISION_DATE="Thu, 3 Sep 2026 17:36:17 +0000"
 		# mantid_sphinx_theme is unpackaged, so docs cannot build.
 		-DENABLE_DOCS=OFF
 		# Avoid implicit ccache use and pre-commit source-tree mutation.
