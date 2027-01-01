@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=pdm-backend
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -24,8 +24,25 @@ RDEPEND="
 "
 
 BDEPEND="
-	test? ( dev-python/profiletools[${PYTHON_USEDEP}] )
+	test? (
+		>=dev-python/matplotlib-3.8.0[${PYTHON_USEDEP}]
+		dev-python/profiletools[${PYTHON_USEDEP}]
+		!x86? ( >=dev-python/statsmodels-0.6[${PYTHON_USEDEP}] )
+	)
 "
 
 EPYTEST_PLUGINS=( hypothesis )
 distutils_enable_tests pytest
+
+python_test() {
+	local -x MPLBACKEND=Agg
+	local EPYTEST_DESELECT=()
+	# This benchmark unconditionally calls Statsmodels, which has no x86
+	# keyword in Gentoo. Keep the rest of the suite on x86. Verified 2027-01-01.
+	if use x86; then
+		EPYTEST_DESELECT+=(
+			src/numdifftools/tests/test_scripts.py::test_run_gradient_and_hessian_benchmarks
+		)
+	fi
+	epytest
+}
