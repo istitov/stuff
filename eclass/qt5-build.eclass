@@ -6,9 +6,8 @@
 #   - QT5_KDEPATCHSET_REV machinery now format-dispatches the value: an
 #     `rN-bump` form (e.g. `r0-0`) fetches a self-cut KDE Qt5 Patch
 #     Collection bundle from the extra-stuff sister repo with github /
-#     codeberg / gitlab raw-URL fallbacks; a numeric form falls back to
-#     the legacy asturm-cut distfile path for transitional 5.15.18
-#     ebuilds (qthelp, qtwebchannel) until they bump to 5.15.19.
+#     codeberg / gitlab raw-URL fallbacks. A numeric revision selects
+#     the legacy asturm-cut distfile path.
 #   - qtbase Gentoo build-patchset relocated from asturm's distfile to
 #     the extra-stuff sister repo (`qtbase-5.15-gentoo-patchset` tag);
 #     the internal `_QT5_GENTOOPATCHSET_REV` knob is gone, and bumps
@@ -65,8 +64,8 @@ readonly QT5_BUILD_TYPE
 #   from https://invent.kde.org/qt/qt/${QT5_MODULE}
 #
 # - Numeric (e.g. "1") -> legacy gentoo-cut patchset from asturm's distfile.
-#   Retained for transitional 5.15.18 ebuilds (qthelp, qtwebchannel) until
-#   they bump to 5.15.19. Will be removed when no consumers remain.
+#   All current overlay ebuilds that set this variable use the rN-bump
+#   form, including qthelp and qtwebchannel. Verified 2027-01-01.
 #
 # Must be set before inheriting the eclass.
 
