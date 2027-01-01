@@ -16,9 +16,9 @@ LICENSE="NCSA-HDF"
 # The CMake port replaces libdf.so.0/libmfhdf.so.0 with libhdf.so.11 and
 # libmfhdf.so.11. The unversioned libdf link is for build-time use.
 SLOT="0/11"
-# Keep ~ppc and ~riscv on 4.3.1 pending builds of the CMake port.
+# Shared C tests passed under QEMU on PPC32 and RV32/64. Verified 2027-01-01.
 # The i686 shared builds passed with and without Fortran. Verified 2026-12-31.
-KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc ~riscv ~x86"
 IUSE="examples fortran szip static-libs test"
 RESTRICT="!test? ( test )"
 REQUIRED_USE="test? ( szip )"
@@ -34,6 +34,8 @@ DEPEND="${RDEPEND}
 # 4.4 is CMake-only. Removal of netCDF-2 and its headers makes the old disable
 # switches obsolete; CMake also needs none of the shared/Fortran or rpath
 # autotools workarounds. verified 2026-09-04
+
+PATCHES=( "${FILESDIR}/${P}-szip.patch" )
 
 src_configure() {
 	# -Werror=strict-aliasing and lto-type-mismatch. bug #862720
