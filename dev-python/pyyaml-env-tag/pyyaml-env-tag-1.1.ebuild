@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -20,3 +20,9 @@ KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="dev-python/pyyaml[${PYTHON_USEDEP}]"
 BDEPEND=">=dev-python/setuptools-77[${PYTHON_USEDEP}]"
+
+distutils_enable_tests unittest
+
+python_test() {
+	eunittest -s tests
+}
