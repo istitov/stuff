@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -19,7 +19,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
 RDEPEND="
-	>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	' python3_{12..14})
+	$(python_gen_cond_dep '
+		>=dev-python/pydantic-2.14.0[${PYTHON_USEDEP}]
+	' python3_15)
 	>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 "
 BDEPEND="
