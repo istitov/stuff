@@ -247,3 +247,19 @@ class RetainedHistoryTests(unittest.TestCase):
         with patch.object(audit, "get", side_effect=[page(1307), page(1280)]) as get:
             audit.history(("releases", "owner/project"), [project])
             self.assertEqual(get.call_count, 2)
+
+    def test_calendar_snapshot_keeps_its_commit_check(self):
+        atom = "dev-libs/pocketfft"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / atom).mkdir(parents=True)
+            recipe = root / atom / "pocketfft-2026.04.10.ebuild"
+            sha = "a" * 40
+            recipe.write_text(
+                f"CommitId={sha}\n"
+                'SRC_URI="https://github.com/mreineck/pocketfft/archive/${CommitId}.tar.gz"\n'
+            )
+            with patch.object(audit, "get", return_value=json.dumps({"sha": sha})) as get:
+                rows = audit.scan({atom: self.entries[atom]}, root, None, {}, 1)
+            get.assert_called_once_with(f"https://api.github.com/repos/mreineck/pocketfft/commits/{sha}")
+            self.assertEqual([r["status"] for r in rows], ["verified"])

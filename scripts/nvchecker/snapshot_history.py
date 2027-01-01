@@ -5,9 +5,8 @@ import re
 import subprocess
 
 import tree_sitter_bash
-from tree_sitter import Language, Parser
-
 from tree_baseline import _released_ebuilds
+from tree_sitter import Language, Parser
 
 PINS = {
     "dev-lang/tcc": "MY_COMMIT",

@@ -13,12 +13,11 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from packaging.version import InvalidVersion, Version
-
 import cpan_history
 import snapshot_history
 import therock
 from nvtemplate_audit import matches, transform
+from packaging.version import InvalidVersion, Version
 from tree_baseline import _released_ebuilds
 
 HERE = Path(__file__).resolve().parent
@@ -335,9 +334,16 @@ def scan(config, root, gentoo, latest, jobs):
         if atom == therock.PACKAGE:
             rows.extend(therock.check(root, branches(pvs, atom), get))
             continue
-        if snapshot_history.supports(atom) and not branches(pvs, atom):
-            rows.extend(snapshot_history.check(root, atom, conf, get))
-            continue
+        if snapshot_history.supports(atom):
+            # PocketFFT uses the commit date itself as PV. Keep any
+            # future ordinary releases on their own tag history.
+            pins = {pv for pv in pvs if re.search(
+                r"(?:_p[0-9]{8}|^[0-9]{4}\.[0-9]{2}\.[0-9]{2})(?:-r[0-9]+)?$", pv
+            )}
+            if pins:
+                rows.extend(row for row in snapshot_history.check(root, atom, conf, get)
+                            if row[2] in pins)
+                pvs = [pv for pv in pvs if pv not in pins]
         feeds = defaultdict(list)
         for pv in pvs:
             feeds[source(conf, atom, pv)].append(pv)
