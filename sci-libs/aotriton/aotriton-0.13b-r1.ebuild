@@ -4,16 +4,36 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
+# The configure step imports sqlite3 to assemble the tuning database.
+PYTHON_REQ_USE="sqlite"
 
-inherit cmake git-r3 python-any-r1 toolchain-funcs
+inherit cmake python-any-r1 toolchain-funcs
 
 DESCRIPTION="Ahead of Time (AOT) Triton Math Library"
 HOMEPAGE="https://github.com/ROCm/aotriton"
-EGIT_REPO_URI="https://github.com/ROCm/aotriton.git"
-EGIT_COMMIT="${PV}"
-EGIT_SUBMODULES=( '*' )
+# Tag commit and tree IDs embedded in the generated image signatures.
+export AOTRITON_CI_SUPPLIED_SHA1="6e00ef3e335b45dfb49065259533b59c68995bfe"
+export AOTRITON_GIT_TREESHA1="0a9c220761603465c794bc6522564452d43ebc23"
 
-LICENSE="MIT"
+# third_party/triton gitlink and its cmake/llvm-hash.txt.
+TRITON_COMMIT="db82b800cd4b73e3fa586e1819b314f53bfbad4c"
+TRITON_LLVM="llvm-7f77ca0d-ubuntu-x64"
+# Triton's pyproject.toml specifies cmake>=3.20,<4.0. Only its wheel build
+# uses the private amd64 CMake executable. Verified 2027-01-01.
+TRITON_CMAKE="3.31.10"
+AITER_PV="0.1.11"
+SRC_URI="
+	https://github.com/ROCm/aotriton/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/ROCm/triton/archive/${TRITON_COMMIT}.tar.gz
+		-> triton-${TRITON_COMMIT}.gh.tar.gz
+	https://oaitriton.blob.core.windows.net/public/llvm-builds/${TRITON_LLVM}.tar.gz
+	https://files.pythonhosted.org/packages/cc/0a/2f17b5cc0d3ac1ce2324364c044d170d06167f8d6b7464ee76857114d95e/cmake-${TRITON_CMAKE}-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+		-> ${PN}-cmake-${TRITON_CMAKE}-x86_64.zip
+	https://github.com/ROCm/aiter/archive/refs/tags/v${AITER_PV}.tar.gz
+		-> aiter-${AITER_PV}.gh.tar.gz
+"
+
+LICENSE="Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD MIT UoI-NCSA"
 SLOT="0/${PV%b}"
 KEYWORDS="-* ~amd64"
 
@@ -36,8 +56,8 @@ IUSE="${IUSE_TARGETS[*]/#/+}"
 
 REQUIRED_USE="|| ( ${IUSE_TARGETS[*]} )"
 
-# Triton's wheel build downloads its backend and LLVM; AOTriton fetches aiter.
-RESTRICT="network-sandbox test"
+# The integration tests require an AMD GPU.
+RESTRICT="test"
 
 # Source builds have no binary shim constraint; upstream only requires HIP.
 # Match aotriton-bin's 6.4 floor and next-major cap. verified 2026-08-30
@@ -51,8 +71,10 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
+	app-arch/unzip
 	>=dev-build/cmake-3.26
-	>=dev-build/ninja-1.11
+	>=dev-build/ninja-1.11.1
+	dev-cpp/nlohmann_json
 	${PYTHON_DEPS}
 	virtual/zlib
 	virtual/pkgconfig
@@ -64,7 +86,7 @@ BDEPEND="
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/pip[${PYTHON_USEDEP}]
 		dev-python/pluggy[${PYTHON_USEDEP}]
-		dev-python/pybind11[${PYTHON_USEDEP}]
+		>=dev-python/pybind11-2.13.1[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 		dev-python/wheel[${PYTHON_USEDEP}]
@@ -72,6 +94,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-0.13b-offline.patch"
 	"${FILESDIR}/${P}-include-iostream.patch"
 )
 
@@ -83,21 +106,34 @@ python_check_deps() {
 		python_has_version "dev-python/pandas[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pip[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pluggy[${PYTHON_USEDEP}]" &&
-		python_has_version "dev-python/pybind11[${PYTHON_USEDEP}]" &&
+		python_has_version ">=dev-python/pybind11-2.13.1[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pyyaml[${PYTHON_USEDEP}]" &&
 		python_has_version ">=dev-python/setuptools-64[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/wheel[${PYTHON_USEDEP}]"
 }
 
+src_unpack() {
+	default
+	rmdir "${S}/third_party/triton" || die
+	mv "triton-${TRITON_COMMIT}" "${S}/third_party/triton" || die
+	[[ $(< "${S}/third_party/aiter.txt") == "v${AITER_PV}" ]] || die "AITER tag mismatch"
+	mv "aiter-${AITER_PV}" "${S}/third_party/aiter" || die
+}
+
 src_prepare() {
 	cmake_src_prepare
 
-	# Expose declared build dependencies in the disposable venv; install the
-	# local Triton wheel into it below.
+	# This Triton revision builds NVIDIA's optional GSan runtime with CUDA
+	# headers unavailable offline. Only NVIDIA instrumentation loads gsan.ll.
+	# Keep both backend plugins for Triton's imports. Verified 2027-01-01.
+	local nvidia=third_party/triton/third_party/nvidia/CMakeLists.txt
+	grep -qF 'add_custom_target(TritonNVIDIAGSanRuntime ALL' "${nvidia}" &&
+		grep -qF 'add_dependencies(TritonNVIDIA TritonNVIDIAGSanRuntime)' "${nvidia}" ||
+		die "Triton GSan targets changed"
 	sed -i \
-		-e '/execute_process(COMMAND.*-m venv "${VENV_DIR}")/s/-m venv /-m venv --system-site-packages /' \
-		-e '/-m pip install "${CMAKE_CURRENT_LIST_DIR}"/s/pip install/pip install --no-build-isolation --no-deps/' \
-		CMakeLists.txt || die
+		-e 's/add_custom_target(TritonNVIDIAGSanRuntime ALL/add_custom_target(TritonNVIDIAGSanRuntime/' \
+		-e '/add_dependencies(TritonNVIDIA TritonNVIDIAGSanRuntime)/d' \
+		"${nvidia}" || die
 }
 
 src_configure() {
@@ -112,9 +148,16 @@ src_configure() {
 	local -x MAX_JOBS=4
 	local -x HOME="${T}/home"
 	local -x PIP_CACHE_DIR="${T}/pip-cache"
+	local -x PIP_NO_INDEX=1
 	local -x TRITON_BUILD_PROTON=OFF
+	local -x TRITON_OFFLINE_BUILD=1
+	local -x LLVM_SYSPATH="${WORKDIR}/${TRITON_LLVM}"
+	local -x JSON_SYSPATH="${BROOT}/usr"
+	local -x TRITON_WHEEL_VERSION_SUFFIX="+git${TRITON_COMMIT:0:8}"
 	local -x TRITON_HOME="${T}/triton-cache"
-	"${EPYTHON}" -m pip wheel --no-deps \
+	[[ -x ${WORKDIR}/cmake/data/bin/cmake ]] || die "Missing private CMake executable"
+	PATH="${WORKDIR}/cmake/data/bin:${PATH}" \
+		"${EPYTHON}" -m pip wheel --no-build-isolation --no-deps \
 		--wheel-dir "${wheel_dir}" "${S}/third_party/triton" ||
 		die "failed to build the vendored Triton wheel"
 
@@ -130,7 +173,6 @@ src_configure() {
 	printf -v target_arch '%s;' "${targets[@]}"
 	target_arch=${target_arch%;}
 
-	local -x PIP_NO_INDEX=1
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${BUILD_DIR}/install_dir"
 		-DAOTRITON_GPU_BUILD_TIMEOUT=0
@@ -149,7 +191,7 @@ src_compile() {
 }
 
 src_install() {
-	local -x PIP_NO_INDEX=1
+	local -x PIP_NO_INDEX=1 PIP_NO_DEPS=1 PIP_FORCE_REINSTALL=1
 	cmake_build install
 
 	local install_dir="${BUILD_DIR}/install_dir"

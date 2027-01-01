@@ -5,22 +5,36 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit cmake git-r3 python-any-r1 toolchain-funcs
+inherit cmake python-any-r1 toolchain-funcs
 
 DESCRIPTION="Ahead of Time (AOT) Triton Math Library"
 HOMEPAGE="https://github.com/ROCm/aotriton"
-EGIT_REPO_URI="https://github.com/ROCm/aotriton.git"
-EGIT_COMMIT="${PV}"
-EGIT_SUBMODULES=( '*' )
-# FlyDSL kernel sources (third_party/flydsl-kernel.txt); upstream clones them
-# at configure time.
+# Tag commit and tree IDs embedded in the generated image signatures.
+export AOTRITON_CI_SUPPLIED_SHA1="ebcd732348ed216d98e71a18c0ae341c7742a935"
+export AOTRITON_GIT_TREESHA1="162eacc0555cea7afd748764d51d474b84797f61"
+
+# third_party/triton gitlink and its cmake/llvm-info.json.
+TRITON_COMMIT="aa3cf1a1601f19ac254946bf891a7c002803b30a"
+TRITON_LLVM="llvm-46111560-ubuntu-x64-1"
+# Triton's pyproject.toml specifies cmake==4.0. Only its wheel build
+# uses the private amd64 CMake executable. Verified 2027-01-01.
+TRITON_CMAKE="4.0.0"
+AITER_PV="0.1.22"
 FLYDSL_KERNEL_PV="0.3.1"
 SRC_URI="
+	https://github.com/ROCm/aotriton/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/ROCm/triton/archive/${TRITON_COMMIT}.tar.gz
+		-> triton-${TRITON_COMMIT}.gh.tar.gz
+	https://oaitriton.blob.core.windows.net/public/llvm-builds/${TRITON_LLVM}.tar.gz
+	https://files.pythonhosted.org/packages/89/e5/0c11d391fb4ce181df0687acaa007e2e216cda3547328de3ddb8b1db9fb8/cmake-${TRITON_CMAKE}-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl
+		-> ${PN}-cmake-${TRITON_CMAKE}-x86_64.zip
+	https://github.com/ROCm/aiter/archive/refs/tags/v${AITER_PV}.tar.gz
+		-> aiter-${AITER_PV}.gh.tar.gz
 	https://github.com/ROCm/FlyDSL/archive/refs/tags/v${FLYDSL_KERNEL_PV}.tar.gz
 		-> flydsl-${FLYDSL_KERNEL_PV}.gh.tar.gz
 "
 
-LICENSE="MIT"
+LICENSE="Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD MIT UoI-NCSA"
 SLOT="0/${PV%b}"
 KEYWORDS="-* ~amd64"
 
@@ -43,8 +57,8 @@ IUSE="${IUSE_TARGETS[*]/#/+}"
 
 REQUIRED_USE="|| ( ${IUSE_TARGETS[*]} )"
 
-# Triton's wheel build downloads its backend and LLVM; AOTriton fetches aiter.
-RESTRICT="network-sandbox test"
+# The integration tests require an AMD GPU.
+RESTRICT="test"
 
 # Source builds have no binary shim constraint; upstream only requires HIP.
 # Match aotriton-bin's 6.4 floor and next-major cap. verified 2026-09-26
@@ -61,8 +75,11 @@ DEPEND="${RDEPEND}"
 # third_party/flydsl-llvm.txt (78302f03ff25); of the flydsl ebuilds only
 # 0.3.1 builds against it. verified 2026-11-09
 BDEPEND="
+	app-arch/unzip
 	>=dev-build/cmake-3.27
-	>=dev-build/ninja-1.11
+	>=dev-build/ninja-1.11.1
+	dev-cpp/nlohmann_json
+	dev-vcs/git
 	${PYTHON_DEPS}
 	virtual/zlib
 	virtual/pkgconfig
@@ -74,7 +91,7 @@ BDEPEND="
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/pip[${PYTHON_USEDEP}]
 		dev-python/pluggy[${PYTHON_USEDEP}]
-		dev-python/pybind11[${PYTHON_USEDEP}]
+		>=dev-python/pybind11-2.13.1[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-64[${PYTHON_USEDEP}]
 		dev-python/wheel[${PYTHON_USEDEP}]
@@ -85,6 +102,7 @@ BDEPEND="
 "
 
 PATCHES=(
+	"${FILESDIR}/${PN}-0.13b-offline.patch"
 	"${FILESDIR}/${PN}-0.13b-include-iostream.patch"
 	"${FILESDIR}/${P}-system-flydsl.patch"
 )
@@ -97,7 +115,7 @@ python_check_deps() {
 		python_has_version "dev-python/pandas[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pip[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pluggy[${PYTHON_USEDEP}]" &&
-		python_has_version "dev-python/pybind11[${PYTHON_USEDEP}]" &&
+		python_has_version ">=dev-python/pybind11-2.13.1[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/pyyaml[${PYTHON_USEDEP}]" &&
 		python_has_version ">=dev-python/setuptools-64[${PYTHON_USEDEP}]" &&
 		python_has_version "dev-python/wheel[${PYTHON_USEDEP}]" &&
@@ -105,22 +123,11 @@ python_check_deps() {
 }
 
 src_unpack() {
-	git-r3_src_unpack
 	default
-}
-
-src_prepare() {
-	cmake_src_prepare
-
-	# Expose declared build dependencies and the system flydsl in the
-	# disposable venv; install the local Triton wheel into it below.
-	[[ $(grep -c 'execute_process(COMMAND.*-m venv "${VENV_DIR}")' CMakeLists.txt) == 1 &&
-		$(grep -c -- '-m pip install "${CMAKE_CURRENT_LIST_DIR}"' CMakeLists.txt) == 1 ]] ||
-		die "venv setup lines moved; re-audit the sed below"
-	sed -i \
-		-e '/execute_process(COMMAND.*-m venv "${VENV_DIR}")/s/-m venv /-m venv --system-site-packages /' \
-		-e '/-m pip install "${CMAKE_CURRENT_LIST_DIR}"/s/pip install/pip install --no-build-isolation --no-deps/' \
-		CMakeLists.txt || die
+	rmdir "${S}/third_party/triton" || die
+	mv "triton-${TRITON_COMMIT}" "${S}/third_party/triton" || die
+	[[ $(< "${S}/third_party/aiter.txt") == "v${AITER_PV}" ]] || die "AITER tag mismatch"
+	mv "aiter-${AITER_PV}" "${S}/third_party/aiter" || die
 }
 
 src_configure() {
@@ -135,9 +142,16 @@ src_configure() {
 	local -x MAX_JOBS=4
 	local -x HOME="${T}/home"
 	local -x PIP_CACHE_DIR="${T}/pip-cache"
+	local -x PIP_NO_INDEX=1
 	local -x TRITON_BUILD_PROTON=OFF
+	local -x TRITON_OFFLINE_BUILD=1
+	local -x LLVM_SYSPATH="${WORKDIR}/${TRITON_LLVM}"
+	local -x JSON_SYSPATH="${BROOT}/usr"
+	local -x TRITON_WHEEL_VERSION_SUFFIX="+git${TRITON_COMMIT:0:8}"
 	local -x TRITON_HOME="${T}/triton-cache"
-	"${EPYTHON}" -m pip wheel --no-deps \
+	[[ -x ${WORKDIR}/cmake/data/bin/cmake ]] || die "Missing private CMake executable"
+	PATH="${WORKDIR}/cmake/data/bin:${PATH}" \
+		"${EPYTHON}" -m pip wheel --no-build-isolation --no-deps \
 		--wheel-dir "${wheel_dir}" "${S}/third_party/triton" ||
 		die "failed to build the vendored Triton wheel"
 
@@ -156,7 +170,6 @@ src_configure() {
 	# Leave ROCM_PATH unset here: hip-config-amd.cmake derives its clang root
 	# and device libraries from it, and the flydsl toolkit tree set below
 	# for the kernel build would break hip::host. verified 2026-09-26
-	local -x PIP_NO_INDEX=1
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="${BUILD_DIR}/install_dir"
 		-DAOTRITON_GPU_BUILD_TIMEOUT=0
@@ -178,7 +191,7 @@ src_compile() {
 }
 
 src_install() {
-	local -x PIP_NO_INDEX=1
+	local -x PIP_NO_INDEX=1 PIP_NO_DEPS=1 PIP_FORCE_REINSTALL=1
 	# The kernels are compiled here. flyc_compile needs a ROCm root holding
 	# llvm/bin/ld.lld and llvm/bin/llvm-readelf: dev-python/flydsl's toolkit.
 	local -x ROCM_PATH="${EPREFIX}/usr/lib/flydsl/rocm"

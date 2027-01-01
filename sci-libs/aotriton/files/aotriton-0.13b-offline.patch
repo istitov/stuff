@@ -1,0 +1,88 @@
+Use the Python build dependencies selected by Portage and the unpacked
+AITER tag. The ATI code generator expects aiter/hsa in the build tree.
+Keep the local Triton wheel installation in the disposable virtualenv.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -206,9 +206,6 @@
+
+ # Not a target, we need to override Python3_EXECUTABLE later
+-if(AOTRITON_INHERIT_SYSTEM_SITE_TRITON)
+-  execute_process(COMMAND "${Python3_EXECUTABLE}" -m venv --system-site-packages "${VENV_DIR}")
+-else()
+-  execute_process(COMMAND "${Python3_EXECUTABLE}" -m venv "${VENV_DIR}")
+-endif()
++execute_process(COMMAND "${Python3_EXECUTABLE}" -m venv --without-pip --system-site-packages "${VENV_DIR}"
++  COMMAND_ERROR_IS_FATAL ANY)
+
+ set(ENV{VIRTUAL_ENV} "${VENV_DIR}")
+@@ -230,6 +227,4 @@
+ message("VENV_SITE ${VENV_SITE}")
+
+-execute_process(COMMAND ${CMAKE_COMMAND} -E env VIRTUAL_ENV=${VENV_DIR} "${VENV_BIN_PYTHON}" -m pip install -r "${CMAKE_CURRENT_LIST_DIR}/requirements.txt")
+-
+ # Install the `aotriton` code-generation package (python/ -> aotriton) into the venv
+ # so `python -m aotriton.<tool>` resolves. A full install (NOT -e): the build venv is
+@@ -237,5 +232,5 @@
+ # Configure-time (execute_process) because aotriton.generate is invoked at configure
+ # time below (it must already be importable).
+-execute_process(COMMAND ${CMAKE_COMMAND} -E env VIRTUAL_ENV=${VENV_DIR} "${VENV_BIN_PYTHON}" -m pip install "${CMAKE_CURRENT_LIST_DIR}"
++execute_process(COMMAND ${CMAKE_COMMAND} -E env VIRTUAL_ENV=${VENV_DIR} "${VENV_BIN_PYTHON}" -m pip install --force-reinstall --no-build-isolation --no-deps "${CMAKE_CURRENT_LIST_DIR}"
+   COMMAND_ERROR_IS_FATAL ANY)
+
+--- a/v3src/CMakeLists.txt
++++ b/v3src/CMakeLists.txt
+@@ -86,49 +86,11 @@
+ endif()
+
+ if(NOT AOTRITON_NOIMAGE_MODE)
+-  find_package(Git REQUIRED)
+-  ## Handle aiter.txt
+-  # CAVEAT: MUST USE GIT TAG OTHERWISE GIT_SHALLOW WILL NOT WORK
+-  execute_process(
+-    COMMAND ${CMAKE_COMMAND} -E cat "${CMAKE_CURRENT_SOURCE_PARENT_DIR}/third_party/aiter.txt"
+-    OUTPUT_VARIABLE AITER_GIT_TAG
+-    OUTPUT_STRIP_TRAILING_WHITESPACE
+-  )
+-  # CAVEAT: FetchContent_Declare is buggy and unsuitable for our needs
+-  #         See https://stackoverflow.com/questions/78237952
+-  set(AITER_DIR "${AOTRITON_V2_BUILD_DIR}/aiter")
+-  if(NOT EXISTS "${AITER_DIR}/.git")
+-    execute_process(
+-      COMMAND ${GIT_EXECUTABLE} clone --depth 1 --branch ${AITER_GIT_TAG}
+-      https://github.com/ROCm/aiter.git
+-      WORKING_DIRECTORY "${AOTRITON_V2_BUILD_DIR}"
+-      COMMAND_ERROR_IS_FATAL ANY
+-    )
+-  else()
+-    # Check current HEAD tag to avoid unnecessary network fetches on every configure
+-    execute_process(
+-      COMMAND ${GIT_EXECUTABLE} describe --tags --exact-match HEAD
+-      WORKING_DIRECTORY "${AITER_DIR}"
+-      RESULT_VARIABLE AITER_DESCRIBE_RESULT
+-      OUTPUT_VARIABLE AITER_CURRENT_TAG
+-      OUTPUT_STRIP_TRAILING_WHITESPACE
+-      ERROR_QUIET
+-    )
+-    if(NOT AITER_DESCRIBE_RESULT EQUAL 0 OR NOT AITER_CURRENT_TAG STREQUAL "${AITER_GIT_TAG}")
+-      execute_process(
+-        COMMAND ${GIT_EXECUTABLE} fetch origin --depth 1 "tag" "${AITER_GIT_TAG}"
+-        WORKING_DIRECTORY "${AITER_DIR}"
+-        COMMAND_ERROR_IS_FATAL ANY
+-      )
+-      # cmake doc: "For sequential execution of multiple commands use multiple
+-      # execute_process calls each with a single COMMAND argument."
+-      execute_process(
+-        COMMAND ${GIT_EXECUTABLE} checkout ${AITER_GIT_TAG}
+-        WORKING_DIRECTORY "${AITER_DIR}"
+-        COMMAND_ERROR_IS_FATAL ANY
+-      )
+-    endif()
++  set(AITER_SOURCE "${CMAKE_CURRENT_SOURCE_PARENT_DIR}/third_party/aiter")
++  if(NOT IS_DIRECTORY "${AITER_SOURCE}/hsa")
++    message(FATAL_ERROR "Missing AITER kernel sources in ${AITER_SOURCE}/hsa")
+   endif()
++  file(CREATE_LINK "${AITER_SOURCE}" "${AOTRITON_V2_BUILD_DIR}/aiter" SYMBOLIC)
+ endif()
+
+ ## Generate Bare.* files and shim files
