@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=uv-build
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -40,6 +40,7 @@ python_prepare_all() {
 	if use test; then
 		# Retain the sdist's build metadata and restore release test inputs.
 		cp -a "${WORKDIR}/${PN}-${TEST_COMMIT}"/{tests,docs} . || die
+		eapply "${FILESDIR}/${P}-python315-popitem.patch"
 	fi
 	distutils-r1_python_prepare_all
 }

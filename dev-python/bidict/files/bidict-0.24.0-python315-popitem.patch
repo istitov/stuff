@@ -1,0 +1,16 @@
+Backport the Python 3.15 UserDict fixture fix from bidict 0.24.1.
+https://github.com/jab/bidict/issues/407
+https://github.com/jab/bidict/blob/3b6a3a714d86fc1d8d97efe52e7082bb26f352f8/tests/bidict_test_fixtures.py
+
+--- a/tests/bidict_test_fixtures.py
++++ b/tests/bidict_test_fixtures.py
+@@ -16,0 +17 @@
++from collections.abc import MutableMapping
+@@ -364,0 +366,7 @@
++
++        @override
++        def popitem(self) -> tuple[t.Any, t.Any]:
++            # Python 3.15 gave UserDict a popitem() of its own that goes straight to self.data,
++            # bypassing __delitem__ and so escaping the count above. Take MutableMapping's
++            # implementation, which removes via __delitem__ on every supported Python.
++            return MutableMapping.popitem(self)
