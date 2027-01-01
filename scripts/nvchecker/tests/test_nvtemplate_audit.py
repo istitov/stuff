@@ -2,6 +2,7 @@
 import asyncio
 import importlib.util
 import json
+import tomllib
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -16,6 +17,52 @@ SPEC = importlib.util.spec_from_file_location(
 )
 AUDIT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(AUDIT)
+
+
+class GitHubTemplateTests(unittest.TestCase):
+    entries = tomllib.loads(Path(SPEC.origin).with_name("nvchecker.toml").read_text())
+
+    def check_tags(self, atom, tags, expected):
+        conf = self.entries[atom]
+        self.assertTrue(conf["use_max_tag"])
+        chosen = apply_list_options(tags, conf, atom)
+        self.assertEqual(substitute_version(str(chosen), conf), expected)
+        with patch.object(AUDIT, "ls_remote_tags", return_value=tags):
+            result = AUDIT.audit_github(atom, conf, expected)
+        self.assertEqual(result["upstream"], expected)
+        self.assertEqual(result["verdict"], "OK", result)
+
+    def test_patch_releases_still_surface(self):
+        for atom, stable, noise in (
+            ("dev-python/mkl-fft", "2.4.0", "2.5.0dev0"),
+            ("dev-util/bats-assert", "v2.2.4", "v2.2.5-0"),
+            ("media-libs/openexr", "v3.5.5", "v3.5.6-rc"),
+            ("sci-ml/amd-gaia", "v0.28.2", "v0.28.3-rc18"),
+        ):
+            with self.subTest(atom=atom):
+                self.check_tags(atom, [stable, noise], stable.removeprefix("v"))
+                patch_tag = stable.rsplit(".", 1)[0] + ".10"
+                self.check_tags(atom, [stable, patch_tag, noise], patch_tag.removeprefix("v"))
+
+    def test_xrt_uses_dated_tags(self):
+        tags = ["2019.2.0.3", "2.23.244", "202620.2.26.149", "202610.2.23.244",
+                "202620.2.26.0_Petalinux", "202710.2.27.0-rc1"]
+        self.check_tags("dev-util/xrt", tags, "2.26.149")
+        self.check_tags("dev-util/xrt", tags + ["202620.2.26.150"], "2.26.150")
+
+    def test_pocketfft_cpp_snapshot(self):
+        atom = "dev-libs/pocketfft"
+        conf = self.entries[atom]
+        self.assertFalse(conf.get("use_max_tag"))
+        self.assertEqual(conf["branch"], "cpp")
+        date = "2026.12.01"
+        self.assertEqual(substitute_version("20261201.135238", conf), date)
+        reply = {"sha": "a" * 40, "commit": {"committer": {"date": "2026-12-01T13:52:38Z"}}}
+        with patch.object(AUDIT.subprocess, "run", return_value=SimpleNamespace(stdout=json.dumps(reply))) as run:
+            result = AUDIT.audit_github(atom, conf, date)
+        self.assertTrue(run.call_args.args[0][-1].endswith("/mreineck/pocketfft/commits/cpp"))
+        self.assertEqual(result["upstream"], date)
+        self.assertEqual(result["verdict"], "OK")
 
 
 class PyPITemplateTests(unittest.TestCase):

@@ -1358,7 +1358,7 @@ pypi = "sasview"
 source = "pypi"
 pypi = "xraylarch"
 
-# --- github (271) ---
+# --- github (270) ---
 
 ["app-accessibility/whisper-cpp"]
 source = "github"
@@ -1541,12 +1541,6 @@ to_pattern = '\1'
 ["dev-libs/oocairo"]
 source = "github"
 github = "awesomeWM/oocairo"
-use_max_tag = true
-prefix = "v"
-
-["dev-libs/pocketfft"]
-source = "github"
-github = "mreineck/pocketfft"
 use_max_tag = true
 prefix = "v"
 
@@ -1881,6 +1875,7 @@ prefix = "v"
 source = "github"
 github = "IntelPython/mkl_fft"
 use_max_tag = true
+include_regex = '^v?\d+\.\d+\.\d+$'
 prefix = "v"
 
 ["dev-python/model-hosting-container-standards"]
@@ -2245,6 +2240,7 @@ prefix = "v"
 source = "github"
 github = "bats-core/bats-assert"
 use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
 prefix = "v"
 
 ["dev-util/bats-support"]
@@ -2459,6 +2455,7 @@ prefix = "v"
 source = "github"
 github = "AcademySoftwareFoundation/openexr"
 use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
 prefix = "v"
 
 ["media-libs/openjph"]
@@ -2898,6 +2895,7 @@ prefix = "v"
 source = "github"
 github = "amd/gaia"
 use_max_tag = true
+include_regex = '^v\d+\.\d+\.\d+$'
 prefix = "v"
 
 ["sci-ml/bitsandbytes"]
@@ -3273,7 +3271,7 @@ cpan = "Term-Twiddle"
 source = "cpan"
 cpan = "Text-BibTeX"
 
-# --- special (42) ---
+# --- special (43) ---
 
 ["app-text/mupdf"]
 source = "regex"
@@ -3300,6 +3298,13 @@ regex = 'redistrib_(\d+\.\d+\.\d+)\.json'
 source = "regex"
 url = "https://www.kernel.org/pub/software/libs/libgpiod/"
 regex = 'href="libgpiod-([0-9]+(?:\.[0-9]+)+)\.tar\.xz"'
+
+["dev-libs/pocketfft"]
+source = "github"
+github = "mreineck/pocketfft"
+branch = "cpp"
+from_pattern = '^(\d{4})(\d{2})(\d{2})\.\d{6}$'
+to_pattern = '\1.\2.\3'
 
 ["dev-lua/lsqlite3"]
 source = "regex"
@@ -3398,9 +3403,10 @@ to_pattern = '\1.0'
 ["dev-util/xrt"]
 source = "github"
 github = "Xilinx/XRT"
-use_latest_release = true
-from_pattern = '^\d{6}\.(\d+\.\d+\.\d+)(?:_.*)?$'
-to_pattern = '\1'
+use_max_tag = true
+include_regex = '^\d{6}\.\d+\.\d+\.\d+$'
+from_pattern = '^\d{6}\.'
+to_pattern = ''
 
 ["media-libs/tiff"]
 source = "regex"

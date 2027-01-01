@@ -6,10 +6,9 @@ current version scheme — a silent, permanent omission (new releases stop being
 seen) that a normal drift run cannot reveal, because a broken template just looks
 "up to date". Complements the drift scan; does not replace it.
 
-Read-only. Network via `git ls-remote --tags` (tokenless — not subject to the
-GitHub REST API's 60 req/hr limit),
-the repo `tags.atom` feed (recent tags, to spot a scheme change), and the PyPI
-JSON API. Reads the RENDERED per-package filter straight from the generated
+Read-only. Uses git ls-remote for tags, GitHub release redirects for
+latest releases, the public GitHub commits API for branch snapshots, and
+the PyPI JSON API. Reads the RENDERED per-package filter straight from the generated
 nvchecker.toml (include_regex/exclude_regex/prefix/from_pattern/to_pattern), so it
 audits exactly what nvchecker uses — no need to re-derive from generate.py.
 
@@ -38,6 +37,7 @@ import subprocess
 import sys
 import tomllib
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -200,6 +200,16 @@ def audit_github(name: str, conf: dict, pv: str | None) -> dict:
             return _v(name, "UNRESOLVED", pv, None, "releases/latest resolved nothing")
         val = transform(tag, conf)
         return _drift(name, pv, val, note=f"latest-release {tag}")
+    if conf.get("branch") and not conf.get("use_max_tag"):
+        # GitHub branch mode uses the tip's UTC committer date. Query the
+        # named branch explicitly since the default can change.
+        url = f"https://api.github.com/repos/{repo}/commits/{conf['branch']}"
+        result = subprocess.run(["curl", "-fsSL", "--max-time", "30", url],
+                                capture_output=True, text=True, timeout=40, check=True)
+        tip = json.loads(result.stdout)
+        stamp = datetime.strptime(tip["commit"]["committer"]["date"], "%Y-%m-%dT%H:%M:%SZ")
+        val = transform(stamp.strftime("%Y%m%d.%H%M%S"), conf)
+        return _drift(name, pv, val, note=f"{conf['branch']} {tip['sha']}", shape_check=True)
     # use_max_tag path
     try:
         all_tags = ls_remote_tags(repo)
@@ -224,6 +234,11 @@ def audit_github(name: str, conf: dict, pv: str | None) -> dict:
                 if looks_versionish(t) and not matches(t, conf)
                 and "." in numcore(t)
                 and not _PRERELEASE_RE.search(t) and not _NIGHTLY_RE.search(t)
+                # XRT used calendar versions before the 2.x series.
+                and not (repo == "Xilinx/XRT" and re.fullmatch(r"201[89](?:\.\d+){3}", t))
+                # bats-assert tags SemVer numeric prereleases, which
+                # packaging.version would otherwise parse as postreleases.
+                and not (repo == "bats-core/bats-assert" and re.fullmatch(r"v\d+\.\d+\.\d+-\d+", t))
                 and vkey(numcore(t)) > mk]
     if suspects:
         top = sorted(suspects, key=lambda t: vkey(numcore(t)), reverse=True)[:4]
