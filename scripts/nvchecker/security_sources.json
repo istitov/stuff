@@ -243,6 +243,56 @@
     },
     "evidence": "texlive-2026.0 (SVN r78235), texk/tex4htk: 157 regular files match after SVN keyword normalization. Covers the compiled component only."
   },
+  "media-libs/openexr-3.3.17": {
+    "distfile": "openexr-3.3.17.tar.gz",
+    "size": 21291939,
+    "blake2b": "515e08750403d1c926763b60a874396fb6261c312bf594be97dbc03aedac93fd76bcf47d959252bccba2ad0ab5478b995bdad3c9945c0cb4a1d93666a76fe6de",
+    "sha512": "6ba0f7f239ecfc3df5397c2d052473d90a52fec80435ae38eb708e3ece0a753ea812b8aeaa80793c4f75e27895e2fde16f29f31b316b20bdbac1c16d4d2299ce",
+    "commits": {
+      "AcademySoftwareFoundation/openexr": "2cdbd334eb3ba03a4062315ab4ff33e3dbdc0efb"
+    },
+    "evidence": "Manifest-verified tag archive Git commit equals the peeled upstream v3.3.17 tag."
+  },
+  "media-libs/openexr-3.5.5": {
+    "distfile": "openexr-3.5.5.tar.gz",
+    "size": 26498349,
+    "blake2b": "242d77220a53b267802b907e3494268e617404bf29f003ab7c46d42b1d93e50b78945f9e9f03516845fa537efa4600c77652b80965794491bd44c95cb03a2026",
+    "sha512": "f9febfa7a91cb80df56a4be728de92209ecab2aa63f4dbf883dff69bd1246af63a8e8d3f940b6475b9139cb9c205d1a354d7428ab6aaf08d132a1290b0eb79fe",
+    "commits": {
+      "AcademySoftwareFoundation/openexr": "486e238dd28ba6fed22528005b05f9f15bef0cc0"
+    },
+    "evidence": "Manifest-verified release archive Git commit equals the peeled upstream v3.5.5 tag."
+  },
+  "net-libs/libdatachannel-0.24.9": {
+    "distfile": "libdatachannel-0.24.9.gh.tar.gz",
+    "size": 52658955,
+    "blake2b": "c6a7a0bab6cefb1b2aa9a54f163012e4747d32a0bdc5b5b602d3649318bb92596833f6d0c330ec54256f37898f392961a1cd6a8828d4caaae47009ed43fc0efe",
+    "sha512": "7412dab60a1e260e9429f2547a3c43846be3e9b4bcfcd6606e207bc3a4e0d1a9bcb2baba8071be004d07755efd527fd5c229447c20515967c9386c6adf7fd3a3",
+    "commits": {
+      "paullouisageneau/libdatachannel": "bdd115e4f8f303591cb8d1932efed4375036a112"
+    },
+    "evidence": "Manifest-verified tag archive Git commit equals the peeled upstream v0.24.9 tag."
+  },
+  "net-libs/libdatachannel-0.25.0": {
+    "distfile": "libdatachannel-0.25.0.gh.tar.gz",
+    "size": 52700232,
+    "blake2b": "9323d77709ebfb04c5dc08fbfed67d758d86741fe3854a81c18df3c7d505b43638a7887436aa321e83785149d08ae909dbbd124c44b47885c11d3c7f976584e9",
+    "sha512": "524f98a2bea897ad96146aa4cb08e5cafcb4404637f548586c6ab32b4677616a0c171eaf258dd6e97d69bfeaf32bf8d8e3255dbc54af69b88860ff8f582090ab",
+    "commits": {
+      "paullouisageneau/libdatachannel": "af4d275e6a61ba3da7ed83dec8d2edb63f51a2bc"
+    },
+    "evidence": "Manifest-verified tag archive Git commit equals the peeled upstream v0.25.0 tag."
+  },
+  "net-libs/libdatachannel-0.25.1": {
+    "distfile": "libdatachannel-0.25.1.gh.tar.gz",
+    "size": 52726983,
+    "blake2b": "829abe1dfc442c4043ca64f46547d78fd64b9c97980209e66e6eedea472b67a862b2c943a33b32256d251542483a8d9d0e3b0055da6c88ca12b993bdaacf895d",
+    "sha512": "9d6fa652446a8aace24079bec99013b699b2f414d0ee62e2939901344529dd41e34443c72e5dded6969978bd69f361e5d5cfe7eb0edbab8145e3055fecf374c0",
+    "commits": {
+      "paullouisageneau/libdatachannel": "a4baabcb729bad013abf4770aa0863d17a014f4e"
+    },
+    "evidence": "Manifest-verified tag archive Git commit equals the peeled upstream v0.25.1 tag."
+  },
   "sci-misc/llama-cpp-0.9.0": {
     "distfile": "llama-cpp-0.9.0.tar.gz",
     "size": 39039875,
