@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -26,3 +26,11 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
+
+python_prepare_all() {
+	# The release tag is 0.5.14, but setup.py reads the old CLI version.
+	# Verified against the release archive on 2027-01-01.
+	sed -i -e "s/^__version__ = \"0\.5\.13\"$/__version__ = \"${PV}\"/" bin/num2words || die
+	grep -Fxq "__version__ = \"${PV}\"" bin/num2words || die "Unexpected CLI version"
+	distutils-r1_python_prepare_all
+}
