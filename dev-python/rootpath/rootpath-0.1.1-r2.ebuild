@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -27,3 +27,10 @@ PATCHES=(
 	"${FILESDIR}/${P}-detect-empty-directory.patch"
 	"${FILESDIR}/${P}-append-without-root.patch"
 )
+
+python_prepare_all() {
+	# setup.py installs its test projects under /usr/rootpath via data_files.
+	# Keep them out of both data_files and package discovery. Verified 2027-01-01.
+	rm -r rootpath/tests || die
+	distutils-r1_python_prepare_all
+}
