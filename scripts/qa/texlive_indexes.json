@@ -3,13 +3,16 @@
     "url": "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final/tlpkg/texlive.tlpdb.xz",
     "collections": 39,
     "references": 10928,
-    "bin_targets": 175,
+    "bin_targets": 173,
     "packages": {
       "dev-texlive/texlive-basic-2025_p72890": {
         "containers_sha256": "5d45401d43f85bef84d4aec8ec1ac7abb2c024ea6c003cfb4d07b52f011ea311",
         "references": 63,
         "bin_targets": 2,
         "reviewed": [
+          "hyph-utf8.r74823.tar.xz",
+          "lua-alt-getopt.r56414.tar.xz",
+          "tex-ini-files.r73863.tar.xz",
           "tlshell.r75412.tar.xz"
         ]
       },
@@ -20,6 +23,8 @@
         "reviewed": [
           "bib2gls.r76845.tar.xz",
           "bibcop.r75042.tar.xz",
+          "biblatex-apa.r76158.tar.xz",
+          "biblatex-ext.r77677.tar.xz",
           "bibtexperllibs.r76255.tar.xz",
           "citation-style-language.r77677.tar.xz",
           "crossrefware.r76407.tar.xz"
@@ -54,6 +59,7 @@
           "pdfbook2.r76924.tar.xz",
           "pdfcrop.r66862.tar.xz",
           "pdftex-quiet.r49169.tar.xz",
+          "ppmcheckpdf.r74165.tar.xz",
           "pythontex.r77892.tar.xz",
           "runtexshebang.r68882.tar.xz",
           "show-pdf-tags.r77604.tar.xz",
@@ -76,15 +82,23 @@
         "references": 44,
         "bin_targets": 2,
         "reviewed": [
+          "context-cyrillicnumbers.r47085.tar.xz",
           "context-handlecsv.r76721.tar.xz",
           "context-legacy.r78011.tar.xz",
+          "context-squares.r77884.tar.xz",
+          "context-sudoku.r77885.tar.xz",
+          "context-transliterator.r61127.tar.xz",
           "context.r78011.tar.xz"
         ]
       },
       "dev-texlive/texlive-fontsextra-2025_p77044": {
         "containers_sha256": "2189a61e5d8a04277b1343f54ce6e2444d28b4a1e8d027b672b0df0866424ec5",
         "references": 830,
-        "bin_targets": 0
+        "bin_targets": 0,
+        "reviewed": [
+          "fontawesome6.r77677.tar.xz",
+          "fontawesome7.r76735.tar.xz"
+        ]
       },
       "dev-texlive/texlive-fontsrecommended-2025_p54074": {
         "containers_sha256": "8a5c9b726c1de554c2a0dea6b393a8416e91aa7f5e25fe1fba59ecc0d3f2c072",
@@ -110,6 +124,7 @@
         "references": 150,
         "bin_targets": 1,
         "reviewed": [
+          "rpgicons.r78149.tar.xz",
           "wargame.r72903.tar.xz"
         ]
       },
@@ -131,6 +146,7 @@
         "references": 73,
         "bin_targets": 0,
         "reviewed": [
+          "ctex.r77677.tar.xz",
           "luatex-cn.r78200.tar.xz"
         ]
       },
@@ -181,7 +197,10 @@
       "dev-texlive/texlive-langgreek-2025_p65038": {
         "containers_sha256": "0a1739e5f430ff5de290e3e8ffd95c187dfc778ea709ff478598657cea10fe9b",
         "references": 58,
-        "bin_targets": 1
+        "bin_targets": 1,
+        "reviewed": [
+          "greek-fontenc.r77677.tar.xz"
+        ]
       },
       "dev-texlive/texlive-langitalian-2025_p72943": {
         "containers_sha256": "d038ac4235f57cb79e75ac301821ef107d07b77e971d4336c15a6ed96c4a9905",
@@ -195,6 +214,7 @@
         "reviewed": [
           "convbkmk.r49252.tar.xz",
           "jlreq.r77677.tar.xz",
+          "kanbun.r77677.tar.xz",
           "luatexja.r78116.tar.xz",
           "ptex-fontmaps.r65953.tar.xz",
           "uptex-fonts.r74119.tar.xz"
@@ -203,7 +223,10 @@
       "dev-texlive/texlive-langkorean-2025_p54074": {
         "containers_sha256": "5cf483396aa219cc817bd0e83d4fc755f949112def1db418b74f06bb8a3d65f4",
         "references": 24,
-        "bin_targets": 3
+        "bin_targets": 3,
+        "reviewed": [
+          "kotex-utils.r38727.tar.xz"
+        ]
       },
       "dev-texlive/texlive-langother-2025_p74620": {
         "containers_sha256": "19deb5e3d9b90ca1e3ddf13bbcee477e055b70570971e57728096cbdf4f5b418",
@@ -230,22 +253,33 @@
         "references": 171,
         "bin_targets": 1,
         "reviewed": [
-          "lua-uni-algos.r76195.tar.xz"
+          "lua-uni-algos.r76195.tar.xz",
+          "mptopdf.r78011.tar.xz"
         ]
       },
       "dev-texlive/texlive-latexextra-2025_p78212": {
         "containers_sha256": "4ac8e1da8c4ea71bba0b9ec979252719100dfebcd5af13b52498da62f4a931f4",
         "references": 4219,
-        "bin_targets": 18,
+        "bin_targets": 16,
         "reviewed": [
+          "axessibility.r77677.tar.xz",
           "bookshelf.r72521.tar.xz",
+          "changes.r77677.tar.xz",
+          "codehigh.r77677.tar.xz",
+          "fixtounicode.r78119.tar.xz",
+          "fmtcount.r77677.tar.xz",
           "l3build.r77170.tar.xz",
           "lua-physical.r59138.tar.xz",
           "luatodonotes.r77677.tar.xz",
+          "media4svg.r76924.tar.xz",
           "media9.r76924.tar.xz",
           "pagelayout.r71937.tar.xz",
+          "prettytok.r76924.tar.xz",
+          "pythonimmediate.r76924.tar.xz",
+          "returntogrid.r48485.tar.xz",
           "splitindex.r77677.tar.xz",
-          "wallcalendar.r75649.tar.xz"
+          "wallcalendar.r75649.tar.xz",
+          "whatsnote.r76836.tar.xz"
         ]
       },
       "dev-texlive/texlive-latexrecommended-2025_p77082": {
@@ -254,6 +288,7 @@
         "bin_targets": 3,
         "reviewed": [
           "lua-unicode-math.r77677.tar.xz",
+          "pdfmanagement-testphase.r77467.tar.xz",
           "polyglossia.r76990.tar.xz",
           "thumbpdf.r62518.tar.xz"
         ]
@@ -264,23 +299,57 @@
         "bin_targets": 3,
         "reviewed": [
           "barracuda.r63708.tar.xz",
+          "bezierplot.r72750.tar.xz",
           "blopentype.r69080.tar.xz",
           "checkcites.r73120.tar.xz",
+          "chickenize.r57325.tar.xz",
           "chinese-jfm.r57758.tar.xz",
+          "cloze.r75681.tar.xz",
+          "cstypo.r41986.tar.xz",
+          "enigma.r29802.tar.xz",
+          "farbe.r75449.tar.xz",
+          "ideavault.r74773.tar.xz",
+          "kkluaverb.r77516.tar.xz",
+          "kksymbols.r78145.tar.xz",
+          "linebreaker.r77677.tar.xz",
+          "lparse.r78116.tar.xz",
           "lua-placeholders.r70850.tar.xz",
+          "lua-tinyyaml.r73671.tar.xz",
           "lua-uca.r74807.tar.xz",
           "lua-visual-debug.r77207.tar.xz",
+          "lua-widow-control.r77677.tar.xz",
           "luacas.r67247.tar.xz",
+          "luakeys.r78116.tar.xz",
+          "luakeyval.r76992.tar.xz",
           "lualibs.r67994.tar.xz",
+          "lualineno.r77773.tar.xz",
+          "luamathalign.r77677.tar.xz",
           "luamml.r78222.tar.xz",
+          "luaoptions.r78116.tar.xz",
           "luaotfload.r74324.tar.xz",
+          "luapackageloader.r54779.tar.xz",
           "luavlna.r77677.tar.xz",
           "luaxml.r78116.tar.xz",
+          "minim-math.r73816.tar.xz",
+          "minim-mp.r73816.tar.xz",
+          "minim-pdf.r77677.tar.xz",
+          "minim-xmp.r73816.tar.xz",
           "minim.r73816.tar.xz",
+          "nodetree.r76924.tar.xz",
+          "parstat.r77123.tar.xz",
+          "penlight.r73362.tar.xz",
+          "piton.r77677.tar.xz",
+          "plantuml.r75196.tar.xz",
           "pyluatex.r77677.tar.xz",
+          "scikgtex.r66764.tar.xz",
+          "seatingchart.r76924.tar.xz",
+          "selnolig.r77677.tar.xz",
           "semesterplannerlua.r71322.tar.xz",
           "spelling.r73571.tar.xz",
-          "texfindpkg.r72937.tar.xz"
+          "texfindpkg.r72937.tar.xz",
+          "typewriter.r73877.tar.xz",
+          "unibidi-lua.r77352.tar.xz",
+          "uninormalize.r78116.tar.xz"
         ]
       },
       "dev-texlive/texlive-mathscience-2025_p77561": {
@@ -288,8 +357,10 @@
         "references": 744,
         "bin_targets": 2,
         "reviewed": [
+          "cartonaugh.r59938.tar.xz",
           "eolang.r77164.tar.xz",
-          "jupynotex.r75037.tar.xz"
+          "jupynotex.r75037.tar.xz",
+          "lua-regression.r74969.tar.xz"
         ]
       },
       "dev-texlive/texlive-metapost-2025_p73627": {
@@ -302,7 +373,10 @@
         "references": 78,
         "bin_targets": 6,
         "reviewed": [
-          "gregoriotex.r74348.tar.xz"
+          "fretplot.r76337.tar.xz",
+          "gregoriotex.r74348.tar.xz",
+          "lyluatex.r66880.tar.xz",
+          "pmxchords.r73868.tar.xz"
         ]
       },
       "dev-texlive/texlive-pictures-2025_p77389": {
@@ -312,8 +386,12 @@
         "reviewed": [
           "memoize.r73025.tar.xz",
           "pgfplots.r77677.tar.xz",
+          "pixelart.r66012.tar.xz",
           "puyotikz.r57254.tar.xz",
-          "tkz-elements.r78014.tar.xz"
+          "tikz-feynman.r56615.tar.xz",
+          "tikztosvg.r60289.tar.xz",
+          "tkz-elements.r78014.tar.xz",
+          "wordcloud.r77677.tar.xz"
         ]
       },
       "dev-texlive/texlive-plaingeneric-2025_p75599": {
@@ -333,7 +411,11 @@
       "dev-texlive/texlive-publishers-2025_p77889": {
         "containers_sha256": "12903048e9fee1d5b0bfc2d5fe3321ff1c30442000816b0be2db7059efff01d3",
         "references": 798,
-        "bin_targets": 0
+        "bin_targets": 0,
+        "reviewed": [
+          "jsonresume.r77560.tar.xz",
+          "qrbill.r76924.tar.xz"
+        ]
       },
       "dev-texlive/texlive-xetex-2025_p71515": {
         "containers_sha256": "297dc8f739f3b6adfe283550d6f33a5ba56092c73d26e48341ef8697c2d66ba2",
@@ -349,13 +431,16 @@
     "url": "https://texlive.info/tlnet-archive/2026/09/11/tlnet/tlpkg/texlive.tlpdb.xz",
     "collections": 39,
     "references": 11171,
-    "bin_targets": 174,
+    "bin_targets": 172,
     "packages": {
       "dev-texlive/texlive-basic-2026_p72890": {
         "containers_sha256": "51837b2d8ab204e3fedf906c87e47fa80e5626bace27af522af172c4082c37a0",
         "references": 62,
         "bin_targets": 2,
         "reviewed": [
+          "hyph-utf8.r79618.tar.xz",
+          "lua-alt-getopt.r78415.tar.xz",
+          "tex-ini-files.r78524.tar.xz",
           "tlshell.r78053.tar.xz"
         ]
       },
@@ -366,6 +451,8 @@
         "reviewed": [
           "bib2gls.r76845.tar.xz",
           "bibcop.r80125.tar.xz",
+          "biblatex-apa.r76158.tar.xz",
+          "biblatex-ext.r79072.tar.xz",
           "bibtexperllibs.r79466.tar.xz",
           "citation-style-language.r78491.tar.xz",
           "crossrefware.r79457.tar.xz"
@@ -399,6 +486,7 @@
           "pdfbook2.r76924.tar.xz",
           "pdfcrop.r79461.tar.xz",
           "pdftex-quiet.r49169.tar.xz",
+          "ppmcheckpdf.r74165.tar.xz",
           "pythontex.r77873.tar.xz",
           "runtexshebang.r68882.tar.xz",
           "show-pdf-tags.r77604.tar.xz",
@@ -422,8 +510,12 @@
         "references": 45,
         "bin_targets": 2,
         "reviewed": [
+          "context-cyrillicnumbers.r47085.tar.xz",
           "context-handlecsv.r76721.tar.xz",
           "context-legacy.r80212.tar.xz",
+          "context-squares.r77881.tar.xz",
+          "context-sudoku.r77880.tar.xz",
+          "context-transliterator.r61127.tar.xz",
           "context.r80212.tar.xz"
         ]
       },
@@ -432,6 +524,8 @@
         "references": 828,
         "bin_targets": 0,
         "reviewed": [
+          "fontawesome6.r79929.tar.xz",
+          "fontawesome7.r79928.tar.xz",
           "fontscripts.r79461.tar.xz"
         ]
       },
@@ -459,6 +553,7 @@
         "references": 155,
         "bin_targets": 1,
         "reviewed": [
+          "rpgicons.r78857.tar.xz",
           "wargame.r72903.tar.xz"
         ]
       },
@@ -530,7 +625,10 @@
       "dev-texlive/texlive-langgreek-2026_p65038": {
         "containers_sha256": "02b12a1704a01ed942a48fb4610b4b6de9d076548794c5d3e2e428067b854454",
         "references": 58,
-        "bin_targets": 1
+        "bin_targets": 1,
+        "reviewed": [
+          "greek-fontenc.r77682.tar.xz"
+        ]
       },
       "dev-texlive/texlive-langitalian-2026_p79075": {
         "containers_sha256": "5fa6020e4f1c85d799eca65bd9531ec497103006e711d6f3172636b8d54b28b1",
@@ -543,6 +641,8 @@
         "bin_targets": 6,
         "reviewed": [
           "convbkmk.r49252.tar.xz",
+          "jlreq.r79733.tar.xz",
+          "kanbun.r77682.tar.xz",
           "luatexja.r80041.tar.xz",
           "ptex-fontmaps.r65953.tar.xz",
           "uptex-fonts.r74119.tar.xz"
@@ -551,7 +651,10 @@
       "dev-texlive/texlive-langkorean-2026_p54074": {
         "containers_sha256": "958019fe2fa5bd2e711178346f875897738d4bd88685d4f6a9a5602329cf6a32",
         "references": 24,
-        "bin_targets": 3
+        "bin_targets": 3,
+        "reviewed": [
+          "kotex-utils.r79618.tar.xz"
+        ]
       },
       "dev-texlive/texlive-langother-2026_p80200": {
         "containers_sha256": "8e510af214238ffc0297b759317a65fc30ad958ddbea808d7afe13e3425d7c1f",
@@ -578,22 +681,34 @@
         "references": 174,
         "bin_targets": 1,
         "reviewed": [
-          "lua-uni-algos.r76195.tar.xz"
+          "lua-uni-algos.r76195.tar.xz",
+          "mptopdf.r80212.tar.xz",
+          "pdfmanagement.r79164.tar.xz"
         ]
       },
       "dev-texlive/texlive-latexextra-2026_p80217": {
         "containers_sha256": "528a40516640576105f28d1ab2c882514f1b54ab9d847a8c3d0f7b44ec9eae09",
         "references": 4314,
-        "bin_targets": 18,
+        "bin_targets": 16,
         "reviewed": [
+          "axessibility.r77682.tar.xz",
           "bookshelf.r72521.tar.xz",
+          "changes.r79618.tar.xz",
+          "codehigh.r78632.tar.xz",
+          "fixtounicode.r78112.tar.xz",
+          "fmtcount.r77682.tar.xz",
           "l3build.r80222.tar.xz",
           "lua-physical.r59138.tar.xz",
           "luatodonotes.r77682.tar.xz",
+          "media4svg.r76924.tar.xz",
           "media9.r76924.tar.xz",
           "pagelayout.r71937.tar.xz",
+          "prettytok.r76924.tar.xz",
+          "pythonimmediate.r76924.tar.xz",
+          "returntogrid.r48485.tar.xz",
           "splitindex.r79618.tar.xz",
-          "wallcalendar.r79618.tar.xz"
+          "wallcalendar.r79618.tar.xz",
+          "whatsnote.r76836.tar.xz"
         ]
       },
       "dev-texlive/texlive-latexrecommended-2026_p78568": {
@@ -612,26 +727,57 @@
         "bin_targets": 3,
         "reviewed": [
           "barracuda.r63708.tar.xz",
+          "bezierplot.r72750.tar.xz",
           "blopentype.r69080.tar.xz",
           "checkcites.r79618.tar.xz",
+          "chickenize.r78415.tar.xz",
           "chinese-jfm.r57758.tar.xz",
+          "cloze.r75681.tar.xz",
+          "cstypo.r41986.tar.xz",
+          "enigma.r29802.tar.xz",
+          "farbe.r75449.tar.xz",
           "gitinfo-lua.r78348.tar.xz",
+          "ideavault.r74773.tar.xz",
+          "kkluaverb.r79443.tar.xz",
+          "kksymbols.r80035.tar.xz",
+          "linebreaker.r77682.tar.xz",
+          "lparse.r78101.tar.xz",
           "lua-placeholders.r79056.tar.xz",
+          "lua-tinyyaml.r73671.tar.xz",
           "lua-uca.r74807.tar.xz",
           "lua-visual-debug.r78797.tar.xz",
+          "lua-widow-control.r77682.tar.xz",
           "luacas.r67247.tar.xz",
           "luahyperbolic.r78431.tar.xz",
+          "luakeys.r78101.tar.xz",
           "lualibs.r78415.tar.xz",
+          "luamathalign.r77682.tar.xz",
           "luamml.r79442.tar.xz",
+          "luamplib.r80198.tar.xz",
+          "luaoptions.r79068.tar.xz",
           "luaotfload.r74324.tar.xz",
+          "luapackageloader.r54779.tar.xz",
           "luatexko.r80118.tar.xz",
           "luavlna.r77682.tar.xz",
           "luaxml.r78101.tar.xz",
+          "minim-math.r73816.tar.xz",
+          "minim-mp.r78415.tar.xz",
+          "minim-pdf.r77682.tar.xz",
+          "minim-xmp.r73816.tar.xz",
           "minim.r73816.tar.xz",
+          "nodetree.r76924.tar.xz",
+          "parstat.r80132.tar.xz",
+          "penlight.r73362.tar.xz",
+          "piton.r79971.tar.xz",
+          "plantuml.r79512.tar.xz",
           "pyluatex.r78739.tar.xz",
+          "scikgtex.r66764.tar.xz",
+          "selnolig.r77682.tar.xz",
           "semesterplannerlua.r71322.tar.xz",
           "spelling.r73571.tar.xz",
-          "texfindpkg.r72937.tar.xz"
+          "texfindpkg.r72937.tar.xz",
+          "typewriter.r73877.tar.xz",
+          "uninormalize.r78101.tar.xz"
         ]
       },
       "dev-texlive/texlive-mathscience-2026_p80156": {
@@ -639,8 +785,10 @@
         "references": 778,
         "bin_targets": 2,
         "reviewed": [
+          "cartonaugh.r59938.tar.xz",
           "eolang.r79939.tar.xz",
-          "jupynotex.r75037.tar.xz"
+          "jupynotex.r75037.tar.xz",
+          "lua-regression.r74969.tar.xz"
         ]
       },
       "dev-texlive/texlive-metapost-2026_p78867": {
@@ -653,7 +801,10 @@
         "references": 80,
         "bin_targets": 6,
         "reviewed": [
-          "gregoriotex.r79618.tar.xz"
+          "fretplot.r78741.tar.xz",
+          "gregoriotex.r79618.tar.xz",
+          "lyluatex.r79159.tar.xz",
+          "pmxchords.r73868.tar.xz"
         ]
       },
       "dev-texlive/texlive-pictures-2026_p80119": {
@@ -664,8 +815,12 @@
           "lua-tikz3dtools.r79289.tar.xz",
           "memoize.r73025.tar.xz",
           "pgfplots.r80105.tar.xz",
+          "pixelart.r66012.tar.xz",
           "puyotikz.r57254.tar.xz",
-          "tkz-elements.r78679.tar.xz"
+          "tikz-feynman.r79618.tar.xz",
+          "tikztosvg.r60289.tar.xz",
+          "tkz-elements.r78679.tar.xz",
+          "wordcloud.r77682.tar.xz"
         ]
       },
       "dev-texlive/texlive-plaingeneric-2026_p79318": {
@@ -685,13 +840,18 @@
       "dev-texlive/texlive-publishers-2026_p80213": {
         "containers_sha256": "899c629842b22872fc9f2b40a4860552490a0bab4d0853cc5eb057d144f7f1f5",
         "references": 846,
-        "bin_targets": 0
+        "bin_targets": 0,
+        "reviewed": [
+          "jsonresume.r77560.tar.xz",
+          "qrbill.r76924.tar.xz"
+        ]
       },
       "dev-texlive/texlive-xetex-2026_p78834": {
         "containers_sha256": "988b3c371cda3216cf2dfb3b18e3c85a3d6c8d218727c7a13a77b85ee2cb70df",
         "references": 94,
         "bin_targets": 2,
         "reviewed": [
+          "ctex.r79993.tar.xz",
           "xetex.r80015.tar.xz"
         ]
       }

@@ -4256,7 +4256,6 @@ DEPEND="
 "
 
 TEXLIVE_MODULE_BINSCRIPTS="
-	texmf-dist/scripts/authorindex/authorindex
 	texmf-dist/scripts/bookshelf/bookshelf-listallfonts
 	texmf-dist/scripts/bookshelf/bookshelf-mkfontsel
 	texmf-dist/scripts/exceltex/exceltex
@@ -4267,7 +4266,6 @@ TEXLIVE_MODULE_BINSCRIPTS="
 	texmf-dist/scripts/pagelayout/textestvis
 	texmf-dist/scripts/perltex/perltex.pl
 	texmf-dist/scripts/pygmentex/pygmentex.py
-	texmf-dist/scripts/splitindex/splitindex.pl
 	texmf-dist/scripts/svn-multi/svn-multi.pl
 	texmf-dist/scripts/typog/typog-grep.pl
 	texmf-dist/scripts/vpe/vpe.pl
@@ -4276,6 +4274,30 @@ TEXLIVE_MODULE_BINSCRIPTS="
 	texmf-dist/scripts/yplan/yplan
 "
 
+src_prepare() {
+	default
+
+	# Follow TeX Live r81800 and r81806 for these scripts. Keep the TeX
+	# inputs needed by acroterm and langscibook. Verified 2027-01-01.
+	local script
+	for script in authorindex/authorindex splitindex/{splitindex.pl,splitindex.tlu,splitindex_main.tlu}; do
+		if use doc; then
+			install -Dm0644 "texmf-dist/scripts/${script}" "texmf-dist/doc/latex/${script}" || die
+		fi
+		rm "texmf-dist/scripts/${script}" || die
+	done
+	rmdir texmf-dist/scripts/{authorindex,splitindex} || die
+	if use doc; then
+		mv texmf-dist/doc/man/man1/splitindex.{1,man1.pdf} texmf-dist/doc/latex/splitindex/ || die
+	fi
+}
+
 pkg_postinst() {
+	texlive-module_pkg_postinst
+
+	if [[ -n ${REPLACING_VERSIONS} ]]; then
+		elog "TeX Live retired the authorindex and splitindex commands."
+		elog "Review build rules that invoke them. The TeX input files remain installed."
+	fi
 	optfeature "Install for SVG (Scalable Vector Graphics) support" media-gfx/inkscape
 }
