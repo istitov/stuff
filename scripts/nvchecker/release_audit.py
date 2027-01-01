@@ -13,6 +13,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import therock
 from nvtemplate_audit import matches, transform
 from packaging.version import InvalidVersion, Version
 from tree_baseline import _released_ebuilds
@@ -24,6 +25,7 @@ ROOT = HERE.parents[1]
 ALERTS = {
     "withdrawn": "Withdrawn PyPI releases",
     "maintenance": "Maintenance updates",
+    "artifact": "AMD binary releases and installer revisions",
     "failed": "Release history fetch failures",
 }
 
@@ -257,6 +259,9 @@ def scan(config, root, gentoo, latest, jobs):
             continue
         pvs = shipped(root, atom)
         if not pvs:
+            continue
+        if atom == therock.PACKAGE:
+            rows.extend(therock.check(root, branches(pvs, atom), get))
             continue
         key = source(conf)
         if key is None or (key[0] != "pypi" and not branches(pvs, atom)):

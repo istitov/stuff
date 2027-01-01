@@ -903,39 +903,11 @@ SPECIAL_SOURCES: dict[str, dict[str, object]] = {
         "url": "https://gwyddion.net/download.php",
         "regex": r"gwyddion-(3\.[0-9]+(?:\.[0-9]+)?)\.tar\.xz",
     },
-    # therock-bin must track the RELEASE runfile line, because that is what
-    # the ebuild fetches:
-    #   repo.radeon.com/rocm/installer/rocm-runfile-installer/rocm-rel-${PV%.*}/
-    #     rocm-installer-${PV}-${MY_BUILD}.run
-    #
-    # It previously scraped the nightly CDN (rocm.nightlies.amd.com/tarball/)
-    # for `therock-dist-linux-<arch>-X.Y.ZaYYYYMMDD`, rewritten to
-    # `_alphaYYYYMMDD`.  Those two lines can never converge: the tree ships a
-    # release PV (7.14.0) while the tracker reported a nightly
-    # (7.14.0_alpha20260612), so the entry produced a permanent tree-is-ahead
-    # `<-` noise line in every drift run and could never signal a real bump.
-    # It stayed silent through the entire 7.14 -> 10.0 renumbering, while
-    # rocm-installer-10.0.0-4.run was already published.
-    # verified 2026-08-27.
-    #
-    # Track ROCm/TheRock's own `therock-X.Y` tag line, which is the release
-    # series the runfile directory mirrors (therock-7.14 <-> rocm-rel-7.14,
-    # therock-10.0 <-> rocm-rel-10.0).  The tag carries only X.Y, so append
-    # `.0` for the PV: AMD ships X.Y.0 runfiles and keeps the installer
-    # revision separate in MY_BUILD (the `-N` suffix), which is a revbump, not
-    # a version bump, and is deliberately not tracked here.
-    #
-    # include_regex pins the therock-* line specifically.  The repo also
-    # carries `rocm-*` tags and dated `pytorch-triage/*` tags; per
-    # [[project_rocm_therock_tag_lines_are_separate]] those are NOT the same
-    # series and must not be mixed in.
-    #
-    # CAVEAT when this fires: a therock-X.Y tag can appear before the matching
-    # rocm-installer-X.Y.0-N.run is published, so confirm the runfile exists at
-    # repo.radeon.com/rocm/installer/rocm-runfile-installer/rocm-rel-X.Y/
-    # before bumping -- same tag-leads-artifact race that held darktable 5.6.1
-    # for a day. verified 2026-08-27: therock-10.0 tag and
-    # rocm-installer-10.0.0-4.run are both live.
+    # New lines follow stable therock-X.Y tags. Nightly builds, rocm-*
+    # tags and pytorch-triage/* use different version schemes. Check
+    # published files before bumping, as tags can lead the binaries.
+    # release_audit.py checks each retained X.Y against AMD's installer
+    # or SDK tarball index for patches and reissues. Verified 2027-01-01.
     "dev-util/therock-bin": {
         "source": "github",
         "github": "ROCm/TheRock",

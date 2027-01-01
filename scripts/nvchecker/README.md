@@ -149,7 +149,7 @@ feeds without a keyfile. `--jobs` limits concurrent requests (default 6).
 The local runner uses `portageq` when available. Set
 `STUFF_NVCHECKER_GENTOO` to select another Gentoo checkout.
 
-The short report has three independent sections.
+The short report has four independent sections.
 
 - **Withdrawn PyPI releases** checks every shipped revision against the
   project release list, including versions older than the newest patch.
@@ -161,6 +161,17 @@ The short report has three independent sections.
   on the same line. A newer line in Gentoo cannot hide the update.
   Both runners pass `--newver` to avoid repeating an ordinary upstream
   update already covered by nvchecker.
+- **AMD binary releases and installer revisions** covers each retained
+  `dev-util/therock-bin` line. The primary GitHub watch follows new
+  `therock-X.Y` tags. The companion reads the [AMD installer
+  directories](https://repo.radeon.com/rocm/installer/rocm-runfile-installer/)
+  and [stable SDK tarballs](https://stable.repo.amd.com/rocm/core/tarball/).
+  It compares actual filenames with the package Manifest. A new
+  `X.Y.Z` is a patch candidate. A higher `-N` for the same installer
+  version calls for checking `MY_BUILD` and a possible revision bump.
+  Review missing files and incomplete GPU family coverage before
+  updating. The listing check does not download the binaries or detect
+  changes to the bytes of a file under the same name.
 - **Release history fetch failures** lists lookups that need a retry.
   One unavailable source does not discard other results.
 
