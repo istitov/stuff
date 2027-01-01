@@ -143,3 +143,43 @@ class ReviewTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "hashed archive"):
                     ci.fetch_sample(root)
                 curl.assert_not_called()
+
+
+class MaskTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / "profiles").mkdir()
+        self.mask = self.root / "profiles/package.mask"
+        package = self.root / "cat/pkg"
+        package.mkdir(parents=True)
+        (package / "pkg-1-r2.ebuild").touch()
+        (package / "pkg-9999.ebuild").touch()
+
+    def test_overlay_masks(self):
+        self.assertEqual(list(ci.exact_mask_errors(Path(__file__).resolve().parents[2])), [])
+
+    def test_stale_revision(self):
+        self.mask.write_text("# comments ignored\n=cat/pkg-1-r1\n=cat/pkg-1-r2\n=cat/pkg-9999\n")
+        errors = list(ci.exact_mask_errors(self.root))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("=cat/pkg-1-r1", errors[0])
+
+    def test_ranges_are_not_exact_pins(self):
+        self.mask.write_text("cat/pkg\n<cat/pkg-1\n~cat/pkg-2\n=cat/pkg-3*\n")
+        self.assertEqual(list(ci.exact_mask_errors(self.root)), [])
+
+    def test_external_revision_requires_both_packages(self):
+        self.mask.write_text("=x11-libs/qscintilla-2.14.1-r2\n")
+        self.assertTrue(list(ci.exact_mask_errors(self.root)))
+        local = self.root / "x11-libs/qscintilla"
+        local.mkdir(parents=True)
+        (local / "qscintilla-2.14.1-r1.ebuild").touch()
+        self.assertEqual(list(ci.exact_mask_errors(self.root)), [])
+        gentoo = self.root / "gentoo"
+        self.assertTrue(list(ci.exact_mask_errors(self.root, gentoo)))
+        target = gentoo / "x11-libs/qscintilla"
+        target.mkdir(parents=True)
+        (target / "qscintilla-2.14.1-r2.ebuild").touch()
+        self.assertEqual(list(ci.exact_mask_errors(self.root, gentoo)), [])

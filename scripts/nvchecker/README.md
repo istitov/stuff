@@ -233,9 +233,13 @@ python3 scripts/nvchecker/security_audit.py \
     --json /tmp/stuff-advisories.json --fail-on-unmasked
 ```
 
-The weekly and manually dispatched workflow runs a separate read-only
-job. It publishes the full JSON artifact and fails if a feed fails or an
-unmasked match lacks a reviewed mitigation or a pin fails validation.
+The read-only advisory job runs on relevant pull requests and pushes to
+`master`, including edits to `profiles/package.mask`, as well as weekly
+and manual runs. It checks all released ebuilds so a mask change alone
+can expose an advisory. A failed feed, invalid pin or unmitigated
+unmasked match fails the job. Download `advisories.json` from the
+`security-advisories` artifact to inspect the full result. Only weekly
+and manual runs use the GitHub token to check upstream backport changes.
 The local `run.sh` stores
 `advisories.json` in the state directory and prints unresolved matches
 on each run until addressed. A feed failure there exits nonzero but
@@ -421,8 +425,8 @@ filter rules before treating the remaining list as complete.
 ## CI runner
 
 The same `nvchecker.toml` is consumed by `.github/workflows/nvchecker.yml`.
-Pull requests and relevant pushes run a cheap config-drift gate: the workflow
-regenerates `nvchecker.toml` and fails if the committed result is stale. A
+Alongside the advisory check, pull requests and relevant pushes run
+the offline tests and regenerate `nvchecker.toml`. A stale file fails CI. A
 weekly upstream scan runs on Mondays at 06:00 UTC. It builds its baseline from
 current ebuild PVs (via `tree_baseline.py`) rather than persisting last week's
 upstream snapshot, so it answers a different question. It also passes a sparse

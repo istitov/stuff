@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from inventory import inventory, manifest, sources, verify
+from portage.dep import Atom
 
 SAMPLE = (
     "dev-python/blis",
@@ -134,9 +135,41 @@ def failures(kind, rows):
             yield f"{row['package']}-{row['version']} {row['backend']} {row['python']}: {row['direct_check']}"
 
 
+# This mask keeps Gentoo's Qt6-only revision from replacing the local
+# Qt5 provider. Check the external target whenever Gentoo is available.
+GENTOO_MASKS = {"=x11-libs/qscintilla-2.14.1-r2"}
+
+
+def exact_mask_errors(root, gentoo=None):
+    """Catch obsolete exact masks, including a revision left behind by a bump."""
+    for line in (root / "profiles/package.mask").read_text().splitlines():
+        text = line.partition("#")[0].strip()
+        if not text:
+            continue
+        atom = Atom(text)
+        if atom.operator != "=":
+            continue
+        local = root / atom.cp
+        if not any(local.glob("*.ebuild")):
+            yield f"{text} has no local package"
+            continue
+        external = text in GENTOO_MASKS
+        if external and gentoo is None:
+            continue
+        directory = (gentoo if external else root) / atom.cp
+        category = atom.cp.split("/")[0]
+        if not any(atom.without_slot.match(f"{category}/{file.stem}")
+                   for file in directory.glob("*.ebuild")):
+            repo = "gentoo" if external else "stuff"
+            yield f"{text} no longer matches an ebuild in ::{repo}. Review profiles/package.mask"
+
+
 def run(output, gentoo, distdir):
     output.mkdir(parents=True, exist_ok=True)
     failed = False
+    for error in exact_mask_errors(Path("."), gentoo):
+        print(error, file=sys.stderr)
+        failed = True
     for kind in ("retention", "use_matrix", "ml_stack", "dependencies", "patches"):
         report = output / f"{kind}.tsv"
         args = (

@@ -5,12 +5,13 @@ on:
   schedule:
     # Weekly: Mondays at 06:00 UTC.
     - cron: "0 6 * * 1"
-  # Only offline tests and config regeneration run on PRs and pushes.
+  # Changes run offline QA and the read-only published advisory check.
   push:
     branches: [master]
     paths:
       - '*/**.ebuild'
       - '*/*/Manifest'
+      - 'profiles/package.mask'
       - '*/*/files/**'
       - 'scripts/nvchecker/**'
       - 'scripts/qa/**'
@@ -20,6 +21,7 @@ on:
     paths:
       - '*/**.ebuild'
       - '*/*/Manifest'
+      - 'profiles/package.mask'
       - '*/*/files/**'
       - 'scripts/nvchecker/**'
       - 'scripts/qa/**'
@@ -202,8 +204,8 @@ jobs:
           label: texlive-snapshot
           comment: The TeX Live snapshot and advisory checks are clear.
 
+  # Scan the resulting tree, including packages exposed by a mask change.
   security-scan:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -229,9 +231,11 @@ jobs:
             --json "$RUNNER_TEMP/advisories.json" --fail-on-unmasked \
             | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Monitor upstream backport changes
+        if: >-
+          ${{ !cancelled() &&
+          (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        if: success() || failure()
         run: |
           set -euo pipefail
           python3 scripts/nvchecker/backport_watch.py --json "$RUNNER_TEMP/backports.json" \
@@ -242,7 +246,7 @@ jobs:
           name: security-advisories
           path: |
             ${{ runner.temp }}/advisories.json
-            ${{ runner.temp }}/backports.json
+            ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && format('{0}/backports.json', runner.temp) || '' }}
           if-no-files-found: error
 
   drift-scan:

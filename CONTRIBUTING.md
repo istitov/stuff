@@ -190,9 +190,10 @@ repeating it:
   triggers an immediate full validation. The diff and repo-wide jobs also
   run `scripts/pkgcheck/amd64-solvable.py`, and changes under
   `scripts/pkgcheck/` trigger the workflow.
-- `.github/workflows/nvchecker.yml` checks on pull requests and relevant
-  pushes that the generated `nvchecker.toml` is current, and runs a weekly
-  upstream drift scan.
+- `.github/workflows/nvchecker.yml` checks the generated configuration,
+  exact package masks and published advisories on relevant pull requests
+  and pushes to `master`. Run the [advisory check](scripts/nvchecker/README.md#security-advisories)
+  after a bump or mask change. The full upstream version scan runs weekly.
 - `.github/workflows/dusty.yml` runs quarterly and reports packages
   untouched for more than 60 days.
 - `.github/workflows/actionlint.yml` lints the workflow files when they

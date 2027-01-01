@@ -60,8 +60,9 @@ cadence.
 The [advisory checker](scripts/nvchecker/README.md#security-advisories)
 compares released ebuilds with Gentoo GLSAs and public OSV records for
 mapped PyPI releases and source commits, including selected bundled
-components. The weekly version workflow reports matches for
-review. Maintainers verify applicability, consumer constraints and the
+components. The workflow checks relevant pull requests and pushes
+to `master`, including mask changes. Weekly and manual runs also
+check upstream backport status. Maintainers verify applicability, consumer constraints and the
 packaged fix before recording a backport or masking a vulnerable release.
 
 ## Response expectations
