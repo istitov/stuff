@@ -441,7 +441,7 @@ def source_subdir(text):
     return match[1]
 
 
-def classify(parts, files, *, replay=False, subdir=None, normalize=()):
+def classify(parts, files, *, replay=False, subdir=None, normalize=(), roots=None):
     if not parts:
         return "unsupported", "deletion or nonstandard diff"
     results = []
@@ -473,6 +473,8 @@ def classify(parts, files, *, replay=False, subdir=None, normalize=()):
             continue
         if len(paths) != 1:
             return ("ambiguous" if paths else "target-unavailable"), names[0]
+        if roots is not None:
+            roots.add(paths[0].removesuffix(name))
         content = working[paths[0]]
         relative = f"{subdir}/{name}" if subdir else name
         if name in normalize and relative in (paths[0], paths[0].partition("/")[2]):
@@ -504,6 +506,21 @@ def classify(parts, files, *, replay=False, subdir=None, normalize=()):
     return verdict, ", ".join(details)
 
 
+def resolve_stack(rows):
+    """Prefer a complete replay under the default S over unrelated basenames."""
+    if not any(row["status"] == "ambiguous" for row in rows):
+        return
+    winners = []
+    for row in rows:
+        hits = row["_hits"]
+        if len(hits) != 1 or hits[0] is None:
+            return
+        winners.append(hits[0])
+    if len({archive for archive, _, _ in winners}) == 1:
+        for row, (archive, status, note) in zip(rows, winners):
+            row.update(archive=archive, status=status, detail=note)
+
+
 def audit(root, distdirs, packages=()):
     records = []
     copies = collections.defaultdict(set)
@@ -511,6 +528,8 @@ def audit(root, distdirs, packages=()):
     patches = {}
     seen = set()
     subdirs = {}
+    default_roots = {}
+    stacks = collections.defaultdict(list)
     # Group requests by archive digest to scan shared tarballs once.
     jobs = collections.defaultdict(list)
     for cpv, path, meta in inventory(root):
@@ -549,11 +568,14 @@ def audit(root, distdirs, packages=()):
                 if re.search(r"\.(?:tar(?:\.(?:gz|xz|bz2|zst))?|tgz|tbz2|zip|whl)$", n)
             }
         )
-        # A Git checkout may have supplementary tarballs (e.g. AOTriton).
+        # A Git checkout may have supplementary tarballs.
         # Their generic paths such as CMakeLists.txt do not represent the checkout.
         live = "live" in meta.get("PROPERTIES", "").split()
         if live:
             archives = []
+        key = cpv.cp, cpv.version
+        if len(archives) > 1 and not re.search(r"\bS\+?=", text):
+            default_roots[key] = re.sub(r"-r\d+$", "", path.stem) + "/"
         for step in steps:
             f = folder / step.name
             row = {
@@ -565,6 +587,9 @@ def audit(root, distdirs, packages=()):
                 "status": "vcs" if live else "uncached" if archives else "no-tarball",
             }
             records.append(row)
+            if step.ordered and key in default_roots:
+                row["_hits"] = []
+                stacks[key].append(row)
             for n in archives:
                 if n not in available:
                     raise ValueError(f"Missing Manifest entry for {n}")
@@ -622,16 +647,31 @@ def audit(root, distdirs, packages=()):
                 previous = key
                 stack = files.copy()
                 blocked = False
+                expected = default_roots.get(key)
+                has_root = expected and any(path.startswith(expected) for path in files)
             parts = patches[row["patch"]][0]
             selected = row["_step"].ordered
             replay = selected and not blocked
+            roots = set()
             status, note = classify(
                 parts,
                 stack if replay else files,
                 replay=replay,
                 subdir=subdirs[key],
                 normalize=row["_step"].normalize,
+                roots=roots,
             )
+            # A competing match, reverse application or fuzz in another
+            # tree blocks a decision even if the default tree looks good.
+            if (
+                "_hits" in row
+                and status not in {"target-unavailable", "unsupported"}
+                and (has_root or status not in {"ambiguous", "no-match"})
+            ):
+                primary = (
+                    replay and roots == {expected} and status in {"clean", "offset"}
+                )
+                row["_hits"].append((name, status, note) if primary else None)
             if selected:
                 if blocked:
                     note = f"pristine after unresolved predecessor. {note}".strip()
@@ -656,6 +696,8 @@ def audit(root, distdirs, packages=()):
                     archive=row["archive"] + ", " + name,
                     detail="multiple matching sources",
                 )
+    for rows in stacks.values():
+        resolve_stack(rows)
     unreferenced = patches.keys() - {r["patch"] for r in records}
     for f in unreferenced:
         relative = f.relative_to(root)
@@ -670,6 +712,7 @@ def audit(root, distdirs, packages=()):
     for row in records:
         f = row["patch"]
         row.pop("_step", None)
+        row.pop("_hits", None)
         _, (state, links), digest = patches[f]
         relative = str(f.relative_to(root))
         row.update(

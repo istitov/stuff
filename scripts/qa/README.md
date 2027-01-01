@@ -94,6 +94,11 @@ python3 scripts/qa/retention.py --gentoo /var/db/repos/gentoo > ../retention.tsv
   array in order on temporary copies of bounded regular files from verified
   tarballs, ZIP archives or wheels. A literal subdirectory in
   `S="${WORKDIR}/<source>/<subdir>"` can disambiguate a matching target.
+  When multiple cached archives contain the same filenames and the recipe
+  leaves `S` at its default, the checker looks for a complete ordered replay
+  in one `${P}/` tree. It accepts clean matches and line offsets there if
+  other trees only have unrelated or ambiguous paths. A competing successful
+  application, reverse match or fuzz keeps the result ambiguous.
   The checker handles simple file additions and prepends in memory.
   Each version starts fresh. If a patch fails or its targets cannot
   be resolved, subsequent patches are checked against pristine sources and

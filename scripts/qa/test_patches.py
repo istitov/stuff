@@ -366,6 +366,76 @@ src_prepare() {
             f"DIST {archive.name} {archive.stat().st_size} SHA512 {hashlib.sha512(archive.read_bytes()).hexdigest()}\n"
         )
 
+    def multi_archive(self, trees, text='PATCHES=( "${FILESDIR}/a.patch" )'):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_source(root, "pkg", text)
+            folder = root / "dev-libs/pkg"
+            if "b.patch" in text:
+                (folder / "files/b.patch").write_bytes(
+                    PATCH.replace(b"code.c", b"two.c")
+                )
+            cache = root / "metadata/md5-cache/dev-libs/pkg-1"
+            urls, entries = [], []
+            for name, members in trees.items():
+                archive = root / name
+                with tarfile.open(archive, "w") as tar:
+                    for path, data in members.items():
+                        info = tarfile.TarInfo(path)
+                        info.size = len(data)
+                        tar.addfile(info, io.BytesIO(data))
+                urls.append(f"https://example.org/{name}")
+                digest = hashlib.sha512(archive.read_bytes()).hexdigest()
+                entries.append(f"DIST {name} {archive.stat().st_size} SHA512 {digest}")
+            cache.write_text(
+                cache.read_text().split("SRC_URI=")[0] + "SRC_URI=" + " ".join(urls)
+            )
+            (folder / "Manifest").write_text("\n".join(entries) + "\n")
+            return audit(root, [root])
+
+    def test_default_source_beats_unrelated_paths_in_either_order(self):
+        extra = {"tool/a/code.c": b"unrelated", "tool/b/code.c": b"unrelated"}
+        for name in ("a.tar", "z.tar"):
+            trees = {
+                name: {"pkg-1/code.c": SOURCE},
+                "lib.tar": {"lib/code.c": b"other"},
+                "tool.tar": extra,
+            }
+            (row,) = self.multi_archive(trees)
+            self.assertEqual((row["archive"], row["status"]), (name, "clean"))
+
+    def test_do_not_hide_competing_archives(self):
+        for other in (
+            {"lib/code.c": SOURCE},
+            {"lib/code.c": SOURCE.replace(b"old", b"new")},
+            {"pkg-1/code.c": b"different release"},
+        ):
+            (row,) = self.multi_archive(
+                {"pkg.tar": {"pkg-1/code.c": SOURCE}, "b.tar": other}
+            )
+            self.assertEqual(row["status"], "ambiguous")
+
+    def test_no_default_source_guess_for_overrides_or_vendored_copies(self):
+        patch = 'PATCHES=( "${FILESDIR}/a.patch" )'
+        for text, path in (
+            (patch, "vendor/pkg-1/code.c"),
+            ('S="${WORKDIR}/vendor"\n' + patch, "pkg-1/code.c"),
+        ):
+            trees = {"a.tar": {path: SOURCE}, "b.tar": {"lib/code.c": b"other"}}
+            (row,) = self.multi_archive(trees, text)
+            self.assertEqual(row["status"], "ambiguous")
+
+    def test_do_not_combine_a_stack_across_archives(self):
+        text = 'PATCHES=( "${FILESDIR}/a.patch" "${FILESDIR}/b.patch" )'
+        rows = self.multi_archive(
+            {
+                "a.tar": {"pkg-1/code.c": SOURCE},
+                "b.tar": {"lib/code.c": b"other", "lib/two.c": SOURCE},
+            },
+            text,
+        )
+        self.assertEqual(rows[0]["status"], "ambiguous")
+
     def test_unreadable_source_keeps_other_results(self):
         from inventory import verify
 
