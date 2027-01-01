@@ -18,6 +18,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
 
+PATCHES=( "${FILESDIR}/tyro-1.0.15-shtab-1.14.patch" )
+
 # Flax and PyTorch belong only to the optional dev-nn extra.
 RDEPEND="
 	>=dev-python/docstring-parser-0.16[${PYTHON_USEDEP}]
