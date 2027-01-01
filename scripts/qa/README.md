@@ -78,9 +78,8 @@ mirror even when its declared upstream URL fails.
 Run `python3 -m unittest discover -s scripts/qa -p test_ci.py` to check
 exact package masks offline. When replacing an ebuild, review whether
 the replacement is still affected before changing its mask. Version
-ranges may intentionally cover future releases. The Qt 6 QScintilla
-mask targets a Gentoo revision, so the offline test checks the local
-provider and `ci.py --gentoo` also verifies the masked Gentoo revision.
+ranges may intentionally cover future releases. A repository mask
+here only applies to ::stuff. A matching Gentoo revision cannot satisfy it.
 The [online advisory check](../nvchecker/README.md#security-advisories)
 independently tests the resulting release set.
 

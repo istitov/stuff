@@ -170,16 +170,11 @@ class MaskTests(unittest.TestCase):
         self.mask.write_text("cat/pkg\n<cat/pkg-1\n~cat/pkg-2\n=cat/pkg-3*\n")
         self.assertEqual(list(ci.exact_mask_errors(self.root)), [])
 
-    def test_external_revision_requires_both_packages(self):
+    def test_other_repository_cannot_satisfy_overlay_mask(self):
         self.mask.write_text("=x11-libs/qscintilla-2.14.1-r2\n")
-        self.assertTrue(list(ci.exact_mask_errors(self.root)))
         local = self.root / "x11-libs/qscintilla"
         local.mkdir(parents=True)
         (local / "qscintilla-2.14.1-r1.ebuild").touch()
-        self.assertEqual(list(ci.exact_mask_errors(self.root)), [])
-        gentoo = self.root / "gentoo"
-        self.assertTrue(list(ci.exact_mask_errors(self.root, gentoo)))
-        target = gentoo / "x11-libs/qscintilla"
-        target.mkdir(parents=True)
-        (target / "qscintilla-2.14.1-r2.ebuild").touch()
-        self.assertEqual(list(ci.exact_mask_errors(self.root, gentoo)), [])
+        errors = list(ci.exact_mask_errors(self.root))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("::stuff", errors[0])
