@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -34,5 +34,21 @@ RDEPEND="
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
 "
 
-# Tests require the unpackaged Stainless mock server.
-RESTRICT="test"
+BDEPEND="
+	~dev-python/hatchling-1.33.0[${PYTHON_USEDEP}]
+	test? (
+		>=dev-python/pytest-9.0.3[${PYTHON_USEDEP}]
+		>=dev-python/pytest-asyncio-1.4.0[${PYTHON_USEDEP}]
+	)
+"
+
+EPYTEST_PLUGINS=( pytest-asyncio )
+distutils_enable_tests pytest
+
+python_test() {
+	# Exercise serialization and the HTTPX2 mock transport without Stainless.
+	# Upstream addopts also starts a worker per CPU. Verified 2027-01-01.
+	epytest -o addopts= \
+		tests/test_{qs,transform,models,extract_files,files}.py \
+		tests/test_httpx2{,_base,_respx}.py
+}
