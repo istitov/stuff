@@ -20,10 +20,12 @@ S="${WORKDIR}"
 
 # This studio binary is AGPL-3-only; Apache-2.0 covers the separately packaged
 # Python library.
-LICENSE="AGPL-3"
+# The official ELF embeds Fira Code and four Hellix fonts. The latter
+# carry explicit all-rights-reserved notices. Verified 2027-01-01.
+LICENSE="AGPL-3 OFL-1.1 all-rights-reserved"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-RESTRICT="strip"
+RESTRICT="bindist mirror strip"
 
 # Dependencies follow DT_NEEDED, not the overdeclared Debian metadata, plus
 # libayatana-appindicator: the tray code dlopen()s it at startup and panics
