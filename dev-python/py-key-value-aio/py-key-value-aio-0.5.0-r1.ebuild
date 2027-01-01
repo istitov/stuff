@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=uv-build
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 
@@ -17,6 +17,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/beartype-0.20.0[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '>=dev-python/beartype-0.23.0[${PYTHON_USEDEP}]' python3_15)
 	>=dev-python/typing-extensions-4.15.0[${PYTHON_USEDEP}]
 	>=dev-python/cachetools-5.0.0[${PYTHON_USEDEP}]
 	>=dev-python/aiofile-3.12.3[${PYTHON_USEDEP}]
