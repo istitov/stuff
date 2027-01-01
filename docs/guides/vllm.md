@@ -36,42 +36,49 @@ Ollama from the [llama setup](llama-setup.md), and check current keywording with
 
 ## Quickstart
 
-With the overlay enabled ([Setup](../setup.md)), choose exactly one backend in
-`/etc/portage/package.use/vllm`. Every backend needs `sci-ml/caffe2` built with
-`distributed` and `gloo`, and the GPU backends need the same backend flag on
-the PyTorch packages vLLM depends on, plus a few non-default flags that
-`sci-ml/caffe2` requires; the blocks below include those lines. With the
-source-built `dev-python/triton` as the `virtual/triton` provider, also
-enable `dev-python/triton cuda` for NVIDIA.
+With the overlay enabled ([Setup](../setup.md)), copy one backend block into
+`/etc/portage/package.use/vllm`. Replace the entire block when switching backends.
+All three use PyTorch's distributed support and Gloo from `sci-ml/caffe2`.
+These examples target the base amd64 23.0 profile with testing keywords.
+Portage selects the matching `sci-ml/transformers` from `::stuff` without
+a package mask. Skip flags your profile already enables.
 
-vLLM needs the overlay's `sci-ml/transformers`, which matches the overlay's
-single-implementation `sci-ml/tokenizers`. The `::gentoo` copy asks for the
-`::gentoo` tokenizers instead and the two cannot be installed together, so mask
-it:
-
-```text title="/etc/portage/package.mask/vllm"
-sci-ml/transformers::gentoo
-```
+The GPU examples use the default source provider, `dev-python/triton`.
+If you already use `dev-python/triton-bin`, set `virtual/triton triton-wheel`
+to stay on the GPU wheel and omit the `dev-python/triton cuda` line.
+Leave `cpu` disabled on `virtual/triton` for both GPU backends.
 
 ### CPU
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cpu
+virtual/triton cpu
 sci-ml/caffe2 distributed gloo
 dev-python/mistral-common image
 media-libs/opencv python
 ```
+
+The CPU flag on `virtual/triton` selects `dev-python/triton-cpu-bin`.
+If the host also exposes a GPU, set `TRITON_DEFAULT_BACKEND=cpu` when running vLLM.
 
 ### NVIDIA CUDA
 
 First follow
 [Check the GPU hardware version](hardware-targets.md#nvidia-find-the-compute-capability)
 and set `TORCH_CUDA_ARCH_LIST` for the installed GPU. With `package.env`,
-apply the environment to both `dev-python/vllm` and `sci-ml/caffe2`;
-the latter builds PyTorch's CUDA core.
+apply the environment to both `dev-python/vllm` and `sci-ml/caffe2`.
+The latter builds PyTorch's CUDA core.
+
+The FreeType and Cairo flags support the NVIDIA driver's graphical tools.
+For a headless system where you want to skip those tools, replace both
+lines with `x11-drivers/nvidia-drivers -tools`.
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm cuda
+dev-python/triton cuda
+media-libs/libglvnd X
+media-libs/freetype harfbuzz
+x11-libs/cairo X
 sci-ml/caffe2 cuda distributed gloo
 sci-ml/gloo cuda
 sci-ml/tensorpipe cuda
@@ -95,6 +102,7 @@ Then select the ROCm backend:
 
 ```text title="/etc/portage/package.use/vllm"
 dev-python/vllm rocm
+media-libs/libglvnd X
 sci-ml/caffe2 rocm distributed gloo
 sci-ml/gloo rocm
 sci-libs/hipBLAS rocsolver
@@ -160,21 +168,7 @@ Set `TORCH_CUDA_ARCH_LIST` as described in the
 [hardware-version guide](hardware-targets.md#nvidia-find-the-compute-capability)
 before building.
 
-```text title="/etc/portage/package.use/vllm"
-dev-python/vllm cuda
-sci-ml/caffe2 cuda distributed gloo
-sci-ml/gloo cuda
-sci-ml/tensorpipe cuda
-sci-ml/torchvision cuda
-sci-ml/torchcodec cuda
-dev-python/xgrammar cuda
-dev-util/nvidia-cuda-toolkit profiler
-dev-libs/cutlass tools
-dev-python/mistral-common image
-media-libs/opencv python
-sci-mathematics/z3 python
-```
-
+Use the [CUDA quickstart flags](#nvidia-cuda).
 If the build runs out of memory, reduce parallelism and retry.
 
 ```bash title="root #"
