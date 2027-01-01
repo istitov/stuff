@@ -18,6 +18,7 @@ KEYWORDS="~amd64 ~arm64"
 
 # The Cython extension needs NumPy headers at build time.
 RDEPEND="
+	media-libs/fontconfig
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/freetype-py[${PYTHON_USEDEP}]
 	dev-python/hsluv[${PYTHON_USEDEP}]

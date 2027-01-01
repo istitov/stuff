@@ -14,10 +14,11 @@ HOMEPAGE="https://vispy.org/ https://github.com/vispy/vispy"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 # The Cython extension uses NumPy headers, so NumPy is also a build dependency.
 RDEPEND="
+	media-libs/fontconfig
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/freetype-py[${PYTHON_USEDEP}]
 	dev-python/hsluv[${PYTHON_USEDEP}]
