@@ -15,7 +15,8 @@ if [[ ${PV} == 9999 ]] ; then
 	inherit git-r3
 else
 	SRC_URI="https://github.com/harfbuzz/harfbuzz/releases/download/${PV}/${P}.tar.xz"
-	KEYWORDS="~amd64 ~arm64"
+	# Cross-built and exercised under QEMU on armv6j hard-float.
+	KEYWORDS="~amd64 ~arm ~arm64"
 fi
 
 LICENSE="Old-MIT ISC icu"
