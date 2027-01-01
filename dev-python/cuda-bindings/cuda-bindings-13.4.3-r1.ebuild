@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -34,8 +34,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 # The autouse context fixture requires an NVIDIA GPU.
 RESTRICT="test"
-# build_hooks.py parses CUDA headers with Cython 3.2.x. Required profiler
-# headers make the toolkit's profiler USE flag mandatory.
+# Required profiler headers make the toolkit's profiler USE flag mandatory.
 RDEPEND="
 	>=dev-python/cuda-pathfinder-1.4.2[${PYTHON_USEDEP}]
 	dev-util/nvidia-cuda-toolkit:=[profiler]
@@ -51,8 +50,9 @@ DEPEND="${RDEPEND}"
 # verified 2026-12-21
 # Upstream wants setuptools-scm >=8,!=10.1; ::gentoo starts above 10.1, so
 # the floor alone expresses it. verified 2026-11-09
+# Since 13.3 the NVRTC Cython sources are pre-generated (NVIDIA/cuda-python#1900).
+# verified 2027-01-01
 BDEPEND="
-	>=dev-python/pyclibrary-0.1.7[${PYTHON_USEDEP}]
 	>=dev-python/cuda-pathfinder-1.5[${PYTHON_USEDEP}]
 	>=dev-python/cython-3.2.5[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
