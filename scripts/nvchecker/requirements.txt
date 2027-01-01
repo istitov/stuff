@@ -1,4 +1,4 @@
-nvchecker==2.20
+nvchecker==2.22
 packaging>=21
 portage==3.0.84
 tree-sitter==0.26.1

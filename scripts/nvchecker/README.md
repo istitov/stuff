@@ -115,7 +115,8 @@ schemes and deliberately pinned consumers:
 - `sourceforge.net/project/<slug>/` or `downloads.sourceforge.net/<slug>/`
   → skip comment unless a project-specific watch exists. HTTraQt and
   SOFA Statistics track source tarballs in their RSS feeds. IFEFFIT's
-  packaged Ubuntu archive is newer than the SourceForge listing.
+  packaged Ubuntu archive is newer than the SourceForge listing. Its
+  letter suffixes use the `portage` sort key included in nvchecker 2.22.
 - PySide and Qt Data Visualization track final Qt 6 source releases and
   tags. Check matching Qt base and declarative packages before upgrading.
   QScintilla tracks the publisher's source archive. Fossil tracks release
