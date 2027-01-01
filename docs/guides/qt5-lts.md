@@ -36,10 +36,10 @@ keep building. It's a deliberate
   release (2025-11-25, which `::gentoo` never picked up), with the **KDE Qt5
   Patch Collection** applied on top. That's newer than `::gentoo`'s final
   5.15.18.
-- `dev-python/pyqt5` (5.15.11) + `dev-python/pyqt5-sip` — PyQt5 revived after
+- `dev-python/pyqt5` (5.15.x) + `dev-python/pyqt5-sip` — PyQt5 revived after
   `::gentoo`'s treeclean.
-- `x11-libs/qscintilla-2.14.1-r1` — the last Qt5-compatible qscintilla. The
-  Qt6-only `-r2` is masked in the overlay so portage keeps `-r1`.
+- `x11-libs/qscintilla-2.14.1-r1` supports Qt5 and Qt6. Gentoo's newer
+  `-r2` supports only Qt6 and remains available.
 
 ## How to use it
 
@@ -69,8 +69,11 @@ keep building. It's a deliberate
   [extra-stuff](https://github.com/istitov/extra-stuff) as version-pinned
   distfiles; the eclass fans the `SRC_URI` across the GitHub / Codeberg / GitLab
   raw mirrors, while the upstream Qt tarballs come from `download.qt.io`.
-- `profiles/package.mask` pins qscintilla to the Qt5 `-r1`; nothing needs
-  unmasking, since `::gentoo` removed its slot 5 mask with the packages.
+- For Mantid 6.16.1.1 with `qt5 -qt6`, enable `qt5` on
+  `x11-libs/qscintilla` and `pyqt5` on `dev-python/qtpy` in
+  `/etc/portage/package.use`. Mantid's `qscintilla[qt5(-)]` dependency
+  selects the overlay's `-r1`. A plain request for `x11-libs/qscintilla`
+  can still select Gentoo's `-r2`.
 
 ## When can the mirror be dropped?
 
