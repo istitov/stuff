@@ -1351,8 +1351,9 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-# Tests need a display and network access. Verified 2026-12-31.
-RESTRICT="test"
+# The monorepo includes proprietary Hellix fonts. Verified 2027-01-01.
+# Tests need a display and network access.
+RESTRICT="mirror test"
 
 DEPEND="
 	dev-libs/glib:2
