@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
 PYPI_VERIFY_REPO=https://github.com/modelcontextprotocol/python-sdk
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 optfeature pypi
 
@@ -29,7 +29,12 @@ RDEPEND="
 	>=dev-python/jsonschema-4.20.0[${PYTHON_USEDEP}]
 	~dev-python/mcp-types-2.4.0[${PYTHON_USEDEP}]
 	>=dev-python/opentelemetry-api-1.28.0[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	' python3_{12..14})
+	$(python_gen_cond_dep '
+		>=dev-python/pydantic-2.14.0[${PYTHON_USEDEP}]
+	' python3_15)
 	>=dev-python/pyjwt-2.10.1[${PYTHON_USEDEP}]
 	>=dev-python/cryptography-3.4.0[${PYTHON_USEDEP}]
 	>=dev-python/python-multipart-0.0.9[${PYTHON_USEDEP}]

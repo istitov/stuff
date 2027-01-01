@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
 PYPI_VERIFY_REPO=https://github.com/modelcontextprotocol/python-sdk
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 optfeature pypi
 
@@ -38,7 +38,7 @@ RDEPEND="
 	>=dev-python/starlette-0.27.0[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/starlette-0.48.0[${PYTHON_USEDEP}]
-	' python3_14)
+	' python3_{14..15})
 	>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-inspection-0.4.1[${PYTHON_USEDEP}]
 	>=dev-python/uvicorn-0.31.1[${PYTHON_USEDEP}]
