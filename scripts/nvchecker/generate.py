@@ -662,6 +662,36 @@ GITHUB_REPO_OVERRIDES: dict[str, str] = {
 # classifier can't reach the right upstream from SRC_URI / HOMEPAGE alone.
 # Each value is a dict of nvchecker keys emitted verbatim under the entry.
 SPECIAL_SOURCES: dict[str, dict[str, object]] = {
+    # Check the artifacts used by the recipes. ADOM also lists other
+    # platforms and Profex publishes older BGMN binaries for i686.
+    "games-roguelike/adom": {
+        "source": "regex",
+        "url": "https://www.adom.de/home/downloads.html",
+        "regex": r'/current/adom_linux_debian_64_([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz"',
+    },
+    "media-gfx/dibuja": {
+        "source": "regex",
+        "url": "https://launchpad.net/dibuja",
+        "regex": r'/\+download/dibuja-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz"',
+    },
+    "sci-libs/pgplot": {
+        "source": "regex",
+        "url": "https://sites.astro.caltech.edu/~tjp/pgplot/",
+        "regex": r"(?i)current version of PGPLOT is\s*<b>([0-9]+\.[0-9]+\.[0-9]+)</b>",
+    },
+    "sci-physics/bgmn": {
+        "source": "regex",
+        "url": "https://www.profex-xrd.org/download/linux-2/",
+        "regex": r'/bgmn-([0-9]+\.[0-9]+\.[0-9]+)-x86_64\.tar\.gz"',
+    },
+    # The Ubuntu source archive carries the later letter-suffixed
+    # upstream release. Ignore distribution packaging revisions.
+    "sci-physics/ifeffit": {
+        "source": "regex",
+        "url": "https://ftp.fau.de/ubuntu/pool/multiverse/i/ifeffit/",
+        "sort_version_key": "portage",
+        "regex": r'href="ifeffit_([0-9]+\.[0-9]+\.[0-9]+[a-z]?)\.orig\.tar\.(?:gz|xz|bz2)"',
+    },
     # Qt 6 components retained for SasView. Match final tags and published
     # source directories only. Both must still be checked against qtbase.
     "dev-qt/qtdatavis3d": {
@@ -1155,7 +1185,7 @@ _TRITON_TRACKS_TORCH = (
 SKIP_PKGS: dict[str, str] = {
     "virtual/aotriton": "virtual provider selector for sci-libs/aotriton and sci-libs/aotriton-bin",
     "virtual/triton": "virtual provider selector for PyTorch's pinned Triton version",
-    "sci-physics/ifeffit": "Ubuntu orig archive 1.2.11d is newer than the SourceForge RSS releases",
+    "media-gfx/iscan-data": "Epson's archived 2019 source has no live release index (verified 2027-01-01)",
 
     "sys-kernel/pf-sources":          _PF_LOCAL_ONLY,
     "sys-kernel/pf-sources-extended": _PF_LOCAL_ONLY,

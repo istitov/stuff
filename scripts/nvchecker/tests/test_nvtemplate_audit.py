@@ -45,6 +45,15 @@ class GitHubTemplateTests(unittest.TestCase):
         cases = [
             ("dev-python/pyside", 'href="PySide6-6.12.1-src/"', 'href="PySide6-6.13.0-rc1-src/"', "6.12.1"),
             ("x11-libs/qscintilla", "/QScintilla_src-2.14.1.tar.gz", "/QScintilla-3.0.0.whl", "2.14.1"),
+            ("games-roguelike/adom", '/current/adom_linux_debian_64_3.3.3.tar.gz"',
+             '/current/adom_linux_debian_32_3.4.0.tar.gz"', "3.3.3"),
+            ("media-gfx/dibuja", '/+download/dibuja-0.26.0.tar.gz"',
+             '/+download/dibuja-0.27.0rc1.tar.gz"', "0.26.0"),
+            ("sci-libs/pgplot", "Current version of PGPLOT is <b>5.2.2</b>",
+             "earlier version of PGPLOT is <b>5.2.1</b>", "5.2.2"),
+            ("sci-physics/bgmn", '/bgmn-4.2.23-x86_64.tar.gz"', '/bgmn-4.2.24-i686.tar.gz"', "4.2.23"),
+            ("sci-physics/ifeffit", 'href="ifeffit_1.2.11d.orig.tar.gz"',
+             'href="ifeffit_1.2.11d-1.debian.tar.xz"', "1.2.11d"),
             ("dev-vcs/fossil", ">version-2.28</span>", "Fossil 2.29", "2.28"),
             ("sci-mathematics/sofastatistics", "/sofastats-1.5.7.tar.gz", "/sofastats-1.5.8-1_all.deb", "1.5.7"),
             ("www-misc/httraqt", "/httraqt-1.4.11.tar.gz", "/httraqt-1.4.12rc1.tar.gz", "1.4.11"),
@@ -52,6 +61,11 @@ class GitHubTemplateTests(unittest.TestCase):
         for atom, good, other, version in cases:
             with self.subTest(atom=atom):
                 self.assertEqual(re.findall(self.entries[atom]["regex"], good + " " + other), [version])
+
+    def test_ifeffit_letter_suffix(self):
+        atom = "sci-physics/ifeffit"
+        versions = ["1.2.11d", "1.2.9d", "1.2.11c"]
+        self.assertEqual(apply_list_options(versions, self.entries[atom], atom), "1.2.11d")
 
     def test_therock_patches_and_plain_minor_tags(self):
         for tags, expected in (
