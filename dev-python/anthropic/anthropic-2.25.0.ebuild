@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 optfeature pypi
 
@@ -40,6 +40,9 @@ RDEPEND="
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
 "
+# The sdist pins Hatchling 1.26.3. Gentoo 1.33.0 produced identical code,
+# dependencies and licenses. Only the metadata format, generator and
+# wheel checksums changed. Verified 2027-01-01.
 BDEPEND="
 	>=dev-python/hatch-fancy-pypi-readme-22.4[${PYTHON_USEDEP}]
 	<dev-python/hatch-fancy-pypi-readme-26[${PYTHON_USEDEP}]
