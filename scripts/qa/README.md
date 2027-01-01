@@ -325,6 +325,13 @@ credentials.
 python3 scripts/qa/texlive_components.py --output ../qa-reports --fetch --advisories
 ```
 
+In `texlive-summary.json`, `unresolved_runtime_candidates` counts references
+across collections. `distinct_unresolved_runtime_members` counts each
+archive name, digest and member path combination once. Like `bin_targets`,
+`unresolved_bin_targets` counts a target once per collection even when
+several commands point to it. This count covers declared BINSCRIPTS
+targets. Review custom launcher installation commands separately.
+
 The scheduled workflow adds `--snapshot-issue`. When a snapshot changes,
 the audit lists the affected inputs in `snapshot_drift`. A separate job
 with issue write access updates the rolling `texlive-snapshot` issue on

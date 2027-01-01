@@ -1119,6 +1119,20 @@
     "contents_sha256": "c7a65a8c372a7878de2fc2b2bc7ecced1a0069f5e88dd80acbf3b5a7ba4b45d5"
   },
   {
+    "archive": "gitinfo-lua.r72284.tar.xz",
+    "sha512": "6af523c00e053b35ea86eb6defcf0688d1aa559d18ae4d62dcb7de446a1d57f4e7acc27c1ab2fc616100dfa687400e1a8ee8be48d6cddb7ca1744c6b812f193d",
+    "repository": "Xerdi/gitinfo-lua",
+    "commit": "41413799c7c865c544f20cb1a3f22d3a4a722994",
+    "evidence": "3 regular files matched Xerdi/gitinfo-lua byte for byte at tag 1.2.0.",
+    "paths": [
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua-cmd.lua",
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua-recorder.lua",
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua.lua"
+    ],
+    "paths_sha256": "ae64cc1048b40d13ecc7a8757646107e7b4eba6a55e05e0e10c2f1c76c805b83",
+    "contents_sha256": "2ba853df2470289aa321827060db159700a739797e41bb7efe7487c18c15d417"
+  },
+  {
     "archive": "gitinfo-lua.r78348.tar.xz",
     "sha512": "ba165c2581b5d1b975099ef1d4502cc32a95a13886790ad0583dff29140c3f73f4ca595e74a578d55b74ff01d4076cddfc62863a9e3fdf9df2f5ad4b9116908d",
     "repository": "Xerdi/gitinfo-lua",
@@ -2138,6 +2152,20 @@
     "exclude": [],
     "paths_sha256": "cb9d1f99d8f0d11d105a0e44ba46d7f8c589fa7bc637334d68246d4a0d80ffe1",
     "contents_sha256": "c56bcc357599fa65541a2b290d361322607bd2a1c40d51a0350b33188f094b75"
+  },
+  {
+    "archive": "luatexko.r78013.tar.xz",
+    "sha512": "ac9f3eccc281368d4669716299894cffbb055124040cd42d2b1eacb01c20f830a2fdcdccacb5f6b333bffc529f4674200236af73de1e8e7460fa08911912a872",
+    "repository": "dohyunkim/luatexko",
+    "commit": "336da4761ce9fc0fc0a4de600bf361ab04a749b3",
+    "evidence": "3 regular files matched dohyunkim/luatexko byte for byte at tag v5.7.",
+    "paths": [
+      "RELOC/tex/luatex/luatexko/luatexko-normalize.lua",
+      "RELOC/tex/luatex/luatexko/luatexko-uhc2utf8.lua",
+      "RELOC/tex/luatex/luatexko/luatexko.lua"
+    ],
+    "paths_sha256": "4712fbc583d6d7d2f7f55a53d02e16e8a04db2bdc518e39b412c4bbd863485e3",
+    "contents_sha256": "4d6705c1de64cea84a1ba72eb8c351ebe2b0d9725e3accc1de1ff099811f97d0"
   },
   {
     "archive": "luatexko.r80118.tar.xz",

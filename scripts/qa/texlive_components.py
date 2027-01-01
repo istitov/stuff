@@ -62,6 +62,7 @@ def classify(path):
     if (
         ("/scripts/" in path or "/bin/" in path)
         and not ext
+        and name != "licence"
         and not name.startswith(("readme", "license", "copying"))
     ):
         return "script-candidate"
@@ -242,6 +243,8 @@ def collect(
     totals = Counter()
     unique = set()
     members = set()
+    unresolved_members = set()
+    unresolved_bin_targets = 0
     queries = defaultdict(set)
     with ExitStack() as stack:
         components = tsv(
@@ -333,6 +336,9 @@ def collect(
                             counts["runtime_candidates"] += 1
                             if not linked:
                                 counts["unresolved_runtime_candidates"] += 1
+                                unresolved_members.add(pin)
+                                if names:
+                                    unresolved_bin_targets += 1
                         queue.append(
                             (
                                 priority,
@@ -383,6 +389,8 @@ def collect(
         collections=len(stats),
         distinct_archives=len(unique),
         module_revisions=len(members),
+        distinct_unresolved_runtime_members=len(unresolved_members),
+        unresolved_bin_targets=unresolved_bin_targets,
         **totals,
     )
 

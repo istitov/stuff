@@ -168,6 +168,23 @@ catalogue-version 1.0
         with self.assertRaisesRegex(ValueError, "members changed"):
             self.collect({}, [dict(pin, paths=["RELOC/scripts/missing"])])
 
+    def test_shared_runtime_member_counts_once_across_collections(self):
+        other = "dev-texlive/texlive-other-2025_p12345"
+        self.refs[self.label][self.key].add(other)
+        self.commands[other] = {}
+        self.commands[self.cpv]["texmf-dist/scripts/run"].append("alias")
+        self.pin[self.label].update(collections=2, references=2)
+        _, summary = self.collect({})
+        self.assertEqual(summary["unresolved_runtime_candidates"], 2)
+        self.assertEqual(summary["distinct_unresolved_runtime_members"], 1)
+        self.assertEqual(summary["unresolved_bin_targets"], 1)
+
+        self.commands[other] = {"texmf-dist/scripts/run": ["second"]}
+        self.pin[self.label]["bin_targets"] = 2
+        _, summary = self.collect({})
+        self.assertEqual(summary["distinct_unresolved_runtime_members"], 1)
+        self.assertEqual(summary["unresolved_bin_targets"], 2)
+
     def test_scoped_bindings_and_file_roles(self):
         identity = ("PyPI", "demo", "1")
         key = (self.key[0], self.digest, "RELOC/scripts/run")
@@ -176,6 +193,8 @@ catalogue-version 1.0
         self.assertEqual(summary["files"], 3)
         self.assertEqual(summary["bin_targets"], 1)
         self.assertEqual(summary["runtime_candidates"], 1)
+        self.assertEqual(summary["distinct_unresolved_runtime_members"], 0)
+        self.assertEqual(summary["unresolved_bin_targets"], 0)
         self.assertEqual(summary["tex_inputs"], 1)
         with gzip.open(self.root / "texlive-files.tsv.gz", "rt") as stream:
             files = stream.read()
@@ -209,6 +228,9 @@ catalogue-version 1.0
             ("RELOC/tex/p.sty", "tex-input"),
             ("scripts/run.sh", "script"),
             ("texmf-dist/scripts/abc", "script-candidate"),
+            ("texmf-dist/scripts/webquiz/LICENCE", "data-or-other"),
+            ("RELOC/scripts/licence-check", "script-candidate"),
+            ("RELOC/scripts/LICENCE.lua", "script"),
             ("lib.pm", "library"),
             ("lib.so.1.1", "library"),
             ("main.jar", "library"),
