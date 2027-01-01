@@ -1,0 +1,70 @@
+Backport Dask 2026.11.0's NumPy caller lookup and regression tests.
+NumPy 2.6 changed the call stack for repeat. The fixed stack index named
+the caller instead of the unsupported operation on Series and DataFrame.
+Only the NotImplementedError branch uses this helper.
+
+https://github.com/dask/dask/blob/2026.11.0/dask/dataframe/dask_expr/_collection.py
+https://github.com/dask/dask/blob/2026.11.0/dask/dataframe/tests/test_ufunc.py
+
+--- a/dask/dataframe/dask_expr/_collection.py
++++ b/dask/dataframe/dask_expr/_collection.py
+@@ -5,0 +6 @@
++import sys
+@@ -303,0 +305,25 @@
++def _wrapped_numpy_funcname() -> str | None:
++    """Return the name of the public NumPy function that called ``__array_wrap__``,
++    or None if the caller is not NumPy.
++
++    Depending on the NumPy version, private helpers (``_wrapfunc``, ``_wrapit``)
++    may sit between the public function and ``__array_wrap__``; skip them.
++    """
++    # Caller of __array_wrap__
++    try:
++        frame = sys._getframe(1)
++    except AttributeError:  # Not CPython
++        frame = inspect.stack()[1].frame  # pragma: nocover
++    assert frame.f_back is not None
++    frame = frame.f_back
++
++    while frame.f_globals.get("__name__", "").startswith("numpy."):
++        name = frame.f_code.co_name
++        if not name.startswith("_"):
++            return name
++        if frame.f_back is None:
++            return None
++        frame = frame.f_back
++    return None
++
++
+@@ -2789,7 +2815,2 @@
+-            try:
+-                import inspect
+-
+-                method_name = f"`{inspect.stack()[3][3]}`"
+-            except IndexError:
+-                method_name = "This method"
+-
++            funcname = _wrapped_numpy_funcname()
++            method_name = f"`{funcname}`" if funcname else "This method"
+@@ -4211,6 +4232,2 @@
+-            try:
+-                import inspect
+-
+-                method_name = f"`{inspect.stack()[3][3]}`"
+-            except IndexError:
+-                method_name = "This method"
++            funcname = _wrapped_numpy_funcname()
++            method_name = f"`{funcname}`" if funcname else "This method"
+--- a/dask/dataframe/tests/test_ufunc.py
++++ b/dask/dataframe/tests/test_ufunc.py
+@@ -244,0 +245,10 @@
++@pytest.mark.parametrize(
++    "pdobj", [pd.Series([1, 2, 3]), pd.DataFrame({"a": [1, 2, 3]})]
++)
++def test_ufunc_wrapped_not_implemented_non_numpy_caller(pdobj):
++    """The error message never names a function that doesn't belong to NumPy"""
++    dobj = dd.from_pandas(pdobj, npartitions=1)
++    with pytest.raises(NotImplementedError, match="This method is not implemented"):
++        dobj.__array_wrap__(np.array([1, 2, 3]))
++
++

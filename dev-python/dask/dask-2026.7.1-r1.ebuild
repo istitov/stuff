@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 # Supply the version because GitHub archives lack SCM metadata.
 export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_DASK=${PV}
 
@@ -40,17 +40,21 @@ RDEPEND="
 		>=dev-python/pyarrow-16.0[${PYTHON_USEDEP}]
 	)
 "
+# The full dataframe suite imports PyArrow even with USE=-dataframe.
 BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/pandas[${PYTHON_USEDEP}]
+		>=dev-python/pandas-2.0[${PYTHON_USEDEP}]
+		>=dev-python/pyarrow-16.0[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/pytest-rerunfailures[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
 	)
 "
+
+PATCHES=( "${FILESDIR}/dask-2026.7.1-numpy-array-wrap.patch" )
 
 EPYTEST_PLUGINS=( pytest-mock pytest-rerunfailures )
 distutils_enable_tests pytest

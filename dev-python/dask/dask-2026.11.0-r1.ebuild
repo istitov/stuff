@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 # Supply the version because GitHub archives lack SCM metadata.
 export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_DASK=${PV}
 
@@ -40,15 +40,20 @@ RDEPEND="
 		>=dev-python/pyarrow-16.0[${PYTHON_USEDEP}]
 	)
 "
+# The full dataframe suite imports PyArrow even with USE=-dataframe.
+# Gentoo lacks pandas and PyArrow on 32-bit ARM. Verified 2027-01-01.
 BDEPEND="
 	>=dev-python/setuptools-80[${PYTHON_USEDEP}]
 	>=dev-python/setuptools-scm-9.0[${PYTHON_USEDEP}]
 	test? (
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/pytest-rerunfailures[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
+		!arm? (
+			>=dev-python/pandas-2.0[${PYTHON_USEDEP}]
+			>=dev-python/pyarrow-16.0[${PYTHON_USEDEP}]
+		)
 	)
 "
 
@@ -80,6 +85,11 @@ python_test() {
 		dask/array/tests/test_array_core.py::test_zarr_risky_shards_warns
 		dask/array/tests/test_reductions.py::test_nanquantile_all_nan
 	)
+	if use arm && ! use dataframe; then
+		local EPYTEST_IGNORE=( "${EPYTEST_IGNORE[@]}" dask/dataframe )
+		# This case explicitly constructs pandas strings backed by PyArrow.
+		EPYTEST_DESELECT+=( dask/tests/test_tokenize.py::test_tokenize_pandas_arrow_strings )
+	fi
 	# rapids-dask-dependency's .pth import hook loads dask modules through a
 	# loader that importlib.reload() does not re-execute, so the CLI tests
 	# that reload dask.config with DASK_CONFIG write to the real home instead.

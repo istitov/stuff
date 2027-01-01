@@ -4,8 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-# Upstream classifiers in the 2025 series stop at Python 3.13.
-PYTHON_COMPAT=( python3_{12..13} )
+PYTHON_COMPAT=( python3_{12..15} )
 # Supply the version because GitHub archives lack SCM metadata.
 export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_DASK=${PV}
 
