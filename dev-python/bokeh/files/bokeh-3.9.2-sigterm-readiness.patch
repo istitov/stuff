@@ -1,0 +1,31 @@
+Wait for the server to start before testing SIGTERM
+
+A fixed sleep can end before the child finishes importing Bokeh. Use
+an ephemeral port and wait for an HTTP reply from the local event loop
+before asking the child to shut down.
+
+--- a/tests/unit/bokeh/command/subcommands/test_serve.py
++++ b/tests/unit/bokeh/command/subcommands/test_serve.py
+@@ -653,12 +653,20 @@
+     pat_pid = re.compile(r"Starting Bokeh server with process id: (\d+)")
+     pat_term = re.compile(r"Received signal SIGTERM, shutting down")
+
+-    with run_bokeh_serve([]) as (_, nbsr):
+-        time.sleep(1) # otherwise won't work; can be replaced with breakpoint()
++    from http.client import HTTPConnection
++
++    with run_bokeh_serve(["--port", "0"]) as (process, nbsr):
++        port = check_port(nbsr)
+         match = find_pattern(nbsr, pat_pid)
+         if match is None:
+             pytest.fail("Did not find server PID in process output")
+         pid = int(match.group(1))
++        assert pid == process.pid
++        # The PID is logged before run_until_shutdown installs its handler.
++        # A local response proves that the event loop has started.
++        with contextlib.closing(HTTPConnection("localhost", port, timeout=10)) as conn:
++            conn.request("GET", "/")
++            assert conn.getresponse().status == 200
+         os.kill(pid, signal.SIGTERM)
+         match = find_pattern(nbsr, pat_term)
+         if match is None:

@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 optfeature pypi
 
@@ -39,6 +39,7 @@ BDEPEND="
 		dev-python/networkx[${PYTHON_USEDEP}]
 		dev-python/nbconvert[${PYTHON_USEDEP}]
 		dev-python/nbformat[${PYTHON_USEDEP}]
+		>=dev-python/pandas-2[${PYTHON_USEDEP}]
 		dev-python/pydot[${PYTHON_USEDEP}]
 		dev-python/pygraphviz[${PYTHON_USEDEP}]
 		dev-python/pytz[${PYTHON_USEDEP}]
@@ -55,6 +56,9 @@ src_prepare() {
 	if use test; then
 		pushd "${WORKDIR}/${PN}-${TEST_COMMIT}" >/dev/null || die
 		eapply "${FILESDIR}/${P}-tornado-test-path.patch"
+		# NumPy 2.6 serializes NaT arrays as binary timestamps. Verified 2027-01-01.
+		eapply "${FILESDIR}/${PN}-3.9.2-numpy-2.6-nat.patch"
+		eapply "${FILESDIR}/${PN}-3.9.2-sigterm-readiness.patch"
 		popd >/dev/null || die
 	fi
 

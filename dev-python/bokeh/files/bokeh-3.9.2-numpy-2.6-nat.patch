@@ -1,0 +1,41 @@
+Check pandas NaT and the epoch with both NumPy serialization paths
+
+NumPy 2.6 converts these dates to datetime64, instead of leaving Bokeh
+to encode the object array item by item. Check the binary representation
+and decode both values. Keep the original assertion on older NumPy.
+
+--- a/tests/unit/bokeh/core/test_serialization.py
++++ b/tests/unit/bokeh/core/test_serialization.py
+@@ -957,6 +957,19 @@
+
+         encoder = Serializer()
+         rep = encoder.encode(source.data)
++        # NumPy 2.6 can cast object arrays containing pandas.NaT to
++        # datetime64. Bokeh then sends milliseconds since the epoch.
++        if np.lib.NumpyVersion(np.__version__) >= "2.6.0":
++            assert len(encoder.buffers) == 2
++            date_array = BytesRep(type="bytes", data=encoder.buffers[1])
++            date_dtype = "float64"
++            dates = Deserializer().decode(rep)["date"]
++            assert dates.dtype == np.float64
++            np.testing.assert_array_equal(dates, [np.nan, 0.0])
++        else:
++            assert len(encoder.buffers) == 1
++            date_array = [dict(type="number", value="nan"), "1970-01-01"]
++            date_dtype = "object"
+         assert rep == MapRep(
+             type="map",
+             entries=[
+@@ -969,10 +982,10 @@
+                 )),
+                 ("date", dict(
+                     type="ndarray",
+-                    array=[dict(type="number", value="nan"), "1970-01-01"],
++                    array=date_array,
+                     order=sys.byteorder,
+                     shape=[2],
+-                    dtype="object",
++                    dtype=date_dtype,
+                 )),
+             ],
+         )
