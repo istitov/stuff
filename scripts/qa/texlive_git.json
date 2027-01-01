@@ -1,5 +1,41 @@
 [
   {
+    "archive": "a2ping.r52964.tar.xz",
+    "sha512": "4008c18f93a7d378c8da20bad7c1fdf19c3e6befccdcc804326168854fcd35bb89fe414b30a26dbddeaf81a11c0d404bf5b5459bd3d8adce49dc30279e3bd420",
+    "repository": "pts/a2ping",
+    "commit": "fce479372387ffad789af1974558650537e124c7",
+    "evidence": "Exact Git blob match against pts/a2ping history dated 2019-11-25. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/a2ping/a2ping.pl"
+    ],
+    "paths_sha256": "6242d29f12a4dadff8e0024f9888658ae8f8a069653914fa87838e393aaefa8d",
+    "contents_sha256": "742fbe079ed89a6333e0373949b64a5d4b9271262d6e5754cab2508f8ea53706"
+  },
+  {
+    "archive": "albatross.r73436.tar.xz",
+    "sha512": "e43861305fb612100621b74079c43f554b85d2af958778ea47e2cdf01996d9e08f0ae2cbd576e14ef0dd90d5919571db537cea058200dd6b45e9165fcba8c9a1",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/albatross/albatross.sh"
+    ],
+    "paths_sha256": "84c4a416472168b98a06741c97ee4bd9824c365ac16d067f76f84f8605013a73",
+    "contents_sha256": "a44bf98caebb13f4cc371aa4c40816db8f81df85d5ccdc7cf4a96c2c667a2219"
+  },
+  {
+    "archive": "albatross.r79618.tar.xz",
+    "sha512": "9365b259f0e2959b09147d842f95ca7a9437ca439a02c26b0864de8af5996f83ac6b5bea66523c472a41a98243b6c191ba8c03960c481ba93b173c86517471f4",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/albatross/albatross.sh"
+    ],
+    "paths_sha256": "84c4a416472168b98a06741c97ee4bd9824c365ac16d067f76f84f8605013a73",
+    "contents_sha256": "a44bf98caebb13f4cc371aa4c40816db8f81df85d5ccdc7cf4a96c2c667a2219"
+  },
+  {
     "archive": "arabluatex.r67201.tar.xz",
     "sha512": "c235430d724495035832ca32fe838ab5d75d48d2d68c6c84965f5fb7e5c65098356513241c82e95b6c6d806328c0272b775c1aca963df02ce2540052d62b312e",
     "repository": "ralessi/arabluatex",
@@ -30,6 +66,30 @@
     ],
     "paths_sha256": "70ff4fcd5c2122438947f2a6b32a1df70ae02dce1dff017c87ae7441af9210eb",
     "contents_sha256": "53f5c866a8a0725ad90ac6ab2d1a38a3da8c91546370999e7cf436a41d266f82"
+  },
+  {
+    "archive": "arara.r75653.tar.xz",
+    "sha512": "340c6b8ff750e684955d07e167cfb77f4b60131166a38e6fcfa0d3498e9281ca51e954a492fdcafaf01ce103441d87cc0330b849d000a0a788812cee8d6bc365",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/arara/arara.sh"
+    ],
+    "paths_sha256": "a40b87958bb676f5a9fb434b6b30dd7fbbcf8d14ebb0bcc0434c4d1adf3904a4",
+    "contents_sha256": "78595043c1b4903745e38179c9e718ab2360bf68d234a066738fff99a70acf10"
+  },
+  {
+    "archive": "arara.r79461.tar.xz",
+    "sha512": "dab9c7096551e778d968deabc20d93dd04e59b3a4729420558820d9a2c1620114e040c68751226ab2517a28c64ff855b632646ffab26369350d7dca6537dc160",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/arara/arara.sh"
+    ],
+    "paths_sha256": "a40b87958bb676f5a9fb434b6b30dd7fbbcf8d14ebb0bcc0434c4d1adf3904a4",
+    "contents_sha256": "78595043c1b4903745e38179c9e718ab2360bf68d234a066738fff99a70acf10"
   },
   {
     "archive": "autotype.r76924.tar.xz",
@@ -194,6 +254,30 @@
     "contents_sha256": "f0412a47874680cf7f920a6b653bb1b8c80b7fc56c7851ec844d6612096edd15"
   },
   {
+    "archive": "checkcites.r73120.tar.xz",
+    "sha512": "7635afc01a22f18cb38dbb46afce0192c6ad9ebdfe99119aabd882602fda769d8c374dd86b157094c8c96f3a27f40faee58fe2c7d1df7446b9eb3917a678a18a",
+    "repository": "islandoftex/checkcites",
+    "commit": "c11d2fdcd3a7e4d60218e615b4f138494eef960e",
+    "evidence": "Byte-for-byte comparison with islandoftex/checkcites tag v2.8 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/checkcites/checkcites.lua"
+    ],
+    "paths_sha256": "64436994656ebd5b884131763d55c868667effaa9d02b4fc74acb01f181b79b8",
+    "contents_sha256": "3e63bd368436e8bebe2da1f83fb91d9506823f28a1fe4274111de261f698e074"
+  },
+  {
+    "archive": "checkcites.r79618.tar.xz",
+    "sha512": "db20fda3e9ad7308b02e0b158f2d1af396f9b79f593bdf5134a2758b7ea7eae315e7bfd01f1817d64648a3984a9cd7966c88cfea6feab181df3eda8f8a975a37",
+    "repository": "islandoftex/checkcites",
+    "commit": "c11d2fdcd3a7e4d60218e615b4f138494eef960e",
+    "evidence": "Byte-for-byte comparison with islandoftex/checkcites tag v2.8 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/checkcites/checkcites.lua"
+    ],
+    "paths_sha256": "64436994656ebd5b884131763d55c868667effaa9d02b4fc74acb01f181b79b8",
+    "contents_sha256": "3e63bd368436e8bebe2da1f83fb91d9506823f28a1fe4274111de261f698e074"
+  },
+  {
     "archive": "checklistings.r38300.tar.xz",
     "sha512": "599ed476321a825bea61fbdd468670cadcdb11249a4a9324fc88339a9445ceeced3680459dc2d27c2e6263cd207ffc0ce3b60b325d31072922bf4644478cf544",
     "repository": "tbrk/checklistings",
@@ -268,6 +352,42 @@
     ],
     "paths_sha256": "ee99733e554b2e0cca173e45ede17797b99c30633479f0393b396a69a92a5716",
     "contents_sha256": "a4bbda4753f468981ece27b4a4ed1f8f1d0a30954345e9656f4ace877c26207f"
+  },
+  {
+    "archive": "clojure-pamphlet.r77677.tar.xz",
+    "sha512": "74436143eb935740f854ce9b0c27c3ec4576c11b681bf65416f6767a995c3ed617844e55fd68d540d8101c4f1ef7c62f2b2f9e106ad1ac6944b7be6240d9bb3b",
+    "repository": "elancha/clojure-pamphlet",
+    "commit": "257b7e5f6549b571c246df5bc877c4882c9710cc",
+    "evidence": "Byte-for-byte comparison with elancha/clojure-pamphlet tag v1.3 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/clojure-pamphlet/pamphletangler"
+    ],
+    "paths_sha256": "286950ff18ae340d0946157818cef36320676f5ffae1e3f8f6f3b4eb7d8a91bb",
+    "contents_sha256": "4228106d6f21157e433d91d1dc0e2e3dc08ee7aa51831b3ec2d72e80c5d1ac65"
+  },
+  {
+    "archive": "clojure-pamphlet.r79618.tar.xz",
+    "sha512": "2eb790f3bb16f8b7d324680e7b8b245a51be533b19c79c211aa13c2076720ad7ef063b22bcf4aa37997f9226ead9828fbfc66648903ea96649c25d31d5c8d64d",
+    "repository": "elancha/clojure-pamphlet",
+    "commit": "257b7e5f6549b571c246df5bc877c4882c9710cc",
+    "evidence": "Byte-for-byte comparison with elancha/clojure-pamphlet tag v1.3 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/clojure-pamphlet/pamphletangler"
+    ],
+    "paths_sha256": "286950ff18ae340d0946157818cef36320676f5ffae1e3f8f6f3b4eb7d8a91bb",
+    "contents_sha256": "4228106d6f21157e433d91d1dc0e2e3dc08ee7aa51831b3ec2d72e80c5d1ac65"
+  },
+  {
+    "archive": "context-handlecsv.r76721.tar.xz",
+    "sha512": "cb761c8c0b2201be37c4612483047732a249ead5f3c86720ec88a696e48f42e1b003ca3490275f26df6b2f4d08d2a3dab17b818f0c5a98945b06a3ed70b18c9f",
+    "repository": "ousia/handlecsv",
+    "commit": "ad261b2a877c71bf4a9eb8a309709606eb62c4df",
+    "evidence": "Exact Git blob match against ousia/handlecsv history dated 2019-06-02. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/tex/context/third/handlecsv/t-handlecsv-extra.lua"
+    ],
+    "paths_sha256": "4210b5372761e0e93c04fe772b9e09835ade49be84efc23931ef29208068a178",
+    "contents_sha256": "ad4f0b68fd3311f41b0db580e6dec17e7d8c3c3ec4692ff4e45d9ba18e83e5e6"
   },
   {
     "archive": "context-legacy.r78011.tar.xz",
@@ -396,6 +516,19 @@
     "contents_sha256": "d59782e9ebb44792307e2fb39ab947c15d777613f6de572d6ffa58ee3af85576"
   },
   {
+    "archive": "cyrillic-bin.r62517.tar.xz",
+    "sha512": "30d3bdb0f92a0006613dee654714818b6961207029982d62b9933829b3d044bea0b2d9a30d0007dac23c08358a7ada2df9ac25ee92398cb32d47e9c29c503c67",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Exact TeX Live texlive-extra launcher bytes in linked_scripts. This covers the wrappers only.",
+    "paths": [
+      "texmf-dist/scripts/texlive-extra/rubibtex.sh",
+      "texmf-dist/scripts/texlive-extra/rumakeindex.sh"
+    ],
+    "paths_sha256": "4d40a60768088d23850a45b68e219b8a1301392855fc17b696c46347d058d30e",
+    "contents_sha256": "fc6ef1739765cdc38c2f81ffe2f30d4fb0cbb0bf83d0aa3aa51aac68cb16c206"
+  },
+  {
     "archive": "digestif.r72163.tar.xz",
     "sha512": "53ea8f85f22ea50f6117e4d772dc7954129573584dfc2de9cd245acc6c86b23bcfe806e7d5cbae8f31dc9ba9e39a9ac8ce1fed514d6ebaef75ccf9f96ecaf3a4",
     "repository": "astoff/digestif",
@@ -406,6 +539,18 @@
     ],
     "paths_sha256": "a3cf662d5e2bc275c84847754f893827b2ca34d8303c52140c430be083f8cb74",
     "contents_sha256": "2a6ecaf93d772785abbe12b0ac7233cf21cc9d63bde9ea8072639e4102e89757"
+  },
+  {
+    "archive": "dtxgen.r75946.tar.xz",
+    "sha512": "96ee3eeb42b9bd4909447976e09e13b495ed4f4d9a346e919854fefe26c1fda28aa899fd78173555be85d3f6cfca85d333816221a115c00ac8ef17e0ed9ae456",
+    "repository": "wybodekker/dtxgen",
+    "commit": "3fd7e7a7e7b424c05d904ae95d4adf496c737cd7",
+    "evidence": "Exact Git blob match against wybodekker/dtxgen history dated 2025-07-10. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/dtxgen/dtxgen"
+    ],
+    "paths_sha256": "a04423dcbb8ad173086d7466a2b4bcd804a603623b86f076c99acabf31ec6c11",
+    "contents_sha256": "d55d497601fd6bf726fdabd5718f57d552b533b05eb160e617f0d52bb2818d5b"
   },
   {
     "archive": "dviinfox.r59216.tar.xz",
@@ -473,6 +618,48 @@
     "contents_sha256": "1e4c29795e9c7e93e6b155915c7d7c1586a934b7a9d50fe86f80fcf7f0b75240"
   },
   {
+    "archive": "fontinst.r74240.tar.xz",
+    "sha512": "1e22bdee0204b19c95508180771b6fc16cca9f4613fd057a5367e30eef786a5487bd9e647be6ed26988d018d77e89cfbeeceb10e1a92d85ec76a9a3a5d3dbf70",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Exact TeX Live texlive-extra launcher bytes in linked_scripts. This covers the wrappers only.",
+    "paths": [
+      "texmf-dist/scripts/texlive-extra/fontinst.sh"
+    ],
+    "paths_sha256": "c542d70f84f83239c3f3e6f5813edce22baaa71b5858842336003e1f6c7b8f59",
+    "contents_sha256": "96a8be3bce876b27c3f58d4e00e09999e00fa7ecc44e072517ccf1296f4ac3f6"
+  },
+  {
+    "archive": "fontinst.r79618.tar.xz",
+    "sha512": "fcd25638834a7f827922356352fe052549437d0a6e44d63a5fdb6d99def2a3c84ed49e514a5a9cebcb43f2fadfc1e3aa41bd7162a555f0f25ad2e53442f35b36",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Exact TeX Live texlive-extra launcher bytes in linked_scripts. This covers the wrappers only.",
+    "paths": [
+      "texmf-dist/scripts/texlive-extra/fontinst.sh"
+    ],
+    "paths_sha256": "c542d70f84f83239c3f3e6f5813edce22baaa71b5858842336003e1f6c7b8f59",
+    "contents_sha256": "96a8be3bce876b27c3f58d4e00e09999e00fa7ecc44e072517ccf1296f4ac3f6"
+  },
+  {
+    "archive": "fontscripts.r79461.tar.xz",
+    "sha512": "f479e645f0e4b531981bf6657b8ec90b7675e484eceb2f6671bbf7cb2a2c69f676aaa21a2d3e2bcb1e99344b8d0b571987d05b8dd9c259161a240744b8c10c73",
+    "repository": "cfr/nfssext",
+    "commit": "b381f68b983a9f5f8fe462f157e8178f6bab1184",
+    "evidence": "Byte-for-byte comparison with cfr/nfssext tag fontscripts-0.3 verified the listed files.",
+    "paths": [
+      "RELOC/scripts/fontscripts/fntbuild-build.lua",
+      "RELOC/scripts/fontscripts/fntbuild-check.lua",
+      "RELOC/scripts/fontscripts/fntbuild-ctan.lua",
+      "RELOC/scripts/fontscripts/fntbuild-doc.lua",
+      "RELOC/scripts/fontscripts/fntbuild-utils.lua",
+      "RELOC/scripts/fontscripts/fntbuild-vars.lua",
+      "RELOC/scripts/fontscripts/fntbuild.lua"
+    ],
+    "paths_sha256": "ec67b1942531df36e1f113355ee27026eff86955203a0c69fe59ed2874777c41",
+    "contents_sha256": "8684efe1c9a647777db699cb33652ef7981e53fe34762cd799b61f9875f64da8"
+  },
+  {
     "archive": "gitinfo-lua.r78348.tar.xz",
     "sha512": "ba165c2581b5d1b975099ef1d4502cc32a95a13886790ad0583dff29140c3f73f4ca595e74a578d55b74ff01d4076cddfc62863a9e3fdf9df2f5ad4b9116908d",
     "repository": "Xerdi/gitinfo-lua",
@@ -525,6 +712,19 @@
     "contents_sha256": "a7075af439590e93a15b6985d6e6066fac018ae3a8ee95a19b3ef9e06983ce20"
   },
   {
+    "archive": "jlreq.r77677.tar.xz",
+    "sha512": "32b41a8c72332dadffba1d432d45cc635e7e8fa9c37e5fb348a2f47eddbbe0e10d79fbfc7e49d43efac611e7e6f65a4698a36cc8bbdde69fa28b8ef5fa90e08c",
+    "repository": "abenori/jlreq",
+    "commit": "9c2142020f2129180331c790d813663bedff7229",
+    "evidence": "Exact Git blob match against abenori/jlreq history dated 2026-01-12. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/tex/luatex/jlreq/jfm-jlreq-jidori.lua",
+      "RELOC/tex/luatex/jlreq/jfm-jlreq.lua"
+    ],
+    "paths_sha256": "e6f04efca9881aa89be60e5890b1e5b6def48d1eb6848685e3fbb4a8f93d6be8",
+    "contents_sha256": "9127ca81484e0fd05ae94964d0e506e1855f3e611bb5ecda2b93ae0e6cbe1e7c"
+  },
+  {
     "archive": "jupynotex.r75037.tar.xz",
     "sha512": "65c40dbe84c15a4181a167098840bbdd137a287527deeed09266e9260e3d99450684ca67c0ad16992080d232775222504f8718d46eabbe9d08555dce15c13174",
     "repository": "facundobatista/jupynotex",
@@ -547,6 +747,24 @@
     ],
     "paths_sha256": "87b764c8cf81087ac5d7a543e915ebf68bd3d64072260afb9ca500b8ba385537",
     "contents_sha256": "df67f446af9e1fb6cc17010eb304d19e9af4a3a377e519215c4ab1d216d7357e"
+  },
+  {
+    "archive": "ketcindy.r58661.tar.xz",
+    "sha512": "da33a0bdc989fcb6f4521d23e5d44bae70d608ed8ac10f05d6962a252e99bbd80380afa2cbe9e02b9c652b044dfff79218f951144da6ce55f8a53033c11ff346",
+    "repository": "ketpic/ketcindy",
+    "commit": "a33da591789f9d772390f5df4e2470cf407d452d",
+    "evidence": "Byte-for-byte comparison with ketpic/ketcindy tag 20191225.0 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/ketcindy/ketcindy.pl",
+      "texmf-dist/scripts/ketcindy/ketcindy.sh",
+      "texmf-dist/scripts/ketcindy/ketlib/ketpicR/ketpic5_2_4.r",
+      "texmf-dist/scripts/ketcindy/ketlib/ketpiccurrent.r",
+      "texmf-dist/scripts/ketcindy/ketlib/ketpiccurrent_rep2e.r",
+      "texmf-dist/scripts/ketcindy/ketlib/ketpiccurrent_reptikz.r",
+      "texmf-dist/scripts/ketcindy/ketlib/maximaL/rkfun.lisp"
+    ],
+    "paths_sha256": "66ce7cfe51901c7c5f6573b0eb57d9b18e3f68915dd3c7fcba453eacb6b0102a",
+    "contents_sha256": "52f522c81bd93d3df68dd1d43e33ffeefe244c11cad58a41bb20581f432ac6d0"
   },
   {
     "archive": "l3build.r77170.tar.xz",
@@ -597,6 +815,66 @@
     ],
     "paths_sha256": "d4f2a171bb77452b9e4f539dfaaeff4fae62f58452ff1b151fae100ac6768140",
     "contents_sha256": "becbd6992233bcd2feedf5719faf5610e6317eede1288c9b0a80a2173c6954ca"
+  },
+  {
+    "archive": "latex-git-log.r71402.tar.xz",
+    "sha512": "2e250d3787254f4fac14a06acf41dbd830bb2d50c41fa25ea3ca8eb04bb91bca161e2e8a731905a70fd6db2c18d81105b5ec7b9349efb7f0e918f36379143547",
+    "repository": "ypid/typesetting",
+    "commit": "84d7a6c64cd4c962fff02a04638b793ce50d19f2",
+    "evidence": "Byte-for-byte comparison with ypid/typesetting tag latex-git-log/v1.1.0 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/latex-git-log/latex-git-log"
+    ],
+    "paths_sha256": "7fde2502203d8d9de02402bc067ec356df0f9293b615d76c415088134c6b5dcc",
+    "contents_sha256": "4d59c5cf8a8d4c409851baf6bca9808cf6bd447994801668ba97ef9c0adf41c3"
+  },
+  {
+    "archive": "latex-papersize.r53131.tar.xz",
+    "sha512": "00010f764235c6d9e4d6667c8c8b9f0ec6ae4b65afb53109f8179e0429d4b3787bd6b0985cd511f770cd74512483d1077e0f42136fe7ce1871984b372f2f2e54",
+    "repository": "ssb22/scan-reflow",
+    "commit": "076e49adb8444e0f3a83aa03adfdb4d110113e45",
+    "evidence": "Exact Git blob match against ssb22/scan-reflow history dated 2019-12-14. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/latex-papersize/latex-papersize.py"
+    ],
+    "paths_sha256": "b6bb1dcaf28b9bbceace5c7fd65feb0cd042b82f898c87dae86a028f195e435c",
+    "contents_sha256": "f27a2792173f6199e95d76eb17914df377a2415ce6d8f18d08e784b31a4869e2"
+  },
+  {
+    "archive": "latex-papersize.r79316.tar.xz",
+    "sha512": "b26a8c7837a2c6ebd37c94a2f500149f9580b2b3e98a650b7d5339eefce4e977e0ec517d16c598c70e302ad31abf85423158facb968027bc9e688c2639f49b60",
+    "repository": "ssb22/scan-reflow",
+    "commit": "797295c1275efb5e6de9bc1df506d28a9daadd6a",
+    "evidence": "Exact Git blob match against ssb22/scan-reflow history dated 2026-06-07. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/latex-papersize/latex-papersize.py"
+    ],
+    "paths_sha256": "b6bb1dcaf28b9bbceace5c7fd65feb0cd042b82f898c87dae86a028f195e435c",
+    "contents_sha256": "bbf6daaff56e8b9d8f098ebcf58093a66dc641132a656fc671ecdb6f9711cafe"
+  },
+  {
+    "archive": "latex2nemeth.r76924.tar.xz",
+    "sha512": "2824e5ac81f37b52b45686927add1c73d9e8a6b3972f144178c312cb6c11b0d40d356ce06153d620d64ca735ccac7f97adcec8e59fe31527d1cc1e53e1551fef",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/latex2nemeth/latex2nemeth"
+    ],
+    "paths_sha256": "8eac6c885d9cad59af85b39d7b7df3dd7115d8fe63ad40cdbdf7a02b0e02a29e",
+    "contents_sha256": "8ffabce0b75c720a570d1329e54f8cedd926c26d9af89578ed345d9ffaebcb5c"
+  },
+  {
+    "archive": "latex2nemeth.r79618.tar.xz",
+    "sha512": "868c8c4bb50dc6aae702b743c52d303840c503de5dc95c3155a8ce2bd9aec0ec24d8bc350e2215924299e6b8ff693a8df459520497e77eb204be1ee047065e47",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/latex2nemeth/latex2nemeth"
+    ],
+    "paths_sha256": "8eac6c885d9cad59af85b39d7b7df3dd7115d8fe63ad40cdbdf7a02b0e02a29e",
+    "contents_sha256": "8ffabce0b75c720a570d1329e54f8cedd926c26d9af89578ed345d9ffaebcb5c"
   },
   {
     "archive": "latexindent.r76064.tar.xz",
@@ -899,6 +1177,19 @@
     "contents_sha256": "0804255e6d8198d5a46e6d1d404e63e9684c09701fe0dd0d52f6ec4518f20fec"
   },
   {
+    "archive": "luapstricks.r77336.tar.xz",
+    "sha512": "f691aa42d99b190d660f5d46d9fff14dab6a978e26e0af946322dbcd540727c7f19c328169041a14a89cd88b79ad75a2091a71c23d5db95d1c11a16a92543c14",
+    "repository": "zauguin/luapstricks",
+    "commit": "085303a3268b2362875af45ee5cf5d374fc9a672",
+    "evidence": "Byte-for-byte comparison with zauguin/luapstricks tag v0.11 verified the listed files.",
+    "paths": [
+      "RELOC/tex/lualatex/luapstricks/luapstricks-plugin-pstmarble.lua",
+      "RELOC/tex/lualatex/luapstricks/luapstricks.lua"
+    ],
+    "paths_sha256": "445108eeae50f0adbd0ec831baf85c5cb198c2ffb39ed0dd88ddc8cfd333bfae",
+    "contents_sha256": "8b513d10b93def36e61bef7e5183f744b4fdbae8d43fe87a8b84da85fdb155f2"
+  },
+  {
     "archive": "luapstricks.r79280.tar.xz",
     "sha512": "4731a6db0ab46d1d9d52243f907622731272fed516bf8108bd2241a9c5871a2dec088d2fecad30f5062cbe2a0b29791563eb75b5cbcafbf403e0a4fb6b734ca8",
     "repository": "zauguin/luapstricks",
@@ -975,6 +1266,36 @@
     ],
     "paths_sha256": "4712fbc583d6d7d2f7f55a53d02e16e8a04db2bdc518e39b412c4bbd863485e3",
     "contents_sha256": "c9eb7d4057b5c09d1f11219033725ef24a8474fe61f79491f14f80b9c1c6a850"
+  },
+  {
+    "archive": "luatodonotes.r77677.tar.xz",
+    "sha512": "f0cf69c3f26f74cefae3874d4caa281c45d0ff99836ea982dfddd2d4ed57373428e7ae352441cc20b51435a4eaaaad9fcfcbed78bb44a01601a46fdd67a7084c",
+    "repository": "fabianlipp/luatodonotes",
+    "commit": "6dc6e352e6a70a9615be8996a63faf4fc97e7914",
+    "evidence": "Byte-for-byte comparison with fabianlipp/luatodonotes tag v0.5a verified the listed files.",
+    "paths": [
+      "RELOC/tex/lualatex/luatodonotes/luatodonotes-inspect.lua",
+      "RELOC/tex/lualatex/luatodonotes/luatodonotes.lua",
+      "RELOC/tex/lualatex/luatodonotes/path_line.lua",
+      "RELOC/tex/lualatex/luatodonotes/path_point.lua"
+    ],
+    "paths_sha256": "2114d4f21b8ffe93e81b2818e5f7b08dc0478818a22ca03c3ac499969295a448",
+    "contents_sha256": "37e1c8f1176aa85492783b86475754be3c54c684477a839c22ac47906addf80c"
+  },
+  {
+    "archive": "luatodonotes.r77682.tar.xz",
+    "sha512": "95ae3bf21fbf60ddd3b12bc8937aca4f0515314babaa440bea68d4e8e581c759bafc46fa36141d65dccb4ada26c48e9071b9260960f7a2a60f9584f3230e76db",
+    "repository": "fabianlipp/luatodonotes",
+    "commit": "6dc6e352e6a70a9615be8996a63faf4fc97e7914",
+    "evidence": "Byte-for-byte comparison with fabianlipp/luatodonotes tag v0.5a verified the listed files.",
+    "paths": [
+      "RELOC/tex/lualatex/luatodonotes/luatodonotes-inspect.lua",
+      "RELOC/tex/lualatex/luatodonotes/luatodonotes.lua",
+      "RELOC/tex/lualatex/luatodonotes/path_line.lua",
+      "RELOC/tex/lualatex/luatodonotes/path_point.lua"
+    ],
+    "paths_sha256": "2114d4f21b8ffe93e81b2818e5f7b08dc0478818a22ca03c3ac499969295a448",
+    "contents_sha256": "37e1c8f1176aa85492783b86475754be3c54c684477a839c22ac47906addf80c"
   },
   {
     "archive": "luavlna.r77677.tar.xz",
@@ -1071,6 +1392,21 @@
     "contents_sha256": "a41d514b9ee5b92b431a85a63579bc5b24c8c12d7b2d964998b5d1f5f5a9e900"
   },
   {
+    "archive": "media9.r76924.tar.xz",
+    "sha512": "a10a871c476fcfc63723b1b07ff6ac5bf52b1eb6e79e05ffc34a999e988b897123e7eda6d2471f37c4b22a710c84ca90113aa11a70c243d8d4214492c459e006",
+    "repository": "agrahn/media9",
+    "commit": "2f6b778ca5e8d0f642ee7ecf8a6dc0f2fa364b4a",
+    "evidence": "Exact Git blob match against agrahn/media9 history dated 2025-06-24. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/tex/latex/media9/javascript/3Dmenu.js",
+      "RELOC/tex/latex/media9/javascript/3Dspintool.js",
+      "RELOC/tex/latex/media9/javascript/animation.js",
+      "RELOC/tex/latex/media9/javascript/asylabels.js"
+    ],
+    "paths_sha256": "6bfdfe6599d88560849058a23fab132526dabcfb9dad5f294a88fb3ed1e774d4",
+    "contents_sha256": "1dba4928efd9875e1a51d04b78420961bdb98da66a626a1c0022ba0f06739ad5"
+  },
+  {
     "archive": "memoize.r73025.tar.xz",
     "sha512": "6183a9bbe0078fa5714383dfde12c907aa79fd2d736dfe25a866b8d2d4ec65d8307066dc393b2a78a9ed2a1dc8693862811490c2f318a390582061609e2439ee",
     "repository": "sasozivanovic/memoize",
@@ -1086,6 +1422,20 @@
     "contents_sha256": "cfeffc383baffbecb1427f0e5b565e736d82f6fcabe6ed5ae4ba1e13da3c6630"
   },
   {
+    "archive": "minim.r73816.tar.xz",
+    "sha512": "853c597253038bdb0df96e5b6a0fc1d418ac88c1d629a83d57761828c0e320e136cbb4a49eb776fe6623734bcb6ad9c189c841fcbbea0d4513623ccbb7f4efc3",
+    "repository": "renkema/minim",
+    "commit": "07cbbf30ed9648aa6d112e3d4ec8b60cbe9e94f6",
+    "evidence": "Byte-for-byte comparison with renkema/minim tag minim-v2025/1.7 verified the listed files.",
+    "paths": [
+      "RELOC/tex/luatex/minim/minim-alloc.lua",
+      "RELOC/tex/luatex/minim/minim-callbacks.lua",
+      "RELOC/tex/luatex/minim/minim-pdfresources.lua"
+    ],
+    "paths_sha256": "0cb156d44189f1cb44ed7c3fbb5487643e1ffc5ff75d2e377926170b0bb7d187",
+    "contents_sha256": "67e4c4341e6cca70841a86e574f90197358ff3bfb4e1ad63187002b48d245b70"
+  },
+  {
     "archive": "pagelayout.r71937.tar.xz",
     "sha512": "cdbefbcaa42d5350bf1ffe78c458842456e6890d6a18e4b12d13726db5f4efe3ce6f61fe94aeac8a88cdd6fa0df9249be765e1027761e2bf15d86e6cafb09d14",
     "repository": "friedemannbartels/latex-pagelayout",
@@ -1097,6 +1447,18 @@
     ],
     "paths_sha256": "f11c849a69cde1677d40094f93c73a78d5ae5455e04f29f7fe429a5b34f78f1d",
     "contents_sha256": "bde6151d373ede05024ea94b69f58620a7b5c3f30e0349a24f4e337cc10de62b"
+  },
+  {
+    "archive": "pdfbook2.r76924.tar.xz",
+    "sha512": "f035d9bd32dc580c4db02b91cf1dba4f25a7abdcfed75e1e27d251101b89e7f2c91ec1d7174a149d9d2e1e7a1ecc128c479f279b71d0057605dace1ff3d696ec",
+    "repository": "jenom/pdfbook2",
+    "commit": "9eec23b648db2ce53f077f8d17a19da15d52dc67",
+    "evidence": "Exact Git blob match against jenom/pdfbook2 history dated 2020-01-22. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/pdfbook2/pdfbook2"
+    ],
+    "paths_sha256": "acc0a3af1f6202dd519711d954fee28ccd3b98e3eabddf4b028406550b0da181",
+    "contents_sha256": "c268fa9b3d96038f9589982804498f65c4e44db6d010f26882e3ff298d238aed"
   },
   {
     "archive": "pdfcrop.r66862.tar.xz",
@@ -1121,6 +1483,18 @@
     ],
     "paths_sha256": "4591097949e3d7e30f6295c7eb2d37b553d1882e105e76983699df3c054f7389",
     "contents_sha256": "0c91daf900a3d850f2f5d209f535b073b0a73786241b0ed8bf0ef72788e13e3a"
+  },
+  {
+    "archive": "pdftex-quiet.r49169.tar.xz",
+    "sha512": "7b33e37a4b33060abee48ccf825cacecdee552d641da48dae47e3615fa0ab91ea9912b52fbd5c5ba6cdaa9c0d2cc7baa7c48a80bebb6d1887e5c633dacb4d104",
+    "repository": "jirislav/pdftex-quiet",
+    "commit": "4ddd5133f452c0ee0f0308299b4ba5c9afa03ea6",
+    "evidence": "Byte-for-byte comparison with jirislav/pdftex-quiet tag v1.1.0 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/pdftex-quiet/pdftex-quiet"
+    ],
+    "paths_sha256": "a4a54bff869ccd431c2ce6381571303e35713d480977d258af22e0c77e62362d",
+    "contents_sha256": "34691a8ec98e2aee8efecaa7d183a22a919a5419a6fd14bdfb598389953eacce"
   },
   {
     "archive": "pgfplots.r77677.tar.xz",
@@ -1153,6 +1527,24 @@
     "contents_sha256": "76b39c9fdff9f917042a9361d16b160f648c2ec9b5c2584f08da964f06d98c23"
   },
   {
+    "archive": "polyglossia.r76990.tar.xz",
+    "sha512": "d4935903637d60d0693eaa60a8e8b712abfcdfd1b99f45225b73decb0298b0b7ebb51d5a2a592e582b8b577b31186292e3127779ece3e8f210d0e803c593ebed",
+    "repository": "polyglossia/polyglossia",
+    "commit": "27de4a9f8a67c3381f5ce396e76cf8c3eaa7b320",
+    "evidence": "Exact Git blob match against polyglossia/polyglossia history dated 2025-12-01. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/tex/latex/polyglossia/polyglossia-cjk-spacing.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-french.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-latin.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-punct.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-sanskrit.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia-tibt.lua",
+      "RELOC/tex/latex/polyglossia/polyglossia.lua"
+    ],
+    "paths_sha256": "22ae2d6c8d4a8e88b43a7a3c36a601cb958cfa433140494aba5c665f68ef1bf2",
+    "contents_sha256": "d3af0f6fb3ffc8c2ed34833329f4735959b1deef665a6ce6b339f51e1352400c"
+  },
+  {
     "archive": "polyglossia.r79752.tar.xz",
     "sha512": "57c0f15ef375e28a555bca2b6c0cf244f521c483c2027f1fd68c7e6f403f3added276bd25808a4018c6577e5e91f0e8b78fab248e738f5e68253469d1896e0f5",
     "repository": "polyglossia/polyglossia",
@@ -1169,6 +1561,30 @@
     ],
     "paths_sha256": "22ae2d6c8d4a8e88b43a7a3c36a601cb958cfa433140494aba5c665f68ef1bf2",
     "contents_sha256": "1b9309c612568bfa4dbc2ba2013c918e7beb634f06abf4416346ec717538a07e"
+  },
+  {
+    "archive": "pst-pdf.r77677.tar.xz",
+    "sha512": "fa058f89c424244f57c177a96d2230d7b2d24212c97ae8a4328c34d1b44ecc6b832b15ba1f9b8f43252e5a2e89818539c1acadbe78855f192674b005df7e85be",
+    "repository": "rolfn/pst-pdf",
+    "commit": "e783df6b498da58651958e667bb66a257060bf45",
+    "evidence": "Exact Git blob match against rolfn/pst-pdf history dated 2020-10-10. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/pst-pdf/ps4pdf"
+    ],
+    "paths_sha256": "505158740af9fb42ae07ee9c2ab9eaf1798b14f2f30e981b5f5e606da3979bc3",
+    "contents_sha256": "1d7ed749b6ba8d0137b39544fa87439480c1b78f5bd8282e196d288e4a27eb49"
+  },
+  {
+    "archive": "pst-pdf.r77682.tar.xz",
+    "sha512": "f4660f90655869903066e07ca45b0057d108e19327840e7e9658b924924fbfe28efdf5203e035421205b34b63cbc00f7fb685db50b526bc05d163f57b1bbe601",
+    "repository": "rolfn/pst-pdf",
+    "commit": "e783df6b498da58651958e667bb66a257060bf45",
+    "evidence": "Exact Git blob match against rolfn/pst-pdf history dated 2020-10-10. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/pst-pdf/ps4pdf"
+    ],
+    "paths_sha256": "505158740af9fb42ae07ee9c2ab9eaf1798b14f2f30e981b5f5e606da3979bc3",
+    "contents_sha256": "1d7ed749b6ba8d0137b39544fa87439480c1b78f5bd8282e196d288e4a27eb49"
   },
   {
     "archive": "ptex-fontmaps.r65953.tar.xz",
@@ -1308,6 +1724,30 @@
     "contents_sha256": "7641ccda3db831999d6ad4e9f8a59ba70c9b62f39bb6b3ac8a4f4c0106b089ed"
   },
   {
+    "archive": "splitindex.r77677.tar.xz",
+    "sha512": "4781ce7a74d5204214f5ca4b9802c1c1972fe555e56254d38beb5f062f819e6dd033b4f89e67a51b730218908e7a401004895725b1b5b62baac540f3770d6222",
+    "repository": "komascript/splitindex",
+    "commit": "0fea5cb18dd93507c979338b285fd5a6eca7c891",
+    "evidence": "Exact Git blob match against komascript/splitindex history dated 2016-03-03. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/splitindex/splitindex.pl"
+    ],
+    "paths_sha256": "445f987ecb02abe4a2fa226a582067f2c145490e734a2e8bebad6ccb1d60cffa",
+    "contents_sha256": "81f92e515b1ebb1cfc293467a5ec311dd491f7056718f794d3dd7e9bb20b1d8a"
+  },
+  {
+    "archive": "splitindex.r79618.tar.xz",
+    "sha512": "709b87ff62b6e892db9c3f6a48c9cec580deb22849a88bd8540ffcd0aecf88e08a05b3b4394589ba52a7888b6fbe5a3802b06fd92ff62fd034517ecda580c58c",
+    "repository": "komascript/splitindex",
+    "commit": "0fea5cb18dd93507c979338b285fd5a6eca7c891",
+    "evidence": "Exact Git blob match against komascript/splitindex history dated 2016-03-03. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/splitindex/splitindex.pl"
+    ],
+    "paths_sha256": "445f987ecb02abe4a2fa226a582067f2c145490e734a2e8bebad6ccb1d60cffa",
+    "contents_sha256": "81f92e515b1ebb1cfc293467a5ec311dd491f7056718f794d3dd7e9bb20b1d8a"
+  },
+  {
     "archive": "sqltex.r72396.tar.xz",
     "sha512": "eb400add2c77d082f6490cac6bcebc07d1d277ded5d20ec2bf74ef25c520a6b5cb77f6ed737ab4b3d198ceb207164b03fcdd18e24ccfa7879fa90572cdb21906",
     "repository": "oveas/sqltex",
@@ -1412,6 +1852,18 @@
     "contents_sha256": "51b7e8649eb3b40bfce53a7ac68e8cd068597090f360e17815d079129800d745"
   },
   {
+    "archive": "texdirflatten.r55064.tar.xz",
+    "sha512": "3cd6cf4d9ff3a1a3daef0bd5a998417696f6645cb54679e99e5424ebbe3926c45acad7b999ee4371392a7ba13fe3f2899438ce66efca7829c7aa1eaef84aa6e5",
+    "repository": "cengique/texdirflatten",
+    "commit": "6272711abe318deafd65849e37ab48df6271426f",
+    "evidence": "Exact Git blob match against cengique/texdirflatten history dated 2017-07-03. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/texdirflatten/texdirflatten"
+    ],
+    "paths_sha256": "a4e0009dede43a8f1e8f12e0e1ff62927ab061c8ec00f9834b8a491803f84a93",
+    "contents_sha256": "38c24b3a112868422ae5700a03add0782d1c03c72d7d401052beb790b99b2212"
+  },
+  {
     "archive": "texdoc.r73876.tar.xz",
     "sha512": "ef9d9193307568c5a6a8c023a22245debbb9ecc8ed055d13a4e11a55be43596a7ad9f359df66c59f8e3c63a35ea53c58a10de7cf99322fbda7be47d83787492c",
     "repository": "TeX-Live/texdoc",
@@ -1450,6 +1902,18 @@
     "contents_sha256": "264105f2dad9fbaeb95563deb8439c6094512abc29454be6616b0d22e493a74e"
   },
   {
+    "archive": "texlogsieve.r77351.tar.xz",
+    "sha512": "0446c7c204dfa2f688042631606bc9a56e5feb78e456af19720735af9082ecbb57d6a9e6f6fc2eea1974c6ae02380ff6dee5df2c9f9e6d1e6d94a4657c7eabe2",
+    "repository": "lago/texlogsieve",
+    "commit": "20931329fe874db39d91fd7ca43fd1534fbf6b9c",
+    "evidence": "Byte-for-byte comparison with lago/texlogsieve tag v1.6.1 verified the listed files.",
+    "paths": [
+      "texmf-dist/scripts/texlogsieve/texlogsieve"
+    ],
+    "paths_sha256": "7ea73d60849218970954e6c0740c43c0ee58160e00d2a1940e78ff8615b40f73",
+    "contents_sha256": "527f1a49b4c5343b3fe8201106b7de7514629e7321dde30d7f8059b46ea085aa"
+  },
+  {
     "archive": "texosquery.r77677.tar.xz",
     "sha512": "fbd239be879748a38a7fe3544081b2e5ef230176e7f3a6513f1d2a11fb9d537a8c882d6af36f4226776faf84a23fea6c040246f1c7403fa018d2c6da801b5654",
     "repository": "nlct/texosquery",
@@ -1464,6 +1928,19 @@
     "contents_sha256": "eb0bd8813293418a21cf3ffaf9a996efd391888fd4f2b8d4fcb3928d385df009"
   },
   {
+    "archive": "texosquery.r77677.tar.xz",
+    "sha512": "fbd239be879748a38a7fe3544081b2e5ef230176e7f3a6513f1d2a11fb9d537a8c882d6af36f4226776faf84a23fea6c040246f1c7403fa018d2c6da801b5654",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/texosquery/texosquery-jre8.sh",
+      "texmf-dist/scripts/texosquery/texosquery.sh"
+    ],
+    "paths_sha256": "073d8fcbc3ac7b39e405737ce71ce1efd0331093090510c941cf2c5fc6adeda6",
+    "contents_sha256": "49e05b562c2dd05019640a2607ad0c7500098caeea74c820d1caf958f7a810ff"
+  },
+  {
     "archive": "texosquery.r77682.tar.xz",
     "sha512": "98e53f6290afe182e25c6a9b1d52283a49a646d1e9aa0c81a266741e44f43ce0153de7ee3c09a2d5533e3e1408eefc1acd5aa1921e1a0a5f1b0ca83ec39979c4",
     "repository": "nlct/texosquery",
@@ -1476,6 +1953,31 @@
     ],
     "paths_sha256": "34881cab29050611ea873981f3e5679bc42c58f8a0e06388b94e48427658b7c0",
     "contents_sha256": "eb0bd8813293418a21cf3ffaf9a996efd391888fd4f2b8d4fcb3928d385df009"
+  },
+  {
+    "archive": "texosquery.r77682.tar.xz",
+    "sha512": "98e53f6290afe182e25c6a9b1d52283a49a646d1e9aa0c81a266741e44f43ce0153de7ee3c09a2d5533e3e1408eefc1acd5aa1921e1a0a5f1b0ca83ec39979c4",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/texosquery/texosquery-jre8.sh",
+      "texmf-dist/scripts/texosquery/texosquery.sh"
+    ],
+    "paths_sha256": "073d8fcbc3ac7b39e405737ce71ce1efd0331093090510c941cf2c5fc6adeda6",
+    "contents_sha256": "49e05b562c2dd05019640a2607ad0c7500098caeea74c820d1caf958f7a810ff"
+  },
+  {
+    "archive": "texplate.r71963.tar.xz",
+    "sha512": "c70f7e8e637a72c18b74e2c5e1832c911a32e7ac4f9b2fa538fb11b85c9c026c62373e0af52b6114180cbaed2d2c6222923ff400a0beff2db1adc16b499a64cd",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Only the TeX Live shell launcher files match linked_scripts here. Java code is reviewed separately.",
+    "paths": [
+      "texmf-dist/scripts/texplate/texplate.sh"
+    ],
+    "paths_sha256": "fb53d9e501eda9ac00ee936d9b5af2a681c2e1244431a1f82132ae6e12fbc0f7",
+    "contents_sha256": "901adf5b55374ba700d5d50702e258c5457835d962ff161967ad2d7d543df519"
   },
   {
     "archive": "thumbpdf.r62518.tar.xz",
@@ -1526,6 +2028,124 @@
     "exclude": [],
     "paths_sha256": "c07232a5485bc419bc83b6a3f4304da4545282106d267257334970287991b8d9",
     "contents_sha256": "6a7e8470bfe06f16ac8a416c79f04c55aa55ff4f315f9c063180440fc2e29aa9"
+  },
+  {
+    "archive": "tlcockpit.r54857.tar.xz",
+    "sha512": "50817d4c68d4e302cf0f4075ff9321bde2fd26336923efd2fb39bf097090b617a2a67ce75d1a14d562939514acb17b2a356bc388f72049dbe52a868ff3d63ffd",
+    "repository": "TeX-Live/tlcockpit",
+    "commit": "a35c518808a4a8d5ea1914056eabadbda70a49ee",
+    "evidence": "Exact Git blob match against TeX-Live/tlcockpit history dated 2020-04-22. Attribution is limited to the listed files.",
+    "paths": [
+      "texmf-dist/scripts/tlcockpit/tlcockpit.sh"
+    ],
+    "paths_sha256": "04c04b18da51bb0f49a2b335d694eefac7c39f09595e3c13a62400e275459992",
+    "contents_sha256": "4e646c360e6d110ddfd6b31a6bd2f0b7a427715e8e65eb5c96dda46ba80b240a"
+  },
+  {
+    "archive": "tlshell.r75412.tar.xz",
+    "sha512": "b69a7b528e3222bc4f1c27f0b400b964868ecfe4f7161edf887e6170dcea3ab621326dc4b441332ed56ce04512a31efbb77ea6e4fb90da9aede9e99e2db19abc",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "TeX Live's tlshell.tcl matches its linked_scripts sync. The other Tcl files remain outside this mapping.",
+    "paths": [
+      "texmf-dist/scripts/tlshell/tlshell.tcl"
+    ],
+    "paths_sha256": "11eee700110868a65caa681a549fde1aec54b98ebced53201bf84be31fe5b56d",
+    "contents_sha256": "f452cea9155f1d522afb084715dd60b129b49b17e12c3829d3bc921c060a5673"
+  },
+  {
+    "archive": "tlshell.r78053.tar.xz",
+    "sha512": "e9ab63f7a5663368b51119883fde38ab475b828c2a275b1efdbb5cf61faf79bc05c7854c3ba3726ca765bb0a350230c45e316706d5c56768cc7b7f5987f8d0e4",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "TeX Live's tlshell.tcl matches its linked_scripts sync. The other Tcl files remain outside this mapping.",
+    "paths": [
+      "texmf-dist/scripts/tlshell/tlshell.tcl"
+    ],
+    "paths_sha256": "11eee700110868a65caa681a549fde1aec54b98ebced53201bf84be31fe5b56d",
+    "contents_sha256": "754bd99c931cf2972ff35fabeaf8b7e06315bf4d954ae55a92eb8cfa326fefce"
+  },
+  {
+    "archive": "uptex-fonts.r74119.tar.xz",
+    "sha512": "358149c060042968eb11748e778499c419eb68419a86842a4228c18b95cc1c474095d9ce75885bcf1493242fa11849bd209a7e0c21f4cfdfa09ebc3ebeaf0021",
+    "repository": "texjporg/uptex-fonts",
+    "commit": "a1180cc142d89ab43b3604d4b33a09ad2fb12795",
+    "evidence": "Exact Git blob match against texjporg/uptex-fonts history dated 2025-02-16. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/fonts/source/uptex-fonts/makepl.perl",
+      "RELOC/fonts/source/uptex-fonts/mk_svs_entry.perl",
+      "RELOC/fonts/source/uptex-fonts/mk_svs_tex.perl"
+    ],
+    "paths_sha256": "24e82ef71c2ea35cf0b21c813c1cbe4d9865c569d9d0ea18870e8a1721403898",
+    "contents_sha256": "84d904780eed7eec5e3bda391af6cf1b73d77723f7bdeb2deaff23b0aae62e33"
+  },
+  {
+    "archive": "wallcalendar.r75649.tar.xz",
+    "sha512": "90f91bae81b0975031ea7f349b7f55bd902303708be32af21af409a48ab2298a2c10a5fd4ce0aed8bb303916475b516e21e74f1e060eb6722d456b135132b771",
+    "repository": "profound-labs/wallcalendar",
+    "commit": "221bf289943b74e2edbdbeaff5c840d3aabdb43c",
+    "evidence": "Exact Git blob match against profound-labs/wallcalendar history dated 2017-10-17. Attribution is limited to the listed files.",
+    "paths": [
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-csv.lua",
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-date.lua",
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-helpers.lua"
+    ],
+    "paths_sha256": "5af54a69342a917eba0b3b123fc0802139e4c6844ac2b8a2ff67db54a74bd8d9",
+    "contents_sha256": "596e50366b4b9ccac90b8cef9fa6f283471ab496c6293b58483151d6dd6f180a"
+  },
+  {
+    "archive": "wallcalendar.r79618.tar.xz",
+    "sha512": "17637887d6f1834682618ef24ea161091cb4c71ff209630c20e021093c2101cd15bf8d9e3c5199049ec2d6824aeab05f7ba0dfa924603d19f3d730291cba60d1",
+    "repository": "profound-labs/wallcalendar",
+    "commit": "1583f8adad56907295506696b6c2ea3890436727",
+    "evidence": "Byte-for-byte comparison with profound-labs/wallcalendar tag v1.6.0 verified the listed files.",
+    "paths": [
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-csv.lua",
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-date.lua",
+      "RELOC/tex/lualatex/wallcalendar/wallcalendar-helpers.lua"
+    ],
+    "paths_sha256": "5af54a69342a917eba0b3b123fc0802139e4c6844ac2b8a2ff67db54a74bd8d9",
+    "contents_sha256": "ce13821db948a82c4733d4790a254d4876ec0abe3ced50d1101ff87640c1533c"
+  },
+  {
+    "archive": "wargame.r72903.tar.xz",
+    "sha512": "c874be4b481f83a50eb8cb2eead7d5293cd4b351098a98e62f67ed8710025aac16e38636907c4961240e6b46a4f815b5eccf2db7d79adcbe5c72237f56ebd657",
+    "repository": "wargames_tex/wargame_tex",
+    "commit": "bd06f7d20621be7ec171f756fe88181c25077096",
+    "evidence": "Byte-for-byte comparison with wargames_tex/wargame_tex tag 0.8 verified the listed files.",
+    "paths": [
+      "RELOC/tex/latex/wargame/wgexport.py",
+      "RELOC/tex/latex/wargame/wgmakenato.py",
+      "RELOC/tex/latex/wargame/wgsvg2tikz.py"
+    ],
+    "paths_sha256": "e2f24ef20a220be8f5b9a93b95932ee77e793310dc926c6447c2b5426fe77c44",
+    "contents_sha256": "2bf3c2038f148730db34646da3aa23350c2cbb215ed787c4b8743000dff9aac2"
+  },
+  {
+    "archive": "xetex.r73850.tar.xz",
+    "sha512": "3450276a0ac8f6595e9293507b886df706f00989542d1eba9351c56cec1927efdba05d83389294d0473da977bbe7984950b006ca394e47a5c8555a3dd6a4cd88",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "899333cda40e3fd5cd665233a5350172787384d4",
+    "evidence": "Exact TeX Live texlive-extra launcher bytes in linked_scripts. This covers the wrappers only.",
+    "paths": [
+      "texmf-dist/scripts/texlive-extra/xelatex-unsafe.sh",
+      "texmf-dist/scripts/texlive-extra/xetex-unsafe.sh"
+    ],
+    "paths_sha256": "3b093c8390316c1545590d7e8acecba608cb497052b7da3a2cd84561c6944266",
+    "contents_sha256": "39e9e87c4beffcd91b3f67a678b1d26ac49c6dbef9533314e4a5f918359a6169"
+  },
+  {
+    "archive": "xetex.r80015.tar.xz",
+    "sha512": "72d91a2f4b89926d30a2c9e6b230eb71bc4cf300614dfe6287123de2807b06c4e02aeb6a74b3132d5eec6d2a8c96abd289c316a5ec151c2ac718e3d2ecca2589",
+    "repository": "TeX-Live/texlive-source",
+    "commit": "e970f79f23d789e8df2d745a2808b30140c55caf",
+    "evidence": "Exact TeX Live texlive-extra launcher bytes in linked_scripts. This covers the wrappers only.",
+    "paths": [
+      "texmf-dist/scripts/texlive-extra/xelatex-unsafe.sh",
+      "texmf-dist/scripts/texlive-extra/xetex-unsafe.sh"
+    ],
+    "paths_sha256": "3b093c8390316c1545590d7e8acecba608cb497052b7da3a2cd84561c6944266",
+    "contents_sha256": "39e9e87c4beffcd91b3f67a678b1d26ac49c6dbef9533314e4a5f918359a6169"
   },
   {
     "archive": "xindex.r77848.tar.xz",

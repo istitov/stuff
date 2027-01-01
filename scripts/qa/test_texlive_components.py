@@ -372,6 +372,49 @@ class IdentityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Lost OSV"):
                 components.review({}, dest, known, False)
 
+    def test_launcher_scope_binds_files_and_advisories(self):
+        groups = [
+            p for p in components.read("git")
+            if p["repository"] == "TeX-Live/texlive-source"
+        ]
+        queries = {}
+        for pin in groups:
+            key = ("GIT", pin["repository"], pin["commit"])
+            for path in pin["paths"]:
+                queries.setdefault(key, set()).add(("cpv", pin["archive"], path))
+        scope = components.launcher_scope(groups, queries)
+        self.assertEqual(len(scope), 4)
+        baseline = components.read("review")
+        for key, identifier in scope:
+            self.assertIn(identifier, baseline["/".join(key)])
+        for field in ("commit", "sha512", "contents_sha256", "paths_sha256"):
+            with self.subTest(field=field), patch.dict(groups[0], {field: "0" * len(groups[0][field])}):
+                self.assertEqual(len(components.launcher_scope(groups, queries)), 2)
+        key = next(iter(queries))
+        for extra in (("app", "extra", "script"), ("last-reviewed", "archive", "")):
+            changed = {**queries, key: queries[key] | {extra}}
+            self.assertEqual(len(components.launcher_scope(groups, changed)), 2)
+
+        ref = "/".join(key)
+        hits = [(key, [baseline[ref][0], "FRESH"])]
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(components, "advisory_matches", return_value=hits),
+        ):
+            result = components.review(
+                queries, Path(tmp), {ref: baseline[ref]}, True, outside=scope
+            )
+            self.assertEqual(result["outside_component_pairs"], 1)
+            self.assertEqual(result["mitigated_pairs"], 0)
+            self.assertEqual(result["new_pairs"], 1)
+            self.assertEqual(result["missing_pairs"], 1)
+            self.assertEqual(result["open_pairs"], 1)
+            text = (Path(tmp) / "texlive-advisories.tsv").read_text()
+            self.assertIn("outside-component", text)
+            self.assertIn("new\tFRESH", text)
+            offline = components.review(queries, Path(tmp), {}, False, outside=scope)
+            self.assertEqual(offline["outside_component_pairs"], 0)
+
     def test_checked_in_mappings(self):
         mapping = registry(components.read("sources"), components.read("maven"))
         identities = {"/".join(i) for group in mapping.values() for i in group}

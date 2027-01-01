@@ -384,6 +384,14 @@ Commons version installed on a user's system.
 replacement artifact digests, minimum dependencies and removed components.
 The audit checks the helper invocation and relevant replacement operations
 for each binextra revision.
+A Git commit can cover more code than a collection ships. For the two
+TeX Live commits used for 21 linked scripts, the monitor labels the
+pdfTeX and SyncTeX C source matches `outside-component` and counts them
+separately. The review binds each advisory ID and commit to the exact
+archive SHA512s, member paths and contents in `texlive_git.json`.
+Changing the set of members or hashes reopens the matches. This review
+does not extend to engines, JARs or any programs invoked by the scripts.
+
 Only previously reviewed source matches with intact evidence are marked
 `mitigated`. New or missing pairs, incomplete lookups, changed mitigation
 evidence, lost mappings, unmatched archives or launcher targets and

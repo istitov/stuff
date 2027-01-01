@@ -85,6 +85,41 @@ def git_members(pins, paths, directory=None):
     return result
 
 
+# Only 19 shell and two wish launchers from texk/texlive/linked_scripts
+# match these pins. The two published advisories concern subfont.c in
+# pdfTeX and synctex_parser.c in SyncTeX. Neither file is among the pins.
+LAUNCHER_SCOPES = {
+    "899333cda40e3fd5cd665233a5350172787384d4":
+        "c7ca38cda6c2370fda4e8a6398e95df2980f24728d6d81ecdcd7688fcba8ce55",
+    "e970f79f23d789e8df2d745a2808b30140c55caf":
+        "17d261f2bfa616c1a96c05f9e79095c69298ae71f37618ced06591dff0c21118",
+}
+LAUNCHER_ADVISORIES = {"CVE-2026-156769", "CVE-2026-63729"}
+
+
+def launcher_scope(groups, queries):
+    """Return only the reviewed advisory pairs outside the exact linked scripts."""
+    outside = set()
+    for commit, digest in LAUNCHER_SCOPES.items():
+        key = ("GIT", "TeX-Live/texlive-source", commit)
+        pins = [
+            p for p in groups
+            if (p["repository"], p["commit"]) == key[1:]
+        ]
+        # Bind the actual query members as well as the hashes checked by
+        # git_members. A new component at the same commit needs review.
+        paths = {(a, path) for _, a, path in queries.get(key, ())}
+        members = {(p["archive"], path) for p in pins for path in p.get("paths", ())}
+        if paths != members or not paths:
+            continue
+        if fingerprint(
+            "\t".join((p["archive"], p["sha512"], p["paths_sha256"], p["contents_sha256"]))
+            for p in pins
+        ) == digest:
+            outside.update((key, advisory) for advisory in LAUNCHER_ADVISORIES)
+    return outside
+
+
 def compare_classes(bundle, upstream, name, version, expected, namespace=None):
     """Match the base classes, excluding multi-release variants and descriptors."""
     group, artifact = name.split(":")

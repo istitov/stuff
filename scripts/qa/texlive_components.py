@@ -16,7 +16,7 @@ from pathlib import Path
 
 from inventory import inventory, manifest, sources, verify
 from texlive import containers, packages
-from texlive_identities import advisory_matches, git_members, registry
+from texlive_identities import advisory_matches, git_members, launcher_scope, registry
 from texlive_mitigations import audit
 from texlive_snapshots import Snapshots, bind_indexes
 
@@ -387,7 +387,9 @@ def collect(
     )
 
 
-def review(queries, dest, baseline, online, mitigated=(), kinds=None, pending=()):
+def review(
+    queries, dest, baseline, online, mitigated=(), kinds=None, pending=(), outside=()
+):
     """Emit every identity and finding, including the open review queue."""
     kinds = kinds or {}
     known = set(baseline)
@@ -395,7 +397,7 @@ def review(queries, dest, baseline, online, mitigated=(), kinds=None, pending=()
     if missing:
         raise ValueError(f"Lost OSV coverage for {min(missing)}")
     seen, new = set(), set()
-    resolved = missing_hits = pending_hits = 0
+    resolved = missing_hits = pending_hits = out_of_scope = 0
     with ExitStack() as stack:
         emit = tsv(
             stack,
@@ -422,6 +424,9 @@ def review(queries, dest, baseline, online, mitigated=(), kinds=None, pending=()
                 if identifier not in known_hits:
                     status = "new"
                     new.add((key, identifier))
+                elif (key, identifier) in outside:
+                    status = "outside-component"
+                    out_of_scope += 1
                 elif key in mitigated:
                     status = "mitigated"
                     resolved += 1
@@ -440,7 +445,8 @@ def review(queries, dest, baseline, online, mitigated=(), kinds=None, pending=()
         "distinct_advisories": len({i for k, i in seen}),
         "source_pairs": sum(key not in kinds for key, _ in seen),
         "mitigated_pairs": resolved,
-        "open_pairs": len(seen) - resolved,
+        "outside_component_pairs": out_of_scope,
+        "open_pairs": len(seen) - resolved - out_of_scope,
         "pending_pairs": pending_hits,
         "missing_pairs": missing_hits,
         "new_pairs": len(new),
@@ -539,6 +545,13 @@ def main():
     pending = (
         {("Maven", *item.split("/")) for item in pins["remove"]} if drift else set()
     )
+    # Deferred archives only supply the last reviewed identities. Keep
+    # their known matches pending until the new members are verified.
+    pending.update(
+        key for key, entries in queries.items()
+        if any(cpv == "last-reviewed" for cpv, _, _ in entries)
+        and key[:2] == ("GIT", "TeX-Live/texlive-source")
+    )
     summary.update(
         review(
             queries,
@@ -548,6 +561,7 @@ def main():
             mitigated,
             kinds,
             pending,
+            outside=launcher_scope(groups, queries),
         )
     )
     summary["unverified_mitigations"] = failures
