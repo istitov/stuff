@@ -46,6 +46,7 @@
           "pdfcrop.r66862.tar.xz",
           "pythontex.r77892.tar.xz",
           "runtexshebang.r68882.tar.xz",
+          "show-pdf-tags.r77604.tar.xz",
           "spix.r65050.tar.xz",
           "sqltex.r72396.tar.xz",
           "sty2dtx.r76924.tar.xz",
@@ -215,7 +216,9 @@
         "references": 4219,
         "bin_targets": 18,
         "reviewed": [
+          "bookshelf.r72521.tar.xz",
           "l3build.r77170.tar.xz",
+          "lua-physical.r59138.tar.xz",
           "pagelayout.r71937.tar.xz"
         ]
       },
@@ -233,6 +236,9 @@
         "references": 274,
         "bin_targets": 3,
         "reviewed": [
+          "barracuda.r63708.tar.xz",
+          "blopentype.r69080.tar.xz",
+          "chinese-jfm.r57758.tar.xz",
           "lua-placeholders.r70850.tar.xz",
           "lua-uca.r74807.tar.xz",
           "lua-visual-debug.r77207.tar.xz",
@@ -243,6 +249,8 @@
           "luavlna.r77677.tar.xz",
           "luaxml.r78116.tar.xz",
           "pyluatex.r77677.tar.xz",
+          "semesterplannerlua.r71322.tar.xz",
+          "spelling.r73571.tar.xz",
           "texfindpkg.r72937.tar.xz"
         ]
       },
@@ -347,6 +355,7 @@
           "pdfcrop.r79461.tar.xz",
           "pythontex.r77873.tar.xz",
           "runtexshebang.r68882.tar.xz",
+          "show-pdf-tags.r77604.tar.xz",
           "spix.r65050.tar.xz",
           "sqltex.r79618.tar.xz",
           "sty2dtx.r79461.tar.xz",
@@ -517,7 +526,9 @@
         "references": 4314,
         "bin_targets": 18,
         "reviewed": [
+          "bookshelf.r72521.tar.xz",
           "l3build.r80222.tar.xz",
+          "lua-physical.r59138.tar.xz",
           "pagelayout.r71937.tar.xz"
         ]
       },
@@ -536,16 +547,24 @@
         "references": 279,
         "bin_targets": 3,
         "reviewed": [
+          "barracuda.r63708.tar.xz",
+          "blopentype.r69080.tar.xz",
+          "chinese-jfm.r57758.tar.xz",
+          "gitinfo-lua.r78348.tar.xz",
           "lua-placeholders.r79056.tar.xz",
           "lua-uca.r74807.tar.xz",
           "lua-visual-debug.r78797.tar.xz",
           "luacas.r67247.tar.xz",
+          "luahyperbolic.r78431.tar.xz",
           "lualibs.r78415.tar.xz",
           "luamml.r79442.tar.xz",
           "luaotfload.r74324.tar.xz",
+          "luatexko.r80118.tar.xz",
           "luavlna.r77682.tar.xz",
           "luaxml.r78101.tar.xz",
           "pyluatex.r78739.tar.xz",
+          "semesterplannerlua.r71322.tar.xz",
+          "spelling.r73571.tar.xz",
           "texfindpkg.r72937.tar.xz"
         ]
       },
@@ -576,6 +595,7 @@
         "references": 650,
         "bin_targets": 11,
         "reviewed": [
+          "lua-tikz3dtools.r79289.tar.xz",
           "memoize.r73025.tar.xz",
           "pgfplots.r80105.tar.xz",
           "puyotikz.r57254.tar.xz",
@@ -590,7 +610,10 @@
       "dev-texlive/texlive-pstricks-2026_p79501": {
         "containers_sha256": "eb1abc44f1200919a9b5cc70e5d5295bb65fa42b0238c061b0241056497f094f",
         "references": 283,
-        "bin_targets": 3
+        "bin_targets": 3,
+        "reviewed": [
+          "luapstricks.r79280.tar.xz"
+        ]
       },
       "dev-texlive/texlive-publishers-2026_p80213": {
         "containers_sha256": "899c629842b22872fc9f2b40a4860552490a0bab4d0853cc5eb057d144f7f1f5",

@@ -56,6 +56,29 @@
     "contents_sha256": "a9add6706e6904dac2e757f9b7bfe056505a8a4cb3e83ff32344a8d5594270fb"
   },
   {
+    "archive": "barracuda.r63708.tar.xz",
+    "sha512": "8081a9b253c77cc5e68efeb8c66beffc189898cc6ba80cd96be88c57d3117b2c270e439fbe47983309625c90def14f3b2d2c50b567f4f461e4c0ef591c7ba63a",
+    "repository": "robitex/barracuda",
+    "commit": "294574e66e9d18034341ce0de065094603045e41",
+    "evidence": "12 regular files matched robitex/barracuda byte for byte at tag v0.0.12.",
+    "paths": [
+      "RELOC/scripts/barracuda/barracuda.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-barcode.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-code128.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-code39.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-ean.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-i2of5.lua",
+      "RELOC/scripts/barracuda/lib-barcode/brcd-upc.lua",
+      "RELOC/scripts/barracuda/lib-driver/brcd-driver.lua",
+      "RELOC/scripts/barracuda/lib-driver/brcd-drv-pdfliteral.lua",
+      "RELOC/scripts/barracuda/lib-driver/brcd-drv-svg.lua",
+      "RELOC/scripts/barracuda/lib-geo/brcd-gacanvas.lua",
+      "RELOC/scripts/barracuda/lib-geo/brcd-libgeo.lua"
+    ],
+    "paths_sha256": "d0bbcb04384a35f2c1d41b63530d48ea34b9dd2d4be0baf551088aeda35e8eba",
+    "contents_sha256": "d1966b939ea123d739c9683906125613dc4f69403c0e5079d8bd84138aef1885"
+  },
+  {
     "archive": "bib2gls.r76845.tar.xz",
     "sha512": "09c58acec980741552e643eff132be3f9b93408b5094c5ce40f7850ccb47cc6b4f1fdbd79ae7212b4df70bae68115328d118bd632eb8c55a1afac000c4bb9792",
     "repository": "nlct/bib2gls",
@@ -144,6 +167,33 @@
     "contents_sha256": "5d98be481aa9c93728a0669af3c4a12eee26a0786e877d3db06a3a1ee067930a"
   },
   {
+    "archive": "blopentype.r69080.tar.xz",
+    "sha512": "6cb45600033a679ed498e59c2045561683edb0193cc330e2650a83cdd37e18daca45db700f5767492800af78f365c6f1b03766d92ec759b3448287c7b378bd63",
+    "repository": "jarnosz/blopentype",
+    "commit": "ba2b18842195c5e43df048fa4d04aecece5b987f",
+    "evidence": "3 regular files matched jarnosz/blopentype byte for byte. This identifies only the listed files at a matching revision.",
+    "paths": [
+      "RELOC/tex/luatex/blopentype/blot-base.lua",
+      "RELOC/tex/luatex/blopentype/blot-fonts.lua",
+      "RELOC/tex/luatex/blopentype/blot-sets.lua"
+    ],
+    "paths_sha256": "461ea37db76c4b76503de4dd4a8b732bf53ff3fa68ee45da1c4a67915db6777f",
+    "contents_sha256": "379f125389f3a6fd1038a882ea49261ca3bf4cf8017cd356e18d18e8089597fb"
+  },
+  {
+    "archive": "bookshelf.r72521.tar.xz",
+    "sha512": "1372f55edfa0641a52be7a698fb75f31a273b2db3fab87cd30ca1ff794a4a30ee84098d7a16a56251e6882755854a67ee0f336402299d0fe399dafbd1c8d1c02",
+    "repository": "borisveytsman/bookshelf",
+    "commit": "d252804f1b486c227bc4c1b09a238ed7c1913d87",
+    "evidence": "2 regular files matched borisveytsman/bookshelf byte for byte at tag v1.2.",
+    "paths": [
+      "texmf-dist/scripts/bookshelf/bookshelf-listallfonts",
+      "texmf-dist/scripts/bookshelf/bookshelf-mkfontsel"
+    ],
+    "paths_sha256": "146265acce3ca79f5a8791d9d25ff5e80d65562720b0479d6e7f8b851c693d84",
+    "contents_sha256": "f0412a47874680cf7f920a6b653bb1b8c80b7fc56c7851ec844d6612096edd15"
+  },
+  {
     "archive": "checklistings.r38300.tar.xz",
     "sha512": "599ed476321a825bea61fbdd468670cadcdb11249a4a9324fc88339a9445ceeced3680459dc2d27c2e6263cd207ffc0ce3b60b325d31072922bf4644478cf544",
     "repository": "tbrk/checklistings",
@@ -154,6 +204,20 @@
     ],
     "paths_sha256": "352c40d0114d5b91316a574edf8b4fe5cc5a28203e5f4070649cc51afc91ffdd",
     "contents_sha256": "4d6f9471952e847c25f50b478e32f0828bdb1f2576b0d724c0b59ac2e0d15c11"
+  },
+  {
+    "archive": "chinese-jfm.r57758.tar.xz",
+    "sha512": "28dc8b70bf5e97a4e31defe09a16805a57054a019fa7908f6dda7ecededd8a37bff3f782d04a7c2fb72ec17ee1695d5a5a68daf3a159092080e5a7d667b4c9e1",
+    "repository": "tanukihee/ChineseJFM",
+    "commit": "730eb338a28cb8f6cd1f191280029a54767588da",
+    "evidence": "3 regular files matched tanukihee/ChineseJFM byte for byte. This identifies only the listed files at a matching revision.",
+    "paths": [
+      "RELOC/tex/luatex/chinese-jfm/jfm-ja_JP.lua",
+      "RELOC/tex/luatex/chinese-jfm/jfm-zh_CN.lua",
+      "RELOC/tex/luatex/chinese-jfm/jfm-zh_TW.lua"
+    ],
+    "paths_sha256": "95efff5da4fa3d63c86ae0c35e2f838cf9cd2a9dfb7e850bf0121bd7aa90c511",
+    "contents_sha256": "0e9ae21e562734a98626bba7ae10292539cfc9c2cc2a00245e900af1a6884808"
   },
   {
     "archive": "chklref.r52649.tar.xz",
@@ -409,6 +473,20 @@
     "contents_sha256": "1e4c29795e9c7e93e6b155915c7d7c1586a934b7a9d50fe86f80fcf7f0b75240"
   },
   {
+    "archive": "gitinfo-lua.r78348.tar.xz",
+    "sha512": "ba165c2581b5d1b975099ef1d4502cc32a95a13886790ad0583dff29140c3f73f4ca595e74a578d55b74ff01d4076cddfc62863a9e3fdf9df2f5ad4b9116908d",
+    "repository": "Xerdi/gitinfo-lua",
+    "commit": "41413799c7c865c544f20cb1a3f22d3a4a722994",
+    "evidence": "3 regular files matched Xerdi/gitinfo-lua byte for byte at tag 1.2.0.",
+    "paths": [
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua-cmd.lua",
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua-recorder.lua",
+      "RELOC/scripts/gitinfo-lua/gitinfo-lua.lua"
+    ],
+    "paths_sha256": "ae64cc1048b40d13ecc7a8757646107e7b4eba6a55e05e0e10c2f1c76c805b83",
+    "contents_sha256": "2ba853df2470289aa321827060db159700a739797e41bb7efe7487c18c15d417"
+  },
+  {
     "archive": "gregoriotex.r74348.tar.xz",
     "sha512": "0d15d49278efb0b4dcc6ff714bd7e5c97407a567c0a7f6f189d328839b727e4d3f6f6f8769c5f9ece3227a14d38b52875a2139484f5ddd3f8962f611e96c7d5a",
     "repository": "gregorio-project/gregorio",
@@ -573,6 +651,26 @@
     "contents_sha256": "2ae1c46e3e8c605373db12436236212096c615ef71fd964e2333b04e5aa3a6ca"
   },
   {
+    "archive": "lua-physical.r59138.tar.xz",
+    "sha512": "b28768f63c2b34930a073139be3e6e90a0086a561bdcdb6aa6c8111db4e6def819c0a3a6af2b5b274d009d3c9b390c6da91416189718a67a4e1efd7eb547c500",
+    "repository": "tjenni/lua-physical",
+    "commit": "9fcf1d17c6929650075a6214fa1968ddf3163855",
+    "evidence": "9 regular files matched tjenni/lua-physical byte for byte at tag 1.0.5.",
+    "paths": [
+      "RELOC/scripts/lua-physical/physical-astronomical.lua",
+      "RELOC/scripts/lua-physical/physical-data.lua",
+      "RELOC/scripts/lua-physical/physical-definition.lua",
+      "RELOC/scripts/lua-physical/physical-dimension.lua",
+      "RELOC/scripts/lua-physical/physical-isotope.lua",
+      "RELOC/scripts/lua-physical/physical-number.lua",
+      "RELOC/scripts/lua-physical/physical-quantity.lua",
+      "RELOC/scripts/lua-physical/physical-unit.lua",
+      "RELOC/scripts/lua-physical/physical.lua"
+    ],
+    "paths_sha256": "ad0a5fbea52c1e1c71a881559b220a1245e42cd6b34d6cfe46e40929cdb26292",
+    "contents_sha256": "4d9e67d653b7a080928c9b42db1027ca43d20afe20a5f6a9d3bb3dfcadba665a"
+  },
+  {
     "archive": "lua-placeholders.r70850.tar.xz",
     "sha512": "c27e83e4776bbcff49b319b0bf9e69cf104f18018ea7c504b8ef118b1d2c4381dc5a5706bee5a7fa72401a1f073c1f01626455f4fb2b288fdcd436f59d591e5e",
     "repository": "Xerdi/lua-placeholders",
@@ -603,6 +701,22 @@
     ],
     "paths_sha256": "885124e33487ff102265979045897df1ee9206cf10664e735a6ae0b10c92ba74",
     "contents_sha256": "af9060c7d98a5fb4032d6dae75d8d59e1d16e89616f28feb8142cd5d60fb6253"
+  },
+  {
+    "archive": "lua-tikz3dtools.r79289.tar.xz",
+    "sha512": "b2df7568b2bff30ffc3dde665bac6c35f957ace5dd7bdb30e928e76a9278cd98377fc6f3711288aa3a49180477204eb3bfd8974d12527ef2c2c27636d07e6097",
+    "repository": "Pseudonym321/lua-tikz3dtools",
+    "commit": "b7cb9e9d3156e736bd2513edf7dba3785a88ac81",
+    "evidence": "5 regular files matched Pseudonym321/lua-tikz3dtools byte for byte. This identifies only the listed files at a matching revision.",
+    "paths": [
+      "RELOC/tex/latex/lua-tikz3dtools/lua-tikz3dtools-geometry.lua",
+      "RELOC/tex/latex/lua-tikz3dtools/lua-tikz3dtools-main.lua",
+      "RELOC/tex/latex/lua-tikz3dtools/lua-tikz3dtools-matrix.lua",
+      "RELOC/tex/latex/lua-tikz3dtools/lua-tikz3dtools-scene.lua",
+      "RELOC/tex/latex/lua-tikz3dtools/lua-tikz3dtools-vector.lua"
+    ],
+    "paths_sha256": "3ca124c074409fcf2069e938295aab5529b093d17daafd4bf566797a6dcb1366",
+    "contents_sha256": "d8ef5749632e5754e1648abd6c42269ed1a67244a0147827c568fb6789593d2f"
   },
   {
     "archive": "lua-uca.r74807.tar.xz",
@@ -705,6 +819,21 @@
     "contents_sha256": "ae403f4368a48be3a7c19591ea60c781a1d348d567eae98a4b0690ccbc8da624"
   },
   {
+    "archive": "luahyperbolic.r78431.tar.xz",
+    "sha512": "70fd12356387d114f97db6579973a8c72fb1bc7b831747e944ce4e6e9dc151e03947e7f4b3dee838b053c21e354347a69c4776fe37b62d7c2ca1b240c7414bb5",
+    "repository": "dmegy/luahyperbolic",
+    "commit": "db564ade475209f230c59fb989d553818c99530b",
+    "evidence": "4 regular files matched dmegy/luahyperbolic byte for byte. This identifies only the listed files at a matching revision.",
+    "paths": [
+      "RELOC/tex/lualatex/luahyperbolic/luahyperbolic-core.lua",
+      "RELOC/tex/lualatex/luahyperbolic/luahyperbolic-tikz.lua",
+      "RELOC/tex/lualatex/luahyperbolic/luahyperbolic-tilings.lua",
+      "RELOC/tex/lualatex/luahyperbolic/luahyperbolic.lua"
+    ],
+    "paths_sha256": "86252ac6af457f45802685334d9d44c9a639e2c9f9a04da355107a9e58ab6341",
+    "contents_sha256": "b48ea55a48f49c52a5098043a2c8715dec7fa688333cd95bcd146a2a5ae21944"
+  },
+  {
     "archive": "lualibs.r67994.tar.xz",
     "sha512": "4387311fb78a29d63959114e401a2b97a8743a50c76a22163e0d14f15cd7b51a50f4be7a19232b32fa4152eac71c73fbeebcb8e38fee3bfc997aaea37bef78bf",
     "repository": "latex3/lualibs",
@@ -770,6 +899,18 @@
     "contents_sha256": "0804255e6d8198d5a46e6d1d404e63e9684c09701fe0dd0d52f6ec4518f20fec"
   },
   {
+    "archive": "luapstricks.r79280.tar.xz",
+    "sha512": "4731a6db0ab46d1d9d52243f907622731272fed516bf8108bd2241a9c5871a2dec088d2fecad30f5062cbe2a0b29791563eb75b5cbcafbf403e0a4fb6b734ca8",
+    "repository": "zauguin/luapstricks",
+    "commit": "3e39c635b58d758f0e6ba47860ad18757dbad19e",
+    "evidence": "1 regular file matched zauguin/luapstricks byte for byte. This identifies only the listed files at a matching revision.",
+    "paths": [
+      "RELOC/tex/lualatex/luapstricks/luapstricks-plugin-pstmarble.lua"
+    ],
+    "paths_sha256": "40d9a8d2997e2c4fab0304e8167aef7ec3413923a0ac98595319e46fc86271c5",
+    "contents_sha256": "84acbc96990cc05098397e527a30c9927d3c8a8be0e823d699fba9bc84392c1f"
+  },
+  {
     "archive": "luatex-cn.r78200.tar.xz",
     "sha512": "fcf2c5032b359c29eb8b41fab0371178e6b73c55df49ef3deaa1cc4a6cf434dc89a071892cd499960717f792ec520513d4efd412cff17c4f952b4e1e97baa926",
     "repository": "open-guji/luatex-cn",
@@ -820,6 +961,20 @@
     "exclude": [],
     "paths_sha256": "cb9d1f99d8f0d11d105a0e44ba46d7f8c589fa7bc637334d68246d4a0d80ffe1",
     "contents_sha256": "c56bcc357599fa65541a2b290d361322607bd2a1c40d51a0350b33188f094b75"
+  },
+  {
+    "archive": "luatexko.r80118.tar.xz",
+    "sha512": "de3332a906afc9fb32bbd854e2d175b292d1333921cf98327f6743009a70721fb36419c9bb193d78394bfe6d0a7bfbc5db830543e863708d545ace54b6593fa0",
+    "repository": "dohyunkim/luatexko",
+    "commit": "2a55f745e5fdb7a435bc44f8bd07b009e4094322",
+    "evidence": "3 regular files matched dohyunkim/luatexko byte for byte at tag v5.8.",
+    "paths": [
+      "RELOC/tex/luatex/luatexko/luatexko-normalize.lua",
+      "RELOC/tex/luatex/luatexko/luatexko-uhc2utf8.lua",
+      "RELOC/tex/luatex/luatexko/luatexko.lua"
+    ],
+    "paths_sha256": "4712fbc583d6d7d2f7f55a53d02e16e8a04db2bdc518e39b412c4bbd863485e3",
+    "contents_sha256": "c9eb7d4057b5c09d1f11219033725ef24a8474fe61f79491f14f80b9c1c6a850"
   },
   {
     "archive": "luavlna.r77677.tar.xz",
@@ -1104,6 +1259,53 @@
     ],
     "paths_sha256": "4825c85c1c123d066d0815256a468b54e627a7297fe7dc4a7fb5e99e3d74c0d4",
     "contents_sha256": "35ffe90103eceeca81fa054ba4431a913a0861bf135daf31293273b2d9ce59f2"
+  },
+  {
+    "archive": "semesterplannerlua.r71322.tar.xz",
+    "sha512": "b3772d5a21355cafaee3962aca108f8719a1ced2c109ec796fa2fd8002ef4f927a22f97a28f08dfe295a2b663fc8bd75d76259bb0a994818655d8a3c889a07fa",
+    "repository": "atticus-sullivan/semesterplannerLua",
+    "commit": "4bdafba020810f5cc5bde25c8acc54035c5429a7",
+    "evidence": "3 regular files matched atticus-sullivan/semesterplannerLua byte for byte at tag v1.1.2.",
+    "paths": [
+      "RELOC/tex/lualatex/semesterplannerlua/semesterplannerlua_calendar.lua",
+      "RELOC/tex/lualatex/semesterplannerlua/semesterplannerlua_dmenu.lua",
+      "RELOC/tex/lualatex/semesterplannerlua/semesterplannerlua_timetable.lua"
+    ],
+    "paths_sha256": "9a24cfcb46509749e444a40785289852202a86bb3f7c7409a5c36432f5a8b8ae",
+    "contents_sha256": "559b5ffa6054bacd0a82f0e909b3c21b0056dfd9168a805aaf345d8cd49dcc8e"
+  },
+  {
+    "archive": "show-pdf-tags.r77604.tar.xz",
+    "sha512": "ec0dcddb068b2fa8a7d17488fe1f118ad46962ae27dbb3cf935ae122cf87961f37eecfd0568bd59cc43f78100fdb5e77e45d4cbab3ae984e7ef69c5703ff8287",
+    "repository": "latex3/pdf_structure",
+    "commit": "583d5201a3059429c0bb53d24dc6e6150ed3c4b8",
+    "evidence": "5 regular files matched latex3/pdf_structure byte for byte at tag v1.5.",
+    "paths": [
+      "texmf-dist/scripts/show-pdf-tags/show-pdf-tags.lua",
+      "texmf-dist/tex/latex/show-pdf-tags/show-pdf-tags-inspect.lua",
+      "texmf-dist/tex/latex/show-pdf-tags/show-pdf-tags_decode.lua",
+      "texmf-dist/tex/latex/show-pdf-tags/show-pdf-tags_luapdfscanner.lua",
+      "texmf-dist/tex/latex/show-pdf-tags/show-pdf-tags_process_stream.lua"
+    ],
+    "paths_sha256": "3753806eb14af79482f35e56227769ee592debd3921fddaf943af2232f3e4094",
+    "contents_sha256": "93c6a1af5bdfa9f842260f46acc1c2273fa7d982c28c7e923c64ca47145ef6fe"
+  },
+  {
+    "archive": "spelling.r73571.tar.xz",
+    "sha512": "32f5ee6cee0b5bd52c1151fa63556b1f09b40fc138be8d6c4ebc1ac7cab7fed083b090ff9cda2af87a25e1f2a405288374a4ce987a823a07175b6f358ab00911",
+    "repository": "sh2d/spelling",
+    "commit": "f757d98bbff1f700eb484d593576e8e4b1b9de1b",
+    "evidence": "6 regular files matched sh2d/spelling byte for byte at tag v0.41.",
+    "paths": [
+      "RELOC/scripts/spelling/spelling-main.lua",
+      "RELOC/scripts/spelling/spelling-recurse.lua",
+      "RELOC/scripts/spelling/spelling-stage-1.lua",
+      "RELOC/scripts/spelling/spelling-stage-2.lua",
+      "RELOC/scripts/spelling/spelling-stage-3.lua",
+      "RELOC/scripts/spelling/spelling-stage-4.lua"
+    ],
+    "paths_sha256": "31573d36f708458a585ed17168ca789de9397f808651a5f79d04d3356100764a",
+    "contents_sha256": "7641ccda3db831999d6ad4e9f8a59ba70c9b62f39bb6b3ac8a4f4c0106b089ed"
   },
   {
     "archive": "sqltex.r72396.tar.xz",
