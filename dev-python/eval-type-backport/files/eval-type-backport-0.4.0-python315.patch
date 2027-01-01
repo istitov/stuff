@@ -1,0 +1,17 @@
+Python 3.15 requires type_params in typing._eval_type. Use the old default
+only if the caller did not supply it. Verified 2027-01-01.
+
+--- a/eval_type_backport/eval_type_backport.py
++++ b/eval_type_backport/eval_type_backport.py
+@@ -225,2 +225,4 @@
+         """Alias to typing._eval_type (Python 3.10+)."""
++        if sys.version_info >= (3, 15) and not args and 'type_params' not in kwargs:
++            kwargs['type_params'] = ()
+         return typing._eval_type(value, globalns, localns, *args, **kwargs)  # type: ignore
+--- a/tests/test_eval_type_backport.py
++++ b/tests/test_eval_type_backport.py
+@@ -56,3 +56,4 @@
+                         globalns=kwargs['globalns'],
+                         localns=kwargs['localns'],
++                        **({'type_params': ()} if sys.version_info >= (3, 15) else {}),
+                     )
