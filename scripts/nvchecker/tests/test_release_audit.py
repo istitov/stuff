@@ -189,3 +189,61 @@ class RunnerTests(unittest.TestCase):
             audit.report(rows, [])
         self.assertIn("cat/a 1.2.3 -> 1.2.4", output.getvalue())
         self.assertIn("cat/c (OSError)", output.getvalue())
+
+class RetainedHistoryTests(unittest.TestCase):
+    def setUp(self):
+        import tomllib
+        self.entries = tomllib.loads((audit.HERE / "nvchecker.toml").read_text())
+
+    def rows(self, atom, versions, tags):
+        return list(audit.audit(atom, self.entries[atom], versions, [], "", {}, set(tags), set()))
+
+    def test_legacy_releases_only_on_retained_lines(self):
+        atom = "dev-build/rocm-cmake"
+        tags = ["rocm-7.2.4", "rocm-7.2.5", "rocm-10.2.7", "therock-10.2", "therock-10.2.1",
+                "therock-7.14.1", "therock-7.2.9"]
+        self.assertEqual(self.rows(atom, ["7.2.4", "10.2.0"], tags), [
+            ("rollback", "7.2.4", "7.2.5", ""), ("maintenance", "10.2.0", "10.2.1", "")])
+        self.assertEqual(self.rows("dev-util/xrt", ["2.21.75"], ["2.21.75", "2.21.76"])[0][:3],
+                         ("maintenance", "2.21.75", "2.21.76"))
+        self.assertEqual(self.rows("dev-util/xrt", ["2.23.244"], ["2.23.244"])[0][0], "unverified")
+        self.assertEqual(self.rows("dev-tex/latex2pydata", ["0.4.1", "0.5.0"],
+                                   ["python/v0.4.1", "python/v0.5.0"])[1][0], "unverified")
+        for tag, status in [("hdf-4_2_16-2", "current"), ("hdf-4_2_16", "unverified")]:
+            self.assertEqual(self.rows("sci-libs/hdf", ["4.2.16"], [tag])[0][0], status)
+
+    def test_separate_feeds(self):
+        atom = "app-portage/portconf"
+        conf = self.entries[atom]
+        self.assertIn("megabaks/", audit.source(conf, atom, "1.6.8")[1])
+        self.assertIn("istitov/", audit.source(conf, atom, "2.0.0")[1])
+        with patch.object(audit, "get", return_value=b'href="/download/2.70/" href="/download/3.11/"'):
+            atom = "sci-visualization/gwyddion"
+            tags, _ = audit.history(audit.source(self.entries[atom], atom, "2.70"))
+            self.assertEqual(tags, {"2.70"})
+
+    def test_exact_identity_without_implied_order(self):
+        for atom, pv, tag in [
+            ("dev-util/zluda", "7_pre29", "v7-preview.29"),
+            ("sci-misc/llama-swap", "285-r2", "v285"),
+            ("sci-libs/aotriton", "0.13b", "0.13b"),
+            ("sci-ml/unsloth-desktop", "0.1.945_beta", "v0.1.945-beta"),
+        ]:
+            self.assertEqual(self.rows(atom, [pv], [tag])[0][0], "verified")
+            self.assertEqual(self.rows(atom, [pv], [tag+"x"])[0][0], "unverified")
+
+    def test_nist_archive(self):
+        atom = "sci-physics/oommf"
+        key = audit.source(self.entries[atom], atom, "2.1_alpha4-r1")
+        with patch.object(audit, "get", return_value=b"oommf21a4_20261112.tar.gz oommf12b4_20200930.tar.gz"):
+            self.assertEqual(audit.history(key)[0], {"2.1_alpha4"})
+
+    def test_release_pagination_for_previews(self):
+        atom = "sci-misc/stable-diffusion-cpp"
+        project = (atom, self.entries[atom], ["0_pre1280", "0_pre1307"])
+        def page(number):
+            entry = {"tag_name": f"master-{number}-abcd", "prerelease": False, "draft": False}
+            return json.dumps([entry] * 100)
+        with patch.object(audit, "get", side_effect=[page(1307), page(1280)]) as get:
+            audit.history(("releases", "owner/project"), [project])
+            self.assertEqual(get.call_count, 2)

@@ -35,7 +35,7 @@ State lives under `$XDG_STATE_HOME/stuff-nvchecker/` (default
 | `nvchecker.toml` | Generated config: one entry per trackable package, skip comments for untrackable ones |
 | `run.sh` | Cron-friendly runner: executes `nvchecker`, diffs against last run via `nvcmp`, prints drift |
 | `silent_entries.py` | Reports tracked entries missing from two consecutive local-run result sets |
-| `release_audit.py` | Checks each retained numeric release line and every shipped version of PyPI entries |
+| `release_audit.py` | Checks retained release lines, PyPI withdrawals and exact upstream identities |
 | `security_audit.py` | Matches released ebuilds against published OSV and Gentoo advisories |
 | `security_backports.json` | Records reviewed fixes and mitigation evidence by package, PV and advisory ID |
 | `security_sources.json` | Maps reviewed tagged archives, wheels and repacks to upstream Git commits |
@@ -192,13 +192,29 @@ does not change the short report or replace a patch result.
 
 The audit supports PyPI project histories, public GitHub, GitLab and Gitea
 tags, GitHub published releases for release-only entries, and configured
-regex feeds. The latter can only expose versions still on the page.
+regex feeds. Gwyddion and OOMMF use upstream archives. Portconf 1.x
+has a separate upstream. ROCm 7.2, XRT 2.21, latex2pydata 0.4 and HDF
+4.2 also check the historical tag formats used in the tree. The ROCm
+source filters accept both `therock-X.Y` and `therock-X.Y.Z`, adding
+the trailing zero only when upstream omits it.
+
 GitHub release pagination stops after finding the retained line heads,
 exhausting the feed or reaching 30 pages. Hitting the limit reports a
-failed lookup. The comparison handles two to four numeric components
-and post-releases. CPAN, Bitbucket and special version schemes without
-a comparable line appear as `unsupported`. A missing shipped version in
-a feed appears as `unverified`. Only PyPI-source entries get yank checks.
+failed lookup. Patch comparisons cover two to four numeric components
+and post-releases. Only PyPI-source entries get yank checks.
+
+A `verified` row records exact identity only. For dates, integers,
+letter suffixes and previews, the audit checks the transformed upstream
+name. For CPAN it compares the literal `DIST_VERSION` or expanded
+`${PV}` to authorized stable MetaCPAN releases including BackPAN.
+Incomplete histories, including results over 500 hits, fail explicitly.
+For the five repositories in `snapshot_history.py`, it checks a full
+GitHub commit ID from the source URL. This does not verify the archive
+digest or establish that a version is newest. nvchecker still tracks
+new releases independently. Missing identities appear as `unverified`
+and unsupported feeds or formats as `unsupported`. The two ebuild
+readers use the tree-sitter dependencies in `requirements.txt` and
+never evaluate ebuild code.
 
 The JSON inventory records the package, status, current version, target
 and supporting detail. It includes `current`, `gentoo` and `latest` rows

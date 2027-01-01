@@ -13,9 +13,12 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from packaging.version import InvalidVersion, Version
+
+import cpan_history
+import snapshot_history
 import therock
 from nvtemplate_audit import matches, transform
-from packaging.version import InvalidVersion, Version
 from tree_baseline import _released_ebuilds
 
 HERE = Path(__file__).resolve().parent
@@ -133,7 +136,21 @@ def get(url):
     ).stdout
 
 
-def source(conf):
+def source(conf, atom="", pv=""):
+    # Select by retained PV so discontinued streams cannot compete with
+    # the current upstream, or hide its results if an archive is down.
+    if atom == "app-portage/portconf" and pv.startswith("1."):
+        return "git", "https://github.com/megabaks/portconf.git"
+    if atom in ("sci-visualization/gwyddion", "sci-visualization/gwyddion3"):
+        major = "2" if atom.endswith("gwyddion") else "3"
+        return "regex", ("https://gwyddion.net/download/",
+                         rf'href="/download/({major}\.[0-9]+(?:\.[0-9]+)?)/"')
+    if atom == "sci-physics/oommf":
+        line = re.fullmatch(r"(\d)\.(\d)_(?:alpha|beta)\d+(?:-r\d+)?", pv)
+        if line:
+            return "oommf", "".join(line.groups())
+    if conf["source"] == "cpan":
+        return "cpan", conf["cpan"]
     kind = conf["source"]
     if kind == "pypi":
         return "pypi", conf["pypi"]
@@ -150,6 +167,15 @@ def source(conf):
 def history(key, retained=()):
     """Return all published versions and the subset withdrawn by PyPI."""
     kind, name = key
+    if kind == "cpan":
+        return cpan_history.versions(name, get), set()
+    if kind == "oommf":
+        page = get(f"https://math.nist.gov/oommf/software-{name}.html").decode()
+        versions = set()
+        for stage, number in re.findall(rf"oommf{name}([ab])(\d+)_\d{{8}}\.tar\.gz", page):
+            suffix = "alpha" if stage == "a" else "beta"
+            versions.add(f"{name[0]}.{name[1]}_{suffix}{number}")
+        return versions, set()
     if kind == "pypi":
         releases = json.loads(get(f"https://pypi.org/pypi/{name}/json"))["releases"]
         if not isinstance(releases, dict):
@@ -159,22 +185,29 @@ def history(key, retained=()):
         return available, withdrawn
     if kind == "regex":
         url, pattern = name
+        if re.compile(pattern).groups != 1:
+            raise ValueError("expected one version capture")
         return set(re.findall(pattern, get(url).decode())), set()
     if kind == "releases":
         # These projects require published assets. A bare tag is insufficient.
         # Pages are newest first. Stop once we reach the shipped releases on
         # all tracked lines, even for projects with thousands of old previews.
         tags = set()
-        pending = [(conf, set(branches(pvs, atom).values())) for atom, conf, pvs in retained]
+        pending = []
+        for atom, conf, pvs in retained:
+            wanted = set(branches(pvs, atom).values())
+            pending.append((conf, wanted or {pv.split("-r")[0] for pv in pvs}))
         for page in range(1, 31):
             url = f"https://api.github.com/repos/{name}/releases?per_page=100&page={page}"
             entries = json.loads(get(url))
             batch = {r["tag_name"] for r in entries if not r["draft"] and not r["prerelease"]}
             tags.update(batch)
             for conf, wanted in pending:
-                wanted.difference_update(
-                    stable(transform(t, conf)) for t in batch if matches(t, conf)
-                )
+                for tag in batch:
+                    if matches(tag, conf):
+                        text = transform(tag, conf)
+                        wanted.discard(text)
+                        wanted.discard(stable(text))
             if len(entries) < 100 or (pending and not any(wanted for _, wanted in pending)):
                 return tags, set()
         raise ValueError("incomplete GitHub release history")
@@ -186,22 +219,54 @@ def history(key, retained=()):
     return tags, set()
 
 
+# Restrict historical aliases to the release lines whose recipes use
+# them. Never compare across families, even when the major is the same.
+ROCM_REPOS = {"ROCm/rocm-systems", "ROCm/rocm-libraries", "ROCm/llvm-project",
+              "ROCm/rocm-cmake", "ROCm/HIPIFY"}
+LEGACY = {
+    "dev-util/xrt": ((2, 21), r"(2\.21\.\d+)"),
+    "dev-tex/latex2pydata": ((0, 4), r"python/v(0\.4\.\d+)"),
+    # 4.2.16 shipped the second cut. The base tag alone is insufficient.
+    "sci-libs/hdf": ((4, 2), r"hdf-(4_2_16)-2|hdf-(4_2_(?!16$)\d+)"),
+}
+
+
+def historical(atom, conf):
+    if conf.get("github") in ROCM_REPOS:
+        return (7, 2), r"rocm-(7\.2\.\d+)"
+    return LEGACY.get(atom, (None, None))
+
+
+def exact(pv, name, tags, detail):
+    if name is None:
+        return "unsupported", pv, "", detail
+    return ("verified" if name in tags else "unverified"), pv, "", f"{detail} {name}"
+
+
 def audit(atom, conf, pvs, gentoo, latest, consumers, tags, withdrawn):
     """Yield (status, shipped, target, detail) records for one package."""
     # A yanked release can be behind a newer patch or outside the tag
     # filter. Check every retained revision before selecting maxima.
     yanked = {version(transform(t, conf)): t for t in sorted(withdrawn)}
     yanked.pop(None, None)
-    by_line = defaultdict(set)
-    ignored = conf.get("ignored", "").split()
-    for tag in tags - withdrawn:
-        if tag in ignored or not matches(tag, conf):
-            continue
-        v = stable(transform(tag, conf))
-        if v:
-            by_line[v.release[:2]].add(v)
-
     local = branches(pvs, atom)
+    by_line = defaultdict(set)
+    names = set()
+    ignored = conf.get("ignored", "").split()
+    legacy, pattern = historical(atom, conf)
+    for tag in tags - withdrawn:
+        if tag in ignored:
+            continue
+        if pattern and legacy in local and (match := re.fullmatch(pattern, tag)):
+            value = match[match.lastindex].replace("_", ".")
+            by_line[legacy].add(stable(value))
+        if matches(tag, conf):
+            name = transform(tag, conf)
+            names.add(name)
+            v = stable(name)
+            if v and v.release[:2] != legacy:
+                by_line[v.release[:2]].add(v)
+
     other = branches(gentoo, atom)
     for pv in sorted(pvs):
         v = version(pv)
@@ -210,8 +275,13 @@ def audit(atom, conf, pvs, gentoo, latest, consumers, tags, withdrawn):
             url = f"https://pypi.org/project/{conf['pypi']}/{yanked[v]}/"
             yield "withdrawn", pv, str(max(fixes)) if fixes else "", url
 
-    if not local and not any(version(pv) in yanked for pv in pvs):
-        yield "unsupported", "", "", "no numeric release line"
+    # Verify a release exists even when ordering it as a stable X.Y
+    # would conflate dates, previews, upstream letter suffixes or IDs.
+    if not local:
+        for pv in sorted(pvs):
+            if version(pv) not in yanked:
+                yield exact(pv, pv.split("-r")[0], names, "release")
+        return
     highest = max([*local.values(), *other.values()], default=None)
     for line, current in sorted(local.items()):
         pool = by_line[line]
@@ -238,9 +308,11 @@ def audit(atom, conf, pvs, gentoo, latest, consumers, tags, withdrawn):
     for current in heads.values():
         if current == newest or current in yanked or current not in by_line[current.release[:2]]:
             continue
+        if current.release[:2] == legacy:
+            continue
         choices = {
             v for (major, minor), releases in by_line.items()
-            if major == current.major and minor > current.minor
+            if (major, minor) != legacy and major == current.major and minor > current.minor
             for v in releases
         }
         if not choices:
@@ -263,11 +335,17 @@ def scan(config, root, gentoo, latest, jobs):
         if atom == therock.PACKAGE:
             rows.extend(therock.check(root, branches(pvs, atom), get))
             continue
-        key = source(conf)
-        if key is None or (key[0] != "pypi" and not branches(pvs, atom)):
-            rows.append((atom, "unsupported", "", "", conf["source"]))
+        if snapshot_history.supports(atom) and not branches(pvs, atom):
+            rows.extend(snapshot_history.check(root, atom, conf, get))
             continue
-        projects[key].append((atom, conf, pvs))
+        feeds = defaultdict(list)
+        for pv in pvs:
+            feeds[source(conf, atom, pv)].append(pv)
+        for key, group in feeds.items():
+            if key is None:
+                rows.append((atom, "unsupported", "", "", conf["source"]))
+                continue
+            projects[key].append((atom, conf, group))
 
     def check(key):
         try:
@@ -279,6 +357,12 @@ def scan(config, root, gentoo, latest, jobs):
             return [(a, "failed", "", "", type(exc).__name__) for a, _, _ in projects[key]]
         result = []
         for atom, conf, pvs in projects[key]:
+            if key[0] == "cpan":
+                pkg = atom.split("/")[1]
+                for pv, path in _released_ebuilds(root / atom, pkg):
+                    name = cpan_history.identity(path, pv)
+                    result.append((atom, *exact(pv, name, tags, "CPAN")))
+                continue
             other = shipped(gentoo, atom) if gentoo else []
             upstream = latest.get(atom, {}).get("version", "")
             for row in audit(atom, conf, pvs, other, upstream, deps.get(atom, {}), tags, withdrawn):
