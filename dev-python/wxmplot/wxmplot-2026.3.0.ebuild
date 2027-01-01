@@ -13,9 +13,7 @@ HOMEPAGE="https://github.com/seescience/wxmplot"
 
 LICENSE="MIT"
 SLOT="0"
-# VisPy and tifffile lack x86 keywords. The last retained ~x86
-# release is 2025.1.5. Verified 2026-12-31.
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 BDEPEND="
 	>=dev-python/setuptools-45[${PYTHON_USEDEP}]
