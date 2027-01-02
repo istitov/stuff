@@ -144,6 +144,21 @@ aotriton_has_shim() {
 	has "${MY_P}-manylinux_2_28_x86_64-rocm$(aotriton_hip_ver)-shared.tar.gz" ${A}
 }
 
+# The shims' CMake targets hold absolute paths into upstream's build tree;
+# point them at the installed files. verified 2027-01-02
+aotriton_fix_cmake_paths() {
+	local prefix="/scratch/install/aotriton"
+	local libdir="${EPREFIX}/usr/$(get_libdir)"
+	local targets="${S}/lib/cmake/aotriton/aotriton-targets"
+	sed -i \
+		-e "s|${prefix}/lib/|${libdir}/|g" \
+		-e "s|${prefix}|${EPREFIX}/usr|g" \
+		"${targets}.cmake" "${targets}-release.cmake" || die
+	grep -qF "\"${libdir}/libaotriton_v2.so" "${targets}-release.cmake" &&
+		grep -qF "_IMPORT_PREFIX \"${EPREFIX}/usr\"" "${targets}.cmake" ||
+		die "CMake target paths changed"
+}
+
 src_unpack() {
 	# Identically structured shim archives overwrite each other; unpack one.
 	local rocmver=$(aotriton_hip_ver)
@@ -167,6 +182,7 @@ src_unpack() {
 src_prepare() {
 	if aotriton_has_shim; then
 		default
+		aotriton_fix_cmake_paths
 		return
 	fi
 
