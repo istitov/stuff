@@ -3,18 +3,28 @@
 
 EAPI=8
 
-inherit cmake desktop systemd
+RPM_COMPRESS_TYPE="zstd"
+
+inherit cmake desktop rpm systemd
 
 DESCRIPTION="Local AI server: optimized LLM inference on AMD NPU + GPU"
 HOMEPAGE="
 	https://lemonade-server.ai/
 	https://github.com/lemonade-sdk/lemonade
 "
-SRC_URI="https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+# The rpm's prebuilt web app matches an npm build of the tag byte for byte;
+# the .deb's does not. Repeat that comparison on bumps. Verified 2027-01-02.
+MY_RPM="lemonade-server-${PV}-fc43.x86_64.rpm"
+SRC_URI="
+	https://github.com/lemonade-sdk/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	webui? ( https://github.com/lemonade-sdk/${PN}/releases/download/v${PV}/${MY_RPM} )
+"
 
 # Bundled aixlog is MIT. Both frontends include Lucide icons (ISC).
 # verified 2026-12-31
-LICENSE="Apache-2.0 MIT webui? ( ISC ) tauri? ( ISC )"
+# Both apps also bundle highlight.js (BSD), entities (BSD-2) and KaTeX fonts
+# (OFL-1.1). Verified 2027-01-02.
+LICENSE="Apache-2.0 MIT webui? ( BSD BSD-2 ISC OFL-1.1 ) tauri? ( BSD BSD-2 ISC OFL-1.1 )"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-sdcpp system-therock system-whispercpp systemd tauri test webui"
@@ -22,9 +32,9 @@ IUSE="openrc system-fastflowlm system-kokoro system-llamacpp system-rocm system-
 # Only one system ROCm source can define ROCM_PATH.
 REQUIRED_USE="?? ( system-rocm system-therock )"
 
-# The native build uses system libraries. Only the optional npm and Tauri
-# builds download dependencies. verified 2026-12-31
-RESTRICT="webui? ( network-sandbox ) tauri? ( network-sandbox ) !test? ( test )"
+# The native build uses system libraries. Only the Tauri build downloads its
+# npm and cargo dependencies. Verified 2027-01-02.
+RESTRICT="tauri? ( network-sandbox ) !test? ( test )"
 
 # Keep the systemd account/state across USE changes; OpenRC uses LEMONADE_USER.
 # Linux always links libdrm_amdgpu; require its flag. verified 2026-07-18
@@ -71,7 +81,6 @@ BDEPEND="
 	system-whispercpp? ( app-misc/jq )
 	system-sdcpp? ( app-misc/jq )
 	system-kokoro? ( app-misc/jq )
-	webui? ( net-libs/nodejs[npm] )
 	tauri? (
 		net-libs/nodejs[npm]
 		|| ( dev-lang/rust dev-lang/rust-bin )
@@ -79,7 +88,7 @@ BDEPEND="
 "
 
 src_configure() {
-	# webui uses npm and its launcher requires jq and xdg-open.
+	# webui uses the prebuilt app; its launcher requires jq and xdg-open.
 	# verified 2026-07-16
 	# BUILD_TAURI_APP builds during configure before CMakeCache exists; build its
 	# independent target later and install it manually.
@@ -87,13 +96,20 @@ src_configure() {
 	local mycmakeargs=(
 		-DCMAKE_INSTALL_PREFIX="/usr"
 		-DFETCHCONTENT_FULLY_DISCONNECTED=ON
-		-DBUILD_WEB_APP=$(usex webui ON OFF)
+		-DBUILD_WEB_APP=OFF
 		-DBUILD_TAURI_APP=OFF
 		# Upstream's distro-packaging path skips the unshipped test binaries;
 		# USE=test builds them for src_test.
 		-DBUILD_TESTING=$(usex test)
 	)
 	cmake_src_configure
+
+	# The resources install rule picks the web app up from here.
+	if use webui; then
+		mkdir -p "${BUILD_DIR}/resources" || die
+		cp -r "${WORKDIR}/opt/share/lemonade-server/resources/web-app" \
+			"${BUILD_DIR}/resources/" || die
+	fi
 }
 
 src_test() {
@@ -205,6 +221,15 @@ src_install() {
 		printf -v filter '%s | ' "${jqf[@]}"
 		jq "${filter% | }" "${def}" > "${T}/defaults.json" || die
 		mv "${T}/defaults.json" "${def}" || die
+	fi
+
+	if use webui; then
+		# Upstream installs these only when it builds the web app itself.
+		dobin data/lemonade-web-app
+		domenu data/lemonade-web-app.desktop
+		newicon src/app/assets/logo.svg lemonade-app.svg
+		insinto /usr/share/metainfo
+		doins data/ai.lemonadeserver.webapp.metainfo.xml
 	fi
 
 	if use tauri; then
