@@ -323,16 +323,6 @@
     },
     "evidence": "Git archive PAX comment"
   },
-  "sci-misc/llama-cpp-1.2.0_p13707": {
-    "distfile": "llama-cpp-1.2.0_p13707.tar.gz",
-    "size": 41871793,
-    "blake2b": "7c5b1b1d6ce2612a3c7002fede7ba549caab668a66012585747f23cae59a9e2c51be006873ab0624025e88c28f32ef0e4aa79da06067d0dc5d4270d2dfb99151",
-    "sha512": "8690ee5a83905a320e64d0419b9a82616c4bd40d8b95481a5b9f890557abe9d33655db9e52ec66ea5b20b2bf747ce06420a1a967ea987b05f4cd291c44d8de5b",
-    "commits": {
-      "ggml-org/llama.cpp": "6db905fd7330a1684474c418282effaf8f418a6a"
-    },
-    "evidence": "Git archive PAX comment"
-  },
   "sci-misc/llama-cpp-1.2.0_p13721": {
     "distfile": "llama-cpp-1.2.0_p13721.tar.gz",
     "size": 41900503,
@@ -360,6 +350,16 @@
     "sha512": "a1996da21d5a5e8a70401834b5bef2a41cf8cfdef84c52a9e73cf4cf47e9b04d23392bedf7374fa7e780cbc12ffbeb5f597acc94b0d3b07442daa4de2972b6a3",
     "commits": {
       "ggml-org/llama.cpp": "f1abd29bce8675f9c57a8d970e8a520b37f87b2a"
+    },
+    "evidence": "Git archive PAX comment"
+  },
+  "sci-misc/llama-cpp-1.3.0_p13895": {
+    "distfile": "llama-cpp-1.3.0_p13895.tar.gz",
+    "size": 43810573,
+    "blake2b": "527707adaec14f7ae573d9273d520b49ad9607abb5a78a85f0ed32c67fd3f91e1fa2f18f3c076ba8a035d7cdacb16633b44b0ee3bb10f45aa920f502f9ce7e7b",
+    "sha512": "da72bc08bcb791f80cbe6dc4f4241568faf91a6b6f60d2a6a217bf249d016d60fe8a2d54deaa4d2e1ca32f911adeffe8cb00f38ca130f3e24936c6f003eb9d65",
+    "commits": {
+      "ggml-org/llama.cpp": "af9545a50850bd6ccde01ff25f4b419139dacd29"
     },
     "evidence": "Git archive PAX comment"
   },
