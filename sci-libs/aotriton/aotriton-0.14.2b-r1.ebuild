@@ -4,14 +4,16 @@
 EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
+# The configure step imports sqlite3 to assemble the tuning database.
+PYTHON_REQ_USE="sqlite"
 
 inherit cmake python-any-r1 toolchain-funcs
 
 DESCRIPTION="Ahead of Time (AOT) Triton Math Library"
 HOMEPAGE="https://github.com/ROCm/aotriton"
 # Tag commit and tree IDs embedded in the generated image signatures.
-export AOTRITON_CI_SUPPLIED_SHA1="ebcd732348ed216d98e71a18c0ae341c7742a935"
-export AOTRITON_GIT_TREESHA1="162eacc0555cea7afd748764d51d474b84797f61"
+export AOTRITON_CI_SUPPLIED_SHA1="c11b5b886a10a00f925f74133d38b3505e67ccd9"
+export AOTRITON_GIT_TREESHA1="25d66e23104aab7a2492d40d1d326499d224dc88"
 
 # third_party/triton gitlink and its cmake/llvm-info.json.
 TRITON_COMMIT="aa3cf1a1601f19ac254946bf891a7c002803b30a"
@@ -175,8 +177,7 @@ src_configure() {
 		-DAOTRITON_GPU_BUILD_TIMEOUT=0
 		-DAOTRITON_NO_PYTHON=ON
 		-DAOTRITON_TARGET_ARCH="${target_arch}"
-		# 0.15 renamed AOTRITON_USE_LOCAL_TRITON_WHEEL, now a deprecated alias.
-		-DAOTRITON_TRITON_WHEEL_PEP508="${triton_wheels[0]}"
+		-DAOTRITON_USE_LOCAL_TRITON_WHEEL="${triton_wheels[0]}"
 		-DAOTRITON_USE_TORCH=OFF
 		-DAOTRITON_USE_SYSTEM_FLYDSL=ON
 		-DAOTRITON_FLYDSL_KERNEL_ROOT="${WORKDIR}/FlyDSL-${FLYDSL_KERNEL_PV}"
@@ -198,6 +199,18 @@ src_install() {
 	cmake_build install
 
 	local install_dir="${BUILD_DIR}/install_dir"
+	# Upstream prepends CMAKE_INSTALL_PREFIX to its install destinations, so
+	# the exported CMake targets hold absolute paths into the staging tree.
+	local libdir="${EPREFIX}/usr/$(get_libdir)"
+	local targets="${install_dir}/lib/cmake/aotriton/aotriton-targets"
+	sed -i \
+		-e "s|${install_dir}/lib/|${libdir}/|g" \
+		-e "s|${install_dir}|${EPREFIX}/usr|g" \
+		"${targets}.cmake" "${targets}-release.cmake" || die
+	grep -qF "\"${libdir}/libaotriton_v2.so" "${targets}-release.cmake" &&
+		grep -qF "_IMPORT_PREFIX \"${EPREFIX}/usr\"" "${targets}.cmake" ||
+		die "CMake target paths changed"
+
 	doheader -r "${install_dir}"/include/*
 	insinto /usr/$(get_libdir)
 	doins -r "${install_dir}"/lib/*
