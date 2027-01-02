@@ -7,7 +7,7 @@ DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 optfeature
+inherit distutils-r1 optfeature pypi
 
 DESCRIPTION="Fine-tune and run large language models efficiently"
 HOMEPAGE="
@@ -18,21 +18,28 @@ HOMEPAGE="
 # matches ${PV}. GitHub archives are mutable, so review any Manifest rehash.
 # Verified 2026-12-25.
 MY_TAG="v0.1.942-beta"
-SRC_URI="https://github.com/unslothai/unsloth/archive/refs/tags/${MY_TAG}.tar.gz -> unsloth-monorepo-${MY_TAG#v}.gh.tar.gz"
+# The wheel's prebuilt Studio UI matches an npm build of the tag byte for byte.
+# Repeat that comparison on bumps. Verified 2027-01-02.
+SRC_URI="
+	https://github.com/unslothai/unsloth/archive/refs/tags/${MY_TAG}.tar.gz -> unsloth-monorepo-${MY_TAG#v}.gh.tar.gz
+	studio? ( $(pypi_wheel_url) )
+"
 S="${WORKDIR}/${PN}-${MY_TAG#v}"
 
 # The wheel always includes the Apache-2.0 core and AGPL-3 CLI/backend.
 # The PDF backend ships Fira Code even without USE=studio.
 LICENSE="Apache-2.0 AGPL-3 OFL-1.1"
+# Runtime packages in studio/frontend/package-lock.json. Verified 2027-01-02.
+LICENSE+=" studio? ( 0BSD BSD-2 BSD ISC MIT MPL-2.0 PYTHON Unlicense ZLIB )"
 SLOT="0"
 KEYWORDS="~amd64"
 # Studio runs its FastAPI backend in the system interpreter instead of a
-# downloaded venv and builds the bundled React UI with npm.
+# downloaded venv and serves the prebuilt React UI.
 IUSE="studio"
 
-# The source archive includes Hellix without clear redistribution terms.
-# Tests need model downloads and accelerator hardware. Studio uses npm.
-RESTRICT="mirror test studio? ( network-sandbox )"
+# Both archives include Hellix without clear redistribution terms.
+# Tests need model downloads and accelerator hardware.
+RESTRICT="mirror test"
 
 # Studio pins older dependencies. Overlay pymupdf4llm/PyMuPDF 1.28.2 and 2.0
 # preserve its to_markdown API but add pymupdf-layout/onnxruntime; accept that
@@ -150,8 +157,15 @@ BDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/setuptools-scm-9.2.2[${PYTHON_USEDEP}]
 	')
-	studio? ( net-libs/nodejs[npm] )
+	studio? ( app-arch/unzip )
 "
+
+src_unpack() {
+	default
+	if use studio; then
+		unzip -q "${DISTDIR}/$(pypi_wheel_name)" 'studio/frontend/dist/*' -d "${S}" || die
+	fi
+}
 
 src_prepare() {
 	# Both builds ship the PDF backend, which reads its fonts unconditionally.
@@ -160,6 +174,15 @@ src_prepare() {
 	PATCHES+=( "${FILESDIR}/${PN}-2026.12.16-system-fonts.patch" )
 	rm studio/backend/assets/pdf/Hellix-{Regular,SemiBold}.ttf \
 		studio/frontend/public/fonts/Hellix-{Regular.woff,Medium.woff,SemiBold.woff,SemiBold.woff2} || die
+
+	if use studio; then
+		# Drop Hellix, which has no clear redistribution terms, and its @font-face
+		# rules. Headings fall back to Space Grotesk. Verified 2027-01-02.
+		rm studio/frontend/dist/fonts/Hellix-{Regular.woff,Medium.woff,SemiBold.woff,SemiBold.woff2} || die
+		sed -i -E 's/@font-face\{font-family:Hellix;[^}]*\}//g' \
+			studio/frontend/dist/assets/*.css || die
+		! grep -rqE 'fonts/Hellix' studio/frontend/dist || die "Hellix is still referenced"
+	fi
 
 	# Add the system-interpreter path selected by UNSLOTH_STUDIO_SYSTEM.
 	# Version-named since 2026.9.8: upstream reflowed the comments around both
@@ -192,18 +215,6 @@ src_prepare() {
 	rm -r unsloth/kernels/moe/tests || die
 
 	distutils-r1_src_prepare
-}
-
-src_compile() {
-	if use studio; then
-		# Build the unbundled React UI served by the backend.
-		einfo "Building the Unsloth Studio web frontend (npm ci + vite build)"
-		pushd studio/frontend > /dev/null || die
-		npm ci --no-audit --no-fund || die "npm ci failed"
-		npm run build || die "vite build failed"
-		popd > /dev/null || die
-	fi
-	distutils-r1_src_compile
 }
 
 python_install() {
