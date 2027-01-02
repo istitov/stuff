@@ -17,9 +17,9 @@
     supervise-daemon-managed service</flag>
     <flag name="systemd">Install a systemd template service unit
     (llama-swap@.service)</flag>
-    <flag name="ui">Build and embed the Svelte web UI (pulls
-    <pkg>net-libs/nodejs</pkg>; runs npm at build time, requires
-    network access during compile).</flag>
+    <flag name="ui">Embed the Svelte web UI. From 288 it comes prebuilt;
+    earlier versions build it with <pkg>net-libs/nodejs</pkg> and
+    network access.</flag>
   </use>
   <upstream>
     <remote-id type="github">mostlygeek/llama-swap</remote-id>
